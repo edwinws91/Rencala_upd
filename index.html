@@ -362,11 +362,92 @@ header{box-shadow:0 1px 3px #091E4210}
 .tl-days{user-select:none}
 .tl.pan,.tl.pan *{cursor:grabbing!important;user-select:none}
 .grp{margin-top:12px}.grp summary{cursor:pointer;list-style:none;color:#8FA6CC;text-transform:uppercase;letter-spacing:.06em;font-size:10px;font-weight:600;margin:0 8px 6px;user-select:none}.grp summary::-webkit-details-marker{display:none}.grp summary::before{content:'▸ '}.grp[open] summary::before{content:'▾ '}.grp summary:hover{color:#fff}
+
+/* ===== Beranda (halaman utama) ===== */
+.tabs[hidden]{display:none}
+.bn{max-width:1180px}
+.bn .kpis{margin-bottom:14px}
+.kpi .bn-sub{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.bn-dist{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin-top:8px;background:#E3E6EB}
+.bn-dist i{display:block;height:100%}
+.bn-att{margin:0 0 16px}
+.bn-att>summary{cursor:pointer;font-weight:600;font-size:14px;margin:0 0 8px;list-style:none;user-select:none}
+.bn-att>summary::-webkit-details-marker{display:none}
+.bn-att>summary::before{content:'▾ ';color:var(--muted)}
+.bn-att:not([open])>summary::before{content:'▸ '}
+.bn-att h3 small{font-weight:500}
+.bn-tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}
+.bn-tool{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.bn-tool input[type=search]{width:240px;max-width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
+.bn-tool input:focus-visible,.bn-sort select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bn-chips{display:flex;gap:6px;flex-wrap:wrap}
+.bn-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;color:var(--muted);font-weight:600;cursor:pointer}
+.bn-chip b{font-weight:600;margin-left:5px;color:var(--text)}
+.bn-chip:hover{border-color:#8FB8F6}
+.bn-chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.bn-chip.on b{color:var(--accent)}
+.bn-sort{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.bn-sort select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;color:var(--text)}
+.bn-seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.bn-seg button{border:0;background:none;padding:6px 11px;font-size:13px;color:var(--muted);font-weight:600;cursor:pointer}
+.bn-seg button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent)}
+.bn-count{font-size:12px;color:var(--muted);margin:0 2px 8px}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px #091E4210;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pc:hover{border-color:#8FB8F6;box-shadow:0 4px 14px #091E4218}
+.pc:focus-visible,.pr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pc.late{border-top:3px solid #C9372C;padding-top:12px}
+.pc-h{display:flex;align-items:center;gap:10px;min-width:0}
+.pic.big{width:36px;height:36px;border-radius:8px;font-size:13px}
+.pc-t{min-width:0;flex:1}
+.pc-t b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-t small{color:var(--muted);font-size:12px}
+.pin{border:0;background:none;font-size:18px;line-height:1;color:#A5ADBA;cursor:pointer;padding:4px 6px;border-radius:6px}
+.pin:hover{background:#091E420F;color:#E2B203}
+.pin.on{color:#E2B203}
+.bdg{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.bdg::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.pc-p{display:flex;align-items:center;gap:10px}
+.pc-p .pbar{flex:1}
+.pc-p b{font-size:13px;min-width:34px;text-align:right}
+.pc-stack{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px;background:#E3E6EB}
+.pc-stack i{display:block;height:100%}
+.pc-m{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0;font-size:12px}
+.pc-m>div{min-width:0}
+.pc-m dt{color:var(--muted)}
+.pc-m dd{margin:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-m .w2{grid-column:1/-1}
+.pc-m dd.bad{color:#C9372C}
+.pc-lock,.pc-note{color:var(--muted);font-size:13px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px #091E4210}
+.pr{display:grid;grid-template-columns:minmax(180px,2.2fr) 150px minmax(130px,1.2fr) 80px 170px 36px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid #EBECF0;cursor:pointer}
+.pr.hd{cursor:default;background:#F7F8F9;color:var(--muted);font-size:12px;font-weight:600;border-top:0}
+.pr:not(.hd):hover{background:#F7F9FD}
+.pr-n{display:flex;align-items:center;gap:10px;min-width:0}
+.pr-n div{min-width:0}
+.pr-n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr-n small{color:var(--muted);font-size:12px}
+.pr-p{display:flex;align-items:center;gap:8px}
+.pr-p .pbar{flex:1}
+.pr-p b{font-size:12px;min-width:32px;text-align:right}
+.pr .c-per,.pr .c-act{font-size:13px;color:var(--muted);white-space:nowrap}
+.proj.more{font-size:12px;opacity:.85;padding-left:12px}
+@media (max-width:760px){
+  .bn-tool input[type=search]{width:100%}
+  .bn-att .grid2{grid-template-columns:1fr}
+  .pr{display:flex;flex-wrap:wrap;gap:8px 12px}
+  .pr.hd,.pr .c-per,.pr .c-act{display:none}
+  .pr .c-nm{flex:1 1 100%}
+  .pr .c-pr{flex:1;min-width:120px}
+  .bn .kpis{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:no-preference){.pc{transition:box-shadow .15s,border-color .15s}}
 </style>
 </head>
 <body>
 <aside>
   <div class="brand"><img id="logo" alt="Rencala: Plan clearly. Move forward." width="190" height="53"></div>
+  <button class="proj" id="goHome" style="margin-bottom:6px"><span class="pic" style="background:#3B6FC4">⌂</span>Beranda</button>
   <div class="side-label">Proyek</div>
   <div id="projects" style="display:contents"></div>
   <button class="add-proj" id="addProj">+ Proyek baru</button>
@@ -394,6 +475,7 @@ header{box-shadow:0 1px 3px #091E4210}
           <button role="menuitem" data-m="progress"><b>Progress keseluruhan</b><small>Ringkasan, status, persentase, dan timeline</small></button>
         </div></span>
       <button class="btn" id="addTask">Buat aktivitas</button>
+      <button class="btn" id="addProjHome" hidden>+ Proyek baru</button>
     </div>
     <div class="tabs" role="tablist">
       <button class="tab" data-v="dash" role="tab">Dasbor</button>
@@ -687,13 +769,17 @@ const ini=n=>n?n.trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCas
 function render(){
   if(!S.projects.length){S.projects.push({id:uid(),name:"Proyek pertama",key:"PRJ",color:COLORS[0],n:0})}
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
-  $("#projects").innerHTML=S.projects.map(p=>`<button class="proj ${p.id===S.cur?"on":""}" data-p="${p.id}"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span>${esc(p.name)}${LK[p.id]&&LK[p.id].locked?" 🔒":""}</button>`).join("");
+  $("#projects").innerHTML=sideHTML();
   HM=holMap();schedule();document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
-  $("#ptitle").textContent=S.view==='params'?'Kalender proyek':proj().name;
+  $("#ptitle").textContent=S.view==='home'?'Beranda':S.view==='params'?'Kalender proyek':proj().name;
   $('#goPar').classList.toggle('on',S.view==='params');if(S.view==='params')$('#grpSet').open=true;
   {const LKD=LOCKED();$('#addTask').hidden=$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;$('#dlPpt').hidden=S.view!=='timeline'||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;{const pb=$('#pwBtn'),l=LK[proj().id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.textContent=l&&l.locked?'🔒 Password':'🔓 Beri password';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.textContent=l&&l.ok?'🔒 Dikunci · terbuka di perangkat ini':'🔒 Dikunci'}}
+  {const H=S.view==='home';document.querySelector('.tabs').hidden=H;$('#addProjHome').hidden=!H;document.querySelector('.crumb').textContent=H?'Halaman utama':'Proyek';$('#goHome').classList.toggle('on',H);
+    if(H)['addTask','delProj','verBtn','dlPpt','pwBtn','lockNowBtn','lkChip','q','fs'].forEach(i=>$('#'+i).hidden=true);else bnWas=false;
+    if(['dash','board','timeline'].includes(S.view))S.pview=S.view;
+    if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur)S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}
   document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.view);b.setAttribute("aria-selected",b.dataset.v===S.view)});
-  LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='params'?params():timeline();
+  S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='params'?params():timeline();
   if(NEXT){const n=NEXT;NEXT=null;const el=document.querySelector(`[data-id='${n.id}'] [data-f='${n.f}']`);if(el){el.focus();el.select&&el.select()}}
   save();
 }
@@ -866,6 +952,87 @@ $('#verBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
   if(v==='sload'){const sn=S.snaps.find(x=>x.id===id);if(!sn)return;const c=clone(sn),i=S.projects.findIndex(x=>x.id===c.p.id);if(i>=0)S.projects[i]=c.p;else S.projects.push(c.p);S.tasks=S.tasks.filter(t=>t.pid!==c.p.id).concat(c.tasks);S.cur=c.p.id;RESET=1;return done('Versi proyek dimuat')}};
 const vis=t=>(!Q||tr(t.title).toLowerCase().includes(Q))&&(!FS||t.stat===FS);
 const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+/* ===== BERANDA: halaman utama semua proyek ===== */
+const bnP=()=>S.hp||(S.hp={f:'all',sort:'recent',mode:'card'});
+let bnQ='',BA=[],bnWas=false;
+const bnF=[['all','Semua'],['run','Berjalan'],['late','Terlambat'],['plan','Belum mulai'],['done','Selesai'],['locked','Terkunci']];
+const bnB={ok:['Sesuai jadwal','#1F845A','#DCFFF1','#22A06B'],late:['Terlambat','#AE2E24','#FFECEB','#C9372C'],plan:['Belum mulai','#44546F','#F1F2F4','#8590A2'],empty:['Belum ada aktivitas','#44546F','#F1F2F4','#B3B9C4'],done:['Selesai','#0055CC','#E9F2FF','#0C66E4'],locked:['Terkunci','#44546F','#F1F2F4','#44546F']};
+const bnIn=(s,k)=>k==='all'||(k==='run'?s.st==='ok'||s.st==='late':k==='plan'?s.st==='plan'||s.st==='empty':s.st===k);
+const bnBdg=s=>{const b=bnB[s.st];return `<span class="bdg" style="color:${b[1]};background:${b[2]}">${b[0]}${s.st==='late'&&s.od?' · '+s.od:''}</span>`};
+function pstats(p){
+  const l=LK[p.id];if(l&&l.locked&&!l.ok)return{st:'locked',locked:1,n:0,prog:0,od:0,soon:0};
+  const T=S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase'),n=T.length;
+  if(!n)return{st:'empty',n:0,prog:0,od:0,soon:0,done:0};
+  const L=t=>(pd(t.end)-pd(t.start))/DAY+1,w=T.reduce((a,t)=>a+L(t),0)||1,prog=Math.round(T.reduce((a,t)=>a+pg(t)*L(t),0)/w);
+  const open=T.filter(t=>t.stat!=='done'),odL=open.filter(t=>pd(t.end)<today),soonL=open.filter(t=>pd(t.end)>=today&&pd(t.end)<=today+7*DAY);
+  const s0=Math.min(...T.map(t=>pd(t.start))),e0=Math.max(...T.map(t=>pd(t.end))),cnt={};
+  Object.keys(ST).forEach(k=>cnt[k]=T.filter(t=>t.stat===k).length);
+  const nx=open.filter(t=>pd(t.end)>=today).sort((a,b)=>pd(a.end)-pd(b.end))[0];
+  const st=!open.length?'done':odL.length?'late':(s0>today&&!T.some(t=>t.stat!=='open'||pg(t)>0))?'plan':'ok';
+  return{st,n,prog,od:odL.length,odL,soon:soonL.length,soonL,s0,e0,cnt,done:cnt.done,nx};
+}
+const bnSort=(L,k)=>{
+  const rk=id=>{const i=(S.recent||[]).indexOf(id);return i<0?999:i},due=x=>isFinite(x.s.e0)&&x.s.st!=='done'?x.s.e0:9e15;
+  const cmp={recent:(a,b)=>rk(a.p.id)-rk(b.p.id),name:(a,b)=>a.p.name.localeCompare(b.p.name,'id'),late:(a,b)=>(b.s.od||0)-(a.s.od||0),due:(a,b)=>due(a)-due(b)}[k]||(()=>0);
+  return L.map((x,i)=>[x,i]).sort((a,b)=>((b[0].p.pin?1:0)-(a[0].p.pin?1:0))||cmp(a[0],b[0])||a[1]-b[1]).map(x=>x[0]);
+};
+function sideHTML(){
+  const P=S.projects,pin=P.filter(p=>p.pin),rest=P.filter(p=>!p.pin),MAX=8;let L;
+  if(P.length<=MAX)L=pin.concat(rest);
+  else{const rk=id=>{const i=(S.recent||[]).indexOf(id);return i<0?999:i};rest.sort((a,b)=>rk(a.id)-rk(b.id));L=pin.concat(rest).slice(0,MAX);
+    const c=P.find(p=>p.id===S.cur);if(c&&S.view!=='home'&&!L.includes(c))L=L.slice(0,MAX-1).concat(c)}
+  return L.map(p=>`<button class="proj ${p.id===S.cur&&S.view!=='home'?"on":""}" data-p="${p.id}"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span>${p.pin?'★ ':''}${esc(p.name)}${LK[p.id]&&LK[p.id].locked?" 🔒":""}</button>`).join("")
+    +(P.length>L.length?`<button class="proj more" data-home="1">Lihat semua ${P.length} proyek →</button>`:"");
+}
+function bnPin(p){return `<button class="pin${p.pin?' on':''}" data-bnpin="${p.id}" aria-pressed="${!!p.pin}" aria-label="${p.pin?'Lepas sematan':'Sematkan'}: ${esc(p.name)}" title="${p.pin?'Lepas sematan':'Sematkan di atas'}">${p.pin?'★':'☆'}</button>`}
+function bnCard({p,s}){
+  const lk=LK[p.id]&&LK[p.id].locked?'🔒 ':'';
+  const head=`<div class="pc-h"><span class="pic big" style="background:${p.color}">${esc(p.key.slice(0,2))}</span><div class="pc-t"><b>${esc(p.name)}</b><small>${s.locked?'Dilindungi password':lk+esc(p.key)+' · '+s.n+' aktivitas'}</small></div>${bnPin(p)}</div>`;
+  const open=`data-bnopen="${p.id}" tabindex="0" role="button" aria-label="Buka proyek ${esc(p.name)}"`;
+  if(s.locked)return `<article class="pc" ${open}>${head}<div>${bnBdg(s)}</div><div class="pc-lock">Buka proyek untuk memasukkan password. Isinya belum dimuat di perangkat ini.</div></article>`;
+  if(s.st==='empty')return `<article class="pc" ${open}>${head}<div>${bnBdg(s)}</div><div class="pc-note">Buka proyek lalu tambahkan aktivitas pertama.</div></article>`;
+  const stack=Object.keys(ST).map(k=>s.cnt[k]?`<i style="flex:${s.cnt[k]};background:${SC[k]}" title="${ST[k]}: ${s.cnt[k]}"></i>`:'').join('');
+  const per=isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–';
+  const third=s.od?`<dd class="bad">${s.od} aktivitas</dd>`:s.nx?`<dd title="${esc(s.nx.title)}">${esc(s.nx.title)} · ${dmy(pd(s.nx.end))}</dd>`:`<dd>${s.st==='done'?'Semua selesai':'–'}</dd>`;
+  return `<article class="pc${s.st==='late'?' late':''}" ${open}>${head}<div>${bnBdg(s)}</div><div class="pc-p"><div class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></div><b>${s.prog}%</b></div><div class="pc-stack">${stack}</div><dl class="pc-m"><div><dt>Periode</dt><dd>${per}</dd></div><div><dt>Selesai</dt><dd>${s.done}/${s.n} aktivitas</dd></div><div class="w2"><dt>${s.od?'Terlambat':'Berikutnya'}</dt>${third}</div></dl></article>`;
+}
+function bnList(L){
+  return `<div class="pl"><div class="pr hd"><span>Proyek</span><span>Status</span><span>Progres</span><span>Selesai</span><span>Periode</span><span></span></div>`+L.map(({p,s})=>{
+    const lk=LK[p.id]&&LK[p.id].locked?'🔒 ':'',has=!s.locked&&s.n>0;
+    const prog=has?`<span class="pr-p"><span class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></span><b>${s.prog}%</b></span>`:'<span class="c-act">–</span>';
+    return `<div class="pr" data-bnopen="${p.id}" tabindex="0" role="button" aria-label="Buka proyek ${esc(p.name)}"><span class="pr-n c-nm"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span><div><b>${esc(p.name)}</b><small>${lk}${esc(p.key)}${has?' · '+s.n+' aktivitas':''}</small></div></span><span>${bnBdg(s)}</span><span class="c-pr">${prog}</span><span class="c-act">${has?s.done+'/'+s.n:'–'}</span><span class="c-per">${has&&isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–'}</span>${bnPin(p)}</div>`}).join('')+`</div>`;
+}
+function bnRes(){
+  const hp=bnP(),q=bnQ.trim().toLowerCase();
+  const L=bnSort(BA.filter(x=>bnIn(x.s,hp.f)&&(!q||(x.p.name+' '+x.p.key).toLowerCase().includes(q))),hp.sort);
+  if(!L.length)return `<div class="empty">Tidak ada proyek yang cocok dengan pencarian atau filter ini.<br><br><button class="btn ghost" data-bnclear>Hapus pencarian dan filter</button></div>`;
+  return `<div class="bn-count">${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · yang disematkan di atas':''}</div>`+(hp.mode==='list'?bnList(L):`<div class="pcs">${L.map(bnCard).join('')}</div>`);
+}
+function home(){
+  const hp=bnP(),had=document.activeElement&&document.activeElement.id==='bnq',ss=had?document.activeElement.selectionStart:0;
+  BA=S.projects.map(p=>({p,s:pstats(p)}));
+  const n=k=>BA.filter(x=>bnIn(x.s,k)).length,od=BA.reduce((a,x)=>a+(x.s.od||0),0),soon=BA.reduce((a,x)=>a+(x.s.soon||0),0),sp=BA.filter(x=>x.s.soon).length,lk=n('locked');
+  const lateL=[],soonL=[];BA.forEach(x=>{(x.s.odL||[]).forEach(t=>lateL.push([x.p,t]));(x.s.soonL||[]).forEach(t=>soonL.push([x.p,t]))});
+  const byEnd=(a,b)=>pd(a[1].end)-pd(b[1].end);lateL.sort(byEnd);soonL.sort(byEnd);
+  const li=a=>a.length?a.slice(0,5).map(([p,t])=>`<li data-bnp="${p.id}" data-bnt="${t.id}" title="${esc(p.name)}"><b>${esc(p.key+'-'+t.num)}</b><em class="bn-tt">${esc(t.title)}</em><span>${dmy(pd(t.end))}</span></li>`).join('')+(a.length>5?`<li class="mut">+${a.length-5} lainnya, buka proyeknya untuk melihat semua</li>`:''):`<li class="mut">Tidak ada</li>`;
+  const dist=Object.keys(bnB).map(k=>{const c=BA.filter(x=>x.s.st===k).length;return c?`<i style="flex:${c};background:${bnB[k][3]}" title="${bnB[k][0]}: ${c}"></i>`:''}).join('');
+  const nLate=n('late');
+  const chips=bnF.filter(([k])=>k==='all'||k===hp.f||n(k)).map(([k,l])=>`<button class="bn-chip${hp.f===k?' on':''}" data-bnf="${k}" aria-pressed="${hp.f===k}">${l}<b>${n(k)}</b></button>`).join('');
+  const sortO=[['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Tenggat terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
+  $('#view').innerHTML=`<div class="bn">
+  <div class="kpis"><div class="kpi"><small>Total proyek</small><strong>${S.projects.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
+  <div class="kpi"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
+  <div class="kpi${nLate?' bad':''}"><small>Proyek terlambat</small><strong>${nLate}</strong>${od?`<span class="bn-sub">${od} aktivitas terlambat</span>`:''}</div>
+  <div class="kpi"><small>Jatuh tempo 7 hari</small><strong>${soon}</strong>${sp?`<span class="bn-sub">di ${sp} proyek</span>`:''}</div></div>
+  ${od||soon?`<details class="bn-att" open><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section></div></details>`:''}
+  <div class="bn-tool"><input id="bnq" type="search" placeholder="Cari proyek…" aria-label="Cari proyek" value="${esc(bnQ)}" autocomplete="off"><div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div><span class="spacer"></span>
+    <label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>
+    <div class="bn-seg" role="group" aria-label="Tampilan"><button data-bnm="card" aria-pressed="${hp.mode!=='list'}">▦ Kartu</button><button data-bnm="list" aria-pressed="${hp.mode==='list'}">☰ Daftar</button></div></div>
+  <div id="bnres">${bnRes()}</div></div>`;
+  if(!bnWas)$('#view').scrollTop=0;bnWas=true;
+  if(had){const i=$('#bnq');if(i){i.focus();try{i.setSelectionRange(ss,ss)}catch(_){}}}
+}
+function bnOpen(id,tid){S.cur=id;RESET=1;S.view=S.pview||'timeline';render();if(tid)openTask(tid)}
 function dash(){
   const T=tasks().filter(t=>t.type!=='phase'),n=T.length,cnt=k=>T.filter(t=>t.stat===k).length,od=T.filter(t=>t.stat!=='done'&&pd(t.end)<today),soon=T.filter(t=>t.stat!=='done'&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY),pp=projProg(),who={};
   T.forEach(t=>{const w=t.who||'Belum ada penanggung jawab',x=who[w]=who[w]||{n:0,d:0};x.n++;if(t.stat==='done')x.d++});
@@ -1249,7 +1416,7 @@ $("#savePj").onclick=()=>{
   const name=$("#pName").value.trim(); if(!name)return $("#pErr").textContent="Isi nama proyek dulu.";
   let key=name.replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).map(w=>w[0]).join("").toUpperCase().slice(0,3)||"PRJ";
   const p={id:uid(),name,key,color:COLORS[S.projects.length%COLORS.length],n:0};
-  S.projects.push(p);S.cur=p.id;closeAll();render();
+  S.projects.push(p);S.cur=p.id;if(S.view==='home')S.view=S.pview||'timeline';closeAll();render();
 };
 $("#delProj").onclick=()=>{
   const p=proj(); if(!confirmDel(p))return;
@@ -1269,7 +1436,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key=
 /* klik */
 $("#addTask").onclick=()=>openTask();
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){S.view=b.dataset.v;render()}};
-$("#projects").onclick=e=>{const b=e.target.closest("[data-p]");if(b){S.cur=b.dataset.p;RESET=1;if(S.view==='params')S.view=S.prev||'timeline';render()}};
+$("#projects").onclick=e=>{if(e.target.closest("[data-home]")){S.view='home';render();return}const b=e.target.closest("[data-p]");if(b){S.cur=b.dataset.p;RESET=1;if(S.view==='params'||S.view==='home')S.view=S.pview||'timeline';render()}};
 $("#view").onclick=e=>{if(DRAG||e.target.closest('input,select,.gr'))return;
   const add=e.target.closest("[data-add]"); if(add)return openTask(null,add.dataset.add);
   const tg=e.target.closest('[data-tog]'); if(tg){S.collapsed[tg.dataset.tog]=!S.collapsed[tg.dataset.tog];return render()}
@@ -1417,6 +1584,26 @@ $("#view").addEventListener("drop",e=>{
   const c=e.target.closest(".col"); if(!c||!dragId)return; e.preventDefault();
   const t=S.tasks.find(x=>x.id===dragId); if(t&&t.stat!==c.dataset.s){t.stat=c.dataset.s;render()}
 });
+/* --- Beranda: klik, ketik, pilih --- */
+$('#goHome').onclick=()=>{S.view='home';render()};
+$('#addProjHome').onclick=()=>$('#addProj').click();
+$('#view').addEventListener('click',e=>{
+  if(S.view!=='home')return;
+  const pin=e.target.closest('[data-bnpin]');
+  if(pin){const p=S.projects.find(x=>x.id===pin.dataset.bnpin);if(p){if(p.pin)delete p.pin;else p.pin=true;render()}return}
+  const f=e.target.closest('[data-bnf]');if(f){bnP().f=f.dataset.bnf;render();return}
+  const m=e.target.closest('[data-bnm]');if(m){bnP().mode=m.dataset.bnm;render();return}
+  const t=e.target.closest('[data-bnt]');if(t){bnOpen(t.dataset.bnp,t.dataset.bnt);return}
+  const o=e.target.closest('[data-bnopen]');if(o){bnOpen(o.dataset.bnopen);return}
+  if(e.target.closest('[data-bnclear]')){bnQ='';bnP().f='all';render()}
+});
+$('#view').addEventListener('keydown',e=>{
+  if(S.view!=='home')return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-bnopen]')){e.preventDefault();bnOpen(e.target.dataset.bnopen)}
+});
+$('#view').addEventListener('input',e=>{if(S.view==='home'&&e.target.id==='bnq'){bnQ=e.target.value;const r=$('#bnres');if(r)r.innerHTML=bnRes()}});
+$('#view').addEventListener('change',e=>{if(S.view==='home'&&e.target.id==='bnsort'){bnP().sort=e.target.value;render()}});
+S.view='home';   // aplikasi selalu dibuka di Beranda
 render();
 cloudLoad();
 </script>
