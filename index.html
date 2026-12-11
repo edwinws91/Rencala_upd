@@ -516,12 +516,17 @@ const rpc=(fn,args,keep)=>fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepali
 let LK={};            // id proyek -> {locked:true/false, ok:true kalau isinya sudah terbuka}
 let SYNCED={};        // id proyek -> JSON terakhir yang sama dengan server
 let cloudReady=false,cloudTimer=null,pushing=false,pushAgain=false;
-let REM={};try{REM=JSON.parse(localStorage.getItem("alurkerja.pw")||"{}")||{}}catch(e){REM={}}
+let REM={};try{localStorage.removeItem("alurkerja.pw");REM=JSON.parse(localStorage.getItem("alurkerja.pw2")||"{}")||{}}catch(e){REM={}}
 const PW={...REM};    // password proyek yang sudah dibuka (di memori; sebagian diingat di perangkat)
-const saveREM=()=>{try{localStorage.setItem("alurkerja.pw",JSON.stringify(REM))}catch(e){}};
+const saveREM=()=>{try{localStorage.setItem("alurkerja.pw2",JSON.stringify(REM))}catch(e){}};
 const setPW=(id,pw,rem)=>{PW[id]=pw;if(rem)REM[id]=pw;else delete REM[id];saveREM()};
 const delPW=id=>{delete PW[id];delete REM[id];saveREM()};
 const LOCKED=()=>{const p=proj(),l=p&&LK[p.id];return !!(l&&l.locked&&!l.ok)};
+try{const ids=JSON.parse(localStorage.getItem("alurkerja.lk")||"[]");
+  ids.forEach(id=>{if(!PW[id])LK[id]={locked:true,ok:false}});
+  const gone=new Set(ids.filter(id=>!PW[id]));
+  if(gone.size){S.tasks=(S.tasks||[]).filter(t=>!gone.has(t.pid));S.snaps=(S.snaps||[]).filter(x=>!(x.p&&gone.has(x.p.id)))}
+}catch(e){}
 function badge(t,ok){let b=document.getElementById("cloudBadge");if(!b){b=document.createElement("div");b.id="cloudBadge";b.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9999;padding:4px 10px;border-radius:999px;font:12px system-ui;background:#111;color:#fff;opacity:.85;pointer-events:none";document.body.appendChild(b)}b.textContent=t;b.style.background=ok?"#15803d":"#b91c1c"}
 const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:p,tasks:S.tasks.filter(t=>t.pid===id),snaps:(S.snaps||[]).filter(x=>x.p&&x.p.id===id)}:null};
 async function cloudPush(keep){
@@ -586,7 +591,12 @@ async function cloudLoad(){
   }catch(e){badge(e.message==="404"?"☁ jalankan SQL v2 di Supabase dulu":"☁ offline ("+e.message+"), pakai data browser",false)}
 }
 const save=()=>{
-  try{localStorage.setItem("alurkerja.v2",JSON.stringify(S))}catch(e){}
+  try{
+    const out=new Set(Object.keys(LK).filter(id=>LK[id].locked&&!REM[id]));
+    const c=out.size?{...S,tasks:(S.tasks||[]).filter(t=>!out.has(t.pid)),snaps:(S.snaps||[]).filter(x=>!(x.p&&out.has(x.p.id)))}:S;
+    localStorage.setItem("alurkerja.v2",JSON.stringify(c));
+    localStorage.setItem("alurkerja.lk",JSON.stringify(Object.keys(LK).filter(id=>LK[id].locked)));
+  }catch(e){}
   if(SB_ON&&cloudReady){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudPush(),800)}
 };
 addEventListener("pagehide",()=>{if(cloudTimer){clearTimeout(cloudTimer);cloudPush(true)}});
@@ -607,7 +617,7 @@ async function lockNow(){
 function lockView(){
   const rows=[[150,0,34],[190,6,26],[130,14,40],[170,20,30],[140,28,36],[200,34,24],[160,42,38],[120,50,30]];
   const bg=rows.map(([w,l,bw])=>`<div class="r"><i style="width:${w}px"></i><span class="gt"><b style="margin-left:${l}%;width:${bw}%"></b></span></div>`).join("");
-  $("#view").innerHTML=`<div class="lockwrap"><div class="lockbg" aria-hidden="true">${bg}</div><div class="lockfront"><div class="lockcard" role="group" aria-label="Proyek dikunci"><div class="lkic">🔒</div><h3>Proyek ini dikunci</h3><p>Isi <b>${esc(proj().name)}</b> dilindungi password dan tidak dimuat di perangkat ini sampai dibuka.</p><label class="f"><span>Password</span><input type="password" id="unlockPw" autocomplete="current-password"></label><label class="rem"><input type="checkbox" id="unlockRem" checked> Ingat di perangkat ini</label><p class="err" id="unlockErr"></p><button class="btn" id="unlockBtn">Buka proyek</button></div></div></div>`;
+  $("#view").innerHTML=`<div class="lockwrap"><div class="lockbg" aria-hidden="true">${bg}</div><div class="lockfront"><div class="lockcard" role="group" aria-label="Proyek dikunci"><div class="lkic">🔒</div><h3>Proyek ini dikunci</h3><p>Isi <b>${esc(proj().name)}</b> dilindungi password dan tidak dimuat di perangkat ini sampai dibuka.</p><label class="f"><span>Password</span><input type="password" id="unlockPw" autocomplete="current-password"></label><label class="rem"><input type="checkbox" id="unlockRem"> Ingat di perangkat ini (jangan di perangkat bersama)</label><p class="err" id="unlockErr"></p><button class="btn" id="unlockBtn">Buka proyek</button></div></div></div>`;
   setTimeout(()=>{const i=$("#unlockPw");i&&i.focus()},0);
 }
 async function unlock(){
@@ -647,7 +657,7 @@ async function pwSave(remove){
     const r=await rpc("proj_set_pw",{p_id:p.id,p_old:old,p_new:nw});
     if(!r.ok){err.textContent=r.err==="badpw"?"Password saat ini salah.":"Proyek belum tersimpan di server, coba lagi.";return}
     if(remove){delPW(p.id);LK[p.id]={locked:false,ok:true}}
-    else{setPW(p.id,nw,true);LK[p.id]={locked:true,ok:true}}
+    else{setPW(p.id,nw,false);LK[p.id]={locked:true,ok:true}}
     closeAll();render();badge(remove?"☁ password dihapus":"☁ password dipasang",true);
   }catch(e){err.textContent="Gagal terhubung ke server. Coba lagi."}
 }
