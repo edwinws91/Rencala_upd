@@ -2260,8 +2260,13 @@ async function adminUnlock(id,button){
   }catch(e){alert(e.message||'Gagal membuka kunci proyek.');button.disabled=false;button.textContent='Buka kunci'}
 }
 document.getElementById('goAdmin').addEventListener('click',()=>{if(!ADMIN_SESSION){adminLoginOpen();return}S.view='admin';render()});
-document.getElementById('adminLoginSubmit').addEventListener('click',async()=>{const b=document.getElementById('adminLoginSubmit'),err=document.getElementById('adminLoginErr');b.disabled=true;b.textContent='Memeriksa…';err.textContent='';try{await adminSignIn(document.getElementById('adminEmail').value.trim(),document.getElementById('adminPassword').value);document.getElementById('ovAdminLogin').classList.remove('on');document.getElementById('adminPassword').value='';S.view='admin';render()}catch(e){err.textContent=e.message||'Login gagal.'}finally{b.disabled=false;b.textContent='Masuk'}});
-document.getElementById('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('adminLoginSubmit').click()});
+// Modal login berada setelah blok script di HTML; pasang listener setelah DOM selesai diparse.
+document.addEventListener('DOMContentLoaded',()=>{
+  const submit=document.getElementById('adminLoginSubmit');
+  const password=document.getElementById('adminPassword');
+  if(submit)submit.addEventListener('click',async()=>{const b=submit,err=document.getElementById('adminLoginErr');b.disabled=true;b.textContent='Memeriksa…';err.textContent='';try{await adminSignIn(document.getElementById('adminEmail').value.trim(),password.value);document.getElementById('ovAdminLogin').classList.remove('on');password.value='';S.view='admin';render()}catch(e){err.textContent=e.message||'Login gagal.'}finally{b.disabled=false;b.textContent='Masuk'}});
+  if(password)password.addEventListener('keydown',e=>{if(e.key==='Enter'&&submit)submit.click()});
+});
 document.getElementById('view').addEventListener('click',e=>{if(e.target.closest('#adminLogout')){adminSignOut();return}const b=e.target.closest('[data-admin-unlock]');if(b)adminUnlock(b.dataset.adminUnlock,b)});
 
 S.view='home';   // aplikasi selalu dibuka di Beranda
