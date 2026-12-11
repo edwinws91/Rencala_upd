@@ -589,7 +589,7 @@ header{box-shadow:0 1px 3px #091E4210}
       <label class="f"><span>CR ID</span><input id="piCrId" maxlength="30" placeholder="Contoh: CR-10492"></label>
     </div>
     <label class="f"><span>Deskripsi</span><textarea id="piDesc" rows="3" maxlength="400" style="width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#FAFBFC" placeholder="Ringkasan ruang lingkup proyek / CR"></textarea></label>
-    <label class="f"><span>Status terakhir (kosongkan untuk otomatis dari jadwal hari ini)</span><input id="piStatus" maxlength="160" placeholder="Otomatis mengikuti aktivitas pada tanggal hari ini"></label>
+    
     <p class="err" id="piErr"></p>
     <div class="acts"><button class="btn" id="savePi">Simpan</button><button class="btn ghost" data-close>Batal</button></div>
   </div>
@@ -1066,7 +1066,7 @@ $('#verBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
 const vis=t=>(!Q||tr(t.title).toLowerCase().includes(Q))&&(!FS||t.stat===FS);
 const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* ===== BERANDA: halaman utama semua proyek ===== */
-const bnP=()=>S.hp||(S.hp={f:'all',sort:'recent',mode:'cr'});
+const bnP=()=>{const d=S.hp||(S.hp={f:'all',sort:'recent',mode:'list'});if(d.mode==='cr')d.mode='list';return d;};
 let bnQ='',BA=[],bnWas=false;
 const bnF=[['all','Semua'],['run','Berjalan'],['late','Terlambat'],['plan','Belum mulai'],['done','Selesai'],['locked','Terkunci']];
 const bnB={ok:['Sesuai jadwal','#1F845A','#DCFFF1','#22A06B'],late:['Terlambat','#AE2E24','#FFECEB','#C9372C'],plan:['Belum mulai','#44546F','#F1F2F4','#8590A2'],empty:['Belum ada aktivitas','#44546F','#F1F2F4','#B3B9C4'],done:['Selesai','#0055CC','#E9F2FF','#0C66E4'],locked:['Terkunci','#44546F','#F1F2F4','#44546F']};
@@ -1185,7 +1185,7 @@ function bnRes(){
   const hp=bnP(),q=bnQ.trim().toLowerCase();
   const L=bnSort(BA.filter(x=>bnIn(x.s,hp.f)&&(!q||[x.p.name,x.p.key,x.p.projectId,x.p.crId,x.p.desc].filter(Boolean).join(' ').toLowerCase().includes(q))),hp.sort);
   if(!L.length)return `<div class="empty">Tidak ada proyek yang cocok dengan pencarian atau filter ini.<br><br><button class="btn ghost" data-bnclear>Hapus pencarian dan filter</button></div>`;
-  return `<div class="bn-count">${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · yang disematkan di atas':''}</div>`+(hp.mode==='cr'?bnCrTable(L):hp.mode==='list'?bnList(L):`<div class="pcs">${L.map(bnCard).join('')}</div>`);
+  return `<div class="bn-count">${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · yang disematkan di atas':''}</div>`+(hp.mode==='card'?`<div class="pcs">${L.map(bnCard).join('')}</div>`:bnCrTable(L));
 }
 function home(){
   const hp=bnP(),had=document.activeElement&&document.activeElement.id==='bnq',ss=had?document.activeElement.selectionStart:0;
@@ -1211,7 +1211,7 @@ function home(){
   ${od||soon||lk||rkL.length?`<details class="bn-att" open><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section><section><h3>Risiko &amp; isu terbuka <small class="mut">(${rkL.length})</small></h3><ul>${rli}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">🔒 Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}
   <div class="bn-tool"><input id="bnq" type="search" placeholder="Cari proyek, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(bnQ)}" autocomplete="off"><div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div><span class="spacer"></span>
     <label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>
-    <div class="bn-seg" role="group" aria-label="Tampilan"><button data-bnm="cr" aria-pressed="${hp.mode==='cr'}">⊞ Tabel CR</button><button data-bnm="card" aria-pressed="${hp.mode==='card'}">▦ Kartu</button><button data-bnm="list" aria-pressed="${hp.mode==='list'}">☰ Daftar</button></div></div>
+    <div class="bn-seg" role="group" aria-label="Tampilan"><button data-bnm="list" aria-pressed="${hp.mode==='list'}">☰ Daftar</button><button data-bnm="card" aria-pressed="${hp.mode==='card'}">▦ Kartu</button></div></div>
   <div id="bnres">${bnRes()}</div></div>`;
   if(!bnWas)$('#view').scrollTop=0;bnWas=true;
   if(had){const i=$('#bnq');if(i){i.focus();try{i.setSelectionRange(ss,ss)}catch(_){}}}
@@ -1630,7 +1630,6 @@ $("#savePi").onclick=()=>{
   p.projectId=$("#piProjId").value.trim();
   p.crId=$("#piCrId").value.trim();
   p.desc=$("#piDesc").value.trim();
-  p.manualStatus=$("#piStatus").value.trim();
   closeAll();render();toast("Informasi proyek disimpan");
 };
 $("#delProj").onclick=()=>{
