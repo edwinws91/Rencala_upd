@@ -628,12 +628,12 @@ async function cloudPush(keep){
   try{
     for(const p of S.projects.slice()){
       const l=LK[p.id];if(l&&l.locked&&!l.ok)continue;       // belum dibuka: jangan timpa apa pun
-      const d=pay(p.id);if(!d)continue;const js=JSON.stringify(d);
+      const d=pay(p.id);if(!d||CONF[p.id])continue;const js=JSON.stringify(d);
       if(SYNCED[p.id]===js)continue;
       try{
-        const r=await rpc("proj_save",{p_id:p.id,p_pw:PW[p.id]||null,p_name:d.name,p_meta:d.meta,p_tasks:d.tasks,p_snaps:d.snaps},keep);
-        if(r.ok){SYNCED[p.id]=js;if(!LK[p.id])LK[p.id]={locked:false,ok:true}}
-        else{ok=false;if(r.err==="badpw"){LK[p.id]={locked:true,ok:false};delPW(p.id);render()}}
+        const r=await saveP(p.id,d,keep);
+        if(r.ok){if(r.rev!=null)REV[p.id]=r.rev;delete CONF[p.id];delete REMX[p.id];delete FORCE[p.id];SYNCED[p.id]=js;if(!LK[p.id])LK[p.id]={locked:false,ok:true}}
+        else{ok=false;if(r.err==="conflict")onConflict(p.id);else if(r.err==="badpw"){LK[p.id]={locked:true,ok:false};delPW(p.id);render()}}
       }catch(e){ok=false}
     }
     const sj=JSON.stringify({par:S.par});
@@ -654,6 +654,7 @@ function cloudDelete(id){
 async function cloudLoad(){
   if(!SB_ON)return;
   try{
+    await loadRevs();
     const [list,st]=await Promise.all([rpc("proj_list"),rpc("proj_get",{p_id:"__settings",p_pw:null}).catch(()=>null)]);
     if(!list.length){cloudReady=true;badge("☁ terhubung (data pertama dikirim)",true);cloudPush();return}
     const got=await Promise.all(list.map(async it=>{
@@ -784,7 +785,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.view);b.setAttribute("aria-selected",b.dataset.v===S.view)});
   S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='params'?params():timeline();
   if(NEXT){const n=NEXT;NEXT=null;const el=document.querySelector(`[data-id='${n.id}'] [data-f='${n.f}']`);if(el){el.focus();el.select&&el.select()}}
-  save();
+  syncBar();save();
 }
 
 function board(){
@@ -1027,7 +1028,7 @@ function home(){
   <div class="kpi"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
   <div class="kpi${nLate?' bad':''}"><small>Proyek terlambat</small><strong>${nLate}</strong>${od?`<span class="bn-sub">${od} aktivitas terlambat</span>`:''}</div>
   <div class="kpi"><small>Jatuh tempo 7 hari</small><strong>${soon}</strong>${sp?`<span class="bn-sub">di ${sp} proyek</span>`:''}</div></div>
-  ${od||soon?`<details class="bn-att" open><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section></div></details>`:''}
+  ${od||soon||lk?`<details class="bn-att" open><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">🔒 Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}
   <div class="bn-tool"><input id="bnq" type="search" placeholder="Cari proyek…" aria-label="Cari proyek" value="${esc(bnQ)}" autocomplete="off"><div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div><span class="spacer"></span>
     <label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>
     <div class="bn-seg" role="group" aria-label="Tampilan"><button data-bnm="card" aria-pressed="${hp.mode!=='list'}">▦ Kartu</button><button data-bnm="list" aria-pressed="${hp.mode==='list'}">☰ Daftar</button></div></div>
@@ -1615,7 +1616,30 @@ const TPL={app:[['Perencanaan',[['Kickoff dan kebutuhan',0,3],['Desain UI',3,5]]
 function applyTpl(p,k){const T=TPL[k];if(!T)return;let o=0;const mk=x=>Object.assign({id:uid(),pid:p.id,num:++p.n,ord:++o,stat:'open',status:'todo',prio:'sedang',who:'',parent:'',pred:'',prog:0,dur:1},x);
   T.forEach(([ph,ch])=>{const P=mk({type:'phase',title:ph,start:fd(today+ch[0][1]*DAY),end:fd(today+Math.max(...ch.map(c=>c[1]+Math.max(c[2],1)-1))*DAY)});S.tasks.push(P);
     ch.forEach(([t,off,d])=>S.tasks.push(mk({type:d?'task':'milestone',title:t,parent:P.id,start:fd(today+off*DAY),end:fd(today+(off+Math.max(d,1)-1)*DAY),dur:d})))});$('#pTpl').value=''}
-{const st=document.createElement('style');st.textContent='@media print{aside,header,.tabs,.tb,.addrow,#cloudBadge{display:none!important}html,body,main,.tl{overflow:visible!important;max-height:none!important;height:auto!important}}';document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent='#syncBar{position:fixed;left:8px;right:8px;top:8px;z-index:9998;background:#FFF7D6;border:1px solid #F5CD47;color:#172B4D;border-radius:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 4px 12px #091E4230}#syncBar[hidden]{display:none}#syncBar span{flex:1 1 220px}@media(max-width:760px){.brand{display:none}aside{padding:4px 6px;gap:4px}.title-row{flex-wrap:wrap;gap:6px}.title-row .btn{padding:6px 8px;font-size:12px}.tabs{overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap}.tb{overflow-x:auto;flex-wrap:nowrap}.tb .btn,.tb select,.tb .seg{flex:none}.two{grid-template-columns:1fr}.ov{padding:8px;align-items:flex-end}.modal{max-width:none;padding:16px}input,select,textarea{font-size:16px}.bn-tool{flex-wrap:wrap}#q,#fs{flex:1 1 120px;min-width:0}.pcs{grid-template-columns:1fr}.btn{min-height:36px}}@media print{aside,header,.tabs,.tb,.addrow,#cloudBadge{display:none!important}html,body,main,.tl{overflow:visible!important;max-height:none!important;height:auto!important}}';document.head.appendChild(st)}
+/* ===== Sinkron: pengaman bentrok + riwayat versi di server ===== */
+var REV={},CONF={},REMX={},FORCE={},NOS2=0;
+async function loadRevs(){try{const r=await rpc('proj_revs');if(r&&typeof r==='object')Object.keys(r).forEach(k=>{if(r[k]&&r[k].rev!=null)REV[k]=r[k].rev})}catch(e){if(e.message==='404')NOS2=1}}
+async function saveP(id,d,keep){const a={p_id:id,p_pw:PW[id]||null,p_name:d.name,p_meta:d.meta,p_tasks:d.tasks,p_snaps:d.snaps};
+  if(!NOS2)try{return await rpc('proj_save2',Object.assign(a,{p_base:REV[id]||0,p_force:!!FORCE[id]}),keep)}catch(e){if(e.message!=='404')throw e;NOS2=1}
+  return rpc('proj_save',a,keep)}
+function onConflict(id){CONF[id]=1;syncBar()}
+function putP(id,g){const m=Object.assign({},g.meta,{id});S.projects=S.projects.map(x=>x.id===id?m:x);S.tasks=S.tasks.filter(t=>t.pid!==id).concat(g.tasks||[]);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id)).concat(g.snaps||[])}
+async function reloadP(id){try{const g=await rpc('proj_get',{p_id:id,p_pw:PW[id]||null});if(!g.ok)return toast('Gagal memuat ulang');await loadRevs();putP(id,g);delete CONF[id];delete REMX[id];SYNCED[id]=JSON.stringify(pay(id));HX=1;try{render()}finally{HX=0}toast('Proyek dimuat ulang dari server')}catch(e){toast('Gagal memuat ulang')}}
+function syncBar(){let b=$('#syncBar');if(!b){b=document.createElement('div');b.id='syncBar';b.hidden=true;b.innerHTML='<span id="sbT"></span><button class="btn" id="sbR">Muat ulang</button><button class="btn ghost" id="sbF">Timpa dengan versi saya</button>';document.body.appendChild(b);
+    $('#sbR').onclick=()=>reloadP(proj().id);$('#sbF').onclick=()=>{const id=proj().id;FORCE[id]=1;delete CONF[id];b.hidden=true;cloudPush()}}
+  const p=proj(),c=p&&CONF[p.id],r=p&&REMX[p.id];b.hidden=!(c||r);
+  if(c||r){$('#sbT').textContent=c?'Proyek ini sudah diubah dari perangkat lain, dan ada perubahan di perangkat ini yang belum tersimpan. Muat ulang akan membuang perubahan di perangkat ini.':'Proyek ini sudah diubah dari perangkat lain. Muat ulang?';$('#sbF').hidden=!c}
+  const hb=$('#hBtn');if(hb)hb.hidden=$('#verBtn').hidden||NOS2||!SB_ON}
+async function pollRevs(){if(!SB_ON||!cloudReady||NOS2||pushing||cloudTimer||document.hidden)return;try{const r=await rpc('proj_revs'),p=proj();if(p&&r[p.id]&&r[p.id].rev>(REV[p.id]||0)&&!CONF[p.id]){REMX[p.id]=1;syncBar()}}catch(e){}}
+setInterval(pollRevs,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollRevs()});
+function histUI(){const p=proj();let o=$('#ovHist');if(!o){o=document.createElement('div');o.className='ov';o.id='ovHist';
+    o.innerHTML='<div class="modal wide" role="dialog" aria-modal="true"><h3>Riwayat versi di server</h3><p style="margin:0 0 8px;color:#626F86;font-size:13px">Setiap simpan ke server dicatat otomatis (30 versi terakhir). Memulihkan menjadi versi terbaru, jadi masih bisa dibatalkan dari riwayat ini.</p><div id="hBody"></div><div class="acts"><button class="btn ghost" id="hClose">Tutup</button></div></div>';document.body.appendChild(o);$('#hClose').onclick=closeAll;
+    $('#hBody').onclick=async e=>{const b=e.target.closest('[data-rv]');if(!b)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Klik lagi untuk memulihkan';return}
+      const q=proj();try{const g=await rpc('proj_version_get',{p_id:q.id,p_pw:PW[q.id]||null,p_rev:+b.dataset.rv});if(!g.ok)return toast('Gagal memuat versi');putP(q.id,g.data);closeAll();render();toast('Versi dipulihkan')}catch(x){toast('Gagal memulihkan')}}}
+  $('#hBody').textContent='Memuat…';o.classList.add('on');
+  rpc('proj_versions',{p_id:p.id,p_pw:PW[p.id]||null}).then(r=>{const h=$('#hBody');if(!r.ok)return h.textContent='Tidak bisa memuat riwayat.';h.innerHTML=r.items.length?r.items.map(i=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1">${stamp(Date.parse(i.saved_at))} · ${i.n_tasks} aktivitas</span><button class="btn ghost" data-rv="${i.rev}">Pulihkan</button></div>`).join(''):'Belum ada riwayat. Riwayat mulai tercatat dari simpan berikutnya.'}).catch(()=>{$('#hBody').textContent='Tidak bisa memuat riwayat.'})}
+{const hb=document.createElement('button');hb.id='hBtn';hb.className='btn ghost';hb.textContent='⏱ Riwayat server';hb.onclick=histUI;$('#verBtn').before(hb)}
 S.view='home';   // aplikasi selalu dibuka di Beranda
 render();
 cloudLoad();
