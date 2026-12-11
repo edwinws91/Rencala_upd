@@ -1623,9 +1623,9 @@ function applyTpl(p,k){const T=TPL[k];if(!T)return;let o=0;const mk=x=>Object.as
   sb.onclick=async()=>{const p=proj();if(!cloudReady)return toast('Belum terhubung ke Supabase');
     try{const d=shData(p),r=await rpc('share_create',{p_id:p.id,p_pw:PW[p.id]||null,p_data:d});if(!r.ok)return toast('Gagal: '+(r.err==='badpw'?'password salah':'server menolak'));
       p.share=r.token;SHJ[p.id]=JSON.stringify(shData(p));save();const u=location.href.split('#')[0]+'#v='+r.token;
-      try{await navigator.clipboard.writeText(u);toast('Link baca-saja disalin')}catch(e){toast(u)}}catch(e){toast('Gagal membuat link (sudah menjalankan SQL baca-saja?)')}};
+      try{await navigator.clipboard.writeText(u);toast('Link baca-saja disalin')}catch(e){toast(u)}}catch(e){fetch(SB_URL+'/rest/v1/rpc/share_create',{method:'POST',headers:SB_H,body:JSON.stringify({p_id:p.id,p_pw:PW[p.id]||null,p_data:null})}).then(x=>x.text()).then(t=>toast('Gagal ('+e.message+'): '+t.slice(0,180))).catch(()=>toast('Gagal terhubung ke Supabase'))}};
   $('#pwBtn').before(sb)}
-if(/^#v=([0-9a-f]{32})$/.test(location.hash)){RO=RegExp.$1;document.body.classList.add('ro');
+if(/^#v=([0-9a-f]{32})$/.test(location.hash)){RO=RegExp.$1;document.body.classList.add('ro');bootGate(false);
   S.projects=[{id:'ro',name:'Memuat…',key:'RO',color:COLORS[0],n:0}];S.tasks=[];S.snaps=[];S.cur='ro';
   rpc('share_get',{p_token:RO}).then(r=>{if(!r.ok)throw 0;const d=r.data;S.projects=[d.meta];S.tasks=d.tasks||[];S.snaps=d.snaps||[];S.cur=d.meta.id;if(d.par)S.par=d.par;S.view='timeline';RESET=1;render()}).catch(()=>{S.projects[0].name='Link tidak valid atau sudah dicabut';render()});
   document.addEventListener('dragstart',e=>e.preventDefault(),true);
