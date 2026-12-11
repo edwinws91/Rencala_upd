@@ -588,8 +588,12 @@ header{box-shadow:0 1px 3px #091E4210}
       <label class="f"><span>Project ID</span><input id="piProjId" maxlength="30" placeholder="Contoh: PRJ-2026-01"></label>
       <label class="f"><span>CR ID</span><input id="piCrId" maxlength="30" placeholder="Contoh: CR-10492"></label>
     </div>
+    <div class="two">
+      <label class="f"><span>PIC / Penanggung jawab</span><input id="piPic" maxlength="80" placeholder="Contoh: Tim STA / Nama PIC"></label>
+      <label class="f"><span>Prioritas / Kategori</span><select id="piPrio"><option value="">– Tidak diatur –</option><option value="Tinggi">Tinggi</option><option value="Sedang">Sedang</option><option value="Rendah">Rendah</option></select></label>
+    </div>
     <label class="f"><span>Deskripsi</span><textarea id="piDesc" rows="3" maxlength="400" style="width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#FAFBFC" placeholder="Ringkasan ruang lingkup proyek / CR"></textarea></label>
-    
+    <label class="f"><span>Catatan tambahan</span><textarea id="piNotes" rows="2" maxlength="300" style="width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#FAFBFC" placeholder="Catatan memo, referensi, atau kendala ringkas"></textarea></label>
     <p class="err" id="piErr"></p>
     <div class="acts"><button class="btn" id="savePi">Simpan</button><button class="btn ghost" data-close>Batal</button></div>
   </div>
@@ -1223,11 +1227,13 @@ function dash(){
   T.forEach(t=>{const w=t.who||'Belum ada penanggung jawab',x=who[w]=who[w]||{n:0,d:0};x.n++;if(t.stat==='done')x.d++});
   const mx=Math.max(1,...Object.values(who).map(x=>x.n));
   const li=a=>a.length?a.slice(0,6).map(t=>`<li data-id='${t.id}'><b>${esc(keyOf(t))}</b> ${esc(t.title)}<span>${dmy(pd(t.end))}</span></li>`).join(''):`<li class='mut'>Tidak ada</li>`;
-  const ids=[p.projectId&&'ID: '+p.projectId,p.crId&&'CR: '+p.crId,p.key&&'Key: '+p.key].filter(Boolean);
+  const ids=[p.projectId&&'ID: '+p.projectId,p.crId&&'CR: '+p.crId,p.prio&&'Prioritas: '+p.prio,p.key&&'Key: '+p.key].filter(Boolean);
   const per=n&&isFinite(st.s0)&&isFinite(st.e0)?dmy(st.s0)+' – '+dmy(st.e0):'–';
   const prod=n&&st.prodDate?dmy(st.prodDate):'–';
   const rOpen=rkOpen(p).length;
-  const strip=`<section class='ov-strip'><div class='ov-strip-h'><h3>Ringkasan proyek</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${bnBdg(st)}</div></div><div class='ov-grid'><div class='ov-item'><small>Periode proyek</small><b>${per}</b></div><div class='ov-item'><small>Production plan</small><b>${prod}</b></div><div class='ov-item'><small>Status hari ini</small><b>${esc(p.manualStatus&&p.manualStatus.trim()?p.manualStatus.trim():st.autoStatus||'–')}</b></div><div class='ov-item'><small>Risiko &amp; isu terbuka</small><b>${rOpen} item</b></div></div>${p.desc?`<div class='ov-desc'>${esc(p.desc)}</div>`:''}</section>`;
+  const picTxt=p.pic&&p.pic.trim()?p.pic.trim():'–';
+  const extraNotes=[p.desc&&esc(p.desc),p.notes&&`<b>Catatan:</b> ${esc(p.notes)}`].filter(Boolean).join('<br>');
+  const strip=`<section class='ov-strip'><div class='ov-strip-h'><h3>Ringkasan proyek</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${bnBdg(st)}</div></div><div class='ov-grid'><div class='ov-item'><small>Periode proyek</small><b>${per}</b></div><div class='ov-item'><small>Production plan</small><b>${prod}</b></div><div class='ov-item'><small>Status hari ini</small><b>${esc(p.manualStatus&&p.manualStatus.trim()?p.manualStatus.trim():st.autoStatus||'–')}</b></div><div class='ov-item'><small>PIC / Risiko terbuka</small><b>${esc(picTxt)} · ${rOpen} isu</b></div></div>${extraNotes?`<div class='ov-desc'>${extraNotes}</div>`:''}</section>`;
   if(!n){$('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'>Belum ada aktivitas. Buka tab <b>Timeline</b> lalu tambahkan aktivitas pertama dari baris paling bawah.</div></div>`;return}
   $('#view').innerHTML=`<div class='dash'>${strip}<div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${pp}%</strong><div class='pbar'><i style='width:${pp}%'></i></div></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${od.length?' bad':''}'><small>Terlambat</small><strong>${od.length}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soon.length}</strong></div></div>
   <div class='grid2'><section><h3>Sebaran status</h3><div class='stack'>${Object.keys(ST).map(k=>cnt(k)?`<i style='flex:${cnt(k)};background:${SC[k]}'>${cnt(k)}</i>`:'').join('')}</div><div class='lg'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}</div></section>
@@ -1617,8 +1623,10 @@ $("#infoProj").onclick=()=>{
   $("#piName").value=p.name||"";
   $("#piProjId").value=p.projectId||"";
   $("#piCrId").value=p.crId||"";
+  $("#piPic").value=p.pic||"";
+  $("#piPrio").value=p.prio||"";
   $("#piDesc").value=p.desc||"";
-  $("#piStatus").value=p.manualStatus||"";
+  $("#piNotes").value=p.notes||"";
   $("#piErr").textContent="";
   $("#ovProjInfo").classList.add("on");
   $("#piName").focus();
@@ -1629,7 +1637,10 @@ $("#savePi").onclick=()=>{
   p.name=name;
   p.projectId=$("#piProjId").value.trim();
   p.crId=$("#piCrId").value.trim();
+  p.pic=$("#piPic").value.trim();
+  p.prio=$("#piPrio").value;
   p.desc=$("#piDesc").value.trim();
+  p.notes=$("#piNotes").value.trim();
   closeAll();render();toast("Informasi proyek disimpan");
 };
 $("#delProj").onclick=()=>{
