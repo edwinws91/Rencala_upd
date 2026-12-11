@@ -862,7 +862,7 @@ function schedule(){
 }
 let CM=0,NEXT=null,ENT=null,DID=0;
 $('#view').addEventListener('focusout',e=>{
-  const el=e.target;if(CM||!el.classList||!el.classList.contains('ce')||el.readOnly||el.dataset.f===undefined)return;
+  const el=e.target;if(CMT||!el.classList||!el.classList.contains('ce')||el.readOnly||el.dataset.f===undefined)return;
   const rt=e.relatedTarget,rr=rt&&rt.closest?rt.closest('[data-id]'):null,nxt=rr&&rt.dataset.f?{id:rr.dataset.id,f:rt.dataset.f}:ENT;ENT=null;
   const v=el.value.trim();if(v===el.dataset.v)return;
   const row=el.closest('[data-id]'),t=row&&S.tasks.find(x=>x.id===row.dataset.id),f=el.dataset.f;if(!t)return;
@@ -1391,7 +1391,7 @@ function openTask(id,status){
   $("#fTitle").value=t?tr(t.title):""; $("#fStatus").value=t?t.stat:(status||"open");
   $("#fPrio").value=t?t.prio:"sedang";
   $("#fStart").value=dmy(t?pd(t.start):today); $("#fEnd").value=dmy(t?pd(t.end):today+3*DAY);
-  $("#fWho").value=t?t.who:"";$('#fNote').value=t?(t.note||''):'';CK=t?JSON.parse(JSON.stringify(t.chk||[])):[];CM=t?JSON.parse(JSON.stringify(t.cm||[])):[];drawCK(); $("#tErr").textContent="";
+  $("#fWho").value=t?t.who:"";$('#fNote').value=t?(t.note||''):'';CKL=t?JSON.parse(JSON.stringify(t.chk||[])):[];CMT=t?JSON.parse(JSON.stringify(t.cm||[])):[];drawCK(); $("#tErr").textContent="";
   $('#fType').value=t?(t.type||'task'):'task';
   $('#fParent').innerHTML=`<option value=''>(Tanpa fase)</option>`+tasks().filter(x=>x.type==='phase'&&x!==t).map(x=>`<option value='${x.id}'>${esc(x.title)}</option>`).join('');
   $('#fParent').value=t?(t.parent||''):'';
@@ -1406,7 +1406,7 @@ $("#saveTask").onclick=()=>{
   if(!title)return $("#tErr").textContent="Isi judul aktivitas dulu.";
   if(!s||!e)return $("#tErr").textContent="Isi tanggal mulai dan selesai dengan format dd/mm/yyyy.";
   if(e<s)return $("#tErr").textContent="Tanggal selesai tidak boleh sebelum tanggal mulai.";
-  const v={type,title,stat:$("#fStatus").value,prio:$("#fPrio").value,start:s,end:e,who:$("#fWho").value.trim(),parent:type==='phase'?'':$('#fParent').value,pred:$('#fPred').value.replace(/[^0-9,+\-FSfs ]/g,''),prog:Math.max(0,Math.min(100,parseInt($('#fProg').value)||0)),note:$('#fNote').value.trim(),chk:CK.filter(x=>x.t),cm:CM};
+  const v={type,title,stat:$("#fStatus").value,prio:$("#fPrio").value,start:s,end:e,who:$("#fWho").value.trim(),parent:type==='phase'?'':$('#fParent').value,pred:$('#fPred').value.replace(/[^0-9,+\-FSfs ]/g,''),prog:Math.max(0,Math.min(100,parseInt($('#fProg').value)||0)),note:$('#fNote').value.trim(),chk:CKL.filter(x=>x.t),cm:CMT};
   if(type==='phase'){v.pred='';v.prog=0}
   v.status=v.prog>=100?'done':v.prog>0?'doing':'todo';
   v.dur=type==='milestone'?0:Math.max(1,workdays(pd(s),pd(e)));
@@ -1643,17 +1643,17 @@ function histUI(){const p=proj();let o=$('#ovHist');if(!o){o=document.createElem
   rpc('proj_versions',{p_id:p.id,p_pw:PW[p.id]||null}).then(r=>{const h=$('#hBody');if(!r.ok)return h.textContent='Tidak bisa memuat riwayat.';h.innerHTML=r.items.length?r.items.map(i=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1">${stamp(Date.parse(i.saved_at))} · ${i.n_tasks} aktivitas</span><button class="btn ghost" data-rv="${i.rev}">Pulihkan</button></div>`).join(''):'Belum ada riwayat. Riwayat mulai tercatat dari simpan berikutnya.'}).catch(()=>{$('#hBody').textContent='Tidak bisa memuat riwayat.'})}
 {const hb=document.createElement('button');hb.id='hBtn';hb.className='btn ghost';hb.textContent='⏱ Riwayat server';hb.onclick=histUI;$('#verBtn').before(hb)}
 /* ===== Checklist dan komentar per aktivitas ===== */
-var CK=[],CM=[];
+var CKL=[],CMT=[];
 function drawCK(){const b=$('#ckBox');if(!b)return;const k0=$('#ckNew')?$('#ckNew').value:'',m0=$('#cmNew')?$('#cmNew').value:'';let by=$('#cmBy')?$('#cmBy').value:'';if(!by)try{by=localStorage.getItem('rencala.me')||''}catch(e){}
-  const d=CK.filter(x=>x.d).length;
-  b.innerHTML=`<span>Checklist${CK.length?' ('+d+'/'+CK.length+')':''}</span><div>${CK.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${esc(x.t)}</span><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus butir">×</button></label>`).join('')}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Tambah butir, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">Tambah</button></div>`
-   +`<span style="margin-top:12px">Komentar${CM.length?' ('+CM.length+')':''}</span><div>${CM.map((x,i)=>`<div class="cmr"><small>${x.by?esc(x.by)+' · ':''}${stamp(x.at)}</small><div>${esc(x.t)}</div><button type="button" class="ckx" data-cmx="${i}" aria-label="Hapus komentar">×</button></div>`).join('')||'<small class="mut">Belum ada komentar.</small>'}</div><div class="ckadd"><input id="cmBy" maxlength="30" placeholder="Nama Anda" value="${esc(by)}"><input id="cmNew" maxlength="300" placeholder="Tulis komentar, lalu Enter"><button type="button" class="btn ghost" id="cmAdd">Kirim</button></div>`;
+  const d=CKL.filter(x=>x.d).length;
+  b.innerHTML=`<span>Checklist${CKL.length?' ('+d+'/'+CKL.length+')':''}</span><div>${CKL.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${esc(x.t)}</span><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus butir">×</button></label>`).join('')}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Tambah butir, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">Tambah</button></div>`
+   +`<span style="margin-top:12px">Komentar${CMT.length?' ('+CMT.length+')':''}</span><div>${CMT.map((x,i)=>`<div class="cmr"><small>${x.by?esc(x.by)+' · ':''}${stamp(x.at)}</small><div>${esc(x.t)}</div><button type="button" class="ckx" data-cmx="${i}" aria-label="Hapus komentar">×</button></div>`).join('')||'<small class="mut">Belum ada komentar.</small>'}</div><div class="ckadd"><input id="cmBy" maxlength="30" placeholder="Nama Anda" value="${esc(by)}"><input id="cmNew" maxlength="300" placeholder="Tulis komentar, lalu Enter"><button type="button" class="btn ghost" id="cmAdd">Kirim</button></div>`;
   $('#ckNew').value=k0;$('#cmNew').value=m0}
-function addCK(){const v=$('#ckNew').value.trim();if(!v)return;CK.push({id:uid(),t:v,d:false});$('#ckNew').value='';drawCK();$('#ckNew').focus()}
-function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(!v)return;try{localStorage.setItem('rencala.me',by)}catch(e){}CM.push({id:uid(),t:v,by,at:Date.now()});$('#cmNew').value='';drawCK();$('#cmNew').focus()}
+function addCK(){const v=$('#ckNew').value.trim();if(!v)return;CKL.push({id:uid(),t:v,d:false});$('#ckNew').value='';drawCK();$('#ckNew').focus()}
+function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(!v)return;try{localStorage.setItem('rencala.me',by)}catch(e){}CMT.push({id:uid(),t:v,by,at:Date.now()});$('#cmNew').value='';drawCK();$('#cmNew').focus()}
 {const b=$('#ckBox');
-  b.addEventListener('change',e=>{const i=e.target.dataset.ck;if(i!=null){CK[+i].d=e.target.checked;drawCK()}});
-  b.addEventListener('click',e=>{const t=e.target;if(t.dataset.ckx!=null){CK.splice(+t.dataset.ckx,1);drawCK()}else if(t.dataset.cmx!=null){CM.splice(+t.dataset.cmx,1);drawCK()}else if(t.id==='ckAdd')addCK();else if(t.id==='cmAdd')addCM()});
+  b.addEventListener('change',e=>{const i=e.target.dataset.ck;if(i!=null){CKL[+i].d=e.target.checked;drawCK()}});
+  b.addEventListener('click',e=>{const t=e.target;if(t.dataset.ckx!=null){CKL.splice(+t.dataset.ckx,1);drawCK()}else if(t.dataset.cmx!=null){CMT.splice(+t.dataset.cmx,1);drawCK()}else if(t.id==='ckAdd')addCK();else if(t.id==='cmAdd')addCM()});
   b.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='ckNew'||e.target.id==='cmNew')){e.preventDefault();e.stopPropagation();e.target.id==='ckNew'?addCK():addCM()}})}
 S.view='home';   // aplikasi selalu dibuka di Beranda
 render();
