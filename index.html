@@ -365,7 +365,7 @@ header{box-shadow:0 1px 3px #091E4210}
 
 /* ===== Beranda (halaman utama) ===== */
 .tabs[hidden]{display:none}
-.bn{max-width:1180px}
+.bn{max-width:none}
 .bn .kpis{margin-bottom:14px}
 .kpi .bn-sub{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .bn-dist{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin-top:8px;background:#E3E6EB}
@@ -454,6 +454,13 @@ header{box-shadow:0 1px 3px #091E4210}
 .rkc{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
 .rk-late{color:#C9372C;font-weight:600}
 .kpis.rk{grid-template-columns:repeat(4,1fr)}
+.bn .kpis{grid-template-columns:repeat(5,1fr)}
+.bn .grid2{grid-template-columns:repeat(3,1fr)}
+.bn .grid2 section{min-width:0}
+.pcs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+@media(max-width:1280px){.bn .kpis{grid-template-columns:repeat(3,1fr)}.bn .grid2{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.bn .grid2{grid-template-columns:1fr}}
+@media(max-width:760px){.bn .kpis{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.kpis.rk{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -1086,14 +1093,19 @@ function home(){
   const li=a=>a.length?a.slice(0,5).map(([p,t])=>`<li data-bnp="${p.id}" data-bnt="${t.id}" title="${esc(p.name)}"><b>${esc(p.key+'-'+t.num)}</b><em class="bn-tt">${esc(t.title)}</em><span>${dmy(pd(t.end))}</span></li>`).join('')+(a.length>5?`<li class="mut">+${a.length-5} lainnya, buka proyeknya untuk melihat semua</li>`:''):`<li class="mut">Tidak ada</li>`;
   const dist=Object.keys(bnB).map(k=>{const c=BA.filter(x=>x.s.st===k).length;return c?`<i style="flex:${c};background:${bnB[k][3]}" title="${bnB[k][0]}: ${c}"></i>`:''}).join('');
   const nLate=n('late');
+  const rkL=[];BA.forEach(x=>{if(x.s.locked)return;rkOpen(x.p).forEach(r=>rkL.push([x.p,r]))});
+  const rkRank={tinggi:0,sedang:1,rendah:2};rkL.sort((a,b)=>rkRank[a[1].i]-rkRank[b[1].i]||((a[1].due?pd(a[1].due):9e15)-(b[1].due?pd(b[1].due):9e15)));
+  const rkHi=rkL.filter(([p,r])=>r.i==='tinggi').length,rkP=new Set(rkL.map(([p])=>p.id)).size;
+  const rli=rkL.length?rkL.slice(0,5).map(([p,r])=>{const c=RK_I[r.i]||RK_I.sedang;return `<li data-bnr="${p.id}" title="${esc(p.name)}"><b>${esc(p.key)}</b><em class="bn-tt">${esc(r.t)}</em><span class="rkc" style="color:${c[1]};background:${c[2]}">${c[0]}</span></li>`}).join('')+(rkL.length>5?`<li class="mut">+${rkL.length-5} lainnya, buka tab Risiko &amp; isu di proyeknya</li>`:''):`<li class="mut">Tidak ada</li>`;
   const chips=bnF.filter(([k])=>k==='all'||k===hp.f||n(k)).map(([k,l])=>`<button class="bn-chip${hp.f===k?' on':''}" data-bnf="${k}" aria-pressed="${hp.f===k}">${l}<b>${n(k)}</b></button>`).join('');
   const sortO=[['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Tenggat terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
   $('#view').innerHTML=`<div class="bn">
   <div class="kpis"><div class="kpi"><small>Total proyek</small><strong>${S.projects.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
   <div class="kpi"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
   <div class="kpi${nLate?' bad':''}"><small>Proyek terlambat</small><strong>${nLate}</strong>${od?`<span class="bn-sub">${od} aktivitas terlambat</span>`:''}</div>
-  <div class="kpi"><small>Jatuh tempo 7 hari</small><strong>${soon}</strong>${sp?`<span class="bn-sub">di ${sp} proyek</span>`:''}</div></div>
-  ${od||soon||lk?`<details class="bn-att" open><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">🔒 Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}
+  <div class="kpi"><small>Jatuh tempo 7 hari</small><strong>${soon}</strong>${sp?`<span class="bn-sub">di ${sp} proyek</span>`:''}</div>
+  <div class="kpi${rkHi?' bad':''}"><small>Risiko &amp; isu terbuka</small><strong>${rkL.length}</strong>${rkL.length?`<span class="bn-sub">${rkHi?rkHi+' dampak tinggi · ':''}di ${rkP} proyek</span>`:''}</div></div>
+  ${od||soon||lk||rkL.length?`<details class="bn-att" open><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section><section><h3>Risiko &amp; isu terbuka <small class="mut">(${rkL.length})</small></h3><ul>${rli}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">🔒 Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}
   <div class="bn-tool"><input id="bnq" type="search" placeholder="Cari proyek…" aria-label="Cari proyek" value="${esc(bnQ)}" autocomplete="off"><div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div><span class="spacer"></span>
     <label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>
     <div class="bn-seg" role="group" aria-label="Tampilan"><button data-bnm="card" aria-pressed="${hp.mode!=='list'}">▦ Kartu</button><button data-bnm="list" aria-pressed="${hp.mode==='list'}">☰ Daftar</button></div></div>
@@ -1664,6 +1676,7 @@ $('#view').addEventListener('click',e=>{
   if(pin){const p=S.projects.find(x=>x.id===pin.dataset.bnpin);if(p){if(p.pin)delete p.pin;else p.pin=true;render()}return}
   const f=e.target.closest('[data-bnf]');if(f){bnP().f=f.dataset.bnf;render();return}
   const m=e.target.closest('[data-bnm]');if(m){bnP().mode=m.dataset.bnm;render();return}
+  const rr=e.target.closest('[data-bnr]');if(rr){S.cur=rr.dataset.bnr;RESET=1;S.view='risk';render();return}
   const t=e.target.closest('[data-bnt]');if(t){bnOpen(t.dataset.bnp,t.dataset.bnt);return}
   const o=e.target.closest('[data-bnopen]');if(o){bnOpen(o.dataset.bnopen);return}
   if(e.target.closest('[data-bnclear]')){bnQ='';bnP().f='all';render()}
