@@ -155,6 +155,24 @@
 .acts .btn#saveTask{padding:7px 16px;box-shadow:0 2px 5px #0C66E426}
 .acts .btn.danger{padding:7px 10px}
 @media(max-width:520px){.acts{gap:5px}.acts .btn{min-height:32px;padding:6px 10px;font-size:11px}.acts .spacer{display:none}}
+
+/* Polesan modal aktivitas: ringkas, lega, dan konsisten dengan tema Rencala */
+#ovTask .modal{border-radius:14px;padding:22px;box-shadow:0 18px 48px #091E4230}
+#ovTask .modal h3{font-size:19px;font-weight:700;letter-spacing:-.2px;margin-bottom:17px}
+#ovTask .f{margin-bottom:13px}
+#ovTask .f span{font-size:12px;font-weight:650;letter-spacing:.1px;margin-bottom:5px;color:#66758A}
+#ovTask .f input,#ovTask .f select,#ovTask #fNote{box-sizing:border-box;min-height:38px;padding:8px 10px;border:1px solid #D7DEE8;border-radius:8px;background:#FAFBFD;color:var(--text);transition:border-color .15s,box-shadow .15s,background .15s}
+#ovTask .f input:focus,#ovTask .f select:focus,#ovTask #fNote:focus{border-color:#2684FF;box-shadow:0 0 0 3px #2684FF20;background:#fff;outline:0}
+#ovTask #fNote{min-height:82px;resize:vertical;line-height:1.5}
+#ovTask #fPred::placeholder,#ovTask #fNote::placeholder{color:#98A2B3}
+#ovTask .two{column-gap:12px;row-gap:2px}
+#ovTask .acts{align-items:center;gap:7px;margin-top:12px;flex-wrap:wrap}
+#ovTask .acts .btn{min-height:34px;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:650;box-shadow:none}
+#ovTask .acts .btn:not(.ghost):not(.danger){background:#0C66E4}
+#ovTask .acts .btn.ghost{background:#F1F4F8;color:#344563;border:1px solid #E6EAF0}
+#ovTask .acts .btn.ghost:hover{background:#E9EFF7}
+#ovTask .acts .btn.danger{background:transparent;color:#C9372C;padding-left:10px;padding-right:10px}
+@media(max-width:760px){#ovTask .modal{border-radius:14px 14px 0 0;padding:18px 16px}#ovTask .acts{gap:6px}#ovTask .acts .btn{min-height:34px;padding:7px 10px}}
 </style>
 <style>
 :root{color-scheme:light;--bg:#F7F8F9;--surface:#fff;--line:#DCDFE4;--text:#172B4D;--muted:#626F86;--accent:#0C66E4;--accent-bg:#E9F2FF;--todo:#8590A2;--doing:#1D7AFC;--done:#22A06B;--col:#F1F2F4;
@@ -574,9 +592,9 @@ header{box-shadow:0 1px 3px #091E4210}
       <label class="f" data-k="start"><span>Mulai</span><input id="fStart" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric"></label>
       <label class="f" data-k="end"><span>Selesai</span><input id="fEnd" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric"></label>
     </div>
-    <label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxlength="1000" style="width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text)" placeholder="Konteks atau keputusan"></textarea></label>
+    <label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxlength="1000" style="width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text)" placeholder="Tulis catatan untuk aktivitas ini…"></textarea></label>
     <div id="ckBox" style="margin:10px 0"></div>
-    <div class="two"><label class="f" data-k="prog"><span>Persentase selesai (%)</span><input id="fProg" type="number" min="0" max="100"></label><label class="f" data-k="pred"><span>Predecessor (ID aktivitas, tipe FS/SS/FF/SF, lag)</span><input id="fPred" placeholder="Contoh: 2, 3SS+1, 4FF-2"></label></div>
+    <div class="two"><label class="f" data-k="prog"><span>Persentase selesai (%)</span><input id="fProg" type="number" min="0" max="100"></label><label class="f" data-k="pred"><span>Ketergantungan</span><input id="fPred" placeholder="Mis. 2, 3SS+1" title="ID aktivitas pendahulu, tipe FS/SS/FF/SF, dan jeda hari (lag). Contoh: 2, 3SS+1, 4FF-2" aria-label="Ketergantungan aktivitas"></label></div>
     <p class="err" id="tErr"></p>
     <div class="acts"><button class="btn" id="saveTask">Simpan</button><button class="btn ghost" data-close>Batal</button><button class="btn ghost" id="dupTask" type="button" title="Salin aktivitas ini (fase ikut menyalin isinya)">Duplikat</button><button class="btn ghost" id="shiftFrom" type="button" title="Geser jadwal aktivitas ini dan semua di bawahnya">Geser ↓</button><span class="spacer"></span><button class="btn danger" id="delTask">Hapus</button></div>
   </div>
