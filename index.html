@@ -124,13 +124,12 @@
 @media (prefers-reduced-motion:no-preference){.lockcard{animation:lkin .25s ease-out}@keyframes lkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 #bootGate{position:fixed;inset:0;z-index:9990;background:#F7F8F9;display:flex;align-items:center;justify-content:center}.bgbox{text-align:center;color:#626F86;font:14px system-ui,sans-serif}.bgbox p{margin:0}.bgspin{width:28px;height:28px;border:3px solid #DFE1E6;border-top-color:#0C66E4;border-radius:50%;margin:0 auto 12px;animation:bgs .8s linear infinite}@keyframes bgs{to{transform:rotate(360deg)}}
 
-/* Kalender kecil untuk semua kolom tanggal */
-.date-field{display:flex!important;align-items:stretch;gap:4px;width:100%;min-width:0;position:relative;margin:0!important;padding:0!important;font:inherit!important;color:inherit!important}
-.date-field>input:not(.native-date-picker){flex:1 1 auto;width:1px!important;min-width:0}
-.date-picker-btn{flex:0 0 34px;width:34px;min-width:34px;border:1px solid var(--line);border-radius:5px;background:#F4F7FB;color:var(--accent);font-size:17px;line-height:1;cursor:pointer;padding:4px}
-.date-picker-btn:hover{background:#E9F2FF;border-color:var(--accent)}
-.native-date-picker{position:absolute!important;right:34px;top:0;width:1px!important;height:1px!important;min-width:1px!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}
-.date-field:focus-within .date-picker-btn{outline:2px solid #85B8FF;outline-offset:1px}
+/* Pemilih tanggal tanpa tombol ikon: kolom tanggal tetap bersih.
+   Klik kolom tanggal untuk membuka kalender; tanggal juga tetap bisa diketik manual. */
+.date-field{display:block!important;width:100%;min-width:0;position:relative;margin:0!important;padding:0!important;font:inherit!important;color:inherit!important}
+.date-field>input:not(.native-date-picker){width:100%;min-width:0}
+.date-field>input:not(.native-date-picker):focus{border-color:var(--accent);box-shadow:0 0 0 2px #0C66E41A;outline:0}
+.native-date-picker{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;min-width:1px!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}
 </style>
 <style>
 :root{color-scheme:light;--bg:#F7F8F9;--surface:#fff;--line:#DCDFE4;--text:#172B4D;--muted:#626F86;--accent:#0C66E4;--accent-bg:#E9F2FF;--todo:#8590A2;--doing:#1D7AFC;--done:#22A06B;--col:#F1F2F4;
@@ -2086,14 +2085,12 @@ function enhanceDateInputs(root=document){
     input.dataset.calendarReady='1';
     const wrap=document.createElement('span');wrap.className='date-field';
     input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
-    const picker=document.createElement('input');picker.type='date';picker.className='native-date-picker';picker.tabIndex=-1;picker.setAttribute('aria-label','Pilih tanggal dari kalender');
-    const btn=document.createElement('button');btn.type='button';btn.className='date-picker-btn';btn.title='Pilih tanggal dari kalender';btn.setAttribute('aria-label','Buka kalender');btn.innerHTML='▦';
-    wrap.appendChild(picker);wrap.appendChild(btn);
+    const picker=document.createElement('input');picker.type='date';picker.className='native-date-picker';picker.tabIndex=-1;
+    picker.setAttribute('aria-label','Kalender tanggal');wrap.appendChild(picker);
     const syncPicker=()=>{picker.value=dateToISO(input.value)};
-    btn.addEventListener('click',()=>{
-      syncPicker();
-      try{if(picker.showPicker)picker.showPicker();else{picker.focus();picker.click()}}catch(_){picker.focus();picker.click()}
-    });
+    const openCalendar=()=>{syncPicker();try{if(picker.showPicker)picker.showPicker();else{picker.focus();picker.click()}}catch(_){try{picker.focus();picker.click()}catch(__){}}};
+    input.addEventListener('click',openCalendar);
+    input.title='Klik untuk memilih tanggal dari kalender, atau ketik tanggal secara manual';
     picker.addEventListener('change',()=>{
       if(!picker.value)return;
       input.value=isoToDMY(picker.value);
