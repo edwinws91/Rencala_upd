@@ -123,6 +123,14 @@
 .lockcard .f{text-align:left}.lockcard .rem{font-size:13px;color:#44546F;display:flex;gap:6px;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:no-preference){.lockcard{animation:lkin .25s ease-out}@keyframes lkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 #bootGate{position:fixed;inset:0;z-index:9990;background:#F7F8F9;display:flex;align-items:center;justify-content:center}.bgbox{text-align:center;color:#626F86;font:14px system-ui,sans-serif}.bgbox p{margin:0}.bgspin{width:28px;height:28px;border:3px solid #DFE1E6;border-top-color:#0C66E4;border-radius:50%;margin:0 auto 12px;animation:bgs .8s linear infinite}@keyframes bgs{to{transform:rotate(360deg)}}
+
+/* Kalender kecil untuk semua kolom tanggal */
+.date-field{display:flex!important;align-items:stretch;gap:4px;width:100%;min-width:0;position:relative;margin:0!important;padding:0!important;font:inherit!important;color:inherit!important}
+.date-field>input:not(.native-date-picker){flex:1 1 auto;width:1px!important;min-width:0}
+.date-picker-btn{flex:0 0 34px;width:34px;min-width:34px;border:1px solid var(--line);border-radius:5px;background:#F4F7FB;color:var(--accent);font-size:17px;line-height:1;cursor:pointer;padding:4px}
+.date-picker-btn:hover{background:#E9F2FF;border-color:var(--accent)}
+.native-date-picker{position:absolute!important;right:34px;top:0;width:1px!important;height:1px!important;min-width:1px!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}
+.date-field:focus-within .date-picker-btn{outline:2px solid #85B8FF;outline-offset:1px}
 </style>
 <style>
 :root{color-scheme:light;--bg:#F7F8F9;--surface:#fff;--line:#DCDFE4;--text:#172B4D;--muted:#626F86;--accent:#0C66E4;--accent-bg:#E9F2FF;--todo:#8590A2;--doing:#1D7AFC;--done:#22A06B;--col:#F1F2F4;
@@ -567,8 +575,8 @@ header{box-shadow:0 1px 3px #091E4210}
     <h3 id="mp">Proyek baru</h3>
     <label class="f"><span>Nama proyek</span><input id="pName" maxlength="60"></label>
     <div class="two">
-      <label class="f"><span>Project ID</span><input id="pProjId" maxlength="30" placeholder="Contoh: PRJ-2026-01"></label>
-      <label class="f"><span>CR ID</span><input id="pCrId" maxlength="30" placeholder="Contoh: CR-10492"></label>
+      <label class="f"><span>Project ID</span><input id="pProjId" maxlength="6" placeholder="PXXXXX" autocomplete="off"></label>
+      <label class="f"><span>CR ID</span><input id="pCrId" maxlength="6" placeholder="000001" inputmode="numeric" autocomplete="off"></label>
     </div>
     <label class="f"><span>Deskripsi</span><textarea id="pDesc" rows="2" maxlength="400" style="width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#FAFBFC" placeholder="Ringkasan ruang lingkup proyek / CR"></textarea></label>
     <label class="f"><span>Template</span><select id="pTpl"><option value="">Kosong</option><option value="cr">Siklus CR / pengembangan (FSD sampai Deployment)</option><option value="app">Peluncuran aplikasi</option><option value="event">Event activation</option></select></label>
@@ -583,10 +591,10 @@ header{box-shadow:0 1px 3px #091E4210}
     <h3 id="mpi">Informasi proyek &amp; CR</h3>
     <label class="f"><span>Nama proyek</span><input id="piName" maxlength="60"></label>
     <div class="two">
-      <label class="f"><span>Project ID</span><input id="piProjId" maxlength="30" placeholder="Contoh: PRJ-2026-01"></label>
-      <label class="f"><span>CR ID</span><input id="piCrId" maxlength="30" placeholder="Contoh: CR-10492"></label>
+      <label class="f"><span>Project ID</span><input id="piProjId" maxlength="6" placeholder="PXXXXX" autocomplete="off"></label>
+      <label class="f"><span>CR ID</span><input id="piCrId" maxlength="6" placeholder="000001" inputmode="numeric" autocomplete="off"></label>
     </div>
-    <label class="f"><span>Prioritas / Kategori</span><select id="piPrio"><option value="">– Tidak diatur –</option><option value="Tinggi">Tinggi</option><option value="Sedang">Sedang</option><option value="Rendah">Rendah</option></select></label>
+    <label class="f"><span>Prioritas</span><select id="piPrio"><option value="">– Tidak diatur –</option><option value="Tinggi">Tinggi</option><option value="Sedang">Sedang</option><option value="Rendah">Rendah</option></select></label>
     <label class="f"><span>Deskripsi</span><textarea id="piDesc" rows="3" maxlength="400" style="width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#FAFBFC" placeholder="Ringkasan ruang lingkup proyek / CR"></textarea></label>
     <label class="f"><span>Catatan tambahan</span><textarea id="piNotes" rows="2" maxlength="300" style="width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#FAFBFC" placeholder="Catatan memo, referensi, atau kendala ringkas"></textarea></label>
     <p class="err" id="piErr"></p>
@@ -1607,7 +1615,7 @@ $("#addProj").onclick=()=>{$("#pName").value="";$("#pProjId").value="";$("#pCrId
 $("#savePj").onclick=()=>{
   const name=$("#pName").value.trim(); if(!name)return $("#pErr").textContent="Isi nama proyek dulu.";
   if($('#pStart').value.trim()&&pDMY($('#pStart').value)==null)return $("#pErr").textContent="Tanggal mulai harus berformat dd/mm/yyyy.";
-  const projectId=$("#pProjId").value.trim(),crId=$("#pCrId").value.trim(),desc=$("#pDesc").value.trim();
+  const projectId=normalizeProjectId($("#pProjId").value),crId=normalizeCrId($("#pCrId").value),desc=$("#pDesc").value.trim();
   let key=(crId||projectId||name).replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).map(w=>w[0]).join("").toUpperCase().slice(0,4)||"PRJ";
   const p={id:uid(),name,projectId,crId,desc,manualStatus:"",key,color:COLORS[S.projects.length%COLORS.length],n:0};
   S.projects.push(p);S.cur=p.id;applyTpl(p,$('#pTpl').value);if(S.view==='home')S.view=S.pview||'timeline';closeAll();render();
@@ -1628,8 +1636,8 @@ $("#savePi").onclick=()=>{
   const p=proj();if(!p)return;
   const name=$("#piName").value.trim();if(!name)return $("#piErr").textContent="Isi nama proyek dulu.";
   p.name=name;
-  p.projectId=$("#piProjId").value.trim();
-  p.crId=$("#piCrId").value.trim();
+  p.projectId=normalizeProjectId($("#piProjId").value);
+  p.crId=normalizeCrId($("#piCrId").value);
   p.prio=$("#piPrio").value;
   p.desc=$("#piDesc").value.trim();
   p.notes=$("#piNotes").value.trim();
@@ -2037,6 +2045,75 @@ $('#view').addEventListener('click',e=>{if(S.view!=='risk')return;
   const r=e.target.closest('[data-rk]');if(r)openRisk(r.dataset.rk)});
 $('#view').addEventListener('change',e=>{if(S.view==='risk'&&e.target.id==='rkAll'){S.rkAll=e.target.checked;render()}});
 $('#view').addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-rk]');if(S.view==='risk'&&r&&e.key==='Enter')openRisk(r.dataset.rk)});
+/* ===== Patch UX: format Project ID / CR ID dan kalender tanggal ===== */
+const normalizeProjectId = value => {
+  let v=String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!v)return '';
+  if(v[0]!=='P')v='P'+v;
+  return 'P'+v.slice(1,6);
+};
+const normalizeCrId = value => String(value||'').replace(/\D/g,'').slice(0,6);
+function bindIdInputs(root=document){
+  root.querySelectorAll('#pProjId,#piProjId').forEach(el=>{
+    if(el.dataset.idFormatBound)return;el.dataset.idFormatBound='1';
+    el.addEventListener('input',()=>{const pos=el.selectionStart;const v=normalizeProjectId(el.value);if(v!==el.value){el.value=v;try{el.setSelectionRange(Math.min(pos,v.length),Math.min(pos,v.length))}catch(_){}}});
+    el.addEventListener('blur',()=>{el.value=normalizeProjectId(el.value)});
+  });
+  root.querySelectorAll('#pCrId,#piCrId,[data-crf="crId"]').forEach(el=>{
+    if(el.dataset.idFormatBound)return;el.dataset.idFormatBound='1';el.setAttribute('inputmode','numeric');
+    el.addEventListener('input',()=>{const v=normalizeCrId(el.value);if(v!==el.value)el.value=v});
+    el.addEventListener('blur',()=>{el.value=normalizeCrId(el.value)});
+  });
+  root.querySelectorAll('[data-crf="projectId"]').forEach(el=>{
+    if(el.dataset.idFormatBound)return;el.dataset.idFormatBound='1';el.setAttribute('maxlength','6');
+    el.addEventListener('input',()=>{const v=normalizeProjectId(el.value);if(v!==el.value)el.value=v});
+    el.addEventListener('blur',()=>{el.value=normalizeProjectId(el.value)});
+  });
+}
+function dateToISO(value){
+  const v=String(value||'').trim();if(!v)return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+  const d=pDMY(v);return d==null?'':fd(d);
+}
+function isoToDMY(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return '';
+  const [y,m,d]=value.split('-');return `${d}/${m}/${y}`;
+}
+function enhanceDateInputs(root=document){
+  const selector='#fStart,#fEnd,#pStart,#dpStart,#rkDue,#hDate,#qaSt,#qaEn,input[placeholder="dd/mm/yyyy"],input[data-f="start"],input[data-f="end"]';
+  root.querySelectorAll(selector).forEach(input=>{
+    if(input.dataset.calendarReady||input.readOnly||input.type==='date')return;
+    input.dataset.calendarReady='1';
+    const wrap=document.createElement('span');wrap.className='date-field';
+    input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+    const picker=document.createElement('input');picker.type='date';picker.className='native-date-picker';picker.tabIndex=-1;picker.setAttribute('aria-label','Pilih tanggal dari kalender');
+    const btn=document.createElement('button');btn.type='button';btn.className='date-picker-btn';btn.title='Pilih tanggal dari kalender';btn.setAttribute('aria-label','Buka kalender');btn.innerHTML='▦';
+    wrap.appendChild(picker);wrap.appendChild(btn);
+    const syncPicker=()=>{picker.value=dateToISO(input.value)};
+    btn.addEventListener('click',()=>{
+      syncPicker();
+      try{if(picker.showPicker)picker.showPicker();else{picker.focus();picker.click()}}catch(_){picker.focus();picker.click()}
+    });
+    picker.addEventListener('change',()=>{
+      if(!picker.value)return;
+      input.value=isoToDMY(picker.value);
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+      input.dispatchEvent(new Event('focusout',{bubbles:true}));
+    });
+  });
+}
+function refreshEnhancements(){bindIdInputs();enhanceDateInputs()}
+refreshEnhancements();
+const uxObserver=new MutationObserver(records=>{
+  for(const rec of records){for(const node of rec.addedNodes){
+    if(node.nodeType!==1)continue;
+    if(node.matches&&node.matches('input,div,section,span,label')){if(node.matches('input')){const parent=node.parentElement;if(parent)enhanceDateInputs(parent)}else enhanceDateInputs(node);bindIdInputs(node)}
+    else if(node.querySelectorAll){enhanceDateInputs(node);bindIdInputs(node)}
+  }}
+});
+uxObserver.observe(document.body,{childList:true,subtree:true});
+
 S.view='home';   // aplikasi selalu dibuka di Beranda
 render();
 cloudLoad();
