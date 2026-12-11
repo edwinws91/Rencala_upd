@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rencala · Plan clearly. Move forward.</title>
-<meta name="claude:search" content="Aplikasi manajemen proyek ringan dengan papan kanban dan timeline (mirip Gantt). Bisa banyak proyek, tambah dan ubah aktivitas, seret kartu antar kolom. Tampilan terang bergaya Jira. Bar timeline bisa diseret, dan aktivitas baru bisa ditambah cepat dari baris di bawah tabel. Kolom tabel bisa diedit langsung (tanggal dd/mm/yyyy, durasi, predecessor) dengan jadwal otomatis. Seluruh tampilan berbahasa Indonesia. Ada tab Dasbor, pencarian dan filter status, baseline, cadangan data JSON. Status aktivitas Open, On Progress, Pending, Done (terpisah dari persentase selesai), jalur kritis. Zoom pekan dan bulan menyesuaikan lebar layar. Tombol Unduh PPT punya dua pilihan: timeline saja (tanpa status dan persentase) atau progress keseluruhan, dengan tanggal dd/mm/yyyy. Ada menu parameter untuk hari kerja dan hari libur nasional serta cuti bersama Indonesia. Data disimpan di browser. Ada template siklus CR/pengembangan (FSD, TSD, Development, SIT, UAT, PTR, Deployment) dengan predecessor dan durasi standar, geser jadwal massal (semua aktivitas atau mulai dari satu aktivitas ke bawah), tab Risiko dan isu per proyek, serta duplikat proyek dan aktivitas.">
+<meta name="claude:search" content="Aplikasi manajemen proyek ringan dengan papan kanban dan timeline (mirip Gantt). Bisa banyak proyek, tambah dan ubah aktivitas, seret kartu antar kolom. Tampilan terang bergaya Jira. Bar timeline bisa diseret, dan aktivitas baru bisa ditambah cepat dari baris di bawah tabel. Kolom tabel bisa diedit langsung (tanggal dd/mm/yyyy, durasi, predecessor) dengan jadwal otomatis. Seluruh tampilan berbahasa Indonesia. Ada tab Overview, pencarian dan filter status, baseline, cadangan data JSON. Status aktivitas Open, On Progress, Pending, Done (terpisah dari persentase selesai), jalur kritis. Zoom pekan dan bulan menyesuaikan lebar layar. Tombol Unduh PPT punya dua pilihan: timeline saja (tanpa status dan persentase) atau progress keseluruhan, dengan tanggal dd/mm/yyyy. Ada menu parameter untuk hari kerja dan hari libur nasional serta cuti bersama Indonesia. Data disimpan di browser. Ada template siklus CR/pengembangan (FSD, TSD, Development, SIT, UAT, PTR, Deployment) dengan predecessor dan durasi standar, geser jadwal massal (semua aktivitas atau mulai dari satu aktivitas ke bawah), tab Risiko dan isu per proyek, serta duplikat proyek dan aktivitas.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* PptxGenJS 4.0.1 (MIT) */
 /* PptxGenJS 4.0.1 @ 2025-06-25T23:35:35.101Z */
@@ -333,17 +333,19 @@ header{box-shadow:0 1px 3px #091E4210}
 #q,#fs{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin:0 0 4px 8px}#q{width:190px}
 .bar.late{outline:2px solid #C9372C;outline-offset:1px}
 .bl{position:absolute;top:27px;height:4px;border-radius:2px;background:#9AA5B5;pointer-events:none}
-.dash{max-width:1100px}.kpis{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
-.kpi,.grid2 section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px #091E4210}
+.dash{width:100%;max-width:none}.kpis{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(130px,1fr));gap:12px;margin-bottom:12px}
+.kpi,.grid2 section,.ov-strip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px #091E4210}
 .kpi small{color:var(--muted);font-weight:600;font-size:12px}.kpi strong{display:block;font-size:30px;line-height:1.25}.kpi.bad strong{color:#C9372C}
 .pbar{height:8px;background:#E3E6EB;border-radius:4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--done)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2 h3{margin:0 0 10px;font-size:14px}
+.ov-strip{margin-bottom:12px}.ov-strip-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ov-strip-h h3{margin:0;font-size:14px}.ov-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.ov-tag{background:#F1F2F4;color:#44546F;padding:2px 8px;border-radius:999px;font-weight:600}.ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;font-size:13px}.ov-item small{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-bottom:2px}.ov-item b{font-weight:600;color:var(--ink)}.ov-desc{margin-top:10px;padding-top:10px;border-top:1px solid #EBECF0;font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid2 h3{margin:0 0 10px;font-size:14px}
 .stack{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px}.stack i{color:#fff;font-size:12px;font-weight:600;line-height:26px;text-align:center;font-style:normal}
 .lg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.wl{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}.wl div{background:#EBECF0;border-radius:4px;height:10px}.wl div i{display:block;height:100%;background:#B3D4FF;border-radius:4px}.wl b{display:block;height:100%;background:var(--done);border-radius:4px}.wl em{font-style:normal;color:var(--muted);text-align:right}
+.wl{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}.wl div{background:#EBECF0;border-radius:4px;height:10px}.wl div i{display:block;height:100%;background:#B3D4FF;border-radius:4px}.wl b{display:block;height:100%;background:var(--done);border-radius:4px}.wl em{font-style:normal;color:var(--muted);text-align:right}
 .grid2 ul{list-style:none;margin:0;padding:0}.grid2 li{display:flex;gap:8px;padding:7px 4px;border-bottom:1px solid #EBECF0;cursor:pointer;font-size:13px}.grid2 li:hover{background:var(--bg)}.grid2 li span{margin-left:auto;color:var(--muted)}.mut{color:var(--muted);cursor:default!important}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172B4D;color:#fff;padding:10px 16px;border-radius:8px;z-index:30;font-weight:600;box-shadow:0 4px 12px #091E4240}
-@media (max-width:760px){.kpis,.grid2{grid-template-columns:1fr 1fr}#q{width:120px}}
+@media (max-width:960px){.ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.kpis,.grid2,.ov-grid{grid-template-columns:1fr}#q{width:120px}}
 .brand{background:#fff;border-radius:12px;padding:12px 14px;margin:2px 8px 10px;box-shadow:0 2px 8px #0003}.brand img{display:block;width:100%;height:auto}
 .tl-left>.idc{display:flex;align-items:center;padding:0 2px 0 0}
 .idc i{font-style:normal;flex:1;text-align:center}
@@ -514,7 +516,7 @@ header{box-shadow:0 1px 3px #091E4210}
       <button class="btn" id="addProjHome" hidden>+ Proyek baru</button>
     </div>
     <div class="tabs" role="tablist">
-      <button class="tab" data-v="dash" role="tab">Dasbor</button>
+      <button class="tab" data-v="dash" role="tab">Overview</button>
       <button class="tab" data-v="board" role="tab">Papan Kanban</button>
       <button class="tab" data-v="timeline" role="tab">Timeline</button><button class="tab" data-v="risk" role="tab">Risiko &amp; isu</button><span class="spacer"></span><input id="q" type="search" placeholder="Cari aktivitas…" aria-label="Cari aktivitas"><select id="fs" aria-label="Filter status"><option value="">Semua status</option><option value="open">Open</option><option value="prog">On Progress</option><option value="pend">Pending</option><option value="done">Done</option></select>
     </div>
@@ -587,6 +589,7 @@ header{box-shadow:0 1px 3px #091E4210}
       <label class="f"><span>CR ID</span><input id="piCrId" maxlength="30" placeholder="Contoh: CR-10492"></label>
     </div>
     <label class="f"><span>Deskripsi</span><textarea id="piDesc" rows="3" maxlength="400" style="width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#FAFBFC" placeholder="Ringkasan ruang lingkup proyek / CR"></textarea></label>
+    <label class="f"><span>Status terakhir (kosongkan untuk otomatis dari jadwal hari ini)</span><input id="piStatus" maxlength="160" placeholder="Otomatis mengikuti aktivitas pada tanggal hari ini"></label>
     <p class="err" id="piErr"></p>
     <div class="acts"><button class="btn" id="savePi">Simpan</button><button class="btn ghost" data-close>Batal</button></div>
   </div>
@@ -1063,7 +1066,7 @@ $('#verBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
 const vis=t=>(!Q||tr(t.title).toLowerCase().includes(Q))&&(!FS||t.stat===FS);
 const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* ===== BERANDA: halaman utama semua proyek ===== */
-const bnP=()=>{if(!S.hp)S.hp={f:'all',sort:'recent',mode:'list'};if(S.hp.mode==='cr')S.hp.mode='list';return S.hp};
+const bnP=()=>S.hp||(S.hp={f:'all',sort:'recent',mode:'cr'});
 let bnQ='',BA=[],bnWas=false;
 const bnF=[['all','Semua'],['run','Berjalan'],['late','Terlambat'],['plan','Belum mulai'],['done','Selesai'],['locked','Terkunci']];
 const bnB={ok:['Sesuai jadwal','#1F845A','#DCFFF1','#22A06B'],late:['Terlambat','#AE2E24','#FFECEB','#C9372C'],plan:['Belum mulai','#44546F','#F1F2F4','#8590A2'],empty:['Belum ada aktivitas','#44546F','#F1F2F4','#B3B9C4'],done:['Selesai','#0055CC','#E9F2FF','#0C66E4'],locked:['Terkunci','#44546F','#F1F2F4','#44546F']};
@@ -1136,6 +1139,12 @@ function bnCard({p,s}){
   const third=s.od?`<dd class="bad">${s.od} aktivitas</dd>`:s.nx?`<dd title="${esc(s.nx.title)}">${esc(s.nx.title)} · ${dmy(pd(s.nx.end))}</dd>`:`<dd>${s.st==='done'?'Semua selesai':'–'}</dd>`;
   return `<article class="pc${s.st==='late'?' late':''}" ${open}>${head}<div>${bnBdg(s)}</div><div class="pc-p"><div class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></div><b>${s.prog}%</b></div><div class="pc-stack">${stack}</div><dl class="pc-m"><div><dt>Periode</dt><dd>${per}</dd></div><div><dt>Prod. Plan</dt><dd>${s.prodDate?dmy(s.prodDate):'–'}</dd></div><div class="w2"><dt>${s.od?'Terlambat':'Berikutnya'}</dt>${third}</div></dl></article>`;
 }
+function bnList(L){
+  return `<div class="pl"><div class="pr hd"><span>Proyek</span><span>Status</span><span>Progres</span><span>Selesai</span><span>Periode</span><span></span></div>`+L.map(({p,s})=>{
+    const lk=LK[p.id]&&LK[p.id].locked?'🔒 ':'',has=!s.locked&&s.n>0;
+    const prog=has?`<span class="pr-p"><span class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></span><b>${s.prog}%</b></span>`:'<span class="c-act">–</span>';
+    return `<div class="pr" data-bnopen="${p.id}" tabindex="0" role="button" aria-label="Buka proyek ${esc(p.name)}"><span class="pr-n c-nm"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span><div><b>${esc(p.name)}</b><small>${lk}${esc(p.key)}${has?' · '+s.n+' aktivitas':''}</small></div></span><span>${bnBdg(s)}</span><span class="c-pr">${prog}</span><span class="c-act">${has?s.done+'/'+s.n:'–'}</span><span class="c-per">${has&&isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–'}</span>${bnPin(p)}</div>`}).join('')+`</div>`;
+}
 function bnCrTable(L){
   const rows=L.map(({p,s})=>{
     const locked=!!s.locked;
@@ -1176,7 +1185,7 @@ function bnRes(){
   const hp=bnP(),q=bnQ.trim().toLowerCase();
   const L=bnSort(BA.filter(x=>bnIn(x.s,hp.f)&&(!q||[x.p.name,x.p.key,x.p.projectId,x.p.crId,x.p.desc].filter(Boolean).join(' ').toLowerCase().includes(q))),hp.sort);
   if(!L.length)return `<div class="empty">Tidak ada proyek yang cocok dengan pencarian atau filter ini.<br><br><button class="btn ghost" data-bnclear>Hapus pencarian dan filter</button></div>`;
-  return `<div class="bn-count">${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · yang disematkan di atas':''}</div>`+(hp.mode==='card'?`<div class="pcs">${L.map(bnCard).join('')}</div>`:bnCrTable(L));
+  return `<div class="bn-count">${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · yang disematkan di atas':''}</div>`+(hp.mode==='cr'?bnCrTable(L):hp.mode==='list'?bnList(L):`<div class="pcs">${L.map(bnCard).join('')}</div>`);
 }
 function home(){
   const hp=bnP(),had=document.activeElement&&document.activeElement.id==='bnq',ss=had?document.activeElement.selectionStart:0;
@@ -1202,18 +1211,25 @@ function home(){
   ${od||soon||lk||rkL.length?`<details class="bn-att" open><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section><section><h3>Risiko &amp; isu terbuka <small class="mut">(${rkL.length})</small></h3><ul>${rli}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">🔒 Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}
   <div class="bn-tool"><input id="bnq" type="search" placeholder="Cari proyek, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(bnQ)}" autocomplete="off"><div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div><span class="spacer"></span>
     <label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>
-    <div class="bn-seg" role="group" aria-label="Tampilan"><button data-bnm="list" aria-pressed="${hp.mode!=='card'}">☰ Daftar</button><button data-bnm="card" aria-pressed="${hp.mode==='card'}">▦ Kartu</button></div></div>
+    <div class="bn-seg" role="group" aria-label="Tampilan"><button data-bnm="cr" aria-pressed="${hp.mode==='cr'}">⊞ Tabel CR</button><button data-bnm="card" aria-pressed="${hp.mode==='card'}">▦ Kartu</button><button data-bnm="list" aria-pressed="${hp.mode==='list'}">☰ Daftar</button></div></div>
   <div id="bnres">${bnRes()}</div></div>`;
   if(!bnWas)$('#view').scrollTop=0;bnWas=true;
   if(had){const i=$('#bnq');if(i){i.focus();try{i.setSelectionRange(ss,ss)}catch(_){}}}
 }
 function bnOpen(id,tid){S.cur=id;RESET=1;S.view=S.pview||'timeline';render();if(tid)openTask(tid)}
 function dash(){
-  const T=tasks().filter(t=>t.type!=='phase'),n=T.length,cnt=k=>T.filter(t=>t.stat===k).length,od=T.filter(t=>t.stat!=='done'&&pd(t.end)<today),soon=T.filter(t=>t.stat!=='done'&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY),pp=projProg(),who={};
+  const p=proj(),st=pstats(p),T=tasks().filter(t=>t.type!=='phase'),n=T.length,cnt=k=>T.filter(t=>t.stat===k).length;
+  const od=T.filter(t=>t.stat!=='done'&&pd(t.end)<today),soon=T.filter(t=>t.stat!=='done'&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY),pp=projProg(),who={};
   T.forEach(t=>{const w=t.who||'Belum ada penanggung jawab',x=who[w]=who[w]||{n:0,d:0};x.n++;if(t.stat==='done')x.d++});
-  const mx=Math.max(1,...Object.values(who).map(x=>x.n)),li=a=>a.length?a.slice(0,6).map(t=>`<li data-id='${t.id}'><b>${esc(keyOf(t))}</b> ${esc(t.title)}<span>${dmy(pd(t.end))}</span></li>`).join(''):`<li class='mut'>Tidak ada</li>`;
-  if(!n){$('#view').innerHTML=`<div class='empty'>Belum ada aktivitas. Buka tab <b>Timeline</b> lalu tambahkan aktivitas pertama dari baris paling bawah.</div>`;return}
-  $('#view').innerHTML=`<div class='dash'><div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${pp}%</strong><div class='pbar'><i style='width:${pp}%'></i></div></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${od.length?' bad':''}'><small>Terlambat</small><strong>${od.length}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soon.length}</strong></div></div>
+  const mx=Math.max(1,...Object.values(who).map(x=>x.n));
+  const li=a=>a.length?a.slice(0,6).map(t=>`<li data-id='${t.id}'><b>${esc(keyOf(t))}</b> ${esc(t.title)}<span>${dmy(pd(t.end))}</span></li>`).join(''):`<li class='mut'>Tidak ada</li>`;
+  const ids=[p.projectId&&'ID: '+p.projectId,p.crId&&'CR: '+p.crId,p.key&&'Key: '+p.key].filter(Boolean);
+  const per=n&&isFinite(st.s0)&&isFinite(st.e0)?dmy(st.s0)+' – '+dmy(st.e0):'–';
+  const prod=n&&st.prodDate?dmy(st.prodDate):'–';
+  const rOpen=rkOpen(p).length;
+  const strip=`<section class='ov-strip'><div class='ov-strip-h'><h3>Ringkasan proyek</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${bnBdg(st)}</div></div><div class='ov-grid'><div class='ov-item'><small>Periode proyek</small><b>${per}</b></div><div class='ov-item'><small>Production plan</small><b>${prod}</b></div><div class='ov-item'><small>Status hari ini</small><b>${esc(p.manualStatus&&p.manualStatus.trim()?p.manualStatus.trim():st.autoStatus||'–')}</b></div><div class='ov-item'><small>Risiko &amp; isu terbuka</small><b>${rOpen} item</b></div></div>${p.desc?`<div class='ov-desc'>${esc(p.desc)}</div>`:''}</section>`;
+  if(!n){$('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'>Belum ada aktivitas. Buka tab <b>Timeline</b> lalu tambahkan aktivitas pertama dari baris paling bawah.</div></div>`;return}
+  $('#view').innerHTML=`<div class='dash'>${strip}<div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${pp}%</strong><div class='pbar'><i style='width:${pp}%'></i></div></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${od.length?' bad':''}'><small>Terlambat</small><strong>${od.length}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soon.length}</strong></div></div>
   <div class='grid2'><section><h3>Sebaran status</h3><div class='stack'>${Object.keys(ST).map(k=>cnt(k)?`<i style='flex:${cnt(k)};background:${SC[k]}'>${cnt(k)}</i>`:'').join('')}</div><div class='lg'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}</div></section>
   <section><h3>Beban kerja per penanggung jawab <small class='mut'>(selesai/total)</small></h3>${Object.entries(who).map(([w,x])=>`<div class='wl'><span>${esc(w)}</span><div><i style='width:${x.n/mx*100}%'><b style='width:${x.d/x.n*100}%'></b></i></div><em>${x.d}/${x.n}</em></div>`).join('')}</section>
   <section><h3>Terlambat</h3><ul>${li(od)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan</h3><ul>${li(soon)}</ul></section></div></div>`}
@@ -1602,6 +1618,7 @@ $("#infoProj").onclick=()=>{
   $("#piProjId").value=p.projectId||"";
   $("#piCrId").value=p.crId||"";
   $("#piDesc").value=p.desc||"";
+  $("#piStatus").value=p.manualStatus||"";
   $("#piErr").textContent="";
   $("#ovProjInfo").classList.add("on");
   $("#piName").focus();
@@ -1613,6 +1630,7 @@ $("#savePi").onclick=()=>{
   p.projectId=$("#piProjId").value.trim();
   p.crId=$("#piCrId").value.trim();
   p.desc=$("#piDesc").value.trim();
+  p.manualStatus=$("#piStatus").value.trim();
   closeAll();render();toast("Informasi proyek disimpan");
 };
 $("#delProj").onclick=()=>{
