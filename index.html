@@ -124,12 +124,32 @@
 @media (prefers-reduced-motion:no-preference){.lockcard{animation:lkin .25s ease-out}@keyframes lkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 #bootGate{position:fixed;inset:0;z-index:9990;background:#F7F8F9;display:flex;align-items:center;justify-content:center}.bgbox{text-align:center;color:#626F86;font:14px system-ui,sans-serif}.bgbox p{margin:0}.bgspin{width:28px;height:28px;border:3px solid #DFE1E6;border-top-color:#0C66E4;border-radius:50%;margin:0 auto 12px;animation:bgs .8s linear infinite}@keyframes bgs{to{transform:rotate(360deg)}}
 
-/* Pemilih tanggal tanpa tombol ikon: kolom tanggal tetap bersih.
-   Klik kolom tanggal untuk membuka kalender; tanggal juga tetap bisa diketik manual. */
+/* Date field: input tetap bisa diketik, kalender custom mengikuti tema Rencala. */
 .date-field{display:block!important;width:100%;min-width:0;position:relative;margin:0!important;padding:0!important;font:inherit!important;color:inherit!important}
-.date-field>input:not(.native-date-picker){width:100%;min-width:0}
-.date-field>input:not(.native-date-picker):focus{border-color:var(--accent);box-shadow:0 0 0 2px #0C66E41A;outline:0}
-.native-date-picker{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;min-width:1px!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}
+.date-field>input{width:100%;min-width:0;cursor:text}
+.date-field>input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px #0C66E41A;outline:0;background:#fff}
+.r-date-pop{position:fixed;z-index:10050;width:264px;background:var(--surface,#fff);color:var(--text,#172B4D);border:1px solid var(--line,#DFE1E6);border-radius:12px;padding:12px;box-shadow:0 14px 38px #091E4230;display:none;user-select:none}
+.r-date-pop.open{display:block;animation:rDateIn .12s ease-out}
+@keyframes rDateIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.r-date-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.r-date-month{font-size:13px;font-weight:700;letter-spacing:.1px}
+.r-date-nav{display:flex;gap:4px}
+.r-date-nav button{width:28px;height:28px;border:0;border-radius:7px;background:#F1F5FB;color:#344563;font-size:17px;line-height:1;cursor:pointer}
+.r-date-nav button:hover{background:var(--accent-bg,#DEEBFF);color:var(--accent,#0C66E4)}
+.r-date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.r-date-week{font-size:10px;font-weight:700;color:var(--muted,#6B778C);padding:5px 0}
+.r-date-day{height:30px;border:0;border-radius:7px;background:transparent;color:var(--text,#172B4D);font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.r-date-day:hover{background:var(--accent-bg,#DEEBFF);color:var(--accent,#0C66E4)}
+.r-date-day.muted{color:#A5ADBA}.r-date-day.today{box-shadow:inset 0 0 0 1px var(--accent,#0C66E4);color:var(--accent,#0C66E4);font-weight:700}
+.r-date-day.selected{background:var(--accent,#0C66E4);color:#fff;font-weight:700;box-shadow:0 2px 5px #0C66E433}
+.r-date-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line,#DFE1E6);margin-top:9px;padding-top:8px}
+.r-date-foot button{border:0;background:transparent;color:var(--accent,#0C66E4);font-size:11px;font-weight:600;padding:4px 6px;border-radius:5px;cursor:pointer}
+.r-date-foot button:hover{background:var(--accent-bg,#DEEBFF)}
+.acts{align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts .btn{min-height:34px;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:650;letter-spacing:.05px}
+.acts .btn#saveTask{padding:7px 16px;box-shadow:0 2px 5px #0C66E426}
+.acts .btn.danger{padding:7px 10px}
+@media(max-width:520px){.acts{gap:5px}.acts .btn{min-height:32px;padding:6px 10px;font-size:11px}.acts .spacer{display:none}}
 </style>
 <style>
 :root{color-scheme:light;--bg:#F7F8F9;--surface:#fff;--line:#DCDFE4;--text:#172B4D;--muted:#626F86;--accent:#0C66E4;--accent-bg:#E9F2FF;--todo:#8590A2;--doing:#1D7AFC;--done:#22A06B;--col:#F1F2F4;
@@ -485,6 +505,14 @@ header{box-shadow:0 1px 3px #091E4210}
 @media(max-width:760px){.bn .kpis{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.kpis.rk{grid-template-columns:1fr 1fr}}
 </style>
+
+<style id="rencala-polish-final">
+.acts{align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts .btn{min-height:34px;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:650;letter-spacing:.05px}
+.acts .btn#saveTask{padding:7px 16px;box-shadow:0 2px 5px #0C66E426}
+.acts .btn.danger{padding:7px 10px}
+@media(max-width:520px){.acts{gap:5px}.acts .btn{min-height:32px;padding:6px 10px;font-size:11px}.acts .spacer{display:none}}
+</style>
 </head>
 <body>
 <aside>
@@ -545,7 +573,7 @@ header{box-shadow:0 1px 3px #091E4210}
     <div id="ckBox" style="margin:10px 0"></div>
     <div class="two"><label class="f" data-k="prog"><span>Persentase selesai (%)</span><input id="fProg" type="number" min="0" max="100"></label><label class="f" data-k="pred"><span>Predecessor (ID aktivitas, tipe FS/SS/FF/SF, lag)</span><input id="fPred" placeholder="Contoh: 2, 3SS+1, 4FF-2"></label></div>
     <p class="err" id="tErr"></p>
-    <div class="acts"><button class="btn" id="saveTask">Simpan</button><button class="btn ghost" data-close>Batal</button><button class="btn ghost" id="dupTask" type="button" title="Salin aktivitas ini (fase ikut menyalin isinya)">Duplikat</button><button class="btn ghost" id="shiftFrom" type="button" title="Geser jadwal aktivitas ini dan semua di bawahnya">Geser dari sini ↓</button><span class="spacer"></span><button class="btn danger" id="delTask">Hapus</button></div>
+    <div class="acts"><button class="btn" id="saveTask">Simpan</button><button class="btn ghost" data-close>Batal</button><button class="btn ghost" id="dupTask" type="button" title="Salin aktivitas ini (fase ikut menyalin isinya)">Duplikat</button><button class="btn ghost" id="shiftFrom" type="button" title="Geser jadwal aktivitas ini dan semua di bawahnya">Geser ↓</button><span class="spacer"></span><button class="btn danger" id="delTask">Hapus</button></div>
   </div>
 </div>
 
@@ -2078,6 +2106,36 @@ function isoToDMY(value){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return '';
   const [y,m,d]=value.split('-');return `${d}/${m}/${y}`;
 }
+let rDateInput=null,rDateMonth=null;
+const rDateNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function rDateISO(t){const d=new Date(t);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`}
+function rDateDraw(){
+  const pop=document.getElementById('rDatePop');if(!pop||!rDateMonth)return;
+  const y=rDateMonth.getUTCFullYear(),m=rDateMonth.getUTCMonth();
+  const first=new Date(Date.UTC(y,m,1)),offset=(first.getUTCDay()+6)%7;
+  const selected=rDateInput?dateToISO(rDateInput.value):'',todayISO=rDateISO(today);
+  let cells='';
+  for(let i=0;i<42;i++){
+    const d=new Date(Date.UTC(y,m,1-offset+i)),iso=rDateISO(d),outside=d.getUTCMonth()!==m;
+    cells+=`<button type="button" class="r-date-day${outside?' muted':''}${iso===todayISO?' today':''}${iso===selected?' selected':''}" data-rdate="${iso}" aria-label="${d.getUTCDate()} ${rDateNames[d.getUTCMonth()]} ${d.getUTCFullYear()}">${d.getUTCDate()}</button>`;
+  }
+  pop.innerHTML=`<div class="r-date-head"><div class="r-date-month">${rDateNames[m]} ${y}</div><div class="r-date-nav"><button type="button" data-rmonth="-1" aria-label="Bulan sebelumnya">‹</button><button type="button" data-rmonth="1" aria-label="Bulan berikutnya">›</button></div></div><div class="r-date-grid">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<span class="r-date-week">${x}</span>`).join('')}${cells}</div><div class="r-date-foot"><button type="button" data-rdate-clear>Hapus tanggal</button><button type="button" data-rdate-today>Hari ini</button></div>`;
+}
+function rDatePosition(){
+  const pop=document.getElementById('rDatePop');if(!pop||!rDateInput)return;
+  const a=rDateInput.getBoundingClientRect(),w=264,h=pop.offsetHeight||310;
+  let left=Math.max(10,Math.min(a.left,innerWidth-w-10));
+  let top=a.bottom+7;if(top+h>innerHeight-10)top=Math.max(10,a.top-h-7);
+  pop.style.left=left+'px';pop.style.top=top+'px';
+}
+function rDateOpen(input){
+  const pop=document.getElementById('rDatePop');if(!pop)return;
+  rDateInput=input;const val=dateToISO(input.value),d=val?new Date(val+'T00:00:00Z'):new Date(today);
+  rDateMonth=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1));
+  rDateDraw();pop.classList.add('open');rDatePosition();
+}
+function rDateClose(){const pop=document.getElementById('rDatePop');if(pop)pop.classList.remove('open');rDateInput=null}
+function rDateSet(iso){if(!rDateInput)return;const input=rDateInput;input.value=iso?isoToDMY(iso):'';input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));input.dispatchEvent(new Event('focusout',{bubbles:true}));rDateClose();input.focus()}
 function enhanceDateInputs(root=document){
   const selector='#fStart,#fEnd,#pStart,#dpStart,#rkDue,#hDate,#qaSt,#qaEn,input[placeholder="dd/mm/yyyy"],input[data-f="start"],input[data-f="end"]';
   root.querySelectorAll(selector).forEach(input=>{
@@ -2085,20 +2143,23 @@ function enhanceDateInputs(root=document){
     input.dataset.calendarReady='1';
     const wrap=document.createElement('span');wrap.className='date-field';
     input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
-    const picker=document.createElement('input');picker.type='date';picker.className='native-date-picker';picker.tabIndex=-1;
-    picker.setAttribute('aria-label','Kalender tanggal');wrap.appendChild(picker);
-    const syncPicker=()=>{picker.value=dateToISO(input.value)};
-    const openCalendar=()=>{syncPicker();try{if(picker.showPicker)picker.showPicker();else{picker.focus();picker.click()}}catch(_){try{picker.focus();picker.click()}catch(__){}}};
-    input.addEventListener('click',openCalendar);
-    input.title='Klik untuk memilih tanggal dari kalender, atau ketik tanggal secara manual';
-    picker.addEventListener('change',()=>{
-      if(!picker.value)return;
-      input.value=isoToDMY(picker.value);
-      input.dispatchEvent(new Event('input',{bubbles:true}));
-      input.dispatchEvent(new Event('change',{bubbles:true}));
-      input.dispatchEvent(new Event('focusout',{bubbles:true}));
-    });
+    input.title='Ketik tanggal atau klik untuk memilih dari kalender';
+    input.addEventListener('click',()=>rDateOpen(input));
+    input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&(e.altKey||e.ctrlKey)){e.preventDefault();rDateOpen(input)}});
   });
+  if(!document.getElementById('rDatePop')){
+    const pop=document.createElement('div');pop.id='rDatePop';pop.className='r-date-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Pilih tanggal');document.body.appendChild(pop);
+    pop.addEventListener('click',e=>{
+      const nav=e.target.closest('[data-rmonth]');if(nav){rDateMonth.setUTCMonth(rDateMonth.getUTCMonth()+Number(nav.dataset.rmonth));rDateDraw();rDatePosition();return}
+      const day=e.target.closest('[data-rdate]');if(day){rDateSet(day.dataset.rdate);return}
+      if(e.target.closest('[data-rdate-today]')){rDateSet(rDateISO(today));return}
+      if(e.target.closest('[data-rdate-clear]'))rDateSet('');
+    });
+    document.addEventListener('pointerdown',e=>{if(pop.classList.contains('open')&&!pop.contains(e.target)&&e.target!==rDateInput)rDateClose()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('open'))rDateClose()});
+    window.addEventListener('resize',()=>{if(pop.classList.contains('open'))rDatePosition()});
+    window.addEventListener('scroll',()=>{if(pop.classList.contains('open'))rDatePosition()},true);
+  }
 }
 function refreshEnhancements(){bindIdInputs();enhanceDateInputs()}
 refreshEnhancements();
