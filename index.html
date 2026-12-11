@@ -142,6 +142,11 @@
 .r-date-day:hover{background:var(--accent-bg,#DEEBFF);color:var(--accent,#0C66E4)}
 .r-date-day.muted{color:#A5ADBA}.r-date-day.today{box-shadow:inset 0 0 0 1px var(--accent,#0C66E4);color:var(--accent,#0C66E4);font-weight:700}
 .r-date-day.selected{background:var(--accent,#0C66E4);color:#fff;font-weight:700;box-shadow:0 2px 5px #0C66E433}
+.r-date-day.holiday{color:#C9372C;background:#FFF1F0;text-decoration:line-through;cursor:not-allowed;opacity:.72}
+.r-date-day.holiday:hover{background:#FFF1F0;color:#C9372C}
+.r-date-day:disabled{pointer-events:none}
+.r-date-legend{display:flex;align-items:center;gap:6px;color:var(--muted,#6B778C);font-size:10px}
+.r-date-legend i{width:7px;height:7px;border-radius:50%;background:#C9372C;display:inline-block}
 .r-date-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line,#DFE1E6);margin-top:9px;padding-top:8px}
 .r-date-foot button{border:0;background:transparent;color:var(--accent,#0C66E4);font-size:11px;font-weight:600;padding:4px 6px;border-radius:5px;cursor:pointer}
 .r-date-foot button:hover{background:var(--accent-bg,#DEEBFF)}
@@ -2117,9 +2122,13 @@ function rDateDraw(){
   let cells='';
   for(let i=0;i<42;i++){
     const d=new Date(Date.UTC(y,m,1-offset+i)),iso=rDateISO(d),outside=d.getUTCMonth()!==m;
-    cells+=`<button type="button" class="r-date-day${outside?' muted':''}${iso===todayISO?' today':''}${iso===selected?' selected':''}" data-rdate="${iso}" aria-label="${d.getUTCDate()} ${rDateNames[d.getUTCMonth()]} ${d.getUTCFullYear()}">${d.getUTCDate()}</button>`;
+    const holiday=!!(HM&&HM[iso]),weeklyOff=!(S.par.work||[1,2,3,4,5]).includes(d.getUTCDay());
+    const blocked=holiday||weeklyOff,holidayName=holiday?(HM[iso].name||'Hari non-kerja'):(weeklyOff?'Di luar hari kerja':'');
+    const classes=`r-date-day${outside?' muted':''}${iso===todayISO?' today':''}${iso===selected?' selected':''}${blocked?' holiday':''}`;
+    cells+=`<button type="button" class="${classes}" data-rdate="${iso}" ${blocked?'disabled':''} title="${blocked?holidayName:'Pilih tanggal'}" aria-label="${d.getUTCDate()} ${rDateNames[d.getUTCMonth()]} ${d.getUTCFullYear()}${blocked?', '+holidayName:''}">${d.getUTCDate()}</button>`;
   }
-  pop.innerHTML=`<div class="r-date-head"><div class="r-date-month">${rDateNames[m]} ${y}</div><div class="r-date-nav"><button type="button" data-rmonth="-1" aria-label="Bulan sebelumnya">‹</button><button type="button" data-rmonth="1" aria-label="Bulan berikutnya">›</button></div></div><div class="r-date-grid">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<span class="r-date-week">${x}</span>`).join('')}${cells}</div><div class="r-date-foot"><button type="button" data-rdate-clear>Hapus tanggal</button><button type="button" data-rdate-today>Hari ini</button></div>`;
+  const todayBlocked=!!(HM&&HM[todayISO])||!(S.par.work||[1,2,3,4,5]).includes(new Date(today).getUTCDay());
+  pop.innerHTML=`<div class="r-date-head"><div class="r-date-month">${rDateNames[m]} ${y}</div><div class="r-date-nav"><button type="button" data-rmonth="-1" aria-label="Bulan sebelumnya">‹</button><button type="button" data-rmonth="1" aria-label="Bulan berikutnya">›</button></div></div><div class="r-date-grid">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<span class="r-date-week">${x}</span>`).join('')}${cells}</div><div class="r-date-foot"><span class="r-date-legend"><i></i> Libur / cuti / non-kerja</span><div><button type="button" data-rdate-clear>Hapus</button><button type="button" data-rdate-today ${todayBlocked?'disabled title="Hari ini termasuk hari non-kerja"':''}>Hari ini</button></div></div>`;
 }
 function rDatePosition(){
   const pop=document.getElementById('rDatePop');if(!pop||!rDateInput)return;
@@ -2151,8 +2160,8 @@ function enhanceDateInputs(root=document){
     const pop=document.createElement('div');pop.id='rDatePop';pop.className='r-date-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Pilih tanggal');document.body.appendChild(pop);
     pop.addEventListener('click',e=>{
       const nav=e.target.closest('[data-rmonth]');if(nav){rDateMonth.setUTCMonth(rDateMonth.getUTCMonth()+Number(nav.dataset.rmonth));rDateDraw();rDatePosition();return}
-      const day=e.target.closest('[data-rdate]');if(day){rDateSet(day.dataset.rdate);return}
-      if(e.target.closest('[data-rdate-today]')){rDateSet(rDateISO(today));return}
+      const day=e.target.closest('[data-rdate]');if(day){if(day.disabled)return;rDateSet(day.dataset.rdate);return}
+      if(e.target.closest('[data-rdate-today]')){const iso=rDateISO(today),d=new Date(today);if(!(HM&&HM[iso])&&(S.par.work||[1,2,3,4,5]).includes(d.getUTCDay()))rDateSet(iso);return}
       if(e.target.closest('[data-rdate-clear]'))rDateSet('');
     });
     document.addEventListener('pointerdown',e=>{if(pop.classList.contains('open')&&!pop.contains(e.target)&&e.target!==rDateInput)rDateClose()});
