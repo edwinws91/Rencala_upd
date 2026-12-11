@@ -122,6 +122,7 @@
 .lockcard .lkic{font-size:30px;width:56px;height:56px;border-radius:50%;background:#E9F2FF;display:flex;align-items:center;justify-content:center;margin:0 auto}
 .lockcard .f{text-align:left}.lockcard .rem{font-size:13px;color:#44546F;display:flex;gap:6px;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:no-preference){.lockcard{animation:lkin .25s ease-out}@keyframes lkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+#bootGate{position:fixed;inset:0;z-index:9990;background:#F7F8F9;display:flex;align-items:center;justify-content:center}.bgbox{text-align:center;color:#626F86;font:14px system-ui,sans-serif}.bgbox p{margin:0}.bgspin{width:28px;height:28px;border:3px solid #DFE1E6;border-top-color:#0C66E4;border-radius:50%;margin:0 auto 12px;animation:bgs .8s linear infinite}@keyframes bgs{to{transform:rotate(360deg)}}
 </style>
 <style>
 :root{color-scheme:light;--bg:#F7F8F9;--surface:#fff;--line:#DCDFE4;--text:#172B4D;--muted:#626F86;--accent:#0C66E4;--accent-bg:#E9F2FF;--todo:#8590A2;--doing:#1D7AFC;--done:#22A06B;--col:#F1F2F4;
@@ -527,6 +528,13 @@ try{const ids=JSON.parse(localStorage.getItem("alurkerja.lk")||"[]");
   const gone=new Set(ids.filter(id=>!PW[id]));
   if(gone.size){S.tasks=(S.tasks||[]).filter(t=>!gone.has(t.pid));S.snaps=(S.snaps||[]).filter(x=>!(x.p&&gone.has(x.p.id)))}
 }catch(e){}
+const FIRST=SB_ON&&!localStorage.getItem("alurkerja.v2");   // browser baru: belum ada cache
+let gateEl=null;
+function bootGate(on){
+  if(on&&!gateEl){gateEl=document.createElement("div");gateEl.id="bootGate";gateEl.setAttribute("role","status");gateEl.innerHTML='<div class="bgbox"><div class="bgspin"></div><p>Memuat proyek…</p></div>';document.body.appendChild(gateEl)}
+  else if(!on&&gateEl){gateEl.remove();gateEl=null}
+}
+if(FIRST){bootGate(true);setTimeout(()=>bootGate(false),6000)}   // batas 6 detik kalau server tidak menjawab
 function badge(t,ok){let b=document.getElementById("cloudBadge");if(!b){b=document.createElement("div");b.id="cloudBadge";b.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9999;padding:4px 10px;border-radius:999px;font:12px system-ui;background:#111;color:#fff;opacity:.85;pointer-events:none";document.body.appendChild(b)}b.textContent=t;b.style.background=ok?"#15803d":"#b91c1c"}
 const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:p,tasks:S.tasks.filter(t=>t.pid===id),snaps:(S.snaps||[]).filter(x=>x.p&&x.p.id===id)}:null};
 async function cloudPush(keep){
@@ -562,8 +570,7 @@ function cloudDelete(id){
 async function cloudLoad(){
   if(!SB_ON)return;
   try{
-    const list=await rpc("proj_list");
-    const st=await rpc("proj_get",{p_id:"__settings",p_pw:null}).catch(()=>null);
+    const [list,st]=await Promise.all([rpc("proj_list"),rpc("proj_get",{p_id:"__settings",p_pw:null}).catch(()=>null)]);
     if(!list.length){cloudReady=true;badge("☁ terhubung (data pertama dikirim)",true);cloudPush();return}
     const got=await Promise.all(list.map(async it=>{
       const id=it.id,l={locked:!!it.locked,ok:!it.locked};let g=null;
@@ -587,10 +594,11 @@ async function cloudLoad(){
     SYNCED={};
     for(const p of projects){if(LK[p.id].ok)SYNCED[p.id]=JSON.stringify(pay(p.id))}
     SYNCED.__s=JSON.stringify({par:S.par});
-    cloudReady=true;badge("☁ terhubung",true);render();
-  }catch(e){badge(e.message==="404"?"☁ jalankan SQL v2 di Supabase dulu":"☁ offline ("+e.message+"), pakai data browser",false)}
+    bootGate(false);cloudReady=true;badge("☁ terhubung",true);render();
+  }catch(e){badge(e.message==="404"?"☁ jalankan SQL v2 di Supabase dulu":"☁ offline ("+e.message+"), pakai data browser",false)}finally{bootGate(false)}
 }
 const save=()=>{
+  if(gateEl)return;
   try{
     const out=new Set(Object.keys(LK).filter(id=>LK[id].locked&&!REM[id]));
     const c=out.size?{...S,tasks:(S.tasks||[]).filter(t=>!out.has(t.pid)),snaps:(S.snaps||[]).filter(x=>!(x.p&&out.has(x.p.id)))}:S;
