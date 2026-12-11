@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rencala · Plan clearly. Move forward.</title>
-<meta name="claude:search" content="Aplikasi manajemen proyek ringan dengan papan kanban dan timeline (mirip Gantt). Bisa banyak proyek, tambah dan ubah aktivitas, seret kartu antar kolom. Tampilan terang bergaya Jira. Bar timeline bisa diseret, dan aktivitas baru bisa ditambah cepat dari baris di bawah tabel. Kolom tabel bisa diedit langsung (tanggal dd/mm/yyyy, durasi, predecessor) dengan jadwal otomatis. Seluruh tampilan berbahasa Indonesia. Ada tab Dasbor, pencarian dan filter status, baseline, cadangan data JSON. Status aktivitas Open, On Progress, Pending, Done (terpisah dari persentase selesai), jalur kritis. Zoom pekan dan bulan menyesuaikan lebar layar. Tombol Unduh PPT punya dua pilihan: timeline saja (tanpa status dan persentase) atau progress keseluruhan, dengan tanggal dd/mm/yyyy. Ada menu parameter untuk hari kerja dan hari libur nasional serta cuti bersama Indonesia. Data disimpan di browser.">
+<meta name="claude:search" content="Aplikasi manajemen proyek ringan dengan papan kanban dan timeline (mirip Gantt). Bisa banyak proyek, tambah dan ubah aktivitas, seret kartu antar kolom. Tampilan terang bergaya Jira. Bar timeline bisa diseret, dan aktivitas baru bisa ditambah cepat dari baris di bawah tabel. Kolom tabel bisa diedit langsung (tanggal dd/mm/yyyy, durasi, predecessor) dengan jadwal otomatis. Seluruh tampilan berbahasa Indonesia. Ada tab Dasbor, pencarian dan filter status, baseline, cadangan data JSON. Status aktivitas Open, On Progress, Pending, Done (terpisah dari persentase selesai), jalur kritis. Zoom pekan dan bulan menyesuaikan lebar layar. Tombol Unduh PPT punya dua pilihan: timeline saja (tanpa status dan persentase) atau progress keseluruhan, dengan tanggal dd/mm/yyyy. Ada menu parameter untuk hari kerja dan hari libur nasional serta cuti bersama Indonesia. Data disimpan di browser. Ada template siklus CR/pengembangan (FSD, TSD, Development, SIT, UAT, PTR, Deployment) dengan predecessor dan durasi standar, geser jadwal massal (semua aktivitas atau mulai dari satu aktivitas ke bawah), tab Risiko dan isu per proyek, serta duplikat proyek dan aktivitas.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* PptxGenJS 4.0.1 (MIT) */
 /* PptxGenJS 4.0.1 @ 2025-06-25T23:35:35.101Z */
@@ -443,6 +443,19 @@ header{box-shadow:0 1px 3px #091E4210}
 }
 @media (prefers-reduced-motion:no-preference){.pc{transition:box-shadow .15s,border-color .15s}}
 </style>
+<style>
+.rk-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.rk-tb{width:100%;min-width:820px;border-collapse:collapse;font-size:13px}
+.rk-tb th{text-align:left;font-size:12px;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+.rk-tb td{padding:8px 10px;border-bottom:1px solid #EBECF0;vertical-align:top}
+.rk-tb tr[data-rk]{cursor:pointer}.rk-tb tr[data-rk]:hover td{background:#FAFBFC}
+.rk-tb .dim td{color:var(--muted)}.rk-tb .dim .rk-t{text-decoration:line-through}
+.rk-tb .rk-a{white-space:pre-wrap;max-width:320px}
+.rkc{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.rk-late{color:#C9372C;font-weight:600}
+.kpis.rk{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.kpis.rk{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <aside>
@@ -465,6 +478,7 @@ header{box-shadow:0 1px 3px #091E4210}
     <div class="title-row">
       <h2 id="ptitle"></h2><span class="lkchip" id="lkChip" hidden></span>
       <span class="spacer"></span>
+      <button class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button>
       <button class="btn ghost" id="delProj">Hapus proyek</button>
       <button class="btn ghost" id="verBtn">Baseline &amp; versi</button>
       <button class="btn ghost" id="pwBtn" hidden>🔓 Beri password</button>
@@ -480,7 +494,7 @@ header{box-shadow:0 1px 3px #091E4210}
     <div class="tabs" role="tablist">
       <button class="tab" data-v="dash" role="tab">Dasbor</button>
       <button class="tab" data-v="board" role="tab">Papan Kanban</button>
-      <button class="tab" data-v="timeline" role="tab">Timeline</button><span class="spacer"></span><input id="q" type="search" placeholder="Cari aktivitas…" aria-label="Cari aktivitas"><select id="fs" aria-label="Filter status"><option value="">Semua status</option><option value="open">Open</option><option value="prog">On Progress</option><option value="pend">Pending</option><option value="done">Done</option></select>
+      <button class="tab" data-v="timeline" role="tab">Timeline</button><button class="tab" data-v="risk" role="tab">Risiko &amp; isu</button><span class="spacer"></span><input id="q" type="search" placeholder="Cari aktivitas…" aria-label="Cari aktivitas"><select id="fs" aria-label="Filter status"><option value="">Semua status</option><option value="open">Open</option><option value="prog">On Progress</option><option value="pend">Pending</option><option value="done">Done</option></select>
     </div>
   </header>
   <div class="view" id="view"></div>
@@ -502,7 +516,7 @@ header{box-shadow:0 1px 3px #091E4210}
     <div id="ckBox" style="margin:10px 0"></div>
     <div class="two"><label class="f" data-k="prog"><span>Persentase selesai (%)</span><input id="fProg" type="number" min="0" max="100"></label><label class="f" data-k="pred"><span>Predecessor (ID aktivitas, tipe FS/SS/FF/SF, lag)</span><input id="fPred" placeholder="Contoh: 2, 3SS+1, 4FF-2"></label></div>
     <p class="err" id="tErr"></p>
-    <div class="acts"><button class="btn" id="saveTask">Simpan</button><button class="btn ghost" data-close>Batal</button><span class="spacer"></span><button class="btn danger" id="delTask">Hapus</button></div>
+    <div class="acts"><button class="btn" id="saveTask">Simpan</button><button class="btn ghost" data-close>Batal</button><button class="btn ghost" id="dupTask" type="button" title="Salin aktivitas ini (fase ikut menyalin isinya)">Duplikat</button><button class="btn ghost" id="shiftFrom" type="button" title="Geser jadwal aktivitas ini dan semua di bawahnya">Geser dari sini ↓</button><span class="spacer"></span><button class="btn danger" id="delTask">Hapus</button></div>
   </div>
 </div>
 
@@ -530,9 +544,59 @@ header{box-shadow:0 1px 3px #091E4210}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mp">
     <h3 id="mp">Proyek baru</h3>
     <label class="f"><span>Nama proyek</span><input id="pName" maxlength="40"></label>
-    <label class="f"><span>Template</span><select id="pTpl"><option value="">Kosong</option><option value="app">Peluncuran aplikasi</option><option value="event">Event activation</option></select></label>
+    <label class="f"><span>Template</span><select id="pTpl"><option value="">Kosong</option><option value="cr">Siklus CR / pengembangan (FSD sampai Deployment)</option><option value="app">Peluncuran aplikasi</option><option value="event">Event activation</option></select></label>
+    <label class="f"><span>Tanggal mulai template (opsional, dd/mm/yyyy)</span><input id="pStart" placeholder="Kosong = hari ini" maxlength="10" inputmode="numeric"></label>
     <p class="err" id="pErr"></p>
     <div class="acts"><button class="btn" id="savePj">Buat proyek</button><button class="btn ghost" data-close>Batal</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovShift">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="msh">
+    <h3 id="msh">Geser jadwal massal</h3>
+    <p class="hint">Satuan hari kerja, mengikuti Kalender proyek. Isi angka negatif untuk memajukan jadwal. Aktivitas yang bergantung pada predecessor ikut bergeser otomatis.</p>
+    <div class="two">
+      <label class="f"><span>Geser (hari kerja)</span><input id="shN" type="number" step="1" value="5"></label>
+      <label class="f"><span>Cakupan</span><select id="shMode"><option value="all">Semua aktivitas</option><option value="from">Dari aktivitas tertentu ke bawah</option></select></label>
+    </div>
+    <label class="f" id="shFromWrap" hidden><span>Mulai dari (urutan tabel timeline)</span><select id="shFrom"></select></label>
+    <label class="sw"><input type="checkbox" id="shSkip" checked> Lewati aktivitas berstatus Done</label>
+    <p class="hint" id="shInfo"></p>
+    <p class="err" id="shErr"></p>
+    <div class="acts"><button class="btn" id="shGo">Geser jadwal</button><button class="btn ghost" data-close>Batal</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovRisk">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mrk">
+    <h3 id="mrk">Tambah risiko / isu</h3>
+    <div class="two">
+      <label class="f"><span>Jenis</span><select id="rkType"><option value="risk">Risiko (belum terjadi)</option><option value="issue">Isu (sudah terjadi)</option></select></label>
+      <label class="f"><span>Dampak</span><select id="rkImp"><option value="tinggi">Tinggi</option><option value="sedang">Sedang</option><option value="rendah">Rendah</option></select></label>
+    </div>
+    <label class="f"><span>Uraian</span><input id="rkTitle" maxlength="160" placeholder="Contoh: Server UAT belum siap"></label>
+    <label class="f"><span>Tindak lanjut</span><textarea id="rkAct" rows="3" maxlength="600" style="width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text)" placeholder="Apa yang akan dilakukan, dan oleh siapa"></textarea></label>
+    <div class="two">
+      <label class="f"><span>Penanggung jawab</span><input id="rkWho" maxlength="30"></label>
+      <label class="f"><span>Target selesai (dd/mm/yyyy)</span><input id="rkDue" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric"></label>
+      <label class="f"><span>Status</span><select id="rkSt"><option value="open">Terbuka</option><option value="act">Ditangani</option><option value="done">Selesai</option></select></label>
+      <label class="f"><span>Aktivitas terkait</span><select id="rkTask"></select></label>
+    </div>
+    <p class="err" id="rkErr"></p>
+    <div class="acts"><button class="btn" id="rkSave">Simpan</button><button class="btn ghost" data-close>Batal</button><span class="spacer"></span><button class="btn danger" id="rkDel">Hapus</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovDup">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mdp">
+    <h3 id="mdp">Duplikat proyek</h3>
+    <p class="hint">Menyalin semua aktivitas beserta durasi, predecessor, dan urutannya. Cocok untuk CR yang strukturnya mirip.</p>
+    <label class="f"><span>Nama proyek baru</span><input id="dpName" maxlength="40"></label>
+    <label class="f"><span>Tanggal mulai baru (opsional, dd/mm/yyyy)</span><input id="dpStart" placeholder="Kosong = jadwal tetap seperti aslinya" maxlength="10" inputmode="numeric"></label>
+    <label class="sw"><input type="checkbox" id="dpReset" checked> Reset status, persentase, checklist, dan komentar</label>
+    <label class="sw"><input type="checkbox" id="dpRisk"> Salin juga daftar risiko dan isu</label>
+    <p class="err" id="dpErr"></p>
+    <div class="acts"><button class="btn" id="dpGo">Buat salinan</button><button class="btn ghost" data-close>Batal</button></div>
   </div>
 </div>
 
@@ -781,12 +845,12 @@ function render(){
   {const LKD=LOCKED();$('#addTask').hidden=$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;$('#dlPpt').hidden=S.view!=='timeline'||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;{const pb=$('#pwBtn'),l=LK[proj().id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.textContent=l&&l.locked?'🔒 Password':'🔓 Beri password';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.textContent=l&&l.ok?'🔒 Dikunci · terbuka di perangkat ini':'🔒 Dikunci'}}
   {const H=S.view==='home';document.querySelector('.tabs').hidden=H;$('#addProjHome').hidden=!H;document.querySelector('.crumb').textContent=H?'Halaman utama':'Proyek';$('#goHome').classList.toggle('on',H);
     if(H)['addTask','delProj','verBtn','dlPpt','pwBtn','lockNowBtn','lkChip','q','fs'].forEach(i=>$('#'+i).hidden=true);else bnWas=false;
-    if(['dash','board','timeline'].includes(S.view))S.pview=S.view;
+    if(['dash','board','timeline','risk'].includes(S.view))S.pview=S.view;
     if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur)S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}
   document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.view);b.setAttribute("aria-selected",b.dataset.v===S.view)});
-  S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='params'?params():timeline();
+  S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='risk'?riskView():S.view==='params'?params():timeline();
   if(NEXT){const n=NEXT;NEXT=null;const el=document.querySelector(`[data-id='${n.id}'] [data-f='${n.f}']`);if(el){el.focus();el.select&&el.select()}}
-  syncBar();save();
+  riskBadge();syncBar();save();
 }
 
 function board(){
@@ -1094,7 +1158,7 @@ function timeline(){
     if(run&&run.k!==k){off+=`<i class='off ${run.k}' style='left:${run.i*dw}px;width:${(i-run.i)*dw}px'></i>`;run=null}
     if(k&&!run)run={i,k}}
   TX=(today-a)/DAY*dw+dw/2;
-  $('#view').innerHTML=`<div class='tb'><div class='seg'>${['day','week','month'].map(z=>`<button data-z='${z}' class='${z===Z?'on':''}'>${{day:'Hari',week:'Pekan',month:'Bulan'}[z]}</button>`).join('')}</div><button class='btn ghost' id='goToday'>Ke hari ini</button><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri. Batas tabel juga bisa digeser.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='colAll'>${tasks().filter(t=>t.type==='phase').some(p=>!S.collapsed[p.id])?'Tutup semua fase':'Buka semua fase'}</button><button class='btn ghost${S.crit?" on":""}' id='critBtn'>Jalur kritis</button><select id='blSel' title='Bandingkan jadwal dengan baseline'><option value=''>Tanpa baseline</option>${(proj().bls||[]).map(b=>`<option value='${b.id}'${b.id===proj().bsel?' selected':''}>${esc(b.name)} · ${stamp(b.t)}</option>`).join('')}</select><span class='hint' title='Seret bar untuk memindah jadwal, tarik tepi kanannya untuk mengubah durasi. Seret ikon titik di kiri untuk menyusun ulang urutan. Seret batas tabel untuk melebarkan atau menyempitkan. Seret area kosong grafik untuk menggeser.'>Persentase selesai: <b>${projProg()}%</b></span><span class='legend'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}<span>◆ Milestone</span><span><i style='background:#172B4D'></i>Fase</span><span>→ Ketergantungan</span>${S.crit?"<span><i style='background:#C9372C'></i>Jalur kritis</span>":''}<span><i style='background:#FFEBE6;border:1px solid #F5C6BE'></i>Hari non-kerja</span></span></div>
+  $('#view').innerHTML=`<div class='tb'><div class='seg'>${['day','week','month'].map(z=>`<button data-z='${z}' class='${z===Z?'on':''}'>${{day:'Hari',week:'Pekan',month:'Bulan'}[z]}</button>`).join('')}</div><button class='btn ghost' id='goToday'>Ke hari ini</button><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri. Batas tabel juga bisa digeser.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='shiftBtn' title='Geser banyak aktivitas sekaligus'>⇄ Geser jadwal</button><button class='btn ghost' id='colAll'>${tasks().filter(t=>t.type==='phase').some(p=>!S.collapsed[p.id])?'Tutup semua fase':'Buka semua fase'}</button><button class='btn ghost${S.crit?" on":""}' id='critBtn'>Jalur kritis</button><select id='blSel' title='Bandingkan jadwal dengan baseline'><option value=''>Tanpa baseline</option>${(proj().bls||[]).map(b=>`<option value='${b.id}'${b.id===proj().bsel?' selected':''}>${esc(b.name)} · ${stamp(b.t)}</option>`).join('')}</select><span class='hint' title='Seret bar untuk memindah jadwal, tarik tepi kanannya untuk mengubah durasi. Seret ikon titik di kiri untuk menyusun ulang urutan. Seret batas tabel untuk melebarkan atau menyempitkan. Seret area kosong grafik untuk menggeser.'>Persentase selesai: <b>${projProg()}%</b></span><span class='legend'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}<span>◆ Milestone</span><span><i style='background:#172B4D'></i>Fase</span><span>→ Ketergantungan</span>${S.crit?"<span><i style='background:#C9372C'></i>Jalur kritis</span>":''}<span><i style='background:#FFEBE6;border:1px solid #F5C6BE'></i>Hari non-kerja</span></span></div>
   <div class='tl' id='tl'><div class='tl-in ${lvl(LW)}${Z==='day'?'':' zc'}' data-dw='${dw}' style='width:calc(var(--lw) + ${W}px);--lw:${LW}px'><div class='tl-head'><div class='tl-corner tl-left hd'><span>ID</span><span>Nama aktivitas</span><span class='c-dur'>Durasi</span><span class='c-st'>Mulai</span><span class='c-en'>Selesai</span><span class='c-pc'>%</span><span class='c-pr'>Pred.</span><span class='c-sx'>Status</span></div><div class='tl-days' style='width:${W}px'><div class='mrow'>${topH}</div><div class='drow'>${botH}</div></div></div><div class='rows'><div class='offs' style='left:var(--lw);width:${W}px'>${off}</div>${body}<div class='tl-row addrow'><div class='tl-left addl'><button class='qa-plus' id='qaPlus' aria-label='Tambah aktivitas' title='Tambah aktivitas'>+</button><span class='nm'><input id='qaName' class='ce' maxlength='120' placeholder='Tambah aktivitas, lalu tekan Enter' aria-label='Nama aktivitas baru'></span><span class='c-dur'><input class='ce' id='qaDur' placeholder='3 hari' aria-label='Durasi'></span><span class='c-st'><input class='ce' id='qaSt' placeholder='dd/mm/yyyy' aria-label='Mulai'></span><span class='c-en'><input class='ce' id='qaEn' placeholder='dd/mm/yyyy' aria-label='Selesai'></span><span class='c-pc'><select id='qaType' aria-label='Jenis'><option value='task'>Aktivitas</option><option value='milestone'>Milestone</option><option value='phase'>Fase</option></select></span><span class='c-pr'><input class='ce' id='qaPred' placeholder='Pred.' aria-label='Pred.'></span><span class='c-sx'><select id='qaStat' aria-label='Status' style='width:100%;font-size:11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--muted)'>${Object.keys(ST).map(o=>`<option value='${o}'>${ST[o]}</option>`).join('')}</select></span></div><div class='tl-track' style='width:${W}px'></div></div><svg class='dep' width='${W}' height='${rows.length*RH}'><defs><marker id='ah' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6z' style='fill:#626F86;stroke:none'/></marker></defs>${arr}</svg><div class='todayline' style='left:calc(var(--lw) + ${TX-1}px)'></div></div></div></div>`;
   const box=$('#tl');box.style.maxHeight='calc(100% - 52px)';
   if(sk){box.scrollLeft=sk[0];box.scrollTop=BOT?1e9:sk[1]}else box.scrollLeft=Math.max(0,TX-box.clientWidth/3);
@@ -1397,7 +1461,7 @@ function openTask(id,status){
   $('#fParent').value=t?(t.parent||''):'';
   $('#fProg').value=t?pg(t):0; $('#fPred').value=t?(t.pred||''):'';
   syncFields();
-  $("#delTask").style.display=t?"":"none";
+  $("#delTask").style.display=t?"":"none";$('#dupTask').style.display=$('#shiftFrom').style.display=t?'':'none';
   $("#ovTask").classList.add("on"); $("#fTitle").focus();
 }
 $("#saveTask").onclick=()=>{
@@ -1417,9 +1481,10 @@ $("#saveTask").onclick=()=>{
 $("#delTask").onclick=()=>{if(editing){S.tasks.forEach(t=>{if(t.parent===editing.id)t.parent=''});S.tasks=S.tasks.filter(t=>t!==editing);closeAll();render()}};
 
 /* modal proyek */
-$("#addProj").onclick=()=>{$("#pName").value="";$("#pErr").textContent="";$("#ovProj").classList.add("on");$("#pName").focus()};
+$("#addProj").onclick=()=>{$("#pName").value="";$('#pStart').value='';$("#pErr").textContent="";$("#ovProj").classList.add("on");$("#pName").focus()};
 $("#savePj").onclick=()=>{
   const name=$("#pName").value.trim(); if(!name)return $("#pErr").textContent="Isi nama proyek dulu.";
+  if($('#pStart').value.trim()&&pDMY($('#pStart').value)==null)return $("#pErr").textContent="Tanggal mulai harus berformat dd/mm/yyyy.";
   let key=name.replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).map(w=>w[0]).join("").toUpperCase().slice(0,3)||"PRJ";
   const p={id:uid(),name,key,color:COLORS[S.projects.length%COLORS.length],n:0};
   S.projects.push(p);S.cur=p.id;applyTpl(p,$('#pTpl').value);if(S.view==='home')S.view=S.pview||'timeline';closeAll();render();
@@ -1615,9 +1680,29 @@ function hist(){if(!S||!S.tasks)return;const j=JSON.stringify([S.tasks,S.project
 function undo(re){const a=re?HR:H,b=re?H:HR;if(!a.length)return toast('Tidak ada yang bisa '+(re?'diulang':'dibatalkan'));b.push(HL);const j=a.pop();[S.tasks,S.projects]=JSON.parse(j);HX=1;try{render()}finally{HX=0}toast(re?'Diulang':'Dibatalkan')}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^[zy]$/i.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();undo(e.key.toLowerCase()==='y'||e.shiftKey)}});
 const TPL={app:[['Perencanaan',[['Kickoff dan kebutuhan',0,3],['Desain UI',3,5]]],['Pengembangan',[['Frontend',8,10],['Backend',8,12]]],['Pengujian',[['UAT',20,5],['Perbaikan bug',25,4]]],['Rilis',[['Rilis ke toko aplikasi',30,0]]]],event:[['Persiapan',[['Konsep dan anggaran',0,4],['Venue dan vendor',4,6]]],['Promosi',[['Materi kreatif',6,5],['Kampanye media sosial',11,10]]],['Hari-H',[['Setup lokasi',21,1],['Event berlangsung',22,0]]],['Evaluasi',[['Laporan akhir',24,3]]]]};
-function applyTpl(p,k){const T=TPL[k];if(!T)return;let o=0;const mk=x=>Object.assign({id:uid(),pid:p.id,num:++p.n,ord:++o,stat:'open',status:'todo',prio:'sedang',who:'',parent:'',pred:'',prog:0,dur:1},x);
-  T.forEach(([ph,ch])=>{const P=mk({type:'phase',title:ph,start:fd(today+ch[0][1]*DAY),end:fd(today+Math.max(...ch.map(c=>c[1]+Math.max(c[2],1)-1))*DAY)});S.tasks.push(P);
-    ch.forEach(([t,off,d])=>S.tasks.push(mk({type:d?'task':'milestone',title:t,parent:P.id,start:fd(today+off*DAY),end:fd(today+(off+Math.max(d,1)-1)*DAY),dur:d})))});$('#pTpl').value=''}
+/* Template siklus CR: [no urut, judul, durasi hari kerja, predecessor (no urut, dipisah koma)]. Durasi 0 = milestone. */
+const CRT=[
+ ['FSD',[[1,'Penyusunan FSD',5,''],[2,'Review dan persetujuan FSD',2,'1']]],
+ ['TSD',[[3,'Penyusunan TSD',4,'2'],[4,'Review dan persetujuan TSD',2,'3']]],
+ ['Development',[[5,'Coding',10,'4'],[6,'Unit test dan perbaikan',3,'5']]],
+ ['SIT',[[7,'Persiapan skenario dan data SIT',3,'4'],[8,'Eksekusi SIT',5,'6,7'],[9,'Perbaikan defect SIT',3,'8']]],
+ ['UAT',[[10,'Eksekusi UAT',5,'9'],[11,'Perbaikan defect UAT',3,'10'],[12,'Sign-off UAT',0,'11']]],
+ ['PTR',[[13,'Pengajuan dan persetujuan PTR',3,'12']]],
+ ['Deployment',[[14,'Deployment ke produksi',1,'13'],[15,'Verifikasi pasca-deployment',1,'14'],[16,'CR selesai',0,'15']]]
+];
+function applyTpl(p,k){
+  const sd=pDMY(($('#pStart')||{value:''}).value||''),base=nextWork(sd==null?today:sd),s0=fd(base);
+  const mk=x=>Object.assign({id:uid(),pid:p.id,stat:'open',status:'todo',prio:'sedang',who:'',parent:'',pred:'',prog:0,dur:1},x);
+  if(k==='cr'){
+    let o=0;const num={};
+    CRT.forEach(([ph,items])=>{
+      const P=mk({num:++p.n,ord:++o,type:'phase',title:ph,start:s0,end:s0});S.tasks.push(P);
+      items.forEach(([i,t,d,pr])=>{num[i]=p.n+1;
+        S.tasks.push(mk({num:++p.n,ord:++o,type:d?'task':'milestone',title:t,parent:P.id,dur:d,start:s0,end:s0,prio:d?'sedang':'tinggi',pred:pr.split(',').filter(Boolean).map(x=>num[x]).join(',')}))})});
+    $('#pTpl').value='';return}
+  const T=TPL[k];if(!T)return;let o=0;
+  T.forEach(([ph,ch])=>{const P=mk({num:++p.n,ord:++o,type:'phase',title:ph,start:fd(base+ch[0][1]*DAY),end:fd(base+Math.max(...ch.map(c=>c[1]+Math.max(c[2],1)-1))*DAY)});S.tasks.push(P);
+    ch.forEach(([t,off,d])=>S.tasks.push(mk({num:++p.n,ord:++o,type:d?'task':'milestone',title:t,parent:P.id,start:fd(base+off*DAY),end:fd(base+(off+Math.max(d,1)-1)*DAY),dur:d})))});$('#pTpl').value=''}
 {const st=document.createElement('style');st.textContent='#syncBar{position:fixed;left:8px;right:8px;top:8px;z-index:9998;background:#FFF7D6;border:1px solid #F5CD47;color:#172B4D;border-radius:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 4px 12px #091E4230}#syncBar[hidden]{display:none}#syncBar span{flex:1 1 220px}@media(max-width:760px){.brand{display:none}aside{padding:4px 6px;gap:4px}.title-row{flex-wrap:wrap;gap:6px}.title-row .btn{padding:6px 8px;font-size:12px}.tabs{overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap}.tb{overflow-x:auto;flex-wrap:nowrap}.tb .btn,.tb select,.tb .seg{flex:none}.two{grid-template-columns:1fr}.ov{padding:8px;align-items:flex-end}.modal{max-width:none;padding:16px}input,select,textarea{font-size:16px}.bn-tool{flex-wrap:wrap}#q,#fs{flex:1 1 120px;min-width:0}.pcs{grid-template-columns:1fr}.btn{min-height:36px}}@media(max-width:760px){.crumb{display:none}#ptitle{font-size:20px}.title-row{gap:6px}.title-row .btn{min-height:32px;padding:5px 9px;font-size:12px}#addTask{position:fixed;right:12px;bottom:56px;z-index:15;min-height:44px;padding:0 18px;border-radius:22px;font-size:14px;box-shadow:0 4px 12px #091E4240}.tabs{overflow:visible;flex-wrap:wrap;row-gap:6px}.tabs .spacer{display:none}#q{flex:1 1 55%;width:auto;min-width:0}#fs{flex:1 1 38%;min-width:0}.tb{scrollbar-width:none}.tb::-webkit-scrollbar{display:none}.tl-left{grid-template-columns:40px 1fr}.tl-row.ind .nm{padding-left:4px}.tl .ce{font-size:13px}}#ckBox>span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}#ckBox input[type=checkbox]{width:auto;margin:0}.ckr{display:flex;align-items:center;gap:8px;padding:3px 0}.ckr .dn{text-decoration:line-through;color:var(--muted)}.ckr span{flex:1}.ckx{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:0 6px}.ckadd{display:flex;gap:6px;margin-top:6px}#ckBox .ckadd input{flex:1;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text);font:inherit}#ckBox .ckadd #cmBy{flex:0 0 28%}.cmr{position:relative;padding:6px 26px 6px 8px;margin-top:6px;background:var(--col);border-radius:6px;font-size:13px}.cmr small{color:var(--muted)}.cmr .ckx{position:absolute;right:2px;top:2px}@media print{aside,header,.tabs,.tb,.addrow,#cloudBadge{display:none!important}html,body,main,.tl{overflow:visible!important;max-height:none!important;height:auto!important}}';document.head.appendChild(st)}
 /* ===== Sinkron: pengaman bentrok + riwayat versi di server ===== */
 var REV={},CONF={},REMX={},FORCE={},NOS2=0;
@@ -1655,6 +1740,134 @@ function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(
   b.addEventListener('change',e=>{const i=e.target.dataset.ck;if(i!=null){CKL[+i].d=e.target.checked;drawCK()}});
   b.addEventListener('click',e=>{const t=e.target;if(t.dataset.ckx!=null){CKL.splice(+t.dataset.ckx,1);drawCK()}else if(t.dataset.cmx!=null){CMT.splice(+t.dataset.cmx,1);drawCK()}else if(t.id==='ckAdd')addCK();else if(t.id==='cmAdd')addCM()});
   b.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='ckNew'||e.target.id==='cmNew')){e.preventDefault();e.stopPropagation();e.target.id==='ckNew'?addCK():addCM()}})}
+
+/* ===== Geser jadwal massal, risiko dan isu, duplikat ===== */
+const predStr=a=>a.map(([n,l,y])=>n+(y&&y!=='FS'?y:'')+(l?(l>0?'+':'')+l:'')).join(',');
+const flatOrd=()=>{const{top,kids}=hier(),r=[];top.forEach(t=>{r.push(t);(kids[t.id]||[]).forEach(k=>r.push(k))});return r};
+const renum=()=>{let k=0;flatOrd().forEach(t=>t.ord=++k)};
+
+/* -- geser jadwal -- */
+function shiftSel(){
+  const F=flatOrd();let L=F;
+  if($('#shMode').value==='from'){const i=F.findIndex(t=>t.id===$('#shFrom').value);L=i<0?[]:F.slice(i)}
+  L=L.filter(t=>t.type!=='phase');
+  if($('#shSkip').checked)L=L.filter(t=>t.stat!=='done');
+  return L}
+function shiftKinds(sel){
+  const ids=new Set(sel.map(t=>t.id)),by={};tasks().filter(t=>t.type!=='phase').forEach(t=>by[t.num]=t);
+  return sel.map(t=>{const ps=preds(t),ef=ps.filter(([n])=>by[n]&&by[n]!==t);
+    if(!ef.length)return{t,k:'start'};
+    const out=new Set(ef.filter(([n])=>!ids.has(by[n].id)).map(x=>x[0]));
+    return out.size?{t,k:'lag',out,ps}:{t,k:'follow'}})}
+function shiftInfo(){
+  const n=parseInt($('#shN').value),sel=shiftSel(),k=shiftKinds(sel),f=k.filter(x=>x.k==='follow').length;
+  $('#shErr').textContent='';
+  $('#shInfo').textContent=!n?'Isi jumlah hari kerja (bukan nol).':!sel.length?'Tidak ada aktivitas yang terkena.':sel.length+' aktivitas terkena, '+(sel.length-f)+' digeser langsung dan '+f+' ikut bergeser lewat predecessor.'}
+function openShift(fromId){
+  const F=flatOrd();
+  $('#shFrom').innerHTML=F.map(t=>`<option value='${t.id}'>${t.type==='phase'?'▸ ':'\u00A0\u00A0'}${t.num}. ${esc(t.title)}</option>`).join('');
+  $('#shMode').value=fromId?'from':'all';if(fromId)$('#shFrom').value=fromId;
+  $('#shFromWrap').hidden=!fromId;$('#shSkip').checked=true;
+  if(!$('#shN').value)$('#shN').value=5;
+  closeAll();shiftInfo();$('#ovShift').classList.add('on');setTimeout(()=>$('#shN').focus(),0)}
+$('#shMode').onchange=()=>{$('#shFromWrap').hidden=$('#shMode').value!=='from';shiftInfo()};
+['shN','shFrom','shSkip'].forEach(i=>{$('#'+i).addEventListener('input',shiftInfo);$('#'+i).addEventListener('change',shiftInfo)});
+$('#shN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#shGo').click()}});
+$('#shGo').onclick=()=>{
+  const n=parseInt($('#shN').value);if(!n)return $('#shErr').textContent='Isi jumlah hari kerja (bukan nol).';
+  const sel=shiftSel();if(!sel.length)return $('#shErr').textContent='Tidak ada aktivitas yang terkena.';
+  const K=shiftKinds(sel);let d=0,f=0;
+  K.forEach(({t,k,out,ps})=>{
+    if(k==='start'){t.start=fd(stepWork(nextWork(pd(t.start)),n));d++}
+    else if(k==='lag'){t.pred=predStr(ps.map(([m,l,y])=>out.has(m)?[m,l+n,y]:[m,l,y]));d++}
+    else f++});
+  closeAll();render();
+  toast(d+' aktivitas digeser '+(n>0?'+':'')+n+' hari kerja'+(f?', '+f+' ikut lewat predecessor':''))};
+
+/* -- duplikat aktivitas -- */
+function dupTask(){
+  if(!editing)return;const t=editing,p=proj();
+  const grp=t.type==='phase'?[t].concat(S.tasks.filter(x=>x.parent===t.id).sort(byOrd)):[t],nm={};
+  grp.forEach(x=>nm[x.num]=++p.n);
+  const base=t.ord!=null?t.ord:t.num;
+  const ids={};grp.forEach(x=>ids[x.id]=uid());
+  grp.forEach((x,i)=>{
+    const c=clone(x);c.id=ids[x.id];c.num=nm[x.num];c.ord=base+.5+i*.01;
+    if(x===t)c.title=x.title+' (salinan)';else c.parent=ids[t.id];
+    c.pred=predStr(preds(x).map(([n,l,y])=>[nm[n]||n,l,y]));
+    c.stat='open';c.status='todo';c.prog=0;c.chk=(c.chk||[]).map(z=>Object.assign({},z,{d:false}));c.cm=[];
+    S.tasks.push(c)});
+  if(t.parent)S.collapsed[t.parent]=false;
+  renum();closeAll();render();toast(t.type==='phase'?'Fase dan isinya diduplikat':'Aktivitas diduplikat')}
+$('#dupTask').onclick=dupTask;
+$('#shiftFrom').onclick=()=>{if(editing)openShift(editing.id)};
+$('#view').addEventListener('click',e=>{if(e.target.closest('#shiftBtn'))openShift()});
+
+/* -- duplikat proyek -- */
+$('#dupProj').onclick=()=>{const p=proj();if(!p)return;
+  $('#dpName').value=p.name+' (salinan)';$('#dpStart').value='';$('#dpReset').checked=true;$('#dpRisk').checked=false;$('#dpErr').textContent='';
+  $('#ovDup').classList.add('on');setTimeout(()=>{$('#dpName').focus();$('#dpName').select()},0)};
+$('#dpGo').onclick=()=>{
+  const src=proj(),name=$('#dpName').value.trim(),sv=$('#dpStart').value.trim(),sd=sv?pDMY(sv):null;
+  if(!name)return $('#dpErr').textContent='Isi nama proyek dulu.';
+  if(sv&&sd==null)return $('#dpErr').textContent='Tanggal mulai harus berformat dd/mm/yyyy.';
+  const nid=uid(),T=clone(tasks()),map={},reset=$('#dpReset').checked;
+  T.forEach(t=>map[t.id]=uid());
+  const p=Object.assign(clone(src),{id:nid,name,color:COLORS[S.projects.length%COLORS.length]});
+  delete p.bls;delete p.bsel;delete p.pin;
+  if($('#dpRisk').checked&&p.risks)p.risks=p.risks.map(r=>Object.assign({},r,{id:uid(),tk:r.tk&&map[r.tk]||''}));else delete p.risks;
+  T.forEach(t=>{t.id=map[t.id];t.pid=nid;t.parent=t.parent?(map[t.parent]||''):'';
+    if(reset){t.stat='open';t.status='todo';t.prog=0;t.chk=(t.chk||[]).map(z=>Object.assign({},z,{d:false}));t.cm=[]}});
+  const L=T.filter(t=>t.type!=='phase');
+  if(sd!=null&&L.length){const dl=sd-Math.min(...L.map(t=>pd(t.start)));T.forEach(t=>{t.start=fd(pd(t.start)+dl);t.end=fd(pd(t.end)+dl)})}
+  S.projects.push(p);S.tasks.push(...T);S.cur=nid;
+  if(S.view==='home'||S.view==='params')S.view=S.pview||'timeline';
+  RESET=1;closeAll();render();toast('Proyek diduplikat: '+name)};
+$('#dpName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#dpGo').click()});
+
+/* -- risiko dan isu -- */
+const RK_I={tinggi:['Tinggi','#AE2E24','#FFECEB'],sedang:['Sedang','#A54800','#FFF4E5'],rendah:['Rendah','#1F845A','#DCFFF1']},RK_S={open:'Terbuka',act:'Ditangani',done:'Selesai'},RK_T={risk:'Risiko',issue:'Isu'};
+const rkOpen=p=>((p&&p.risks)||[]).filter(r=>r.s!=='done');
+function riskBadge(){
+  const tb=document.querySelector('.tab[data-v="risk"]'),p=S.projects.find(x=>x.id===S.cur),n=LOCKED()?0:rkOpen(p).length;
+  if(tb)tb.textContent='Risiko & isu'+(n?' ('+n+')':'');
+  if(S.view==='risk')$('#addTask').hidden=true;
+  $('#dupProj').hidden=$('#delProj').hidden}
+function riskView(){
+  const p=proj(),R=p.risks||[],op=rkOpen(p),rk={tinggi:0,sedang:1,rendah:2},ft=S.rkT||'',all=!!S.rkAll,tk={};
+  tasks().forEach(t=>tk[t.id]=t);
+  const od=op.filter(r=>r.due&&pd(r.due)<today),
+    L=R.filter(r=>(all||r.s!=='done')&&(!ft||r.k===ft)).sort((a,b)=>((a.s==='done')-(b.s==='done'))||rk[a.i]-rk[b.i]||((a.due?pd(a.due):9e15)-(b.due?pd(b.due):9e15)));
+  const row=r=>{const c=RK_I[r.i]||RK_I.sedang,t=r.tk&&tk[r.tk],late=r.s!=='done'&&r.due&&pd(r.due)<today;
+    return `<tr data-rk='${r.id}' class='${r.s==='done'?'dim':''}' tabindex='0'><td>${RK_T[r.k]||'Risiko'}</td><td class='rk-t'><b>${esc(r.t)}</b></td><td><span class='rkc' style='color:${c[1]};background:${c[2]}'>${c[0]}</span></td><td class='rk-a'>${esc(r.a||'–')}</td><td>${esc(r.w||'–')}</td><td class='${late?'rk-late':''}'>${r.due?dmy(pd(r.due)):'–'}${late?' · lewat':''}</td><td>${RK_S[r.s]||'Terbuka'}</td><td>${t?esc(keyOf(t)):'–'}</td></tr>`};
+  $('#view').innerHTML=`<div class='kpis rk'><div class='kpi'><small>Risiko terbuka</small><strong>${op.filter(r=>r.k==='risk').length}</strong></div><div class='kpi'><small>Isu terbuka</small><strong>${op.filter(r=>r.k==='issue').length}</strong></div><div class='kpi${op.some(r=>r.i==='tinggi')?' bad':''}'><small>Dampak tinggi (terbuka)</small><strong>${op.filter(r=>r.i==='tinggi').length}</strong></div><div class='kpi${od.length?' bad':''}'><small>Lewat target</small><strong>${od.length}</strong></div></div>
+  <div class='tb'><button class='btn' id='rkAdd'>+ Tambah risiko / isu</button><div class='seg'>${[['','Semua'],['risk','Risiko'],['issue','Isu']].map(([k,n])=>`<button data-rkt='${k}' class='${k===ft?'on':''}'>${n}</button>`).join('')}</div><label class='sw' style='margin:0'><input type='checkbox' id='rkAll' ${all?'checked':''}> Tampilkan yang selesai</label><span class='hint'>Klik baris untuk mengubah.</span></div>
+  ${L.length?`<div class='rk-wrap'><table class='rk-tb'><thead><tr><th>Jenis</th><th>Uraian</th><th>Dampak</th><th>Tindak lanjut</th><th>PIC</th><th>Target</th><th>Status</th><th>Aktivitas</th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`:`<div class='empty'>${R.length?(ft?'Tidak ada yang cocok dengan filter ini.':'Semua risiko dan isu sudah selesai. Centang "Tampilkan yang selesai" untuk melihatnya.'):'Belum ada risiko atau isu. Catat yang menghambat proyek di sini supaya tidak tercecer di chat.'}</div>`}`}
+let rkEd=null;
+function openRisk(id){
+  const p=proj(),r=id&&(p.risks||[]).find(x=>x.id===id);rkEd=r||null;
+  $('#mrk').textContent=r?'Ubah risiko / isu':'Tambah risiko / isu';
+  $('#rkType').value=r?r.k:'risk';$('#rkTitle').value=r?r.t:'';$('#rkImp').value=r?r.i:'sedang';$('#rkAct').value=r?(r.a||''):'';
+  $('#rkWho').value=r?(r.w||''):'';$('#rkDue').value=r&&r.due?dmy(pd(r.due)):'';$('#rkSt').value=r?r.s:'open';
+  $('#rkTask').innerHTML=`<option value=''>(Tidak terkait)</option>`+flatOrd().filter(t=>t.type!=='phase').map(t=>`<option value='${t.id}'>${esc(keyOf(t))} ${esc(t.title)}</option>`).join('');
+  $('#rkTask').value=r?(r.tk||''):'';
+  $('#rkErr').textContent='';$('#rkDel').style.display=r?'':'none';$('#ovRisk').classList.add('on');setTimeout(()=>$('#rkTitle').focus(),0)}
+$('#rkSave').onclick=()=>{
+  const p=proj(),t=$('#rkTitle').value.trim(),dv=$('#rkDue').value.trim(),dp=dv?pDMY(dv):null;
+  if(!t)return $('#rkErr').textContent='Isi uraian dulu.';
+  if(dv&&dp==null)return $('#rkErr').textContent='Target harus berformat dd/mm/yyyy.';
+  const v={k:$('#rkType').value,t,i:$('#rkImp').value,a:$('#rkAct').value.trim(),w:$('#rkWho').value.trim(),due:dp==null?'':fd(dp),s:$('#rkSt').value,tk:$('#rkTask').value};
+  p.risks=p.risks||[];
+  if(rkEd)Object.assign(rkEd,v);else p.risks.push(Object.assign({id:uid(),c:Date.now()},v));
+  closeAll();render()};
+$('#rkDel').onclick=()=>{if(!rkEd)return;const p=proj();p.risks=(p.risks||[]).filter(r=>r!==rkEd);closeAll();render()};
+['rkTitle','rkWho','rkDue'].forEach(i=>$('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#rkSave').click()}}));
+$('#view').addEventListener('click',e=>{if(S.view!=='risk')return;
+  if(e.target.closest('#rkAdd'))return openRisk();
+  const t=e.target.closest('[data-rkt]');if(t){S.rkT=t.dataset.rkt;return render()}
+  const r=e.target.closest('[data-rk]');if(r)openRisk(r.dataset.rk)});
+$('#view').addEventListener('change',e=>{if(S.view==='risk'&&e.target.id==='rkAll'){S.rkAll=e.target.checked;render()}});
+$('#view').addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-rk]');if(S.view==='risk'&&r&&e.key==='Enter')openRisk(r.dataset.rk)});
 S.view='home';   // aplikasi selalu dibuka di Beranda
 render();
 cloudLoad();
