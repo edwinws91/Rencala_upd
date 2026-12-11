@@ -652,7 +652,7 @@ function cloudDelete(id){
   }).catch(()=>badge("☁ gagal hapus di server",false));
 }
 async function cloudLoad(){
-  if(!SB_ON||RO)return;
+  if(!SB_ON)return;
   try{
     const [list,st]=await Promise.all([rpc("proj_list"),rpc("proj_get",{p_id:"__settings",p_pw:null}).catch(()=>null)]);
     if(!list.length){cloudReady=true;badge("☁ terhubung (data pertama dikirim)",true);cloudPush();return}
@@ -682,7 +682,7 @@ async function cloudLoad(){
   }catch(e){badge(e.message==="404"?"☁ jalankan SQL v2 di Supabase dulu":"☁ offline ("+e.message+"), pakai data browser",false)}finally{bootGate(false)}
 }
 const save=()=>{
-  if(gateEl||RO)return;
+  if(gateEl)return;
   hist();
   try{
     const out=new Set(Object.keys(LK).filter(id=>LK[id].locked&&!REM[id]));
@@ -784,7 +784,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.view);b.setAttribute("aria-selected",b.dataset.v===S.view)});
   S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='params'?params():timeline();
   if(NEXT){const n=NEXT;NEXT=null;const el=document.querySelector(`[data-id='${n.id}'] [data-f='${n.f}']`);if(el){el.focus();el.select&&el.select()}}
-  shBtnSync();shSync();save();
+  save();
 }
 
 function board(){
@@ -1607,29 +1607,15 @@ $('#view').addEventListener('keydown',e=>{
 $('#view').addEventListener('input',e=>{if(S.view==='home'&&e.target.id==='bnq'){bnQ=e.target.value;const r=$('#bnres');if(r)r.innerHTML=bnRes()}});
 $('#view').addEventListener('change',e=>{if(S.view==='home'&&e.target.id==='bnsort'){bnP().sort=e.target.value;render()}});
 /* ===== Fitur tambahan: undo/redo, filter PIC, template, mode gelap, cetak ===== */
-var RO='',H=[],HR=[],HL,HX=0,SHT,SHJ={};
+var H=[],HR=[],HL,HX=0;
 function hist(){if(!S||!S.tasks)return;const j=JSON.stringify([S.tasks,S.projects]);if(HL===undefined||HX){HL=j;return}if(j===HL)return;H.push(HL);if(H.length>50)H.shift();HR=[];HL=j}
 function undo(re){const a=re?HR:H,b=re?H:HR;if(!a.length)return toast('Tidak ada yang bisa '+(re?'diulang':'dibatalkan'));b.push(HL);const j=a.pop();[S.tasks,S.projects]=JSON.parse(j);HX=1;try{render()}finally{HX=0}toast(re?'Diulang':'Dibatalkan')}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^[zy]$/i.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();undo(e.key.toLowerCase()==='y'||e.shiftKey)}});
-function shBtnSync(){const b=$('#shBtn');if(b)b.hidden=$('#pwBtn').hidden||!!RO}
-const shData=p=>Object.assign(pay(p.id),{par:S.par});
-function shSync(){const p=proj();if(!p||!p.share||!cloudReady||RO)return;const j=JSON.stringify(shData(p));if(SHJ[p.id]===j)return;clearTimeout(SHT);SHT=setTimeout(()=>rpc('share_create',{p_id:p.id,p_pw:PW[p.id]||null,p_data:JSON.parse(j)}).then(r=>{if(r.ok)SHJ[p.id]=j}).catch(()=>{}),2500)}
 const TPL={app:[['Perencanaan',[['Kickoff dan kebutuhan',0,3],['Desain UI',3,5]]],['Pengembangan',[['Frontend',8,10],['Backend',8,12]]],['Pengujian',[['UAT',20,5],['Perbaikan bug',25,4]]],['Rilis',[['Rilis ke toko aplikasi',30,0]]]],event:[['Persiapan',[['Konsep dan anggaran',0,4],['Venue dan vendor',4,6]]],['Promosi',[['Materi kreatif',6,5],['Kampanye media sosial',11,10]]],['Hari-H',[['Setup lokasi',21,1],['Event berlangsung',22,0]]],['Evaluasi',[['Laporan akhir',24,3]]]]};
 function applyTpl(p,k){const T=TPL[k];if(!T)return;let o=0;const mk=x=>Object.assign({id:uid(),pid:p.id,num:++p.n,ord:++o,stat:'open',status:'todo',prio:'sedang',who:'',parent:'',pred:'',prog:0,dur:1},x);
   T.forEach(([ph,ch])=>{const P=mk({type:'phase',title:ph,start:fd(today+ch[0][1]*DAY),end:fd(today+Math.max(...ch.map(c=>c[1]+Math.max(c[2],1)-1))*DAY)});S.tasks.push(P);
     ch.forEach(([t,off,d])=>S.tasks.push(mk({type:d?'task':'milestone',title:t,parent:P.id,start:fd(today+off*DAY),end:fd(today+(off+Math.max(d,1)-1)*DAY),dur:d})))});$('#pTpl').value=''}
-{const st=document.createElement('style');st.textContent='body.ro aside,body.ro #addTask,body.ro #delProj,body.ro #verBtn,body.ro #pwBtn,body.ro #lockNowBtn,body.ro #shBtn,body.ro .addrow,body.ro .gr,body.ro .qa-plus,body.ro #saveTask,body.ro #delTask{display:none!important}body.ro .ce,body.ro .bar,body.ro .ms,body.ro .sum,body.ro select.sx,body.ro #ovTask input,body.ro #ovTask select,body.ro #ovTask textarea{pointer-events:none}@media print{aside,header,.tabs,.tb,.addrow,#cloudBadge{display:none!important}html,body,main,.tl{overflow:visible!important;max-height:none!important;height:auto!important}}';document.head.appendChild(st);
-  const sb=document.createElement('button');sb.id='shBtn';sb.className='btn ghost';sb.hidden=true;sb.textContent='🔗 Link baca-saja';
-  sb.onclick=async()=>{const p=proj();if(!cloudReady)return toast('Belum terhubung ke Supabase');
-    try{const d=shData(p),r=await rpc('share_create',{p_id:p.id,p_pw:PW[p.id]||null,p_data:d});if(!r.ok)return toast('Gagal: '+(r.err==='badpw'?'password salah':'server menolak'));
-      p.share=r.token;SHJ[p.id]=JSON.stringify(shData(p));save();const u=location.href.split('#')[0]+'#v='+r.token;
-      try{await navigator.clipboard.writeText(u);toast('Link baca-saja disalin')}catch(e){toast(u)}}catch(e){fetch(SB_URL+'/rest/v1/rpc/share_create',{method:'POST',headers:SB_H,body:JSON.stringify({p_id:p.id,p_pw:PW[p.id]||null,p_data:null})}).then(x=>x.text()).then(t=>toast('Gagal ('+e.message+'): '+t.slice(0,180))).catch(()=>toast('Gagal terhubung ke Supabase'))}};
-  $('#pwBtn').before(sb)}
-if(/^#v=([0-9a-f]{32})$/.test(location.hash)){RO=RegExp.$1;document.body.classList.add('ro');bootGate(false);
-  S.projects=[{id:'ro',name:'Memuat…',key:'RO',color:COLORS[0],n:0}];S.tasks=[];S.snaps=[];S.cur='ro';
-  rpc('share_get',{p_token:RO}).then(r=>{if(!r.ok)throw 0;const d=r.data;S.projects=[d.meta];S.tasks=d.tasks||[];S.snaps=d.snaps||[];S.cur=d.meta.id;if(d.par)S.par=d.par;S.view='timeline';RESET=1;render()}).catch(()=>{S.projects[0].name='Link tidak valid atau sudah dicabut';render()});
-  document.addEventListener('dragstart',e=>e.preventDefault(),true);
-  document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.key!=='Tab')e.preventDefault()},true)}
+{const st=document.createElement('style');st.textContent='@media print{aside,header,.tabs,.tb,.addrow,#cloudBadge{display:none!important}html,body,main,.tl{overflow:visible!important;max-height:none!important;height:auto!important}}';document.head.appendChild(st)}
 S.view='home';   // aplikasi selalu dibuka di Beranda
 render();
 cloudLoad();
