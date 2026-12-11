@@ -1133,6 +1133,21 @@ const bnF=[['all','Semua'],['run','Berjalan'],['late','Terlambat'],['plan','Belu
 const bnB={ok:['Sesuai jadwal','#1F845A','#DCFFF1','#22A06B'],late:['Terlambat','#AE2E24','#FFECEB','#C9372C'],plan:['Belum mulai','#44546F','#F1F2F4','#8590A2'],empty:['Belum ada aktivitas','#44546F','#F1F2F4','#B3B9C4'],done:['Selesai','#0055CC','#E9F2FF','#0C66E4'],locked:['Terkunci','#44546F','#F1F2F4','#44546F']};
 const bnIn=(s,k)=>k==='all'||(k==='run'?s.st==='ok'||s.st==='late':k==='plan'?s.st==='plan'||s.st==='empty':s.st===k);
 const bnBdg=s=>{const b=bnB[s.st];return `<span class="bdg" style="color:${b[1]};background:${b[2]}">${b[0]}${s.st==='late'&&s.od?' · '+s.od:''}</span>`};
+// Status proyek dihitung dari status seluruh aktivitas non-fase.
+const projectStatus=p=>{
+  const l=LK[p.id];
+  if(l&&l.locked&&!l.ok)return 'locked';
+  const T=S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase');
+  if(!T.length)return 'open';
+  if(T.every(t=>t.stat==='done'))return 'done';
+  if(T.some(t=>t.stat==='prog'||t.stat==='done'))return 'prog';
+  if(T.some(t=>t.stat==='pend'))return 'pend';
+  return 'open';
+};
+const projectStatusBadge=p=>{
+  const m={open:['Open','#44546F','#F1F2F4'],prog:['On Progress','#0055CC','#E9F2FF'],pend:['Pending','#974F0C','#FFF3DB'],done:['Done','#1F845A','#DCFFF1'],locked:['Terkunci','#44546F','#F1F2F4']}[projectStatus(p)];
+  return `<span class="bdg" style="color:${m[1]};background:${m[2]}">${m[0]}</span>`;
+};
 function getAutoTodayStatus(p,T){
   if(!T.length)return 'Belum ada aktivitas';
   if(T.every(t=>t.stat==='done'))return 'Selesai (Done)';
@@ -1193,18 +1208,18 @@ function bnCard({p,s}){
   const ids=[p.projectId,p.crId].filter(Boolean).join(' · ');
   const head=`<div class="pc-h"><span class="pic big" style="background:${p.color}">${esc(p.key.slice(0,2))}</span><div class="pc-t"><b>${esc(p.name)}</b><small>${s.locked?'Dilindungi password':lk+(ids?esc(ids)+' · ':'')+esc(p.key)+' · '+s.n+' aktivitas'}</small></div>${bnPin(p)}</div>`;
   const open=`data-bnopen="${p.id}" tabindex="0" role="button" aria-label="Buka proyek ${esc(p.name)}"`;
-  if(s.locked)return `<article class="pc" ${open}>${head}<div>${bnBdg(s)}</div><div class="pc-lock">Buka proyek untuk memasukkan password. Isinya belum dimuat di perangkat ini.</div></article>`;
-  if(s.st==='empty')return `<article class="pc" ${open}>${head}<div>${bnBdg(s)}</div><div class="pc-note">${p.desc?esc(p.desc):'Buka proyek lalu tambahkan aktivitas pertama.'}</div></article>`;
+  if(s.locked)return `<article class="pc" ${open}>${head}<div>${projectStatusBadge(p)}</div><div class="pc-lock">Buka proyek untuk memasukkan password. Isinya belum dimuat di perangkat ini.</div></article>`;
+  if(s.st==='empty')return `<article class="pc" ${open}>${head}<div>${projectStatusBadge(p)}</div><div class="pc-note">${p.desc?esc(p.desc):'Buka proyek lalu tambahkan aktivitas pertama.'}</div></article>`;
   const stack=Object.keys(ST).map(k=>s.cnt[k]?`<i style="flex:${s.cnt[k]};background:${SC[k]}" title="${ST[k]}: ${s.cnt[k]}"></i>`:'').join('');
   const per=isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–';
   const third=s.od?`<dd class="bad">${s.od} aktivitas</dd>`:s.nx?`<dd title="${esc(s.nx.title)}">${esc(s.nx.title)} · ${dmy(pd(s.nx.end))}</dd>`:`<dd>${s.st==='done'?'Semua selesai':'–'}</dd>`;
-  return `<article class="pc${s.st==='late'?' late':''}" ${open}>${head}<div>${bnBdg(s)}</div><div class="pc-p"><div class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></div><b>${s.prog}%</b></div><div class="pc-stack">${stack}</div><dl class="pc-m"><div><dt>Periode</dt><dd>${per}</dd></div><div><dt>Prod. Plan</dt><dd>${s.prodDate?dmy(s.prodDate):'–'}</dd></div><div class="w2"><dt>${s.od?'Terlambat':'Berikutnya'}</dt>${third}</div></dl></article>`;
+  return `<article class="pc${s.st==='late'?' late':''}" ${open}>${head}<div>${projectStatusBadge(p)} <span class="mut" style="font-size:11px;margin-left:5px">Jadwal: ${bnBdg(s)}</span></div><div class="pc-p"><div class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></div><b>${s.prog}%</b></div><div class="pc-stack">${stack}</div><dl class="pc-m"><div><dt>Periode</dt><dd>${per}</dd></div><div><dt>Prod. Plan</dt><dd>${s.prodDate?dmy(s.prodDate):'–'}</dd></div><div class="w2"><dt>${s.od?'Terlambat':'Berikutnya'}</dt>${third}</div></dl></article>`;
 }
 function bnList(L){
   return `<div class="pl"><div class="pr hd"><span>Proyek</span><span>Status</span><span>Progres</span><span>Selesai</span><span>Periode</span><span></span></div>`+L.map(({p,s})=>{
     const lk=LK[p.id]&&LK[p.id].locked?'🔒 ':'',has=!s.locked&&s.n>0;
     const prog=has?`<span class="pr-p"><span class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></span><b>${s.prog}%</b></span>`:'<span class="c-act">–</span>';
-    return `<div class="pr" data-bnopen="${p.id}" tabindex="0" role="button" aria-label="Buka proyek ${esc(p.name)}"><span class="pr-n c-nm"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span><div><b>${esc(p.name)}</b><small>${lk}${esc(p.key)}${has?' · '+s.n+' aktivitas':''}</small></div></span><span>${bnBdg(s)}</span><span class="c-pr">${prog}</span><span class="c-act">${has?s.done+'/'+s.n:'–'}</span><span class="c-per">${has&&isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–'}</span>${bnPin(p)}</div>`}).join('')+`</div>`;
+    return `<div class="pr" data-bnopen="${p.id}" tabindex="0" role="button" aria-label="Buka proyek ${esc(p.name)}"><span class="pr-n c-nm"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span><div><b>${esc(p.name)}</b><small>${lk}${esc(p.key)}${has?' · '+s.n+' aktivitas':''}</small></div></span><span>${projectStatusBadge(p)}</span><span class="c-pr">${prog}</span><span class="c-act">${has?s.done+'/'+s.n:'–'}</span><span class="c-per">${has&&isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–'}</span>${bnPin(p)}</div>`}).join('')+`</div>`;
 }
 function bnCrTable(L){
   const rows=L.map(({p,s})=>{
@@ -1222,13 +1237,7 @@ function bnCrTable(L){
         </div>
         <input class="cr-in" data-crf="desc" value="${esc(p.desc||'')}" placeholder="Tambah deskripsi proyek…" aria-label="Deskripsi" style="font-size:12px;color:var(--muted);margin-top:2px">
       </td>
-      <td style="min-width:250px">
-        ${locked?`<span class="mut">🔒 Terkunci</span>`:`
-        <div class="cr-st-box">
-          <input class="cr-in" data-crf="manualStatus" value="${esc(statusVal)}" title="${isManual?'Status diedit manual (klik ↻ Auto untuk otomatis)':'Otomatis dari jadwal hari ini (klik untuk ubah manual)'}" aria-label="Status terakhir">
-          ${isManual?`<button type="button" class="cr-rst" data-crrst="${p.id}" title="Kembalikan ke status otomatis hari ini">↻ Auto</button>`:''}
-        </div>`}
-      </td>
+      <td style="min-width:150px">${projectStatusBadge(p)}</td>
       <td style="width:155px;white-space:nowrap;font-weight:600">${prodTxt}</td>
       <td style="width:135px">${bnBdg(s)}</td>
     </tr>`;
@@ -1237,7 +1246,7 @@ function bnCrTable(L){
     <th>Project ID</th>
     <th>CR ID</th>
     <th>Deskripsi</th>
-    <th>Status Terakhir (${dmy(today)})</th>
+    <th>Status Proyek</th>
     <th>Production Plan Date</th>
     <th>Kondisi Jadwal</th>
   </tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -1291,7 +1300,7 @@ function dash(){
   const prod=n&&st.prodDate?dmy(st.prodDate):'–';
   const rOpen=rkOpen(p).length;
   const extraNotes=[p.desc&&esc(p.desc),p.notes&&`<b>Catatan:</b> ${esc(p.notes)}`].filter(Boolean).join('<br>');
-  const strip=`<section class='ov-strip'><div class='ov-strip-h'><h3>Ringkasan proyek</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${bnBdg(st)}</div></div><div class='ov-grid'><div class='ov-item'><small>Periode proyek</small><b>${per}</b></div><div class='ov-item'><small>Production plan</small><b>${prod}</b></div><div class='ov-item'><small>Status hari ini</small><b>${esc(p.manualStatus&&p.manualStatus.trim()?p.manualStatus.trim():st.autoStatus||'–')}</b></div><div class='ov-item'><small>Risiko &amp; isu terbuka</small><b>${rOpen} terbuka</b></div></div>${extraNotes?`<div class='ov-desc'>${extraNotes}</div>`:''}</section>`;
+  const strip=`<section class='ov-strip'><div class='ov-strip-h'><h3>Ringkasan proyek</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${projectStatusBadge(p)}<span class='mut' style='font-size:11px'>Jadwal: ${bnBdg(st)}</span></div></div><div class='ov-grid'><div class='ov-item'><small>Periode proyek</small><b>${per}</b></div><div class='ov-item'><small>Production plan</small><b>${prod}</b></div><div class='ov-item'><small>Status proyek</small><b>${projectStatusBadge(p)}</b></div><div class='ov-item'><small>Risiko &amp; isu terbuka</small><b>${rOpen} terbuka</b></div></div>${extraNotes?`<div class='ov-desc'>${extraNotes}</div>`:''}</section>`;
   if(!n){$('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'>Belum ada aktivitas. Buka tab <b>Timeline</b> lalu tambahkan aktivitas pertama dari baris paling bawah.</div></div>`;return}
   $('#view').innerHTML=`<div class='dash'>${strip}<div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${pp}%</strong><div class='pbar'><i style='width:${pp}%'></i></div></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${od.length?' bad':''}'><small>Terlambat</small><strong>${od.length}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soon.length}</strong></div></div>
   <div class='grid2'><section><h3>Sebaran status</h3><div class='stack'>${Object.keys(ST).map(k=>cnt(k)?`<i style='flex:${cnt(k)};background:${SC[k]}'>${cnt(k)}</i>`:'').join('')}</div><div class='lg'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}</div></section>
