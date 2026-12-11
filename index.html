@@ -478,7 +478,41 @@ if(!S||!S.projects)S=seed();
 S.par=S.par||{work:[1,2,3,4,5],cuti:true,off:{},custom:[]};
 S.lang=S.lang||'id';
 (S.tasks||[]).forEach(t=>{if(!t.stat)t.stat={done:'done',doing:'prog',todo:'open'}[t.status]||'open'});
-const save=()=>{try{localStorage.setItem("alurkerja.v2",JSON.stringify(S))}catch(e){}};
+/* ===== SUPABASE (tanpa login, 1 baris data) ===== */
+const SB_URL="https://xythtchplweeikfwzwof.supabase.co";      // contoh: https://abcdxyz.supabase.co
+const SB_KEY="sb_publishable_ewsZ_M9R4yCmsFQfsw1MbQ_lYsltkET"; // anon / publishable key
+const SB_ON=!SB_URL.startsWith("ISI_")&&!SB_KEY.startsWith("ISI_");
+const SB_H=SB_KEY.startsWith("sb_")?{apikey:SB_KEY,"Content-Type":"application/json"}:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+let cloudReady=false,cloudTimer=null;
+function badge(t,ok){let b=document.getElementById("cloudBadge");if(!b){b=document.createElement("div");b.id="cloudBadge";b.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9999;padding:4px 10px;border-radius:999px;font:12px system-ui;background:#111;color:#fff;opacity:.8;pointer-events:none";document.body.appendChild(b)}b.textContent=t;b.style.background=ok?"#15803d":"#b91c1c"}
+function cloudPush(keep){
+  if(!SB_ON||!cloudReady)return;
+  return fetch(SB_URL+"/rest/v1/app_state?on_conflict=id",{method:"POST",keepalive:!!keep,
+    headers:{...SB_H,Prefer:"resolution=merge-duplicates,return=minimal"},
+    body:JSON.stringify({id:"main",data:S,updated_at:new Date().toISOString()})})
+   .then(r=>{if(!r.ok)throw new Error(r.status);badge("☁ tersimpan",true)})
+   .catch(()=>badge("☁ gagal simpan (data aman di browser)",false));
+}
+async function cloudLoad(){
+  if(!SB_ON)return;
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/app_state?id=eq.main&select=data",{headers:SB_H});
+    if(!r.ok)throw new Error(r.status);
+    const rows=await r.json();
+    if(rows.length&&rows[0].data&&rows[0].data.projects){
+      S=rows[0].data;
+      S.par=S.par||{work:[1,2,3,4,5],cuti:true,off:{},custom:[]};
+      S.lang=S.lang||'id';
+      (S.tasks||[]).forEach(t=>{if(!t.stat)t.stat={done:'done',doing:'prog',todo:'open'}[t.status]||'open'});
+      cloudReady=true;badge("☁ terhubung",true);render();
+    }else{cloudReady=true;badge("☁ terhubung",true);cloudPush()} // pertama kali: kirim data lokal
+  }catch(e){badge("☁ offline (pakai data browser)",false)}
+}
+const save=()=>{
+  try{localStorage.setItem("alurkerja.v2",JSON.stringify(S))}catch(e){}
+  if(SB_ON&&cloudReady){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudPush(),800)}
+};
+addEventListener("pagehide",()=>{if(cloudTimer){clearTimeout(cloudTimer);cloudPush(true)}});
 const proj=()=>S.projects.find(p=>p.id===S.cur)||S.projects[0];
 const tasks=()=>S.tasks.filter(t=>t.pid===proj().id);
 const keyOf=t=>proj().key+"-"+t.num;
@@ -1218,6 +1252,7 @@ $("#view").addEventListener("drop",e=>{
   const t=S.tasks.find(x=>x.id===dragId); if(t&&t.stat!==c.dataset.s){t.stat=c.dataset.s;render()}
 });
 render();
+cloudLoad();
 </script>
 </body>
 </html>
