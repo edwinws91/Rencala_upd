@@ -3690,15 +3690,16 @@ cloudLoad();
     <div class="rc-help-header">
       <div>
         <h2 id="rencalaHelpTitle">Panduan Cepat Rencala</h2>
-        <p>Alur ringkas mengelola proyek, CR, timeline, dan monitoring harian.</p>
+        <p>Panduan dari membuat proyek baru, menyusun rencana, menjalankan aktivitas, memantau progres, sampai ekspor laporan dan backup data.</p>
       </div>
       <button type="button" class="rc-help-close" id="btnCloseRencalaHelp" aria-label="Tutup panduan">&times;</button>
     </div>
 
     <div class="rc-help-toolbar">
-      <input type="search" class="rc-help-search" id="rcHelpSearch" placeholder="Cari topik: Project ID, CR ID, On Progress, predecessor, Ctrl+Z..." />
+      <input type="search" class="rc-help-search" id="rcHelpSearch" placeholder="Cari topik: buat proyek, kalender, aktivitas, predecessor, baseline, risiko, ekspor, backup..." />
       <div class="rc-help-tabs" role="tablist">
         <button type="button" class="rc-help-tab is-active" data-tab="mulai" role="tab" aria-selected="true">Mulai Cepat</button>
+        <button type="button" class="rc-help-tab" data-tab="alur" role="tab" aria-selected="false">Alur End-to-End</button>
         <button type="button" class="rc-help-tab" data-tab="proyek" role="tab" aria-selected="false">Proyek &amp; CR</button>
         <button type="button" class="rc-help-tab" data-tab="timeline" role="tab" aria-selected="false">Timeline &amp; Status</button>
         <button type="button" class="rc-help-tab" data-tab="tips" role="tab" aria-selected="false">Pintasan &amp; Keamanan</button>
@@ -3726,6 +3727,136 @@ cloudLoad();
         </div>
         <div class="rc-callout rc-searchable">
           <strong>Tips pengguna baru:</strong> Semua kolom tanggal mendukung dua cara input sekaligus—ketik manual langsung atau pilih lewat ikon kalender.
+        </div>
+      </section>
+
+      <section class="rc-help-panel" data-panel="alur">
+        <div class="rc-callout rc-searchable">
+          <strong>Tujuan panduan:</strong> ikuti urutan dari membuat proyek baru, menyusun rencana kerja, menjalankan aktivitas, memantau progres, sampai membuat laporan dan mencadangkan data. Nama menu di bawah mengikuti fitur yang tersedia di Rencala.
+        </div>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">1</span>
+          <h3>Mulai dari Beranda dan buat proyek</h3>
+          <ol>
+            <li>Buka menu <strong>Beranda</strong> untuk melihat daftar atau kartu proyek yang sudah ada.</li>
+            <li>Pilih <strong>+ Proyek baru</strong> di panel kiri atau tombol proyek baru pada Beranda.</li>
+            <li>Isi <strong>Nama proyek</strong>, <strong>Project ID</strong> dengan format P diikuti 5 karakter, dan <strong>CR ID</strong> berupa 6 digit angka.</li>
+            <li>Lengkapi prioritas serta deskripsi/ruang lingkup agar proyek mudah dikenali, lalu tekan <strong>Buat proyek</strong>.</li>
+            <li>Setelah proyek dibuat, pilih proyek tersebut untuk masuk ke halaman detailnya.</li>
+          </ol>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">2</span>
+          <h3>Siapkan kalender kerja proyek</h3>
+          <ol>
+            <li>Buka <strong>Pengaturan → Kalender proyek</strong>.</li>
+            <li>Atur hari kerja, akhir pekan, hari libur nasional, dan cuti bersama sesuai kalender yang digunakan tim.</li>
+            <li>Simpan pengaturan sebelum menyusun tanggal aktivitas.</li>
+          </ol>
+          <p>Kalender ini menjadi acuan perhitungan durasi dalam hari kerja dan pergeseran jadwal.</p>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">3</span>
+          <h3>Lengkapi informasi proyek</h3>
+          <ol>
+            <li>Di halaman proyek, buka menu <strong>Aksi → Info proyek</strong>.</li>
+            <li>Periksa kembali nama proyek, Project ID, CR ID, prioritas, dan deskripsi.</li>
+            <li>Pastikan identitas proyek konsisten dengan pencatatan atau referensi CR yang digunakan tim.</li>
+          </ol>
+          <p>Gunakan <strong>Duplikat proyek</strong> bila ingin menjadikan proyek yang sudah ada sebagai titik awal proyek/CR baru. Periksa kembali nama dan identitas hasil duplikasi sebelum melanjutkan.</p>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">4</span>
+          <h3>Susun fase dan aktivitas pekerjaan</h3>
+          <ol>
+            <li>Pilih tab <strong>Papan Kanban</strong> atau <strong>Timeline</strong> untuk mulai menyusun pekerjaan.</li>
+            <li>Tekan <strong>+ Buat aktivitas</strong>. Pilih tipe <strong>Fase</strong> untuk kelompok pekerjaan, <strong>Aktivitas</strong> untuk pekerjaan yang dikerjakan, atau <strong>Milestone</strong> untuk titik pencapaian.</li>
+            <li>Isi judul, fase induk bila diperlukan, tanggal mulai dan selesai, prioritas, serta catatan.</li>
+            <li>Isi status awal dan persentase selesai sesuai kondisi sebenarnya. Status dan persentase merupakan dua informasi yang berbeda.</li>
+            <li>Ulangi sampai seluruh ruang lingkup proyek sudah tercatat.</li>
+          </ol>
+          <p>Untuk pekerjaan pengembangan/CR, gunakan template siklus yang tersedia bila sesuai dengan kebutuhan proyek. Periksa kembali daftar aktivitas, durasi, dan urutannya sebelum digunakan.</p>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">5</span>
+          <h3>Atur predecessor dan tanggal rencana</h3>
+          <ol>
+            <li>Pada aktivitas yang bergantung pada pekerjaan lain, isi kolom <strong>Predecessor</strong> dengan ID aktivitas pendahulu.</li>
+            <li>Relasi dapat menggunakan tipe seperti <code class="rc-code">FS</code>, <code class="rc-code">SS</code>, <code class="rc-code">FF</code>, atau <code class="rc-code">SF</code>, termasuk jeda hari bila diperlukan. Contoh format: <code class="rc-code">2</code>, <code class="rc-code">3SS+1</code>, atau <code class="rc-code">4FF-2</code>.</li>
+            <li>Pastikan tidak ada predecessor yang saling melingkar. Periksa ulang relasi setelah menghapus atau memindahkan aktivitas.</li>
+            <li>Buka tab <strong>Timeline</strong> untuk melihat hubungan dan urutan jadwal secara visual.</li>
+            <li>Jika perlu mengubah banyak tanggal sekaligus, gunakan fitur <strong>Geser jadwal</strong> dan tentukan cakupan pergeserannya.</li>
+          </ol>
+          <p>Perhitungan jadwal mengikuti kalender proyek. Periksa hasil tanggal setelah mengubah durasi atau predecessor.</p>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">6</span>
+          <h3>Simpan baseline sebagai rencana pembanding</h3>
+          <ol>
+            <li>Setelah jadwal awal disepakati, buka tab <strong>Timeline</strong>.</li>
+            <li>Pilih <strong>Baseline</strong>, beri nama bila diperlukan, lalu tekan <strong>Simpan baseline</strong>.</li>
+            <li>Baseline menyimpan rencana awal aktivitas untuk dibandingkan dengan jadwal terbaru.</li>
+            <li>Pilih baseline pada kontrol di Timeline untuk menampilkan pembandingnya.</li>
+          </ol>
+          <p>Simpan baseline ketika rencana sudah cukup matang. Baseline berguna untuk melihat perubahan jadwal selama pelaksanaan.</p>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">7</span>
+          <h3>Jalankan pekerjaan dan perbarui progres</h3>
+          <ol>
+            <li>Gunakan <strong>Papan Kanban</strong> untuk melihat aktivitas berdasarkan status: Open, On Progress, Pending, dan Done.</li>
+            <li>Perbarui status saat kondisi pekerjaan berubah. Perbarui persentase selesai secara terpisah agar mencerminkan progres aktual.</li>
+            <li>Tambahkan catatan pada aktivitas untuk menjelaskan hambatan, hasil pekerjaan, atau tindak lanjut.</li>
+            <li>Gunakan pencarian dan filter status di bagian atas untuk menemukan aktivitas tertentu.</li>
+            <li>Buka <strong>Overview</strong> secara berkala untuk memeriksa ringkasan proyek, progres, milestone, dan informasi monitoring.</li>
+          </ol>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">8</span>
+          <h3>Catat risiko dan isu</h3>
+          <ol>
+            <li>Buka tab <strong>Risiko &amp; isu</strong> pada proyek.</li>
+            <li>Catat risiko atau isu yang perlu dipantau beserta informasi dan tindak lanjut yang diminta oleh form.</li>
+            <li>Perbarui status/penanganannya saat ada perkembangan.</li>
+            <li>Pantau jumlah risiko dan isu terbuka melalui ringkasan proyek pada Overview.</li>
+          </ol>
+          <p>Gunakan catatan yang jelas: apa masalahnya, dampaknya terhadap proyek, siapa/tim yang menindaklanjuti, dan langkah berikutnya.</p>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">9</span>
+          <h3>Buat laporan dan ekspor</h3>
+          <ol>
+            <li>Buka menu <strong>Aksi → Unduh PPT</strong> pada proyek.</li>
+            <li>Pilih <strong>Timeline saja</strong> untuk slide timeline tanpa status dan persentase.</li>
+            <li>Pilih <strong>Progress keseluruhan</strong> untuk ringkasan proyek, status, persentase, dan timeline.</li>
+            <li>Periksa kembali tanggal, nama aktivitas, dan progres sebelum membagikan hasil ekspor.</li>
+          </ol>
+        </article>
+
+        <article class="rc-card rc-searchable">
+          <span class="rc-step-num">10</span>
+          <h3>Cadangkan data dan tutup siklus proyek</h3>
+          <ol>
+            <li>Kembali ke <strong>Beranda</strong> dan buka <strong>Pengaturan → Cadangkan data</strong> untuk mengunduh cadangan JSON.</li>
+            <li>Simpan file cadangan di lokasi penyimpanan tim yang aman dan mudah ditemukan.</li>
+            <li>Jika perlu memulihkan data, gunakan <strong>Pulihkan data</strong> dan pilih file cadangan JSON yang benar.</li>
+            <li>Sebelum menyelesaikan proyek, pastikan aktivitas, milestone, risiko/isu, dan progres sudah diperbarui.</li>
+          </ol>
+          <p><strong>Catatan:</strong> data aplikasi tersimpan di browser/perangkat sesuai mekanisme penyimpanan yang digunakan. Lakukan backup berkala dan jangan mengandalkan satu perangkat atau satu browser saja.</p>
+        </article>
+
+        <div class="rc-callout rc-searchable">
+          <strong>Checklist sebelum proyek dianggap selesai:</strong>
+          identitas proyek benar · seluruh aktivitas diperbarui · milestone utama tercapai · status dan persentase sesuai kondisi · risiko/isu ditindaklanjuti · laporan diekspor bila diperlukan · file backup tersimpan.
         </div>
       </section>
 
