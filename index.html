@@ -3346,16 +3346,15 @@ cloudLoad();
 }
 </style>
 <script id="rencala-header-sync">
+/* Sinkronisasi toolbar satu kali setelah DOM siap.
+   Tidak memakai MutationObserver agar perubahan atribut hidden tidak memicu
+   render/sinkronisasi berulang. Render utama aplikasi tetap memanggil
+   syncChrome() setiap kali tampilan proyek berubah. */
 (function(){
   function wire(){
-    if(typeof syncHeaderSections==='function')syncHeaderSections();
-    const obs=new MutationObserver(()=>{if(typeof syncHeaderSections==='function')syncHeaderSections()});
-    ['hMore','expMenu'].forEach(id=>{
-      const el=document.getElementById(id);
-      if(el)obs.observe(el,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
-    });
+    if(typeof syncHeaderSections==='function') syncHeaderSections();
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire,{once:true});
   else wire();
 })();
 </script>
