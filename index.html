@@ -462,7 +462,6 @@ header{box-shadow:0 1px 3px #091E4210}
     <button class="proj" id="goPar"><span class="pic" style="background:#626F86">⚙</span>Kalender proyek</button>
     <button class="proj" id="bkp"><span class="pic" style="background:#626F86">⬇</span>Cadangkan data</button>
     <button class="proj" id="rst"><span class="pic" style="background:#626F86">⬆</span>Pulihkan data</button><input type="file" id="impFile" accept="application/json,.json" hidden>
-    <button class="proj" id="goMe" title="Nama ini dipakai untuk penanda &quot;terakhir diubah oleh&quot;"><span class="pic" style="background:#626F86">👤</span><span id="goMeT">Nama saya</span></button>
     <button class="proj" id="goAdmin"><span class="pic" style="background:#263D65">✦</span>Admin</button>
   </details>
   
@@ -520,7 +519,7 @@ header{box-shadow:0 1px 3px #091E4210}
       <div class="tabrow" role="presentation">
       <button class="tab" data-v="dash" role="tab">Overview</button>
       <button class="tab" data-v="board" role="tab">Papan Kanban</button>
-      <button class="tab" data-v="timeline" role="tab">Timeline</button><button class="tab" data-v="risk" role="tab">Risiko &amp; isu</button></div><span class="spacer"></span><input id="q" type="search" placeholder="Cari aktivitas…" aria-label="Cari aktivitas"><select id="fs" aria-label="Filter status"><option value="">Semua status</option><option value="open">Open</option><option value="prog">On Progress</option><option value="pend">Pending</option><option value="done">Done</option></select>
+      <button class="tab" data-v="timeline" role="tab">Timeline</button><button class="tab" data-v="risk" role="tab">Risiko &amp; isu</button></div><span class="spacer"></span><input id="q" type="search" placeholder="Cari aktivitas…" aria-label="Cari aktivitas"><select id="fs" aria-label="Filter status"><option value="">Semua status</option><option value="open">Open</option><option value="prog">On Progress</option><option value="pend">Pending</option><option value="done">Done</option><option value="__late">Terlambat</option></select>
     </div>
   </header>
   <div class="view" id="view"></div>
@@ -1069,7 +1068,7 @@ $('#verBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
   if(v==='brev'){const bl=(p.bls||[]).find(x=>x.id===id);if(!bl)return;tasks().forEach(t=>{const m=bl.m[t.id];if(m&&t.type!=='phase'){t.start=m[0];t.end=m[1];t.dur=m[2];t.pred=m[3]}});return done('Jadwal dikembalikan ke baseline')}
   if(v==='sdel'){S.snaps=S.snaps.filter(x=>x.id!==id);return done('Versi dihapus')}
   if(v==='sload'){const sn=S.snaps.find(x=>x.id===id);if(!sn)return;const c=clone(sn),i=S.projects.findIndex(x=>x.id===c.p.id);if(i>=0)S.projects[i]=c.p;else S.projects.push(c.p);S.tasks=S.tasks.filter(t=>t.pid!==c.p.id).concat(c.tasks);S.cur=c.p.id;RESET=1;return done('Versi proyek dimuat')}};
-const vis=t=>(!Q||tr(t.title).toLowerCase().includes(Q))&&(!FS||t.stat===FS);
+const vis=t=>(!Q||tr(t.title).toLowerCase().includes(Q))&&(!FS||(FS==='__late'?window.rcLate(t)>0:t.stat===FS));
 const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* ===== BERANDA: halaman utama semua proyek ===== */
 const bnP=()=>{const d=S.hp||(S.hp={f:'all',sort:'recent',mode:'list'});if(d.mode==='cr')d.mode='list';return d;};
@@ -1920,18 +1919,18 @@ function histUI(){const p=proj();let o=$('#ovHist');if(!o){o=document.createElem
   rpc('proj_versions',{p_id:p.id,p_pw:PW[p.id]||null}).then(r=>{const h=$('#hBody');if(!r.ok)return h.textContent='Tidak bisa memuat riwayat.';h.innerHTML=r.items.length?r.items.map(i=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1">${stamp(Date.parse(i.saved_at))} · ${i.n_tasks} aktivitas</span><button class="btn ghost" data-rv="${i.rev}">Pulihkan</button></div>`).join(''):'Belum ada riwayat. Riwayat mulai tercatat dari simpan berikutnya.'}).catch(()=>{$('#hBody').textContent='Tidak bisa memuat riwayat.'})}
 {const hb=document.createElement('button');hb.id='hBtn';hb.className='btn ghost';hb.textContent='⏱ Riwayat server';hb.onclick=histUI;$('#verBtn').before(hb)}
 /* ===== Checklist dan komentar per aktivitas ===== */
-var CKL=[],CMT=[];
-function drawCK(){const b=$('#ckBox');if(!b)return;const k0=$('#ckNew')?$('#ckNew').value:'',m0=$('#cmNew')?$('#cmNew').value:'';let by=$('#cmBy')?$('#cmBy').value:'';if(!by)try{by=localStorage.getItem('rencala.me')||''}catch(e){}
+var CKL=[],CMT=[],CKEDIT=null;
+function drawCK(){const b=$('#ckBox');if(!b)return;const w0=$('#ckW')?$('#ckW').value:'',u0=$('#ckU')?$('#ckU').value:'',k0=$('#ckNew')?$('#ckNew').value:'',m0=$('#cmNew')?$('#cmNew').value:'';let by=$('#cmBy')?$('#cmBy').value:'';if(!by)try{by=localStorage.getItem('rencala.me')||''}catch(e){}
   const d=CKL.filter(x=>x.d).length;
-  b.innerHTML=`<span>Checklist dokumen${CKL.length?' ('+d+'/'+CKL.length+')':''}</span><small class="mut" style="display:block;margin:-2px 0 6px">Daftar dokumen yang harus lengkap untuk aktivitas ini (mis. FSD, BRD, UAT sign-off). Centang bila sudah tersedia.</small><div>${CKL.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${esc(x.t)}</span><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus dokumen">×</button></label>`).join('')}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Tambah dokumen, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">Tambah</button></div>`
+  b.innerHTML=`<span>Checklist dokumen${CKL.length?' ('+d+'/'+CKL.length+')':''}</span><small class="mut" style="display:block;margin:-2px 0 6px">Daftar dokumen yang harus lengkap untuk aktivitas ini (mis. FSD, BRD, UAT sign-off). Centang bila sudah tersedia.</small><div>${CKL.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`:esc(x.t)}${x.w?`<small class="ckw"> · ${esc(x.w)}</small>`:''}</span><button type="button" class="ckx" data-cke="${i}" title="Ubah" aria-label="Ubah dokumen">✎</button><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus dokumen">×</button></label>`).join('')}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Nama dokumen, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">${CKEDIT!=null?'Simpan':'Tambah'}</button></div><div class="ckadd"><input id="ckW" maxlength="40" placeholder="PIC (opsional)"><input id="ckU" maxlength="300" placeholder="Tautan dokumen (opsional)"></div>`
    +`<span style="margin-top:12px">Komentar${CMT.length?' ('+CMT.length+')':''}</span><div>${CMT.map((x,i)=>`<div class="cmr"><small>${x.by?esc(x.by)+' · ':''}${stamp(x.at)}</small><div>${esc(x.t)}</div><button type="button" class="ckx" data-cmx="${i}" aria-label="Hapus komentar">×</button></div>`).join('')||'<small class="mut">Belum ada komentar.</small>'}</div><div class="ckadd"><input id="cmBy" maxlength="30" placeholder="Nama Anda" value="${esc(by)}"><input id="cmNew" maxlength="300" placeholder="Tulis komentar, lalu Enter"><button type="button" class="btn ghost" id="cmAdd">Kirim</button></div>`;
-  $('#ckNew').value=k0;$('#cmNew').value=m0}
-function addCK(){const v=$('#ckNew').value.trim();if(!v)return;CKL.push({id:uid(),t:v,d:false});$('#ckNew').value='';drawCK();$('#ckNew').focus()}
+  $('#ckNew').value=k0;$('#ckW').value=w0;$('#ckU').value=u0;$('#cmNew').value=m0}
+function addCK(){const v=$('#ckNew').value.trim();if(!v)return;let u=$('#ckU').value.trim();if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^https?:\/\//i.test(u))u='';if(u&&!/^https?:\/\//i.test(u))u='https://'+u;if(u&&!/^https?:\/\/[^\s]+$/i.test(u))u='';const w=$('#ckW').value.trim(),it={id:uid(),t:v,d:false,w,u};if(CKEDIT!=null&&CKL[CKEDIT]){it.id=CKL[CKEDIT].id;it.d=CKL[CKEDIT].d;CKL[CKEDIT]=it}else CKL.push(it);CKEDIT=null;$('#ckNew').value=$('#ckW').value=$('#ckU').value='';drawCK();$('#ckNew').focus()}
 function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(!v)return;try{localStorage.setItem('rencala.me',by)}catch(e){}CMT.push({id:uid(),t:v,by,at:Date.now()});$('#cmNew').value='';drawCK();$('#cmNew').focus()}
 {const b=$('#ckBox');
   b.addEventListener('change',e=>{const i=e.target.dataset.ck;if(i!=null){CKL[+i].d=e.target.checked;drawCK()}});
-  b.addEventListener('click',e=>{const t=e.target;if(t.dataset.ckx!=null){CKL.splice(+t.dataset.ckx,1);drawCK()}else if(t.dataset.cmx!=null){CMT.splice(+t.dataset.cmx,1);drawCK()}else if(t.id==='ckAdd')addCK();else if(t.id==='cmAdd')addCM()});
-  b.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='ckNew'||e.target.id==='cmNew')){e.preventDefault();e.stopPropagation();e.target.id==='ckNew'?addCK():addCM()}})}
+  b.addEventListener('click',e=>{const t=e.target;if(t.dataset.cke!=null){const it=CKL[+t.dataset.cke];if(it){CKEDIT=+t.dataset.cke;drawCK();$('#ckNew').value=it.t;$('#ckW').value=it.w||'';$('#ckU').value=it.u||'';$('#ckNew').focus()}}else if(t.dataset.ckx!=null){CKEDIT=null;CKL.splice(+t.dataset.ckx,1);drawCK()}else if(t.dataset.cmx!=null){CMT.splice(+t.dataset.cmx,1);drawCK()}else if(t.id==='ckAdd')addCK();else if(t.id==='cmAdd')addCM()});
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='ckNew'||e.target.id==='ckW'||e.target.id==='ckU'||e.target.id==='cmNew')){e.preventDefault();e.stopPropagation();e.target.id==='cmNew'?addCM():addCK()}})}
 
 /* ===== Geser jadwal massal, risiko dan isu, duplikat ===== */
 const predStr=a=>a.map(([n,l,y])=>n+(y&&y!=='FS'?y:'')+(l?(l>0?'+':'')+l:'')).join(',');
@@ -2332,6 +2331,28 @@ cloudLoad();
 .rc-last{font-size:12px;color:var(--muted);margin:-2px 0 8px}
 .rc-by{display:block;font-size:12px;color:var(--muted);margin:-6px 0 10px}
 .rc-warn{background:#FFF7D6;border:1px solid #F5CD47;color:#172B4D;border-radius:8px;padding:8px 10px;font-size:13px;margin:0 0 10px}
+.ckw{color:var(--muted)}.ckr a{color:var(--accent,#0C66E4);text-decoration:none}.ckr a:hover{text-decoration:underline}
+.ckr .ckx[data-cke]{font-size:13px}
+.adm-log td,.adm-log th{font-size:12px}
+.adm-act{display:inline-block;border-radius:9px;padding:0 8px;font-size:11px;font-weight:600;line-height:18px}
+.adm-act.unlock{background:#FFF3E0;color:#7F3B00}.adm-act.relock{background:#DFFCF0;color:#216E4E}.adm-act.login{background:#E9F2FF;color:#0055CC}
+.rc-me{display:inline-flex;align-items:center;gap:8px;margin-right:10px;padding:3px 12px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer;text-align:left;flex:none}
+.rc-me:hover{background:var(--col,#F1F2F4)}
+.rc-av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;background:#626F86;flex:none}
+.rc-tx{display:flex;flex-direction:column;line-height:1.15}
+.rc-tx b{font-size:12.5px;font-weight:600;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-tx small{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.rc-tx small i{width:6px;height:6px;border-radius:50%;background:#22A06B;display:inline-block}
+.rc-me.empty{border-style:dashed}
+@media(max-width:760px){.rc-tx{display:none}.rc-me{padding:3px;margin-right:6px}}
+.rcb{display:inline-block;font-size:10.5px;font-weight:600;line-height:17px;border-radius:9px;padding:0 7px;margin-left:6px;white-space:nowrap;vertical-align:middle}
+.rcb.late{background:#FFECEB;color:#AE2A19;border:1px solid #F5C6BE}
+.rcb.ck{background:#E9F2FF;color:#0055CC;border:1px solid #B8D4F9}
+.rcb.var{background:#FFECEB;color:#AE2A19}.rcb.ahead{background:#DFFCF0;color:#216E4E}
+.rcdlg{position:fixed;inset:0;z-index:10002;background:rgba(9,30,66,.54);display:none;align-items:center;justify-content:center;padding:16px}
+.rcdlg.on{display:flex}
+.rcdlg-box{background:var(--surface);color:var(--text);border-radius:12px;padding:20px;width:100%;max-width:380px;box-shadow:0 8px 24px #091E4240}
+.rcdlg-box h3{margin:0 0 6px}.rcdlg-box p{margin:0 0 16px;color:var(--muted);font-size:13px}
 .rcpres{display:inline-block;max-width:100%;font-size:11px;font-weight:600;line-height:18px;color:#7F3B00;background:#FFF3E0;border:1px solid #F5CD47;border-radius:10px;padding:0 8px;margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .tl-left .rcpres{margin:0 0 0 6px}
 </style>
@@ -2343,7 +2364,15 @@ cloudLoad();
   const DEV=(()=>{try{let d=localStorage.getItem(DV);if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(DV,d)}return d}catch(e){return'x'+Math.random().toString(36).slice(2)}})();
 
   /* --- 1. nama editor --- */
-  function meLabel(){const e=document.getElementById('goMeT');if(e)e.textContent=myName()?'Nama saya: '+myName():'Nama saya'}
+  function meLabel(){
+    let c=document.getElementById('rcMe');
+    if(!c){const tr=document.querySelector('.title-row');if(!tr)return;c=document.createElement('button');c.id='rcMe';c.type='button';c.onclick=nameUI;const ha=document.getElementById('hActions');ha?tr.insertBefore(c,ha):tr.appendChild(c)}
+    const n=myName();
+    if(!n){c.className='rc-me empty';c.title='Isi nama Anda';c.innerHTML='<span class="rc-av">?</span><span class="rc-tx"><b>Isi nama Anda</b><small>Belum diatur</small></span>';return}
+    const ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase(),hue=[...n].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7)%360;
+    c.className='rc-me';c.title='Anda mengedit sebagai '+n+'. Klik untuk mengganti nama.';
+    c.innerHTML='<span class="rc-av" style="background:hsl('+hue+' 55% 42%)">'+esc(ini)+'</span><span class="rc-tx"><b>'+esc(n)+'</b><small><i></i>Sedang mengedit</small></span>';
+  }
   function nameUI(){
     let o=document.getElementById('ovName');
     if(!o){
@@ -2356,7 +2385,7 @@ cloudLoad();
     }
     o.querySelector('#meName').value=myName();o.classList.add('on');setTimeout(()=>o.querySelector('#meName').focus(),30);
   }
-  document.getElementById('goMe').onclick=nameUI;meLabel();
+  meLabel();
   {let tries=0;const w=setInterval(()=>{tries++;if(myName()||tries>40){clearInterval(w);return}if(typeof gateEl==='undefined'||!gateEl){clearInterval(w);setTimeout(()=>{if(!myName())nameUI()},800)}},500)}
 
   /* --- 2. terakhir diubah oleh --- */
@@ -2442,12 +2471,127 @@ cloudLoad();
       else if(!on&&was){was=false;presStop();if(!myName()&&!asked){asked=true;setTimeout(nameUI,300)}}
     }).observe(ov,{attributes:true,attributeFilter:['class']})}
 
+
+  /* --- penanda di kartu & timeline: Terlambat, progres checklist dokumen, selisih baseline --- */
+  window.rcLate=t=>{if(!t||t.type==='phase'||t.stat==='done')return 0;const e=eff(t).e;return e<today?Math.round((today-e)/DAY):0};
+  function decorTasks(){
+    document.querySelectorAll('.rcb').forEach(e=>e.remove());
+    const pj=S.projects.find(x=>x.id===S.cur),bl=pj&&(pj.bls||[]).find(b=>b.id===pj.bsel);
+    const put=(host,t)=>{
+      const add=(cls,txt,tip)=>{const b=document.createElement('span');b.className='rcb '+cls;b.textContent=txt;if(tip)b.title=tip;host.appendChild(b)};
+      const late=rcLate(t);if(late)add('late','Terlambat '+late+' hari','Lewat tanggal selesai dan belum Done');
+      const ck=t.chk||[];if(ck.length)add('ck','📄 '+ck.filter(x=>x.d).length+'/'+ck.length,'Checklist dokumen');
+      const m=bl&&t.type!=='phase'&&bl.m[t.id];
+      if(m){const d=Math.round((eff(t).e-pd(m[1]))/DAY);if(d)add(d>0?'var':'ahead',(d>0?'+':'')+d+' hari','Selisih tanggal selesai terhadap baseline')}
+    };
+    const find=id=>S.tasks.find(x=>String(x.id)===id);
+    document.querySelectorAll('.card[data-id]').forEach(c=>{const t=find(c.dataset.id);if(t)put(c.querySelector('.meta')||c,t)});
+    document.querySelectorAll('.tl-left[data-id] .nm').forEach(n=>{const t=find(n.parentElement.dataset.id);if(t)put(n,t)});
+  }
+
+  /* --- konfirmasi "Buang perubahan?" saat popup ditutup lewat klik di luar / Esc --- */
+  const FORMS=['ovTask','ovProj','ovProjInfo','ovRisk','ovShift','ovDup'],base0={};
+  const snap=ov=>{let a=[...ov.querySelectorAll('input,select,textarea')].map(e=>e.type==='checkbox'||e.type==='radio'?e.checked:e.value).join('\u0001');if(ov.id==='ovTask'&&typeof CKL!=='undefined')a+=JSON.stringify([CKL,CMT]);return a};
+  FORMS.forEach(id=>{const ov=document.getElementById(id);if(!ov)return;new MutationObserver(()=>{if(ov.classList.contains('on'))setTimeout(()=>{base0[id]=snap(ov)},80);else delete base0[id]}).observe(ov,{attributes:true,attributeFilter:['class']})});
+  const topOv=()=>{const l=[...document.querySelectorAll('.ov.on')];return l[l.length-1]};
+  const dirty=()=>{const o=topOv();return !!(o&&base0[o.id]!==undefined&&snap(o)!==base0[o.id])};
+  let dlg=null;const dlgOn=()=>dlg&&dlg.classList.contains('on'),dlgHide=()=>dlg&&dlg.classList.remove('on');
+  function askDiscard(){
+    if(!dlg){dlg=document.createElement('div');dlg.className='rcdlg';
+      dlg.innerHTML='<div class="rcdlg-box" role="alertdialog" aria-modal="true" aria-labelledby="rcdt"><h3 id="rcdt">Buang perubahan?</h3><p>Isian yang belum disimpan akan hilang.</p><div class="acts"><button class="btn" id="rcdKeep" type="button">Lanjut mengedit</button><button class="btn ghost danger" id="rcdDrop" type="button">Buang</button></div></div>';
+      document.body.appendChild(dlg);
+      dlg.querySelector('#rcdKeep').onclick=dlgHide;dlg.querySelector('#rcdDrop').onclick=()=>{dlgHide();closeAll()};
+      dlg.addEventListener('mousedown',e=>{if(e.target===dlg)dlgHide()})}
+    dlg.classList.add('on');setTimeout(()=>dlg.querySelector('#rcdKeep').focus(),20);
+  }
+  document.addEventListener('mousedown',e=>{const t=e.target;if(!dlgOn()&&t.classList&&t.classList.contains('ov')&&t.classList.contains('on')&&dirty()){e.stopImmediatePropagation();e.preventDefault();askDiscard()}},true);
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(dlgOn()){e.stopImmediatePropagation();dlgHide();return}if(dirty()){e.stopImmediatePropagation();askDiscard()}},true);
+
   /* setelah setiap render */
-  {const orig=render;render=function(){const r=orig.apply(this,arguments);try{header();if(S.cur!==PCUR){PCUR=S.cur;PRES={};setTimeout(listNow,400)}decorate()}catch(e){}return r}}
-  try{header();decorate()}catch(e){}
+  {const orig=render;render=function(){const r=orig.apply(this,arguments);try{meLabel();decorTasks();header();if(S.cur!==PCUR){PCUR=S.cur;PRES={};setTimeout(listNow,400)}decorate()}catch(e){}return r}}
+  try{decorTasks();header();decorate()}catch(e){}
 })();
 </script>
 
+
+<script>
+/* ===== Checklist dokumen: ekspor Excel; Admin: log aktivitas + kunci ulang ===== */
+(function(){
+  const xe=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const iso=()=>new Date().toISOString().slice(0,10);
+  const slug=n=>String(n||'rencala').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'rencala';
+
+  {const ov=document.getElementById('ovTask');let was=false;new MutationObserver(()=>{const on=ov.classList.contains('on');if(on&&!was)CKEDIT=null;was=on}).observe(ov,{attributes:true,attributeFilter:['class']})}
+
+  /* ekspor checklist dokumen */
+  const slot=document.getElementById('expXlsSlot'),xb=document.createElement('button');
+  xb.type='button';xb.className='btn ghost hpop-item';xb.id='rcExportCkBtn';xb.textContent='Unduh checklist dokumen (Excel)';xb.hidden=true;
+  if(slot)slot.appendChild(xb);
+  xb.onclick=()=>{
+    const p=S.projects.find(x=>x.id===S.cur);if(!p)return;
+    const rows=[];S.tasks.filter(t=>t.pid===p.id&&(t.chk||[]).length).sort((a,b)=>(a.ord||0)-(b.ord||0)).forEach(t=>t.chk.forEach(c=>rows.push([keyOf(t),tr(t.title),c.t,c.w||'',c.u||'',c.d?'Sudah ada':'Belum ada'])));
+    if(!rows.length){toast('Belum ada checklist dokumen di proyek ini');return}
+    const H=['ID Aktivitas','Aktivitas','Dokumen','PIC','Tautan','Status'];
+    const cell=(v,h)=>'<Cell'+(h?' ss:StyleID="hdr"':'')+'><Data ss:Type="String">'+xe(v)+'</Data></Cell>';
+    const xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="hdr"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1E293B" ss:Pattern="Solid"/></Style></Styles><Worksheet ss:Name="Checklist Dokumen"><Table><Row>'+H.map(h=>cell(h,1)).join('')+'</Row>'+rows.map(r=>'<Row>'+r.map(v=>cell(v)).join('')+'</Row>').join('')+'</Table></Worksheet></Workbook>';
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8'}));a.download=slug(p.name)+'-checklist-dokumen-'+iso()+'.xls';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  };
+
+  /* log Admin */
+  const DEVID=(()=>{try{return(localStorage.getItem('rencala.dev')||'').slice(0,6)}catch(e){return''}})();
+  const devInfo=()=>{const u=navigator.userAgent||'',b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser',o=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Mac OS/.test(u)?'macOS':/Linux/.test(u)?'Linux':'OS';return b+' · '+o+(DEVID?' · #'+DEVID:'')};
+  const logEv=(action,pid)=>{const p=S.projects.find(x=>x.id===pid);return adminRpc('admin_log_event',{p_action:action,p_project_id:pid||'',p_project_name:p?p.name:'',p_device:devInfo()}).catch(()=>{})};
+  {const o=adminSignIn;adminSignIn=async function(){const r=await o.apply(this,arguments);logEv('login');return r}}
+  {const o=adminUnlock;adminUnlock=async function(id){const was=LK[id]&&LK[id].locked;const r=await o.apply(this,arguments);if(was&&LK[id]&&!LK[id].locked)logEv('unlock',id);return r}}
+
+  const askPw=()=>new Promise(res=>{
+    const d=document.createElement('div');d.className='rcdlg on';
+    d.innerHTML='<div class="rcdlg-box" role="dialog" aria-modal="true"><h3>Kunci ulang proyek</h3><p>Buat password baru. Proyek akan terkunci di server dan di perangkat ini.</p><label class="f"><span>Password baru</span><input id="rlP1" type="password" autocomplete="new-password"></label><label class="f"><span>Ulangi password</span><input id="rlP2" type="password" autocomplete="new-password"></label><p class="err" id="rlE" style="margin:0 0 10px"></p><div class="acts"><button class="btn" id="rlOk" type="button">Kunci</button><button class="btn ghost" id="rlNo" type="button">Batal</button></div></div>';
+    document.body.appendChild(d);const q=i=>d.querySelector(i),end=v=>{d.remove();res(v)};
+    q('#rlP1').focus();q('#rlNo').onclick=()=>end(null);
+    const ok=()=>{const a=q('#rlP1').value;if(a.length<4)return q('#rlE').textContent='Password minimal 4 karakter.';if(a!==q('#rlP2').value)return q('#rlE').textContent='Ulangi password tidak sama.';end(a)};
+    q('#rlOk').onclick=ok;d.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}if(e.key==='Escape'){e.stopPropagation();end(null)}});
+  });
+  async function relock(id,btn){
+    const pw=await askPw();if(pw==null)return;
+    btn.disabled=true;btn.textContent='Memproses…';
+    try{
+      await cloudPush();while(pushing)await new Promise(r=>setTimeout(r,100));
+      const r=await rpc('proj_set_pw',{p_id:id,p_old:'',p_new:pw});if(!r||!r.ok)throw new Error('Server menolak pemasangan password.');
+      S.tasks=S.tasks.filter(t=>t.pid!==id);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id));delPW(id);LK[id]={locked:true,ok:false};
+      logEv('relock',id);render();badge('Proyek dikunci ulang',true);
+    }catch(e){alert(e.message||'Gagal mengunci ulang.');btn.disabled=false;btn.textContent='Kunci ulang'}
+  }
+  const fmt=t=>{const d=new Date(t);return isNaN(d)?'':stamp(d.getTime())};
+  const AL={login:'Masuk Admin',unlock:'Buka kunci',relock:'Kunci ulang'};
+  async function loadLog(box){
+    box.innerHTML='<div class="mut" style="padding:8px 0">Memuat log…</div>';
+    try{
+      const L=await adminRpc('admin_list_log',{p_limit:50});
+      box.innerHTML=Array.isArray(L)&&L.length?'<div style="overflow:auto"><table class="admin-table adm-log"><thead><tr><th>Waktu</th><th>Admin</th><th>Aksi</th><th>Proyek</th><th>Perangkat</th></tr></thead><tbody>'+L.map(r=>'<tr><td>'+esc(fmt(r.at))+'</td><td>'+esc(r.admin_email||'')+'</td><td><span class="adm-act '+esc(r.action)+'">'+esc(AL[r.action]||r.action)+'</span></td><td>'+esc(r.project_name||'—')+'</td><td>'+esc(r.device||'')+(r.ip?'<div class="mut">IP '+esc(r.ip)+'</div>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="admin-empty">Belum ada aktivitas tercatat.</div>';
+    }catch(e){box.innerHTML='<div class="admin-empty">Log belum aktif di server. Jalankan <b>supabase-admin-log.sql</b> di Supabase SQL Editor, lalu muat ulang.</div>'}
+  }
+  function decorAdmin(){
+    document.querySelectorAll('.admin-table:not(.adm-log) tbody tr').forEach(tr=>{
+      const act=tr.querySelector('.admin-actions');if(!act||act.querySelector('[data-admin-unlock],[data-admin-relock]'))return;
+      const id=((tr.querySelector('.mut')||{}).textContent||'').split(' · ').pop().trim();
+      if(!id||!S.projects.some(p=>p.id===id))return;
+      act.innerHTML='<button class="btn ghost" data-admin-relock="'+esc(id)+'">Kunci ulang</button>';
+    });
+    const wrap=document.querySelector('.admin-wrap');if(!wrap||wrap.querySelector('#rcLog'))return;
+    const sec=document.createElement('section');sec.className='admin-panel';sec.id='rcLog';
+    sec.innerHTML='<div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Log aktivitas Admin</h3><button class="btn ghost" id="rcLogReload" type="button">Muat ulang</button></div><p class="admin-note">Mencatat siapa masuk, membuka kunci, atau mengunci ulang proyek, kapan, dan dari perangkat mana.</p><div id="rcLogBox"></div>';
+    wrap.appendChild(sec);loadLog(sec.querySelector('#rcLogBox'));
+  }
+  document.getElementById('view').addEventListener('click',e=>{
+    const b=e.target.closest('[data-admin-relock]');if(b)relock(b.dataset.adminRelock,b);
+    if(e.target.closest('#rcLogReload'))loadLog(document.getElementById('rcLogBox'));
+    if(e.target.closest('[data-admin-unlock]'))setTimeout(()=>{const bx=document.getElementById('rcLogBox');if(bx&&S.view==='admin')loadLog(bx)},2500);
+  });
+  {const o=render;render=function(){const r=o.apply(this,arguments);try{xb.hidden=!(S.view==='timeline'&&!LOCKED());if(S.view==='admin')decorAdmin()}catch(e){}return r}}
+  try{if(S.view==='admin')decorAdmin()}catch(e){}
+})();
+</script>
 <style id="rencala-mobile">
 .menu-btn,.more-btn,#scrim{display:none}
 .hmore{display:contents}
