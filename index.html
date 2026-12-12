@@ -499,7 +499,7 @@ header{box-shadow:0 1px 3px #091E4210}
             </div>
             <div class="hsec" data-sec="ver" id="hSecVer">
               <div class="hsec-lbl">Versi &amp; riwayat</div>
-              <button type="button" class="btn ghost" id="verBtn">Baseline &amp; versi</button>
+              <button type="button" class="btn ghost" id="verBtn" title="Simpan dan muat versi proyek">Versi proyek</button>
             </div>
             <div class="hsec" data-sec="sec" id="hSecSec">
               <div class="hsec-lbl">Keamanan</div>
@@ -538,7 +538,7 @@ header{box-shadow:0 1px 3px #091E4210}
     </div>
     <label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxlength="1000" style="width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text)" placeholder="Tulis catatan untuk aktivitas ini…"></textarea></label>
     <div id="ckBox" style="margin:10px 0"></div>
-    <div class="two"><label class="f" data-k="prog"><span>Persentase selesai (%)</span><input id="fProg" type="number" min="0" max="100"></label><label class="f" data-k="pred"><span>Ketergantungan</span><input id="fPred" placeholder="Mis. 2, 3SS+1" title="ID aktivitas pendahulu, tipe FS/SS/FF/SF, dan jeda hari (lag). Contoh: 2, 3SS+1, 4FF-2" aria-label="Ketergantungan aktivitas"></label></div>
+    <div class="two"><label class="f" data-k="prog"><span>Persentase selesai (%)</span><input id="fProg" type="number" min="0" max="100"></label><label class="f" data-k="pred"><span>Predecessor</span><input id="fPred" placeholder="Mis. 2, 3SS+1" title="ID aktivitas pendahulu, tipe FS/SS/FF/SF, dan jeda hari (lag). Contoh: 2, 3SS+1, 4FF-2" aria-label="Predecessor aktivitas"></label></div>
     <p class="err" id="tErr"></p>
     <div class="acts"><button class="btn" id="saveTask">Simpan</button><button class="btn ghost" data-close>Batal</button><button class="btn ghost" id="dupTask" type="button" title="Salin aktivitas ini (fase ikut menyalin isinya)">Duplikat</button><button class="btn ghost" id="shiftFrom" type="button" title="Geser jadwal aktivitas ini dan semua di bawahnya">Geser ↓</button><span class="spacer"></span><button class="btn danger" id="delTask">Hapus</button></div>
   </div>
@@ -546,7 +546,7 @@ header{box-shadow:0 1px 3px #091E4210}
 
 <div class="ov" id="ovVer">
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mv">
-    <h3 id="mv">Baseline dan versi proyek</h3>
+    <h3 id="mv">Baseline proyek</h3>
     <div id="verBody"></div>
     <div class="acts"><button class="btn ghost" data-close>Tutup</button></div>
   </div>
@@ -884,10 +884,10 @@ function render(){
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
   $("#projects").innerHTML=sideHTML();
   HM=holMap();schedule();document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
-  $("#ptitle").textContent=S.view==='home'?'Beranda':S.view==='params'?'Kalender proyek':proj().name;
+  $("#ptitle").textContent=S.view==='home'?'Beranda':S.view==='admin'?'Admin':S.view==='params'?'Kalender proyek':proj().name;
   $('#goPar').classList.toggle('on',S.view==='params');$('#goAdmin').classList.toggle('on',S.view==='admin');$('#goAdmin').hidden=false;if(S.view==='params'||S.view==='admin')$('#grpSet').open=true;
   {const LKD=LOCKED();$('#addTask').hidden=$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;$('#dlPpt').hidden=S.view!=='timeline'||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;{const pb=$('#pwBtn'),l=LK[proj().id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.textContent=l&&l.locked?'🔒 Password':'🔓 Beri password';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.textContent=l&&l.ok?'🔒 Dikunci · terbuka di perangkat ini':'🔒 Dikunci'}}
-  {const H=S.view==='home'||S.view==='admin';document.querySelector('.tabs').hidden=H;$('#addProjHome').hidden=!H;document.querySelector('.crumb').textContent=H?'Halaman utama':'Proyek';$('#goHome').classList.toggle('on',H);
+  {const H=S.view==='home'||S.view==='admin';document.querySelector('.tabs').hidden=H;$('#addProjHome').hidden=!H;document.querySelector('.crumb').textContent=S.view==='home'?'Halaman utama':(S.view==='admin'||S.view==='params')?'Pengaturan':'Proyek';$('#goHome').classList.toggle('on',H);
     if(H)['addTask','infoProj','dupProj','delProj','verBtn','dlPpt','pwBtn','lockNowBtn','lkChip','q','fs'].forEach(i=>$('#'+i).hidden=true);else bnWas=false;
     if(['dash','board','timeline','risk'].includes(S.view))S.pview=S.view;
     if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur)S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}
@@ -1044,16 +1044,20 @@ $('#logo').src=LOGO;{const l=document.createElement('link');l.rel='icon';l.type=
 let Q='',FS='',ARM=null;
 const stamp=ms=>{const d=new Date(ms),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())};
 const clone=o=>JSON.parse(JSON.stringify(o));
+var VMODE='ver';
 function verUI(){
   const p=proj(),B=(p.bls||[]).slice().reverse(),V=(S.snaps||[]).filter(s=>s.p.id===p.id).slice().reverse();
   const row=(nm,sub,btns)=>`<div class='vrow'><div><b>${esc(nm)}</b><small>${sub}</small></div>${btns}</div>`,bt=(v,id,txt,c)=>`<button class='btn ${c||'ghost'}' data-v='${v}' data-id='${id}'${c==='danger'||v==='brev'||v==='sload'?' data-arm':''}>${txt}</button>`;
-  $('#verBody').innerHTML=`<section class='vs'><h4>Baseline <small>rencana awal sebagai pembanding</small></h4>
+  $('#mv').textContent=VMODE==='bl'?'Baseline proyek':'Versi proyek';
+  const SBL=`<section class='vs'><h4>Baseline <small>rencana awal sebagai pembanding</small></h4>
   <div class='vadd'><input id='blName' maxlength='40' placeholder='Nama baseline (opsional)'><button class='btn' id='blAdd'>Simpan baseline</button></div>
-  ${B.length?B.map(b=>row(b.name,stamp(b.t),bt('bshow',b.id,p.bsel===b.id?'Ditampilkan':'Tampilkan',p.bsel===b.id?'ghost on':'')+bt('brev',b.id,'Kembalikan jadwal')+bt('bdel',b.id,'Hapus','danger'))).join(''):`<p class='hint'>Belum ada baseline. Setelah dipilih, rencana awal tampil sebagai garis di bawah bar (oranye bila jadwal sekarang mundur).</p>`}</section>
-  <section class='vs'><h4>Versi proyek <small>simpan dan muat seluruh proyek</small></h4>
+  ${B.length?B.map(b=>row(b.name,stamp(b.t),bt('bshow',b.id,p.bsel===b.id?'Ditampilkan':'Tampilkan',p.bsel===b.id?'ghost on':'')+bt('brev',b.id,'Kembalikan jadwal')+bt('bdel',b.id,'Hapus','danger'))).join(''):`<p class='hint'>Belum ada baseline. Setelah dipilih, rencana awal tampil sebagai garis di bawah bar (oranye bila jadwal sekarang mundur).</p>`}</section>`,
+  SVR=`<section class='vs'><h4>Versi proyek <small>simpan dan muat seluruh proyek</small></h4>
   <div class='vadd'><input id='svName' maxlength='40' placeholder='Nama versi (opsional)'><button class='btn' id='svAdd'>Simpan versi</button></div>
-  ${V.length?V.map(s=>row(s.name,stamp(s.t)+' · '+s.tasks.length+' aktivitas',bt('sload',s.id,'Muat')+bt('sdel',s.id,'Hapus','danger'))).join(''):`<p class='hint'>Belum ada versi tersimpan.</p>`}</section>`}
-$('#verBtn').onclick=()=>{verUI();$('#ovVer').classList.add('on')};
+  ${V.length?V.map(s=>row(s.name,stamp(s.t)+' · '+s.tasks.length+' aktivitas',bt('sload',s.id,'Muat')+bt('sdel',s.id,'Hapus','danger'))).join(''):`<p class='hint'>Belum ada versi tersimpan.</p>`}</section>`;
+  $('#verBody').innerHTML=VMODE==='bl'?SBL:SVR}
+$('#verBtn').onclick=()=>{VMODE='ver';verUI();$('#ovVer').classList.add('on')};
+$('#view').addEventListener('click',e=>{if(e.target.closest('#blBtn')){VMODE='bl';verUI();$('#ovVer').classList.add('on')}});
 $('#verBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=proj(),id=b.dataset.id,v=b.dataset.v;
   if(b.hasAttribute('data-arm')){const k=v+id;if(ARM!==k){ARM=k;const o=b.textContent;b.textContent='Klik lagi';setTimeout(()=>{if(ARM===k){ARM=null;b.textContent=o}},3000);return}ARM=null}
   const done=m=>{render();verUI();toast(m)};
@@ -1135,7 +1139,7 @@ const bnSort=(L,k)=>{
   return L.map((x,i)=>[x,i]).sort((a,b)=>((b[0].p.pin?1:0)-(a[0].p.pin?1:0))||cmp(a[0],b[0])||a[1]-b[1]).map(x=>x[0]);
 };
 var PSQ='';
-function sideItem(p){return `<button class="proj ${p.id===S.cur&&S.view!=='home'?"on":""}" data-p="${p.id}"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span>${p.pin?'★ ':''}${esc(p.name)}${LK[p.id]&&LK[p.id].locked?" 🔒":""}</button>`}
+function sideItem(p){return `<button class="proj ${p.id===S.cur&&S.view!=='home'&&S.view!=='admin'&&S.view!=='params'?"on":""}" data-p="${p.id}"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span>${p.pin?'★ ':''}${esc(p.name)}${LK[p.id]&&LK[p.id].locked?" 🔒":""}</button>`}
 function sideHTML(){
   const P=S.projects,q=PSQ.trim().toLowerCase();
   if(q){const m=P.filter(p=>[p.name,p.key,p.projectId,p.crId].filter(Boolean).join(' ').toLowerCase().includes(q));
@@ -1298,7 +1302,7 @@ function timeline(){
     if(run&&run.k!==k){off+=`<i class='off ${run.k}' style='left:${run.i*dw}px;width:${(i-run.i)*dw}px'></i>`;run=null}
     if(k&&!run)run={i,k}}
   TX=(today-a)/DAY*dw+dw/2;
-  $('#view').innerHTML=`<div class='tb'><div class='seg'>${['day','week','month'].map(z=>`<button data-z='${z}' class='${z===Z?'on':''}'>${{day:'Hari',week:'Pekan',month:'Bulan'}[z]}</button>`).join('')}</div><button class='btn ghost' id='goToday'>Ke hari ini</button><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri. Batas tabel juga bisa digeser.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='shiftBtn' title='Geser banyak aktivitas sekaligus'>⇄ Geser jadwal</button><button class='btn ghost' id='colAll'>${tasks().filter(t=>t.type==='phase').some(p=>!S.collapsed[p.id])?'Tutup semua fase':'Buka semua fase'}</button><select id='blSel' title='Bandingkan jadwal dengan baseline'><option value=''>Tanpa baseline</option>${(proj().bls||[]).map(b=>`<option value='${b.id}'${b.id===proj().bsel?' selected':''}>${esc(b.name)} · ${stamp(b.t)}</option>`).join('')}</select><span class='hint' title='Seret bar untuk memindah jadwal, tarik tepi kanannya untuk mengubah durasi. Seret ikon titik di kiri untuk menyusun ulang urutan. Seret batas tabel untuk melebarkan atau menyempitkan. Seret area kosong grafik untuk menggeser.'>Persentase selesai: <b>${projProg()}%</b></span><span class='legend'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}<span>◆ Milestone</span><span><i style='background:#172B4D'></i>Fase</span><span>→ Ketergantungan</span><span><i style='background:#FFEBE6;border:1px solid #F5C6BE'></i>Hari non-kerja</span></span></div>
+  $('#view').innerHTML=`<div class='tb'><div class='seg'>${['day','week','month'].map(z=>`<button data-z='${z}' class='${z===Z?'on':''}'>${{day:'Hari',week:'Pekan',month:'Bulan'}[z]}</button>`).join('')}</div><button class='btn ghost' id='goToday'>Ke hari ini</button><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri. Batas tabel juga bisa digeser.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='shiftBtn' title='Geser banyak aktivitas sekaligus'>⇄ Geser jadwal</button><button class='btn ghost' id='colAll'>${tasks().filter(t=>t.type==='phase').some(p=>!S.collapsed[p.id])?'Tutup semua fase':'Buka semua fase'}</button><select id='blSel' title='Bandingkan jadwal dengan baseline'><option value=''>Tanpa baseline</option>${(proj().bls||[]).map(b=>`<option value='${b.id}'${b.id===proj().bsel?' selected':''}>${esc(b.name)} · ${stamp(b.t)}</option>`).join('')}</select><button class='btn ghost' id='blBtn' title='Simpan dan kelola baseline (rencana awal pembanding)'>Baseline</button><span class='hint' title='Seret bar untuk memindah jadwal, tarik tepi kanannya untuk mengubah durasi. Seret ikon titik di kiri untuk menyusun ulang urutan. Seret batas tabel untuk melebarkan atau menyempitkan. Seret area kosong grafik untuk menggeser.'>Persentase selesai: <b>${projProg()}%</b></span><span class='legend'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}<span>◆ Milestone</span><span><i style='background:#172B4D'></i>Fase</span><span>→ Predecessor</span><span><i style='background:#FFEBE6;border:1px solid #F5C6BE'></i>Hari non-kerja</span></span></div>
   <div class='tl' id='tl'><div class='tl-in ${lvl(LW)}${Z==='day'?'':' zc'}' data-dw='${dw}' style='width:calc(var(--lw) + ${W}px);--lw:${LW}px'><div class='tl-head'><div class='tl-corner tl-left hd'><span>ID</span><span>Nama aktivitas</span><span class='c-dur'>Durasi</span><span class='c-st'>Mulai</span><span class='c-en'>Selesai</span><span class='c-pc'>%</span><span class='c-pr'>Pred.</span><span class='c-sx'>Status</span></div><div class='tl-days' style='width:${W}px'><div class='mrow'>${topH}</div><div class='drow'>${botH}</div></div></div><div class='rows'><div class='offs' style='left:var(--lw);width:${W}px'>${off}</div>${body}<div class='tl-row addrow'><div class='tl-left addl'><button class='qa-plus' id='qaPlus' aria-label='Tambah aktivitas' title='Tambah aktivitas'>+</button><span class='nm'><input id='qaName' class='ce' maxlength='120' placeholder='Tambah aktivitas, lalu tekan Enter' aria-label='Nama aktivitas baru'></span><span class='c-dur'><input class='ce' id='qaDur' placeholder='3 hari' aria-label='Durasi'></span><span class='c-st'><input class='ce' id='qaSt' placeholder='dd/mm/yyyy' aria-label='Mulai'></span><span class='c-en'><input class='ce' id='qaEn' placeholder='dd/mm/yyyy' aria-label='Selesai'></span><span class='c-pc'><select id='qaType' aria-label='Jenis'><option value='task'>Aktivitas</option><option value='milestone'>Milestone</option><option value='phase'>Fase</option></select></span><span class='c-pr'><input class='ce' id='qaPred' placeholder='Pred.' aria-label='Pred.'></span><span class='c-sx'><select id='qaStat' aria-label='Status' style='width:100%;font-size:11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--muted)'>${Object.keys(ST).map(o=>`<option value='${o}'>${ST[o]}</option>`).join('')}</select></span></div><div class='tl-track' style='width:${W}px'></div></div><svg class='dep' width='${W}' height='${rows.length*RH}'><defs><marker id='ah' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6z' style='fill:#626F86;stroke:none'/></marker></defs>${arr}</svg><div class='todayline' style='left:calc(var(--lw) + ${TX-1}px)'></div></div></div></div>`;
   const box=$('#tl');box.style.maxHeight='calc(100% - 52px)';
   if(sk){box.scrollLeft=sk[0];box.scrollTop=BOT?1e9:sk[1]}else box.scrollLeft=Math.max(0,TX-box.clientWidth/3);
@@ -1378,7 +1382,7 @@ function buildTimelinePPT(P){
   {let lx=.4;const ly=1.2;T(s,'LEGENDA',lx,ly,.8,.24,{fontSize:7.5,bold:true,color:'8590A2',charSpacing:1});lx+=.85;
     const wl=hasToday?'W'+wn(ti)+' '+MON[u(wk(ti)).getUTCMonth()]+' '+u(wk(ti)).getUTCFullYear():'';
     const items=[['bar',ACC,'Aktivitas',.6],['ph',NAVY,'Fase',.3],['dia',DEEP,'Milestone',.65]];if(lastMs)items.push(['star',GOLD,'Milestone terakhir',1.15]);
-    items.push(['dep','7C879B','Dependensi',.75]);if(P.crit)items.push(['bar',RED,'Jalur kritis',.7]);if(P.bl)items.push(['bar','9AA5B5','Baseline',.6]);if(hasToday)items.push(['wk',DEEP,'Minggu ini · '+wl,1.5]);
+    items.push(['dep','7C879B','Predecessor',.75]);if(P.crit)items.push(['bar',RED,'Jalur kritis',.7]);if(P.bl)items.push(['bar','9AA5B5','Baseline',.6]);if(hasToday)items.push(['wk',DEEP,'Minggu ini · '+wl,1.5]);
     items.forEach(([k,c,t,w])=>{
       if(k==='bar')B(s,'roundRect',lx,ly+.07,.28,.1,c,{rectRadius:.05});
       else if(k==='ph'){B(s,'rect',lx,ly+.06,.28,.06,c);B(s,'triangle',lx,ly+.11,.08,.07,c,{flipV:true});B(s,'triangle',lx+.2,ly+.11,.08,.07,c,{flipV:true})}
@@ -1514,7 +1518,7 @@ function buildPPT(P,mode){
     let lx=.4;const lg=(sh,c,n,w)=>{if(sh==='dot')B(s,'ellipse',lx,.99+.045,.11,.11,c);else if(sh==='dia')B(s,'diamond',lx,.99+.03,.14,.14,c);else if(sh==='bar')B(s,'rect',lx,.99+.07,.28,.06,c);else s.addShape('line',{x:lx,y:1.09,w:.28,h:0,line:{color:c,width:1,endArrowType:'triangle'}});const o=sh==='bar'||sh==='arr'?.38:sh==='dia'?.2:.17;T(s,n,lx+o,.95,w,.25,{fontSize:8.5,color:'333F55'});lx+=o+w};
     if(FULL){['open','prog','pend','done'].forEach(k=>lg('dot',COL[k],NM[k],k==='prog'?.9:.65));lg('dia',NAVY,'Milestone',.75)}
     else{lg('bar',BAR,'Aktivitas',.7);lg('dia',NAVY,'Milestone',.75)}
-    lg('bar',NAVY,'Fase',.45);lg('arr','8A94A6','Ketergantungan',1.0);
+    lg('bar',NAVY,'Fase',.45);lg('arr','8A94A6','Predecessor',1.0);
     if(P.crit)lg('dot',RED,'Jalur kritis',.8);if(P.bl)lg('bar','9AA5B5','Baseline: '+P.bl,2);
     // header
     B(s,'rect',TX,1.32,NW+2*DW,.48,DEEP);T(s,'AKTIVITAS',TX+.12,1.32,2,.48,{fontSize:9,bold:true,color:'FFFFFF',charSpacing:1});
@@ -1918,7 +1922,7 @@ function histUI(){const p=proj();let o=$('#ovHist');if(!o){o=document.createElem
 var CKL=[],CMT=[];
 function drawCK(){const b=$('#ckBox');if(!b)return;const k0=$('#ckNew')?$('#ckNew').value:'',m0=$('#cmNew')?$('#cmNew').value:'';let by=$('#cmBy')?$('#cmBy').value:'';if(!by)try{by=localStorage.getItem('rencala.me')||''}catch(e){}
   const d=CKL.filter(x=>x.d).length;
-  b.innerHTML=`<span>Checklist${CKL.length?' ('+d+'/'+CKL.length+')':''}</span><div>${CKL.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${esc(x.t)}</span><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus butir">×</button></label>`).join('')}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Tambah butir, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">Tambah</button></div>`
+  b.innerHTML=`<span>Checklist dokumen${CKL.length?' ('+d+'/'+CKL.length+')':''}</span><small class="mut" style="display:block;margin:-2px 0 6px">Daftar dokumen yang harus lengkap untuk aktivitas ini (mis. FSD, BRD, UAT sign-off). Centang bila sudah tersedia.</small><div>${CKL.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${esc(x.t)}</span><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus dokumen">×</button></label>`).join('')}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Tambah dokumen, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">Tambah</button></div>`
    +`<span style="margin-top:12px">Komentar${CMT.length?' ('+CMT.length+')':''}</span><div>${CMT.map((x,i)=>`<div class="cmr"><small>${x.by?esc(x.by)+' · ':''}${stamp(x.at)}</small><div>${esc(x.t)}</div><button type="button" class="ckx" data-cmx="${i}" aria-label="Hapus komentar">×</button></div>`).join('')||'<small class="mut">Belum ada komentar.</small>'}</div><div class="ckadd"><input id="cmBy" maxlength="30" placeholder="Nama Anda" value="${esc(by)}"><input id="cmNew" maxlength="300" placeholder="Tulis komentar, lalu Enter"><button type="button" class="btn ghost" id="cmAdd">Kirim</button></div>`;
   $('#ckNew').value=k0;$('#cmNew').value=m0}
 function addCK(){const v=$('#ckNew').value.trim();if(!v)return;CKL.push({id:uid(),t:v,d:false});$('#ckNew').value='';drawCK();$('#ckNew').focus()}
@@ -2237,7 +2241,7 @@ function syncToolbar(){
   show('verBtn',(v==='dash'||v==='timeline')&&!lk);
   show('delProj',pj&&!lk);
   show('dlPpt',v==='timeline'&&!lk);
-  show('rcExportXlsBtn',v==='timeline'&&!lk);
+  show('rcExportXlsBtn',v==='risk'&&!lk);
   if(!pj)['pwBtn','lockNowBtn','lkChip'].forEach(i=>show(i,false));
   if(v!=='timeline'){const dd=$('#ddPpt');if(dd)dd.hidden=true}
   syncHeaderSections();
@@ -2294,6 +2298,34 @@ cloudLoad();
     <div class="acts"><button class="btn" id="adminLoginSubmit">Masuk</button><button class="btn ghost" data-close>Batal</button></div>
   </div>
 </div>
+
+<style id="rencala-topbar">
+#rcBar{position:fixed;left:0;right:0;top:0;height:3px;z-index:10001;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s}
+#rcBar.on{opacity:1}
+#rcBar::before,#rcBar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:#0C66E4;border-radius:0 3px 3px 0;transform:translateX(-100%)}
+#rcBar.on::before{animation:rcBar1 1.4s cubic-bezier(.4,0,.2,1) infinite}
+#rcBar.on::after{width:25%;background:#579DFF;animation:rcBar1 1.4s cubic-bezier(.4,0,.2,1) .7s infinite}
+@keyframes rcBar1{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+@media (prefers-reduced-motion:reduce){#rcBar.on::before{animation:none;transform:none;width:100%;opacity:.6}#rcBar.on::after{display:none}}
+</style>
+<div id="rcBar" role="progressbar" aria-label="Memproses" aria-hidden="true"></div>
+<script>
+/* Popup: Batal/Tutup, klik di luar, dan Esc. Memakai delegasi supaya popup yang dimuat belakangan (mis. login admin) juga ikut. */
+(function(){
+  const closeOv=()=>{if(typeof closeAll==='function')closeAll();else document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))};
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ov [data-close]'))closeOv()});
+  document.addEventListener('mousedown',e=>{if(e.target.classList&&e.target.classList.contains('ov')&&e.target.classList.contains('on'))closeOv()});
+})();
+/* Bar biru di atas layar saat ada proses berjalan (sinkron cloud, login, ekspor). Muncul setelah 150 ms supaya tidak berkedip; polling latar belakang tidak ditampilkan. */
+(function(){
+  const bar=document.getElementById('rcBar');let n=0,t=null;
+  const sync=()=>{if(n>0){if(!t&&!bar.classList.contains('on'))t=setTimeout(()=>{t=null;if(n>0){bar.classList.add('on');bar.setAttribute('aria-hidden','false')}},150)}
+    else{if(t){clearTimeout(t);t=null}bar.classList.remove('on');bar.setAttribute('aria-hidden','true')}};
+  window.rcBusy=async function(p){n++;sync();try{return await p}finally{n=Math.max(0,n-1);sync()}};
+  if(window.fetch){const of=window.fetch.bind(window);window.fetch=function(u,o){const q=String(u&&u.url||u||'');if(q.indexOf('/rpc/proj_revs')>-1||(o&&o.keepalive))return of.apply(null,arguments);return window.rcBusy(of.apply(null,arguments))}}
+  if(typeof runPpt==='function'){const or=runPpt;runPpt=function(){return window.rcBusy(or.apply(this,arguments))}}
+})();
+</script>
 
 <style id="rencala-mobile">
 .menu-btn,.more-btn,#scrim{display:none}
@@ -2654,8 +2686,8 @@ cloudLoad();
       if (!editedId || !tasks.length) return null;
       const cycle = detectCircularPredecessor(tasks, editedId, predInput.value);
       if (cycle && errEl) {
-        errEl.textContent = `Ketergantungan melingkar terdeteksi: ${cycle.map(id => `#${id}`).join(' → ')}. Simpan dibatalkan agar tanggal tidak rusak.`;
-      } else if (errEl && errEl.textContent.startsWith('Ketergantungan melingkar')) {
+        errEl.textContent = `Predecessor melingkar terdeteksi: ${cycle.map(id => `#${id}`).join(' → ')}. Simpan dibatalkan agar tanggal tidak rusak.`;
+      } else if (errEl && errEl.textContent.startsWith('Predecessor melingkar')) {
         errEl.textContent = '';
       }
       return cycle;
@@ -2925,7 +2957,7 @@ cloudLoad();
     } else if (dueSoon > 0 || unlinked > 2) {
       tone = 'watch';
       label = 'Menjelang Titik Pantau';
-      narrative = `${dueSoon} aktivitas mendekati tenggat dalam 3 hari ke depan dan ${unlinked} aktivitas berdiri tanpa tautan ketergantungan.`;
+      narrative = `${dueSoon} aktivitas mendekati tenggat dalam 3 hari ke depan dan ${unlinked} aktivitas berdiri tanpa predecessor.`;
     }
 
     return { tone, label, narrative, overdue, dueSoon, unlinked, completed, total: items.length };
@@ -3072,7 +3104,6 @@ cloudLoad();
       ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">',
       '<Styles><Style ss:ID="hdr"><Font ss:Bold="1" ss:Color="#FFFFFF"/>',
       '<Interior ss:Color="#1E293B" ss:Pattern="Solid"/></Style></Styles>',
-      buildExcelSheetXml('Daftar Aktivitas', taskHeaders, taskRows),
       buildExcelSheetXml('Risiko & Isu', riskHeaders, riskRows),
       '</Workbook>'
     ].join('');
@@ -3081,7 +3112,7 @@ cloudLoad();
     const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `${slug}-${wibTodayISO()}.xls`;
+    a.download = `${slug}-risiko-isu-${wibTodayISO()}.xls`;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => {
@@ -3113,7 +3144,7 @@ cloudLoad();
     exportXlsBtn.type = 'button';
     exportXlsBtn.className = 'btn ghost';
     exportXlsBtn.id = 'rcExportXlsBtn';
-    exportXlsBtn.textContent = 'Unduh Excel';
+    exportXlsBtn.textContent = 'Unduh Excel (Risiko & isu)';
     exportXlsBtn.addEventListener('click', () => {
       const pName = (document.getElementById('ptitle')?.textContent || 'rencala').trim();
       const tasks = typeof window.getActiveTasks === 'function' ? window.getActiveTasks() : [];
