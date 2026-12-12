@@ -430,7 +430,7 @@ header{box-shadow:0 1px 3px #091E4210}
 .pcs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 @media(max-width:1280px){.bn .kpis{grid-template-columns:repeat(3,1fr)}.bn .grid2{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.bn .grid2{grid-template-columns:1fr}}
-@media(max-width:760px){.bn .kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.bn .kpis{grid-template-columns:1fr 1fr}.bn .kpis>.kpi:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:760px){.kpis.rk{grid-template-columns:1fr 1fr}}
 </style>
 
@@ -448,11 +448,259 @@ header{box-shadow:0 1px 3px #091E4210}
 @media(max-width:700px){.admin-kpis{grid-template-columns:1fr 1fr}.admin-table th:nth-child(2),.admin-table td:nth-child(2){display:none}.admin-user{display:none}}
 </style>
 
+
+<style id="rencala-help-style">
+:root{
+  --rc-bg:#F7F8F9;
+  --rc-surface:#FFFFFF;
+  --rc-border:#DCDFE4;
+  --rc-text:#172B4D;
+  --rc-muted:#626F86;
+  --rc-accent:#0C66E4;
+  --rc-accent-dark:#0055CC;
+  --rc-accent-soft:#E9F2FF;
+  --rc-accent-border:#B3D4FF;
+  --rc-warn-bg:#FFFBEB;
+  --rc-warn-border:#FDE68A;
+  --rc-warn-text:#92400E;
+  --rc-radius:12px;
+}
+#btnRencalaHelp{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:6px;
+}
+#btnRencalaHelp .rc-help-badge{
+  margin-left:auto;
+  font-size:10px;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.16);
+  color:#E9F2FF;
+  border:1px solid rgba(255,255,255,0.28);
+  letter-spacing:0.2px;
+}
+#btnRencalaHelp:hover .rc-help-badge{
+  background:rgba(255,255,255,0.24);
+  color:#FFFFFF;
+}
+@media (max-width:760px){
+  #btnRencalaHelp{margin-bottom:0}
+  #btnRencalaHelp .rc-help-badge{display:none}
+}
+.rc-help-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(9,30,66,0.52);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:10080;
+}
+.rc-help-backdrop.is-open{
+  display:flex;
+}
+.rc-help-modal{
+  width:100%;
+  max-width:820px;
+  max-height:88vh;
+  background:var(--rc-surface);
+  color:var(--rc-text);
+  border:1px solid var(--rc-border);
+  border-radius:16px;
+  box-shadow:0 24px 60px rgba(9,30,66,0.28);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.rc-help-header{
+  padding:18px 22px;
+  background:linear-gradient(135deg,#0B2A5B 0%,#143C7A 60%,#0C66E4 100%);
+  color:#FFFFFF;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+.rc-help-header h2{
+  margin:0 0 4px;
+  font-size:19px;
+  font-weight:700;
+}
+.rc-help-header p{
+  margin:0;
+  font-size:13px;
+  color:rgba(255,255,255,0.88);
+}
+.rc-help-close{
+  border:1px solid rgba(255,255,255,0.28);
+  background:rgba(255,255,255,0.14);
+  color:#FFFFFF;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.rc-help-close:hover{
+  background:rgba(255,255,255,0.26);
+}
+.rc-help-toolbar{
+  padding:12px 22px 0;
+  border-bottom:1px solid var(--rc-border);
+  background:#FAFBFD;
+}
+.rc-help-search{
+  width:100%;
+  padding:9px 12px;
+  border-radius:10px;
+  border:1px solid var(--rc-border);
+  background:#FFFFFF;
+  color:var(--rc-text);
+  font-size:13.5px;
+  margin-bottom:10px;
+  outline:none;
+}
+.rc-help-search:focus{
+  border-color:var(--rc-accent);
+  box-shadow:0 0 0 3px rgba(12,102,228,0.14);
+}
+.rc-help-tabs{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding-bottom:10px;
+}
+.rc-help-tab{
+  border:1px solid var(--rc-border);
+  background:var(--rc-surface);
+  color:var(--rc-muted);
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.rc-help-tab.is-active{
+  background:var(--rc-accent);
+  border-color:var(--rc-accent);
+  color:#FFFFFF;
+}
+.rc-help-body{
+  padding:18px 22px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.rc-help-panel{
+  display:none;
+  flex-direction:column;
+  gap:12px;
+}
+.rc-help-panel.is-active{
+  display:flex;
+}
+.rc-step-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.rc-card{
+  border:1px solid var(--rc-border);
+  border-radius:var(--rc-radius);
+  padding:14px;
+  background:var(--rc-surface);
+}
+.rc-step-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:var(--rc-accent-soft);
+  color:var(--rc-accent);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.rc-card h3{
+  margin:0 0 6px;
+  font-size:14px;
+  color:var(--rc-text);
+}
+.rc-card p,.rc-card li{
+  margin:0;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--rc-muted);
+}
+.rc-card ul{
+  margin:6px 0 0;
+  padding-left:18px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+code.rc-code{
+  background:#F1F2F4;
+  color:#172B4D;
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:12px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.rc-callout{
+  border:1px solid var(--rc-warn-border);
+  background:var(--rc-warn-bg);
+  color:var(--rc-warn-text);
+  border-radius:12px;
+  padding:11px 14px;
+  font-size:12.8px;
+  line-height:1.5;
+}
+.rc-help-footer{
+  padding:12px 22px;
+  border-top:1px solid var(--rc-border);
+  background:#FAFBFD;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:12.5px;
+  color:var(--rc-muted);
+}
+.rc-btn-primary{
+  border:none;
+  background:var(--rc-accent);
+  color:#FFFFFF;
+  padding:8px 14px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+.rc-btn-primary:hover{
+  background:var(--rc-accent-dark);
+}
+.is-hidden-by-search{
+  display:none !important;
+}
+</style>
 </head>
 <body>
 <aside id="side">
   <div class="brand"><img id="logo" alt="Rencala: Plan clearly. Move forward." width="190" height="53"></div>
   <button class="proj" id="goHome" style="margin-bottom:6px"><span class="pic" style="background:#3B6FC4">⌂</span>Beranda</button>
+  <button type="button" class="proj" id="btnRencalaHelp" aria-haspopup="dialog" aria-controls="rencalaHelpBackdrop"><span class="pic" style="background:#0C66E4">?</span><span>Help</span><span class="rc-help-badge">Panduan</span></button>
   <div class="side-label">Proyek</div>
   <input id="psq" class="side-search" type="search" placeholder="Cari proyek…" aria-label="Cari proyek" autocomplete="off" hidden>
   <div id="projects" style="display:contents"></div>
@@ -652,7 +900,10 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pd=s=>Date.parse(s+"T00:00:00Z"), fd=n=>new Date(n).toISOString().slice(0,10);
 const lbl=(n,o)=>new Date(n).toLocaleDateString('id-ID',Object.assign({timeZone:"UTC"},o));
-const today=Math.floor(Date.now()/DAY)*DAY;
+const wibTodayMs=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value;return Date.UTC(g('year'),g('month')-1,g('day'))};
+let today=wibTodayMs();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const nw=wibTodayMs();if(nw!==today){today=nw;if(typeof render==='function')render()}}});
+setInterval(()=>{const nw=wibTodayMs();if(nw!==today){today=nw;if(typeof render==='function')render()}},60000);
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 function seed(){
@@ -711,9 +962,9 @@ const rpc=(fn,args,keep)=>fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepali
 let LK={};            // id proyek -> {locked:true/false, ok:true kalau isinya sudah terbuka}
 let SYNCED={};        // id proyek -> JSON terakhir yang sama dengan server
 let cloudReady=false,cloudTimer=null,pushing=false,pushAgain=false;
-let REM={};try{localStorage.removeItem("alurkerja.pw");REM=JSON.parse(localStorage.getItem("alurkerja.pw2")||"{}")||{}}catch(e){REM={}}
-const PW={...REM};    // password proyek yang sudah dibuka (di memori; sebagian diingat di perangkat)
-const saveREM=()=>{try{localStorage.setItem("alurkerja.pw2",JSON.stringify(REM))}catch(e){}};
+let REM={};try{localStorage.removeItem("alurkerja.pw");localStorage.removeItem("alurkerja.pw2")}catch(e){}
+const PW={};    // password proyek hanya disimpan di memori sesi (tidak di localStorage plaintext)
+const saveREM=()=>{try{localStorage.removeItem("alurkerja.pw2")}catch(e){}};
 const setPW=(id,pw,rem)=>{PW[id]=pw;if(rem)REM[id]=pw;else delete REM[id];saveREM()};
 const delPW=id=>{delete PW[id];delete REM[id];saveREM()};
 const LOCKED=()=>{const p=proj(),l=p&&LK[p.id];return !!(l&&l.locked&&!l.ok)};
@@ -798,7 +1049,17 @@ const save=()=>{
   try{
     const out=new Set(Object.keys(LK).filter(id=>LK[id].locked&&!REM[id]));
     const c=out.size?{...S,tasks:(S.tasks||[]).filter(t=>!out.has(t.pid)),snaps:(S.snaps||[]).filter(x=>!(x.p&&out.has(x.p.id)))}:S;
-    localStorage.setItem("alurkerja.v2",JSON.stringify(c));
+    try{
+      localStorage.setItem("alurkerja.v2",JSON.stringify(c));
+    }catch(qe){
+      const slim={...c,snaps:(c.snaps||[]).slice(-3)};
+      try{
+        localStorage.setItem("alurkerja.v2",JSON.stringify(slim));
+        if(typeof toast==='function')toast('Memori browser hampir penuh; versi lama diringkas otomatis.');
+      }catch(qe2){
+        if(typeof toast==='function')toast('Gagal menyimpan ke browser: kuota penyimpanan penuh.');
+      }
+    }
     localStorage.setItem("alurkerja.lk",JSON.stringify(Object.keys(LK).filter(id=>LK[id].locked)));
   }catch(e){}
   if(SB_ON&&cloudReady){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudPush(),800)}
@@ -958,12 +1219,31 @@ function pcon(t,p,l,y){const ms=t.type==='milestone';
   if(y==='SS')return stepWork(pd(p.start),l);
   if(y==='FF'||y==='SF')return stepWork(stepWork(pd(y==='FF'?p.end:p.start),l),-(Math.max(t.dur||0,1)-1));
   return stepWork(pd(p.end),(ms?0:1)+l)}
+let SCHED_CYCLES=[];
+function findPredCycles(T){
+  const by={},state={},cyc=new Set();T.forEach(t=>by[t.num]=t);
+  const dfs=(u,stack)=>{
+    state[u]=1;stack.push(u);
+    const t=by[u];
+    if(t)preds(t).forEach(([n])=>{
+      if(!by[n])return;
+      if(state[n]===1){const i=stack.indexOf(n);stack.slice(i).forEach(x=>cyc.add(x));cyc.add(n)}
+      else if(!state[n])dfs(n,stack);
+    });
+    stack.pop();state[u]=2;
+  };
+  T.forEach(t=>{if(!state[t.num])dfs(t.num,[])});
+  return [...cyc];
+}
 function schedule(){
   const T=tasks().filter(t=>t.type!=='phase').sort((a,b)=>a.num-b.num),by={};T.forEach(t=>by[t.num]=t);
   T.forEach(t=>{if(t.dur==null)t.dur=t.type==='milestone'?0:Math.max(1,workdays(pd(t.start),pd(t.end)));if(t.type==='milestone')t.dur=0});
+  SCHED_CYCLES=findPredCycles(T);
+  const cycSet=new Set(SCHED_CYCLES);
   for(let k=0;k<=T.length;k++){let ch=0;
     T.forEach(t=>{
-      let s=pd(t.start);const ps=preds(t).map(([n,l,y])=>by[n]&&by[n]!==t?pcon(t,by[n],l,y):-Infinity);
+      if(cycSet.has(t.num))return;
+      let s=pd(t.start);const ps=preds(t).map(([n,l,y])=>by[n]&&by[n]!==t&&!cycSet.has(n)?pcon(t,by[n],l,y):-Infinity);
       if(ps.length&&Math.max(...ps)>-Infinity)s=Math.max(...ps);
       s=nextWork(s);const e=t.dur>0?stepWork(s,t.dur-1):s;
       if(fd(s)!==t.start||fd(e)!==t.end){t.start=fd(s);t.end=fd(e);ch=1}});
@@ -2241,7 +2521,6 @@ function syncToolbar(){
   show('verBtn',(v==='dash'||v==='timeline')&&!lk);
   show('delProj',pj&&!lk);
   show('dlPpt',v==='timeline'&&!lk);
-  show('rcExportXlsBtn',v==='risk'&&!lk);
   if(!pj)['pwBtn','lockNowBtn','lkChip'].forEach(i=>show(i,false));
   if(v!=='timeline'){const dd=$('#ddPpt');if(dd)dd.hidden=true}
   syncHeaderSections();
@@ -2515,27 +2794,13 @@ cloudLoad();
 
 
 <script>
-/* ===== Checklist dokumen: ekspor Excel; Admin: log aktivitas + kunci ulang ===== */
+/* ===== Admin: log aktivitas + kunci ulang ===== */
 (function(){
   const xe=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const iso=()=>new Date().toISOString().slice(0,10);
   const slug=n=>String(n||'rencala').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'rencala';
 
   {const ov=document.getElementById('ovTask');let was=false;new MutationObserver(()=>{const on=ov.classList.contains('on');if(on&&!was)CKEDIT=null;was=on}).observe(ov,{attributes:true,attributeFilter:['class']})}
-
-  /* ekspor checklist dokumen */
-  const slot=document.getElementById('expXlsSlot'),xb=document.createElement('button');
-  xb.type='button';xb.className='btn ghost hpop-item';xb.id='rcExportCkBtn';xb.textContent='Unduh checklist dokumen (Excel)';xb.hidden=true;
-  if(slot)slot.appendChild(xb);
-  xb.onclick=()=>{
-    const p=S.projects.find(x=>x.id===S.cur);if(!p)return;
-    const rows=[];S.tasks.filter(t=>t.pid===p.id&&(t.chk||[]).length).sort((a,b)=>(a.ord||0)-(b.ord||0)).forEach(t=>t.chk.forEach(c=>rows.push([keyOf(t),tr(t.title),c.t,c.w||'',c.u||'',c.d?'Sudah ada':'Belum ada'])));
-    if(!rows.length){toast('Belum ada checklist dokumen di proyek ini');return}
-    const H=['ID Aktivitas','Aktivitas','Dokumen','PIC','Tautan','Status'];
-    const cell=(v,h)=>'<Cell'+(h?' ss:StyleID="hdr"':'')+'><Data ss:Type="String">'+xe(v)+'</Data></Cell>';
-    const xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="hdr"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1E293B" ss:Pattern="Solid"/></Style></Styles><Worksheet ss:Name="Checklist Dokumen"><Table><Row>'+H.map(h=>cell(h,1)).join('')+'</Row>'+rows.map(r=>'<Row>'+r.map(v=>cell(v)).join('')+'</Row>').join('')+'</Table></Worksheet></Workbook>';
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8'}));a.download=slug(p.name)+'-checklist-dokumen-'+iso()+'.xls';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
-  };
 
   /* log Admin */
   const DEVID=(()=>{try{return(localStorage.getItem('rencala.dev')||'').slice(0,6)}catch(e){return''}})();
@@ -3293,99 +3558,6 @@ cloudLoad();
     }
   }
 
-  /* -------------------------------------------------------------------------
-   * Enhancement 3: Ekspor Excel (.xls SpreadsheetML multi-sheet: Aktivitas & Risiko)
-   * ------------------------------------------------------------------------- */
-  function xmlEsc(v) {
-    return String(v ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function normalizeToIso(val) {
-    if (!val) return '';
-    const s = String(val).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-    const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-    return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
-  }
-
-  function formatDMY(val) {
-    const iso = normalizeToIso(val);
-    if (!iso) return String(val ?? '');
-    const [y, m, d] = iso.split('-');
-    return `${d}/${m}/${y}`;
-  }
-
-  function buildExcelSheetXml(sheetName, headers, rows) {
-    const headCells = headers
-      .map(h => `<Cell ss:StyleID="hdr"><Data ss:Type="String">${xmlEsc(h)}</Data></Cell>`)
-      .join('');
-    const bodyRows = rows.map(row => {
-      const cells = row.map(val => {
-        const isNum = typeof val === 'number' && Number.isFinite(val);
-        return `<Cell><Data ss:Type="${isNum ? 'Number' : 'String'}">${xmlEsc(val)}</Data></Cell>`;
-      }).join('');
-      return `<Row>${cells}</Row>`;
-    }).join('');
-    return `<Worksheet ss:Name="${xmlEsc(sheetName.slice(0, 31))}"><Table><Row>${headCells}</Row>${bodyRows}</Table></Worksheet>`;
-  }
-
-  function exportProjectToExcel(projectName, tasks, risks) {
-    const taskHeaders = ['ID', 'Tipe', 'Induk/Fase', 'Judul Aktivitas', 'Status', 'Prioritas', 'Mulai', 'Selesai', 'Progres (%)', 'Predecessor', 'Catatan'];
-    const taskRows = (tasks || []).map(t => [
-      Number(t.id) || String(t.id ?? ''),
-      t.type || 'task',
-      t.parent ?? t.parentId ?? '',
-      t.title || '',
-      t.status || '',
-      t.prio || '',
-      formatDMY(t.start || t.mulai),
-      formatDMY(t.end || t.selesai),
-      Number(t.prog ?? t.progress ?? 0),
-      t.pred || t.predecessor || '',
-      t.note || ''
-    ]);
-
-    const riskHeaders = ['ID', 'Jenis', 'Dampak', 'Uraian', 'Tindak Lanjut', 'PIC', 'Target Selesai', 'Status', 'ID Aktivitas Terkait'];
-    const riskRows = (risks || []).map((r, idx) => [
-      r.id ?? idx + 1,
-      r.type === 'issue' ? 'Isu' : 'Risiko',
-      r.imp || r.impact || '',
-      r.title || '',
-      r.act || r.action || '',
-      r.pic || r.PIC || '',
-      formatDMY(r.due || r.target),
-      r.status || r.st || '',
-      r.taskId || r.task || ''
-    ]);
-
-    const workbookXml = [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<?mso-application progid="Excel.Sheet"?>',
-      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"',
-      ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">',
-      '<Styles><Style ss:ID="hdr"><Font ss:Bold="1" ss:Color="#FFFFFF"/>',
-      '<Interior ss:Color="#1E293B" ss:Pattern="Solid"/></Style></Styles>',
-      buildExcelSheetXml('Risiko & Isu', riskHeaders, riskRows),
-      '</Workbook>'
-    ].join('');
-
-    const slug = String(projectName || 'rencala').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'rencala';
-    const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `${slug}-risiko-isu-${wibTodayISO()}.xls`;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      URL.revokeObjectURL(a.href);
-      a.remove();
-    }, 1000);
-  }
-
   function injectHeaderButtons() {
     const more = document.getElementById('hMore');
     if (!more || more.dataset.rcPatched) return;
@@ -3405,22 +3577,8 @@ cloudLoad();
       if (saved) window.alert(`Template "${saved.name}" tersimpan (${saved.count} item) dan siap dipilih di "+ Proyek baru".`);
     });
 
-    const exportXlsBtn = document.createElement('button');
-    exportXlsBtn.type = 'button';
-    exportXlsBtn.className = 'btn ghost';
-    exportXlsBtn.id = 'rcExportXlsBtn';
-    exportXlsBtn.textContent = 'Unduh Excel (Risiko & isu)';
-    exportXlsBtn.addEventListener('click', () => {
-      const pName = (document.getElementById('ptitle')?.textContent || 'rencala').trim();
-      const tasks = typeof window.getActiveTasks === 'function' ? window.getActiveTasks() : [];
-      const risks = typeof window.getActiveRisks === 'function' ? window.getActiveRisks() : [];
-      exportProjectToExcel(pName, tasks, risks);
-    });
-
     const projSec = document.getElementById('hSecProj') || more;
-    const xlsSlot = document.getElementById('expXlsSlot') || more;
     projSec.appendChild(saveTplBtn);
-    xlsSlot.appendChild(exportXlsBtn);
     if (typeof syncToolbar === 'function') syncToolbar();
     else if (typeof syncHeaderSections === 'function') syncHeaderSections();
   }
@@ -3454,8 +3612,7 @@ cloudLoad();
     evaluateScheduleRhythm,
     renderScheduleRhythmPanel,
     loadCustomTemplates,
-    saveProjectAsTemplate,
-    exportProjectToExcel
+    saveProjectAsTemplate
   };
 })();
 </script>
@@ -3500,5 +3657,214 @@ cloudLoad();
   .hpop .btn{min-height:42px;font-size:14px}
 }
 </style>
+<script id="rencala-hardening-v2">
+(function(){catch(e){if(typeof toast==='function')toast('Gagal mengekspor CSV')}
+    });
+    slot.appendChild(b);
+  }
+  // Peringatan siklus predecessor bila terdeteksi setelah render
+  let lastCycKey='';
+  const origSched=window.schedule;
+  if(typeof origSched==='function'){
+    window.schedule=function(){
+      origSched.apply(this,arguments);
+      const k=Array.isArray(window.SCHED_CYCLES)?window.SCHED_CYCLES.join(','):'';
+      if(k&&k!==lastCycKey&&typeof toast==='function'){
+        lastCycKey=k;
+        toast('Siklus predecessor terdeteksi pada ID: '+k+'. Perbaiki agar tanggal tidak melompat.');
+      }else if(!k){lastCycKey='';}
+    };
+  }
+  // Pengaman anti-freeze bila ada overlay/pointer-events tertinggal
+  window.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      document.body.style.pointerEvents='';
+      const bg=document.getElementById('bootGate');if(bg)bg.remove();
+    }
+  });
+})();
+</script>
+
+<div class="rc-help-backdrop" id="rencalaHelpBackdrop" role="dialog" aria-modal="true" aria-labelledby="rencalaHelpTitle">
+  <div class="rc-help-modal">
+    <div class="rc-help-header">
+      <div>
+        <h2 id="rencalaHelpTitle">Panduan Cepat Rencala</h2>
+        <p>Alur ringkas mengelola proyek, CR, timeline, dan monitoring harian.</p>
+      </div>
+      <button type="button" class="rc-help-close" id="btnCloseRencalaHelp" aria-label="Tutup panduan">&times;</button>
+    </div>
+
+    <div class="rc-help-toolbar">
+      <input type="search" class="rc-help-search" id="rcHelpSearch" placeholder="Cari topik: Project ID, CR ID, On Progress, predecessor, Ctrl+Z..." />
+      <div class="rc-help-tabs" role="tablist">
+        <button type="button" class="rc-help-tab is-active" data-tab="mulai" role="tab" aria-selected="true">Mulai Cepat</button>
+        <button type="button" class="rc-help-tab" data-tab="proyek" role="tab" aria-selected="false">Proyek &amp; CR</button>
+        <button type="button" class="rc-help-tab" data-tab="timeline" role="tab" aria-selected="false">Timeline &amp; Status</button>
+        <button type="button" class="rc-help-tab" data-tab="tips" role="tab" aria-selected="false">Pintasan &amp; Keamanan</button>
+      </div>
+    </div>
+
+    <div class="rc-help-body" id="rcHelpBody">
+      <section class="rc-help-panel is-active" data-panel="mulai">
+        <div class="rc-step-grid">
+          <article class="rc-card rc-searchable">
+            <span class="rc-step-num">1</span>
+            <h3>Pilih Tampilan Beranda</h3>
+            <p>Gunakan tampilan <strong>Daftar</strong> untuk memantau tabel CR secara rapat, atau <strong>Kartu</strong> untuk ringkasan visual tiap proyek beserta strip ringkasan di bagian atas.</p>
+          </article>
+          <article class="rc-card rc-searchable">
+            <span class="rc-step-num">2</span>
+            <h3>Buat Proyek atau CR Baru</h3>
+            <p>Isi <strong>Project ID</strong> berformat <code class="rc-code">PXXXXX</code>, <strong>CR ID</strong> angka <code class="rc-code">xxxxxx</code>, <strong>Prioritas</strong>, dan <strong>Description</strong> agar mudah dicari.</p>
+          </article>
+          <article class="rc-card rc-searchable">
+            <span class="rc-step-num">3</span>
+            <h3>Susun Jadwal &amp; Pantau</h3>
+            <p>Buka proyek untuk mengatur fase dan task di papan Kanban atau timeline Gantt, lalu perbarui status harian di menu <strong>Overview</strong>.</p>
+          </article>
+        </div>
+        <div class="rc-callout rc-searchable">
+          <strong>Tips pengguna baru:</strong> Semua kolom tanggal mendukung dua cara input sekaligus—ketik manual langsung atau pilih lewat ikon kalender.
+        </div>
+      </section>
+
+      <section class="rc-help-panel" data-panel="proyek">
+        <article class="rc-card rc-searchable">
+          <h3>Aturan Format Identitas Proyek</h3>
+          <ul>
+            <li><strong>Project ID:</strong> awalan huruf <code class="rc-code">P</code> diikuti 5 karakter sesuai format <code class="rc-code">PXXXXX</code>.</li>
+            <li><strong>CR ID:</strong> wajib angka saja dengan format 6 digit <code class="rc-code">xxxxxx</code>.</li>
+            <li><strong>Prioritas &amp; Description:</strong> tentukan tingkat prioritas dan deskripsi singkat ruang lingkup pekerjaan.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Info Proyek vs. Monitoring</h3>
+          <p>Di dalam halaman detail proyek, panel <strong>Info Proyek</strong> menyimpan metadata inti tanpa kolom status terbaru. Status terbaru dipantau terpusat pada tampilan monitoring agar pembaruan harian tetap konsisten.</p>
+        </article>
+      </section>
+
+      <section class="rc-help-panel" data-panel="timeline">
+        <article class="rc-card rc-searchable">
+          <h3>Cara Kerja Latest Status Otomatis</h3>
+          <p>Kolom <strong>Latest Status</strong> mengambil task bertanggal hari ini (<code class="rc-code">today()</code>) yang berstatus <strong>On Progress</strong> (bukan <em>Open</em>), disandingkan dengan tanggal rencana deploy produksi. Nilainya tetap bisa diedit manual bila ada catatan tambahan.</p>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Menjaga Predecessor &amp; Fase Tetap Rapi</h3>
+          <ul>
+            <li>Hindari menghubungkan task A ke B lalu kembali ke A (predecessor melingkar) agar tanggal jadwal tidak melompat jauh.</li>
+            <li>Periksa relasi sebelum menghapus task induk atau fase supaya rantai predecessor dan sub-task di bawahnya tidak terputus.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="rc-help-panel" data-panel="tips">
+        <article class="rc-card rc-searchable">
+          <h3>Pintasan Cepat</h3>
+          <ul>
+            <li><code class="rc-code">Ctrl + Z</code> — membatalkan perubahan terakhir pada proyek yang sedang aktif.</li>
+            <li><code class="rc-code">Esc</code> — menutup jendela panduan ini dengan cepat.</li>
+            <li><code class="rc-code">?</code> — membuka panduan kapan saja saat tidak sedang mengetik di kolom input.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Ekspor &amp; Akses Admin</h3>
+          <p>Gunakan fitur ekspor Excel bila tersedia di proyek untuk laporan aktivitas dan risiko. Untuk proyek yang dikunci, buka akses perubahan menggunakan tombol unlock Admin sesuai izin akun Anda.</p>
+        </article>
+      </section>
+    </div>
+
+    <div class="rc-help-footer">
+      <span>Pintasan: tekan <strong>?</strong> untuk membuka atau <strong>Esc</strong> untuk menutup.</span>
+      <button type="button" class="rc-btn-primary" id="btnDoneRencalaHelp">Mengerti</button>
+    </div>
+  </div>
+</div>
+<script id="rencala-help-script">
+(function initRencalaHelp(){
+  const trigger=document.getElementById("btnRencalaHelp");
+  const backdrop=document.getElementById("rencalaHelpBackdrop");
+  const closeBtn=document.getElementById("btnCloseRencalaHelp");
+  const doneBtn=document.getElementById("btnDoneRencalaHelp");
+  const searchInput=document.getElementById("rcHelpSearch");
+  const tabs=Array.from(document.querySelectorAll(".rc-help-tab"));
+  const panels=Array.from(document.querySelectorAll(".rc-help-panel"));
+  const cards=Array.from(document.querySelectorAll(".rc-searchable"));
+  if(!trigger||!backdrop)return;
+
+  function activateTab(tabName){
+    tabs.forEach(tab=>{
+      const active=tab.dataset.tab===tabName;
+      tab.classList.toggle("is-active",active);
+      tab.setAttribute("aria-selected",String(active));
+    });
+    panels.forEach(panel=>{
+      panel.classList.toggle("is-active",panel.dataset.panel===tabName);
+    });
+  }
+
+  function applyFilter(rawQuery){
+    const q=(rawQuery||"").trim().toLowerCase();
+    if(!q){
+      cards.forEach(el=>el.classList.remove("is-hidden-by-search"));
+      const cur=tabs.find(t=>t.classList.contains("is-active"));
+      activateTab(cur?cur.dataset.tab:"mulai");
+      return;
+    }
+    panels.forEach(panel=>panel.classList.add("is-active"));
+    cards.forEach(el=>{
+      const matched=el.textContent.toLowerCase().includes(q);
+      el.classList.toggle("is-hidden-by-search",!matched);
+    });
+  }
+
+  function openHelp(){
+    const side=document.getElementById("side");
+    if(side&&side.classList.contains("open")){
+      side.classList.remove("open");
+      const mb=document.getElementById("menuBtn");
+      if(mb)mb.setAttribute("aria-expanded","false");
+    }
+    backdrop.classList.add("is-open");
+    if(searchInput)searchInput.value="";
+    applyFilter("");
+    if(closeBtn)closeBtn.focus();
+  }
+
+  function closeHelp(){
+    backdrop.classList.remove("is-open");
+    trigger.focus();
+  }
+
+  trigger.addEventListener("click",openHelp);
+  if(closeBtn)closeBtn.addEventListener("click",closeHelp);
+  if(doneBtn)doneBtn.addEventListener("click",closeHelp);
+  backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeHelp()});
+
+  tabs.forEach(tab=>{
+    tab.addEventListener("click",()=>{
+      if(searchInput)searchInput.value="";
+      cards.forEach(el=>el.classList.remove("is-hidden-by-search"));
+      activateTab(tab.dataset.tab);
+    });
+  });
+
+  if(searchInput){
+    searchInput.addEventListener("input",e=>applyFilter(e.target.value));
+  }
+
+  document.addEventListener("keydown",e=>{
+    const el=e.target;
+    const tag=(el&&el.tagName)||"";
+    const typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||Boolean(el&&el.isContentEditable);
+    if(e.key==="Escape"&&backdrop.classList.contains("is-open")){
+      closeHelp();
+    }else if(e.key==="?"&&!typing&&!backdrop.classList.contains("is-open")){
+      e.preventDefault();
+      openHelp();
+    }
+  });
+})();
+</script>
 </body>
 </html>
