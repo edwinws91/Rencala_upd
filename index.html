@@ -1020,7 +1020,7 @@ code.rc-code{
       <label class="f"><span>CR ID</span><input id="pCrId" maxlength="6" placeholder="000001" inputmode="numeric" autocomplete="off"></label>
     </div>
     <label class="f"><span>Deskripsi</span><textarea id="pDesc" rows="2" maxlength="400" style="width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#FAFBFC" placeholder="Ringkasan ruang lingkup proyek / CR"></textarea></label>
-    <label class="f"><span>Template</span><select id="pTpl"><option value="">Kosong</option><option value="cr">Siklus CR / pengembangan (FSD sampai Deployment)</option><option value="app">Peluncuran aplikasi</option><option value="event">Event activation</option></select></label>
+    <label class="f"><span>Template</span><select id="pTpl"><option value="">Kosong</option><option value="cr">CR (Change Request)</option><option value="sdlc">SDLC (Requirement sampai Go Live)</option><option value="app">Peluncuran aplikasi</option><option value="event">Event activation</option></select></label>
     <label class="f"><span>Tanggal mulai template (opsional, dd/mm/yyyy)</span><input id="pStart" placeholder="Kosong = hari ini" maxlength="10" inputmode="numeric"></label>
     <p class="err" id="pErr"></p>
     <div class="acts"><button class="btn" id="savePj">Buat proyek</button><button class="btn ghost" data-close>Batal</button></div>
@@ -2343,20 +2343,30 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^
 const TPL={app:[['Perencanaan',[['Kickoff dan kebutuhan',0,3],['Desain UI',3,5]]],['Pengembangan',[['Frontend',8,10],['Backend',8,12]]],['Pengujian',[['UAT',20,5],['Perbaikan bug',25,4]]],['Rilis',[['Rilis ke toko aplikasi',30,0]]]],event:[['Persiapan',[['Konsep dan anggaran',0,4],['Venue dan vendor',4,6]]],['Promosi',[['Materi kreatif',6,5],['Kampanye media sosial',11,10]]],['Hari-H',[['Setup lokasi',21,1],['Event berlangsung',22,0]]],['Evaluasi',[['Laporan akhir',24,3]]]]};
 /* Template siklus CR: [no urut, judul, durasi hari kerja, predecessor (no urut, dipisah koma)]. Durasi 0 = milestone. */
 const CRT=[
- ['FSD',[[1,'Penyusunan FSD',5,''],[2,'Review dan persetujuan FSD',2,'1']]],
- ['TSD',[[3,'Penyusunan TSD',4,'2'],[4,'Review dan persetujuan TSD',2,'3']]],
- ['Development',[[5,'Coding',10,'4'],[6,'Unit test dan perbaikan',3,'5']]],
- ['SIT',[[7,'Persiapan skenario dan data SIT',3,'4'],[8,'Eksekusi SIT',5,'6,7'],[9,'Perbaikan defect SIT',3,'8']]],
- ['UAT',[[10,'Eksekusi UAT',5,'9'],[11,'Perbaikan defect UAT',3,'10'],[12,'Sign-off UAT',0,'11']]],
- ['PTR',[[13,'Pengajuan dan persetujuan PTR',3,'12']]],
- ['Deployment',[[14,'Deployment ke produksi',1,'13'],[15,'Verifikasi pasca-deployment',1,'14'],[16,'CR selesai',0,'15']]]
+ ['Requirement Gathering',[[1,'CR Form create',3,''],[2,'Review dan persetujuan CR',2,'1']]],
+ ['Architecture',[[3,'Pengajuan ARF Form (Architecture Review Forum)',2,'2'],[4,'Pelaksanaan ARF dan Notulen ARF',2,'3']]],
+ ['FSD',[[5,'Penyusunan FSD',5,'4'],[6,'Review dan persetujuan FSD',2,'5']]],
+ ['TSD',[[7,'Penyusunan TSD',4,'6'],[8,'Review dan persetujuan TSD',2,'7']]],
+ ['Development',[[9,'Coding',10,'8'],[10,'Unit test dan perbaikan',3,'9'],[11,'Code review dan impact analysis',2,'10'],[12,'Delivery Form',1,'11']]],
+ ['SIT',[[13,'Penyusunan Testing Management Plan (TMP)',2,'8'],[14,'Persiapan skenario dan data SIT',3,'8'],[15,'Eksekusi SIT',5,'12,13,14'],[16,'Perbaikan defect SIT',3,'15'],[17,'Performance test dan BA Performance (jika diperlukan)',3,'15'],[18,'Berita Acara SIT (BA SIT)',1,'16,17']]],
+ ['UAT',[[19,'Eksekusi UAT',5,'18'],[20,'Perbaikan defect UAT',3,'19'],[21,'Berita Acara UAT (BA UAT)',1,'20'],[22,'Sign-off UAT',0,'21']]],
+ ['Deployment Preparation',[[23,'Promotion Process (PP) / code versioning',2,'22'],[24,'Application Operations Document (AOD)',3,'22'],[25,'Deployment Management Plan (DMP) Form',2,'22'],[26,'CISO Security Control Checklist',2,'22'],[27,'Application Manual (AM)',3,'22']]],
+ ['PTR',[[28,'Pengajuan dan persetujuan PTR',3,'23,24,25,26,27']]],
+ ['Deployment',[[29,'Deployment ke produksi',1,'28'],[30,'Verifikasi pasca-deployment',1,'29'],[31,'CR selesai',0,'30']]]
+];
+/* Template SDLC: fase dan draft aktivitas, bisa diubah setelah proyek dibuat. */
+const SDLCT=[
+ ['Requirement Analysis',[[1,'Create CR Form',3,''],[2,'CR Form disetujui',0,'1']]],
+ ['Development',[[3,'FSD',5,'2'],[4,'TSD',4,'3'],[5,'Development',10,'4'],[6,'Internal Testing',3,'5'],[7,'Development selesai',0,'6']]],
+ ['Testing',[[8,'SIT',5,'7'],[9,'UAT',5,'8'],[10,'Security Testing (SAST, DAST, Pentest)',8,'8'],[11,'Testing selesai',0,'9,10']]],
+ ['Deployment',[[12,'Request PP',2,'11'],[13,'RCB',2,'12'],[14,'Go Live',0,'13']]]
 ];
 function applyTpl(p,k){
   const sd=pDMY(($('#pStart')||{value:''}).value||''),base=nextWork(sd==null?today:sd),s0=fd(base);
   const mk=x=>Object.assign({id:uid(),pid:p.id,stat:'open',status:'todo',prio:'sedang',who:'',parent:'',pred:'',prog:0,dur:1},x);
-  if(k==='cr'){
+  if(k==='cr'||k==='sdlc'){
     let o=0;const num={};
-    CRT.forEach(([ph,items])=>{
+    (k==='cr'?CRT:SDLCT).forEach(([ph,items])=>{
       const P=mk({num:++p.n,ord:++o,type:'phase',title:ph,start:s0,end:s0});S.tasks.push(P);
       items.forEach(([i,t,d,pr])=>{num[i]=p.n+1;
         S.tasks.push(mk({num:++p.n,ord:++o,type:d?'task':'milestone',title:t,parent:P.id,dur:d,start:s0,end:s0,prio:d?'sedang':'tinggi',pred:pr.split(',').filter(Boolean).map(x=>num[x]).join(',')}))})});
