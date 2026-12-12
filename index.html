@@ -78,6 +78,29 @@
 #ovRisk #rkPIC{width:100%;box-sizing:border-box}
 #ovRisk .f{min-width:0}
 
+
+/* Static visual user manual */
+.rc-help-toolbar{display:none!important}
+.rc-manual-intro{padding:12px 22px;border-bottom:1px solid var(--rc-border);background:#F7F9FC;display:flex;flex-direction:column;gap:3px}
+.rc-manual-intro strong{font-size:13px;color:var(--rc-text)}
+.rc-manual-intro span{font-size:12px;line-height:1.45;color:var(--rc-muted)}
+.rc-help-body{gap:22px}
+.rc-help-panel,.rc-help-panel.is-active{display:flex!important;gap:12px}
+.rc-manual-heading{font-size:16px;margin:4px 0 2px;color:var(--rc-text);padding-bottom:8px;border-bottom:1px solid var(--rc-border)}
+.rc-mini-shot{margin:10px 0 12px;border:1px solid #DCE3ED;border-radius:9px;overflow:hidden;background:#F8FAFD;max-width:420px;box-shadow:0 2px 7px rgba(25,45,75,.05)}
+.rc-mini-top{height:25px;display:flex;align-items:center;gap:4px;padding:0 8px;background:#EEF2F7;border-bottom:1px solid #E0E6EF;color:#58677D;font-size:9px}
+.rc-mini-top b{margin-left:7px;font-size:10px;font-weight:700}
+.rc-mini-dot{width:5px;height:5px;border-radius:50%;background:#AAB6C7}
+.rc-mini-screen{display:flex;min-height:65px;padding:8px;gap:9px}
+.rc-mini-side{width:52px;flex-shrink:0;border-radius:5px;background:#E8EEF7;padding:8px 6px;display:flex;flex-direction:column;gap:6px}
+.rc-mini-side i{display:block;height:4px;border-radius:4px;background:#A9B9CF}
+.rc-mini-content{flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
+.rc-mini-content strong{font-size:10px;color:#17345F}
+.rc-mini-content span{display:block;font-size:9px;color:#68778D;background:#fff;border:1px solid #E4E9F0;border-radius:4px;padding:4px 6px;white-space:normal}
+.rc-card ol{margin:6px 0 0;padding-left:19px;display:flex;flex-direction:column;gap:5px}
+.rc-card ol li{padding-left:1px}
+@media(max-width:600px){.rc-mini-shot{max-width:100%}.rc-manual-intro{padding:11px 15px}.rc-help-body{padding:14px 15px}}
+
 </style>
 <style>
 :root{color-scheme:light;--bg:#F7F8F9;--surface:#fff;--line:#DCDFE4;--text:#172B4D;--muted:#626F86;--accent:#0C66E4;--accent-bg:#E9F2FF;--todo:#8590A2;--doing:#1D7AFC;--done:#22A06B;--col:#F1F2F4;
@@ -3711,24 +3734,18 @@ cloudLoad();
     <div class="rc-help-header">
       <div>
         <h2 id="rencalaHelpTitle">Panduan Cepat Rencala</h2>
-        <p>Panduan interaktif dari membuat proyek baru, menyusun rencana, menjalankan aktivitas, memantau progres, hingga menyelesaikan dan mengevaluasi proyek.</p>
+        <p>Panduan penggunaan Rencala dari membuat proyek baru, menyusun rencana kerja, memantau progres, hingga menyelesaikan dan mengevaluasi proyek.</p>
       </div>
       <button type="button" class="rc-help-close" id="btnCloseRencalaHelp" aria-label="Tutup panduan">&times;</button>
     </div>
 
-    <div class="rc-help-toolbar">
-      <input type="search" class="rc-help-search" id="rcHelpSearch" placeholder="Cari topik: buat proyek, kalender, aktivitas, predecessor, baseline, risiko, ekspor, evaluasi..." />
-      <div class="rc-help-tabs" role="tablist">
-        <button type="button" class="rc-help-tab is-active" data-tab="mulai" role="tab" aria-selected="true">Mulai Cepat</button>
-        <button type="button" class="rc-help-tab" data-tab="alur" role="tab" aria-selected="false">Alur End-to-End</button>
-        <button type="button" class="rc-help-tab" data-tab="proyek" role="tab" aria-selected="false">Proyek &amp; CR</button>
-        <button type="button" class="rc-help-tab" data-tab="timeline" role="tab" aria-selected="false">Timeline &amp; Status</button>
-        <button type="button" class="rc-help-tab" data-tab="tips" role="tab" aria-selected="false">Pintasan &amp; Keamanan</button>
-      </div>
+    <div class="rc-manual-intro">
+      <strong>Panduan penggunaan</strong>
+      <span>Ikuti urutan tahapan di bawah. Ilustrasi mini merupakan petunjuk visual, bukan screenshot aktual aplikasi.</span>
     </div>
 
     <div class="rc-help-body" id="rcHelpBody">
-      <section class="rc-help-panel is-active" data-panel="mulai">
+      <section class="rc-help-panel rc-manual-section" data-panel="mulai"><h2 class="rc-manual-heading">Mulai Cepat</h2>
         <div class="rc-step-grid">
           <article class="rc-card rc-searchable">
             <span class="rc-step-num">1</span>
@@ -3751,15 +3768,7 @@ cloudLoad();
         </div>
       </section>
 
-      <section class="rc-help-panel" data-panel="alur">
-        <div class="rc-guide-progress" aria-live="polite">
-          <div class="rc-guide-progress-top">
-            <div><strong>Progres panduan</strong><span id="rcGuideProgressText">0 dari 10 langkah selesai</span></div>
-            <button type="button" class="rc-guide-reset" id="rcGuideReset">Reset checklist</button>
-          </div>
-          <div class="rc-guide-track"><span id="rcGuideProgressBar"></span></div>
-          <p>Centang setiap langkah setelah selesai dilakukan di Rencala. Progres checklist ini tersimpan di browser yang sedang digunakan.</p>
-        </div>
+      <section class="rc-help-panel rc-manual-section" data-panel="alur"><h2 class="rc-manual-heading">Alur End-to-End: 10 Tahap Pengelolaan Proyek</h2>
         <div class="rc-callout rc-searchable">
           <strong>Tujuan panduan:</strong> ikuti urutan dari membuat proyek baru, menyusun rencana kerja, menjalankan aktivitas, memantau progres, sampai menyelesaikan dan mengevaluasi proyek. Nama menu di bawah mengikuti fitur yang tersedia di Rencala.
         </div>
@@ -3767,6 +3776,10 @@ cloudLoad();
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">1</span>
           <h3>Mulai dari Beranda dan buat proyek</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Beranda">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Beranda</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Daftar Proyek</strong><span>+ Proyek baru</span><span>Nama proyek  |  Project ID  |  CR ID</span></div></div>
+          </div>
           <ol>
             <li>Buka menu <strong>Beranda</strong> untuk melihat daftar atau kartu proyek yang sudah ada.</li>
             <li>Pilih <strong>+ Proyek baru</strong> di panel kiri atau tombol proyek baru pada Beranda.</li>
@@ -3774,36 +3787,45 @@ cloudLoad();
             <li>Lengkapi prioritas serta deskripsi/ruang lingkup agar proyek mudah dikenali, lalu tekan <strong>Buat proyek</strong>.</li>
             <li>Setelah proyek dibuat, pilih proyek tersebut untuk masuk ke halaman detailnya.</li>
           </ol>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="1"><span>Tandai langkah 1 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">2</span>
           <h3>Siapkan kalender kerja proyek</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Pengaturan">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Pengaturan</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Kalender Proyek</strong><span>Hari kerja  •  Akhir pekan</span><span>Hari libur  •  Cuti bersama</span></div></div>
+          </div>
           <ol>
             <li>Buka <strong>Pengaturan → Kalender proyek</strong>.</li>
             <li>Atur hari kerja, akhir pekan, hari libur nasional, dan cuti bersama sesuai kalender yang digunakan tim.</li>
             <li>Simpan pengaturan sebelum menyusun tanggal aktivitas.</li>
           </ol>
           <p>Kalender ini menjadi acuan perhitungan durasi dalam hari kerja dan pergeseran jadwal.</p>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="2"><span>Tandai langkah 2 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">3</span>
           <h3>Lengkapi informasi proyek</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Aksi Proyek">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Aksi Proyek</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Info Proyek</strong><span>Nama proyek  |  Project ID</span><span>CR ID  |  Prioritas  |  Deskripsi</span></div></div>
+          </div>
           <ol>
             <li>Di halaman proyek, buka menu <strong>Aksi → Info proyek</strong>.</li>
             <li>Periksa kembali nama proyek, Project ID, CR ID, prioritas, dan deskripsi.</li>
             <li>Pastikan identitas proyek konsisten dengan pencatatan atau referensi CR yang digunakan tim.</li>
           </ol>
           <p>Gunakan <strong>Duplikat proyek</strong> bila ingin menjadikan proyek yang sudah ada sebagai titik awal proyek/CR baru. Periksa kembali nama dan identitas hasil duplikasi sebelum melanjutkan.</p>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="3"><span>Tandai langkah 3 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">4</span>
           <h3>Susun fase dan aktivitas pekerjaan</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Papan Kanban">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Papan Kanban</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Fase & Aktivitas</strong><span>To Do  |  In Progress</span><span>Done  |  Milestone</span></div></div>
+          </div>
           <ol>
             <li>Pilih tab <strong>Papan Kanban</strong> atau <strong>Timeline</strong> untuk mulai menyusun pekerjaan.</li>
             <li>Tekan <strong>+ Buat aktivitas</strong>. Pilih tipe <strong>Fase</strong> untuk kelompok pekerjaan, <strong>Aktivitas</strong> untuk pekerjaan yang dikerjakan, atau <strong>Milestone</strong> untuk titik pencapaian.</li>
@@ -3812,12 +3834,15 @@ cloudLoad();
             <li>Ulangi sampai seluruh ruang lingkup proyek sudah tercatat.</li>
           </ol>
           <p>Untuk pekerjaan pengembangan/CR, gunakan template siklus yang tersedia bila sesuai dengan kebutuhan proyek. Periksa kembali daftar aktivitas, durasi, dan urutannya sebelum digunakan.</p>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="4"><span>Tandai langkah 4 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">5</span>
           <h3>Atur predecessor dan tanggal rencana</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Timeline">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Timeline</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Predecessor</strong><span>Aktivitas A  ─────►  Aktivitas B</span><span>FS  •  SS  •  FF  •  SF</span></div></div>
+          </div>
           <ol>
             <li>Pada aktivitas yang bergantung pada pekerjaan lain, isi kolom <strong>Predecessor</strong> dengan ID aktivitas pendahulu.</li>
             <li>Relasi dapat menggunakan tipe seperti <code class="rc-code">FS</code>, <code class="rc-code">SS</code>, <code class="rc-code">FF</code>, atau <code class="rc-code">SF</code>, termasuk jeda hari bila diperlukan. Contoh format: <code class="rc-code">2</code>, <code class="rc-code">3SS+1</code>, atau <code class="rc-code">4FF-2</code>.</li>
@@ -3826,12 +3851,15 @@ cloudLoad();
             <li>Jika perlu mengubah banyak tanggal sekaligus, gunakan fitur <strong>Geser jadwal</strong> dan tentukan cakupan pergeserannya.</li>
           </ol>
           <p>Perhitungan jadwal mengikuti kalender proyek. Periksa hasil tanggal setelah mengubah durasi atau predecessor.</p>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="5"><span>Tandai langkah 5 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">6</span>
           <h3>Simpan baseline sebagai rencana pembanding</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Baseline">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Baseline</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Simpan Baseline</strong><span>Rencana awal tersimpan</span><span>Bandingkan dengan jadwal aktual</span></div></div>
+          </div>
           <ol>
             <li>Setelah jadwal awal disepakati, buka tab <strong>Timeline</strong>.</li>
             <li>Pilih <strong>Baseline</strong>, beri nama bila diperlukan, lalu tekan <strong>Simpan baseline</strong>.</li>
@@ -3839,12 +3867,15 @@ cloudLoad();
             <li>Pilih baseline pada kontrol di Timeline untuk menampilkan pembandingnya.</li>
           </ol>
           <p>Simpan baseline ketika rencana sudah cukup matang. Baseline berguna untuk melihat perubahan jadwal selama pelaksanaan.</p>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="6"><span>Tandai langkah 6 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">7</span>
           <h3>Jalankan pekerjaan dan perbarui progres</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Overview">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Overview</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Status & Progress</strong><span>Open  |  On Progress  |  Done</span><span>Progress  ▰▰▰▰▱  80%</span></div></div>
+          </div>
           <ol>
             <li>Gunakan <strong>Papan Kanban</strong> untuk melihat aktivitas berdasarkan status: Open, On Progress, Pending, dan Done.</li>
             <li>Perbarui status saat kondisi pekerjaan berubah. Perbarui persentase selesai secara terpisah agar mencerminkan progres aktual.</li>
@@ -3852,12 +3883,15 @@ cloudLoad();
             <li>Gunakan pencarian dan filter status di bagian atas untuk menemukan aktivitas tertentu.</li>
             <li>Buka <strong>Overview</strong> secara berkala untuk memeriksa ringkasan proyek, progres, milestone, dan informasi monitoring.</li>
           </ol>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="7"><span>Tandai langkah 7 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">8</span>
           <h3>Catat risiko dan isu</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Risiko & Isu">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Risiko & Isu</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Daftar Risiko</strong><span>Deskripsi  |  Dampak  |  Mitigasi</span><span>PIC  |  Status tindak lanjut</span></div></div>
+          </div>
           <ol>
             <li>Buka tab <strong>Risiko &amp; isu</strong> pada proyek.</li>
             <li>Catat risiko atau isu yang perlu dipantau beserta informasi dan tindak lanjut yang diminta oleh form.</li>
@@ -3865,24 +3899,30 @@ cloudLoad();
             <li>Pantau jumlah risiko dan isu terbuka melalui ringkasan proyek pada Overview.</li>
           </ol>
           <p>Gunakan catatan yang jelas: apa masalahnya, dampaknya terhadap proyek, siapa/tim yang menindaklanjuti, dan langkah berikutnya.</p>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="8"><span>Tandai langkah 8 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">9</span>
           <h3>Buat laporan dan ekspor</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Unduh PPT">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Unduh PPT</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Pilihan Ekspor</strong><span>Timeline saja</span><span>Progress keseluruhan</span></div></div>
+          </div>
           <ol>
             <li>Buka menu <strong>Aksi → Unduh PPT</strong> pada proyek.</li>
             <li>Pilih <strong>Timeline saja</strong> untuk slide timeline tanpa status dan persentase.</li>
             <li>Pilih <strong>Progress keseluruhan</strong> untuk ringkasan proyek, status, persentase, dan timeline.</li>
             <li>Periksa kembali tanggal, nama aktivitas, dan progres sebelum membagikan hasil ekspor.</li>
           </ol>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="9"><span>Tandai langkah 9 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">10</span>
           <h3>Selesaikan proyek dan lakukan evaluasi akhir</h3>
+          <div class="rc-mini-shot" aria-label="Ilustrasi area Evaluasi Akhir">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Evaluasi Akhir</b></div>
+            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Pemeriksaan Proyek</strong><span>Deliverable ✓  Milestone ✓</span><span>Risiko ditinjau  •  Evaluasi akhir</span></div></div>
+          </div>
           <ol>
             <li>Pastikan seluruh aktivitas sudah memiliki status dan persentase penyelesaian yang sesuai dengan kondisi aktual.</li>
             <li>Periksa milestone utama dan pastikan hasil atau deliverable proyek telah dikonfirmasi.</li>
@@ -3892,7 +3932,6 @@ cloudLoad();
             <li>Lakukan evaluasi singkat: apa yang berjalan baik, kendala utama, dan hal yang perlu ditingkatkan pada proyek berikutnya.</li>
           </ol>
           <p><strong>Proyek siap ditutup</strong> ketika pekerjaan dan deliverable telah dikonfirmasi, progres akhir sudah diperbarui, serta risiko/isu telah ditinjau dan memiliki status tindak lanjut yang jelas.</p>
-          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="10"><span>Tandai langkah 10 selesai</span></label>
         </article>
 
         <div class="rc-callout rc-searchable">
@@ -3901,7 +3940,7 @@ cloudLoad();
         </div>
       </section>
 
-      <section class="rc-help-panel" data-panel="proyek">
+      <section class="rc-help-panel rc-manual-section" data-panel="proyek"><h2 class="rc-manual-heading">Proyek &amp; CR</h2>
         <article class="rc-card rc-searchable">
           <h3>Aturan Format Identitas Proyek</h3>
           <ul>
@@ -3916,7 +3955,7 @@ cloudLoad();
         </article>
       </section>
 
-      <section class="rc-help-panel" data-panel="timeline">
+      <section class="rc-help-panel rc-manual-section" data-panel="timeline"><h2 class="rc-manual-heading">Timeline &amp; Status</h2>
         <article class="rc-card rc-searchable">
           <h3>Cara Kerja Latest Status Otomatis</h3>
           <p>Kolom <strong>Latest Status</strong> mengambil task bertanggal hari ini (<code class="rc-code">today()</code>) yang berstatus <strong>On Progress</strong> (bukan <em>Open</em>), disandingkan dengan tanggal rencana deploy produksi. Nilainya tetap bisa diedit manual bila ada catatan tambahan.</p>
@@ -3930,7 +3969,7 @@ cloudLoad();
         </article>
       </section>
 
-      <section class="rc-help-panel" data-panel="tips">
+      <section class="rc-help-panel rc-manual-section" data-panel="tips"><h2 class="rc-manual-heading">Pintasan &amp; Keamanan</h2>
         <article class="rc-card rc-searchable">
           <h3>Pintasan Cepat</h3>
           <ul>
@@ -3947,7 +3986,7 @@ cloudLoad();
     </div>
 
     <div class="rc-help-footer">
-      <span>Pintasan: tekan <strong>?</strong> untuk membuka atau <strong>Esc</strong> untuk menutup.</span>
+      <span>Panduan Rencala · Gunakan tombol Mengerti untuk menutup.</span>
       <button type="button" class="rc-btn-primary" id="btnDoneRencalaHelp">Mengerti</button>
     </div>
   </div>
@@ -3958,38 +3997,7 @@ cloudLoad();
   const backdrop=document.getElementById("rencalaHelpBackdrop");
   const closeBtn=document.getElementById("btnCloseRencalaHelp");
   const doneBtn=document.getElementById("btnDoneRencalaHelp");
-  const searchInput=document.getElementById("rcHelpSearch");
-  const tabs=Array.from(document.querySelectorAll(".rc-help-tab"));
-  const panels=Array.from(document.querySelectorAll(".rc-help-panel"));
-  const cards=Array.from(document.querySelectorAll(".rc-searchable"));
   if(!trigger||!backdrop)return;
-
-  function activateTab(tabName){
-    tabs.forEach(tab=>{
-      const active=tab.dataset.tab===tabName;
-      tab.classList.toggle("is-active",active);
-      tab.setAttribute("aria-selected",String(active));
-    });
-    panels.forEach(panel=>{
-      panel.classList.toggle("is-active",panel.dataset.panel===tabName);
-    });
-  }
-
-  function applyFilter(rawQuery){
-    const q=(rawQuery||"").trim().toLowerCase();
-    if(!q){
-      cards.forEach(el=>el.classList.remove("is-hidden-by-search"));
-      const cur=tabs.find(t=>t.classList.contains("is-active"));
-      activateTab(cur?cur.dataset.tab:"mulai");
-      return;
-    }
-    panels.forEach(panel=>panel.classList.add("is-active"));
-    cards.forEach(el=>{
-      const matched=el.textContent.toLowerCase().includes(q);
-      el.classList.toggle("is-hidden-by-search",!matched);
-    });
-  }
-
   function openHelp(){
     const side=document.getElementById("side");
     if(side&&side.classList.contains("open")){
@@ -3998,76 +4006,18 @@ cloudLoad();
       if(mb)mb.setAttribute("aria-expanded","false");
     }
     backdrop.classList.add("is-open");
-    if(searchInput)searchInput.value="";
-    applyFilter("");
     if(closeBtn)closeBtn.focus();
   }
-
-  function closeHelp(){
-    backdrop.classList.remove("is-open");
-    trigger.focus();
-  }
-
+  function closeHelp(){backdrop.classList.remove("is-open");trigger.focus();}
   trigger.addEventListener("click",openHelp);
   if(closeBtn)closeBtn.addEventListener("click",closeHelp);
   if(doneBtn)doneBtn.addEventListener("click",closeHelp);
   backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeHelp()});
-
-  tabs.forEach(tab=>{
-    tab.addEventListener("click",()=>{
-      if(searchInput)searchInput.value="";
-      cards.forEach(el=>el.classList.remove("is-hidden-by-search"));
-      activateTab(tab.dataset.tab);
-    });
-  });
-
-  if(searchInput){
-    searchInput.addEventListener("input",e=>applyFilter(e.target.value));
-  }
-
-  // Checklist panduan end-to-end: disimpan secara lokal pada browser ini.
-  const guideChecks=Array.from(document.querySelectorAll("[data-rc-guide-step]"));
-  const guideProgressText=document.getElementById("rcGuideProgressText");
-  const guideProgressBar=document.getElementById("rcGuideProgressBar");
-  const guideReset=document.getElementById("rcGuideReset");
-  const guideStorageKey="rencala_user_manual_progress_v1";
-  function readGuideProgress(){
-    try{return JSON.parse(localStorage.getItem(guideStorageKey)||"{}")}catch(_){return {}}
-  }
-  function updateGuideProgress(save=true){
-    const done=guideChecks.filter(input=>input.checked).length;
-    const total=guideChecks.length;
-    if(guideProgressText)guideProgressText.textContent=done+" dari "+total+" langkah selesai";
-    if(guideProgressBar)guideProgressBar.style.width=(total?(done/total)*100:0)+"%";
-    if(save){
-      const state={};
-      guideChecks.forEach(input=>{state[input.dataset.rcGuideStep]=input.checked});
-      try{localStorage.setItem(guideStorageKey,JSON.stringify(state))}catch(_){}
-    }
-  }
-  const savedGuideProgress=readGuideProgress();
-  guideChecks.forEach(input=>{
-    input.checked=Boolean(savedGuideProgress[input.dataset.rcGuideStep]);
-    input.addEventListener("change",()=>updateGuideProgress(true));
-  });
-  updateGuideProgress(false);
-  if(guideReset){
-    guideReset.addEventListener("click",()=>{
-      guideChecks.forEach(input=>{input.checked=false});
-      updateGuideProgress(true);
-    });
-  }
-
   document.addEventListener("keydown",e=>{
-    const el=e.target;
-    const tag=(el&&el.tagName)||"";
+    if(e.key==="Escape"&&backdrop.classList.contains("is-open"))closeHelp();
+    const el=e.target,tag=(el&&el.tagName)||"";
     const typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||Boolean(el&&el.isContentEditable);
-    if(e.key==="Escape"&&backdrop.classList.contains("is-open")){
-      closeHelp();
-    }else if(e.key==="?"&&!typing&&!backdrop.classList.contains("is-open")){
-      e.preventDefault();
-      openHelp();
-    }
+    if(e.key==="?"&&!typing&&!backdrop.classList.contains("is-open")){e.preventDefault();openHelp();}
   });
 })();
 </script>
