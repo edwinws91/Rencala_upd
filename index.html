@@ -767,6 +767,133 @@ code.rc-code{
 .rc-card:has(.rc-step-check input:checked) .rc-step-num{background:#E6F6EA;color:#16803C}
 @media(max-width:600px){.rc-guide-progress-top{align-items:flex-start}.rc-guide-reset{font-size:11px}}
 </style>
+<style id="rencala-beranda-list">
+.bn-rows{container-type:inline-size;display:flex;flex-direction:column;gap:10px}
+.bn-hd,.bn-r{display:grid;grid-template-columns:minmax(270px,2.3fr) minmax(235px,1.8fr) minmax(150px,1fr) minmax(130px,.9fr) minmax(190px,1.5fr);gap:18px;align-items:center}
+.bn-hd{padding:0 22px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.bn-r{--ac:#22A06B;background:#fff;border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:14px;padding:16px 20px 16px 18px;box-shadow:0 1px 2px #091E4210;transition:box-shadow .15s,border-color .15s,transform .15s}
+.bn-r:hover{box-shadow:0 6px 18px #091E4220;transform:translateY(-1px)}
+.bn-r.st-late{--ac:#C9372C;background:linear-gradient(90deg,#FFF6F5 0,#fff 38%)}
+.bn-r.st-ok{--ac:#22A06B}.bn-r.st-plan{--ac:#8590A2}.bn-r.st-empty{--ac:#B3B9C4}.bn-r.st-done{--ac:#0C66E4;background:linear-gradient(90deg,#F2F7FF 0,#fff 38%)}.bn-r.st-locked{--ac:#44546F;background:#F7F8F9}
+.bn-c{min-width:0;display:flex;flex-direction:column;gap:6px}
+.bn-lb{display:none;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.bn-nm{display:flex;align-items:center;gap:11px;min-width:0}
+.bn-nt{min-width:0;flex:1;display:flex;flex-direction:column}
+.bn-nt .cr-link{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-meta{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn-ids{display:flex;gap:8px}
+.bn-ids label{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;background:#F4F6FA;border:1px solid #E6EAF0;border-radius:8px;padding:4px 8px 3px}
+.bn-ids label:focus-within{border-color:var(--accent);background:#fff}
+.bn-ids span{font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#7A869A}
+.bn-ids .cr-in{padding:1px 0;font-weight:650;font-size:13px;border:0!important;background:transparent!important;border-radius:0}
+.bn-desc{font-size:12.5px;color:var(--muted);padding:4px 6px}
+.bn-r .cr-in::placeholder{color:#A5ADBA;font-weight:400}
+.bn-sel{width:100%;min-width:0!important}
+.bn-sel.closed{color:#1F845A!important;background:#DCFFF1!important;border-color:#B7E8D0!important}
+.bn-sel.cancel{color:#AE2E24!important;background:#FFECEB!important;border-color:#F5C6BE!important}
+.bn-stp{display:flex;gap:3px}
+.bn-stp i{flex:1;height:7px;border-radius:4px;background:#E3E6EB}
+.bn-stp i.dn{background:#8FB8F6}
+.bn-stp i.cur{background:#0C66E4;box-shadow:0 0 0 3px #0C66E426}
+.bn-stp.closed i.dn,.bn-stp.closed i.cur{background:#22A06B;box-shadow:none}
+.bn-stp i.x{background:#F5C6BE}
+.bn-sn{font-size:11px;color:var(--muted);line-height:1.35}
+.bn-pg{display:flex;align-items:center;gap:12px}
+.bn-ring{width:56px;height:56px;border-radius:50%;flex:none;position:relative;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#E3E6EB 0)}
+.bn-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.bn-ring b{position:relative;font-size:12.5px}
+.bn-pgt{display:flex;flex-direction:column;min-width:0;flex:1}
+.bn-pgt b{font-size:15px;line-height:1.2}
+.bn-pgt small{font-size:11px;color:var(--muted)}
+.bn-mini{display:flex;height:5px;border-radius:3px;overflow:hidden;gap:2px;background:#E3E6EB;margin-top:5px}
+.bn-mini i{display:block;height:100%}
+.bn-date{font-size:17px;letter-spacing:-.2px;line-height:1.15}
+.bn-wd{font-size:11.5px;color:var(--muted);text-transform:capitalize}
+.bn-cd{align-self:flex-start;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-top:2px}
+.bn-cd.ok{background:#DCFFF1;color:#1F845A}.bn-cd.bad{background:#FFECEB;color:#AE2E24}.bn-cd.warn{background:#FFF3DB;color:#974F0C}.bn-cd.info{background:#E9F2FF;color:#0055CC}
+.bn-c-cond .bdg{align-self:flex-start}
+.bn-det{font-size:12px;line-height:1.4;min-width:0}
+.bn-det b{font-weight:650}
+.bn-bad{color:#C9372C;font-weight:650}
+.bn-tgs{display:flex;flex-wrap:wrap;gap:5px}
+.bn-tg{font-size:11px;font-weight:600;background:#F1F2F4;color:#44546F;border-radius:6px;padding:2px 7px}
+.bn-tg.rk{background:#FFF3DB;color:#974F0C}
+@container (max-width:1180px){
+  .bn-hd{display:none}
+  .bn-r{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 22px}
+  .bn-c-name,.bn-c-stg{grid-column:span 3}
+  .bn-c-prog,.bn-c-prod,.bn-c-cond{grid-column:span 2}
+  .bn-lb{display:block}
+}
+@container (max-width:700px){
+  .bn-r{grid-template-columns:1fr 1fr}
+  .bn-c-name,.bn-c-stg,.bn-c-cond{grid-column:1/-1}
+  .bn-c-prog,.bn-c-prod{grid-column:auto}
+  .bn-ids{flex-direction:column}
+}
+</style>
+<style id="rencala-help-ill">
+.rc-ill{max-width:440px}
+.rc-ill svg{display:block;width:100%;height:auto}
+.rc-ill .rc-mini-top{height:27px}
+@media(max-width:600px){.rc-ill{max-width:100%}}
+</style>
+<style id="rencala-bn-now">
+.bn-now{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.bn-now li{display:flex;align-items:center;gap:8px;font-size:12.5px;min-width:0}
+.bn-now li i{width:8px;height:8px;border-radius:50%;flex:none}
+.bn-now li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.bn-now li em{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
+.bn-phs{display:flex;flex-wrap:wrap;gap:5px}
+.bn-ph{background:#172B4D;color:#fff;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700}
+.bn-nx{font-size:12px}.bn-ok{color:#1F845A;font-weight:650}
+</style>
+<style id="rencala-bn-v3">
+.kpi.click{cursor:pointer;transition:box-shadow .15s,border-color .15s,transform .15s}
+.kpi.click:hover{border-color:#8FB8F6;box-shadow:0 4px 14px #091E4218;transform:translateY(-1px)}
+.kpi.click:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpi.click.on{border-color:var(--accent);box-shadow:0 0 0 2px #0C66E428}
+.bn-ids label.miss{background:#FFF8E6;border:1px dashed #E2B203}
+.bn-ids label.dup{background:#FFECEB;border:1px solid #C9372C}
+.bn-warn{display:flex;flex-wrap:wrap;gap:5px}.bn-warn:empty{display:none}
+.bn-w{font-size:11px;font-weight:650;background:#FFF3DB;color:#974F0C;border-radius:6px;padding:2px 7px}
+.bn-w.bad{background:#FFECEB;color:#AE2E24}
+.bn-print{display:none}
+@container (max-width:700px){
+  .bn-ids{flex-direction:row!important}
+  .bn-r{padding:12px 14px 12px 12px;gap:10px 14px}
+  .bn-ring{width:44px;height:44px}.bn-ring::before{inset:5px}.bn-ring b{font-size:11px}
+  .bn-date{font-size:15px}.bn-mini{display:none}
+  .bn-desc:placeholder-shown{display:none}
+}
+@media(max-width:760px){
+  .bn-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
+  .bn-chips::-webkit-scrollbar{display:none}.bn-chip{flex:none}
+  .bn .kpi strong{font-size:24px}
+}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body,main,#view{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important}
+  .bn-print{display:flex;align-items:baseline;justify-content:space-between;font-size:16px;font-weight:700;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #172B4D}
+  .bn-print small{font-size:11px;font-weight:400;color:#626F86}
+  .bn-tool,.bn-att,.bn-sort,.bn-seg,.pin,.cr-stage-note,.kpi.click .bn-dist{display:none!important}
+  .bn .kpis{grid-template-columns:repeat(5,1fr)!important;gap:8px}.kpi{padding:8px 10px}.kpi strong{font-size:20px}
+  .bn-rows{display:block}
+  .bn-hd{display:grid;padding:0 12px}
+  .bn-hd,.bn-r{grid-template-columns:2.2fr 1.8fr 1fr .9fr 1.4fr!important;gap:10px!important}
+  .bn-c-name,.bn-c-stg,.bn-c-prog,.bn-c-prod,.bn-c-cond{grid-column:auto!important}
+  .bn-r{box-shadow:none!important;transform:none!important;break-inside:avoid;margin-bottom:6px;padding:8px 12px;border-radius:8px}
+  .toast,#cloudBadge,#syncBar{display:none!important}
+  .kpi.click.on{box-shadow:none!important;border-color:var(--line)!important}
+  .bn-lb{display:none!important}
+  .bn-ids label{background:none!important;border:0!important;padding:0}
+  .bn-ids .cr-in,.bn-desc{border:0!important;background:none!important;appearance:none;-webkit-appearance:none}
+  .bn-desc:placeholder-shown{display:none}
+  .bn-mini{display:none}
+  .pcs{grid-template-columns:repeat(3,1fr)}.pc{break-inside:avoid;box-shadow:none}
+}
+</style>
 </head>
 <body>
 <aside id="side">
@@ -1423,11 +1550,11 @@ $('#verBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
 const vis=t=>(!Q||tr(t.title).toLowerCase().includes(Q))&&(!FS||(FS==='__late'?window.rcLate(t)>0:t.stat===FS));
 const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* ===== BERANDA: halaman utama semua proyek ===== */
-const bnP=()=>{const d=S.hp||(S.hp={f:'all',sort:'recent',mode:'list'});if(d.mode==='cr')d.mode='list';return d;};
+const bnP=()=>{const d=S.hp||(S.hp={f:'all',sort:'prod',mode:'list'});if(d.mode==='cr')d.mode='list';return d;};
 let bnQ='',BA=[],bnWas=false;
-const bnF=[['all','Semua'],['run','Berjalan'],['late','Terlambat'],['plan','Belum mulai'],['done','Selesai'],['locked','Terkunci']];
+const bnF=[['all','Semua'],['run','Berjalan'],['ok','Sesuai jadwal'],['late','Terlambat'],['prod30','Produksi ≤ 30 hari'],['soon','Jatuh tempo 7 hari'],['risk','Ada risiko'],['plan','Belum mulai'],['done','Selesai'],['gap','Data belum lengkap'],['locked','Terkunci']];
 const bnB={ok:['Sesuai jadwal','#1F845A','#DCFFF1','#22A06B'],late:['Terlambat','#AE2E24','#FFECEB','#C9372C'],plan:['Belum mulai','#44546F','#F1F2F4','#8590A2'],empty:['Belum ada aktivitas','#44546F','#F1F2F4','#B3B9C4'],done:['Selesai','#0055CC','#E9F2FF','#0C66E4'],locked:['Terkunci','#44546F','#F1F2F4','#44546F']};
-const bnIn=(s,k)=>k==='all'||(k==='run'?s.st==='ok'||s.st==='late':k==='plan'?s.st==='plan'||s.st==='empty':s.st===k);
+const bnIn=(s,k)=>k==='all'||(k==='run'?s.st==='ok'||s.st==='late':k==='plan'?s.st==='plan'||s.st==='empty':k==='prod30'?!!s.prodDate&&s.st!=='done'&&s.prodDate>=today&&s.prodDate<=today+30*DAY:k==='soon'?s.soon>0:k==='risk'?s.rk>0:k==='gap'?!!s.gap:s.st===k);
 const bnBdg=s=>{const b=bnB[s.st];return `<span class="bdg" style="color:${b[1]};background:${b[2]}">${b[0]}${s.st==='late'&&s.od?' · '+s.od:''}</span>`};
 // Status proyek dihitung dari status seluruh aktivitas non-fase.
 const projectStatus=p=>{
@@ -1444,27 +1571,6 @@ const projectStatusBadge=p=>{
   const m={open:['Open','#44546F','#F1F2F4'],prog:['On Progress','#0055CC','#E9F2FF'],pend:['Pending','#974F0C','#FFF3DB'],done:['Done','#1F845A','#DCFFF1'],locked:['Terkunci','#44546F','#F1F2F4']}[projectStatus(p)];
   return `<span class="bdg" style="color:${m[1]};background:${m[2]}">${m[0]}</span>`;
 };
-function getAutoTodayStatus(p,T){
-  if(!T.length)return 'Belum ada aktivitas';
-  if(T.every(t=>t.stat==='done'))return 'Selesai (Done)';
-  const phases=S.tasks.filter(t=>t.pid===p.id&&t.type==='phase');
-  const phName=t=>(phases.find(ph=>ph.id===t.parent)||{}).title||'';
-  const activeToday=T.filter(t=>pd(t.start)<=today&&pd(t.end)>=today);
-  if(activeToday.length){
-    const cur=activeToday.find(t=>t.stat==='prog')||activeToday[0],ph=phName(cur);
-    return ph?`${ph} — ${cur.title}`:cur.title;
-  }
-  const inProg=T.filter(t=>t.stat==='prog'||t.stat==='pend');
-  if(inProg.length){
-    const cur=inProg[0],ph=phName(cur);
-    return ph?`${ph} — ${cur.title}`:cur.title;
-  }
-  const sorted=[...T].sort((a,b)=>pd(a.start)-pd(b.start));
-  if(pd(sorted[0].start)>today)return `Belum mulai (Mulai ${dmy(pd(sorted[0].start))})`;
-  const nextOpen=sorted.find(t=>t.stat!=='done');
-  if(nextOpen){const ph=phName(nextOpen);return ph?`${ph} — ${nextOpen.title}`:nextOpen.title}
-  return 'Sesuai jadwal';
-}
 function getProdPlanDate(T){
   if(!T.length)return null;
   const deployRe=/\b(deploy|deployment|production|prod|go[\s-]?live|tayang|rilis)\b/i;
@@ -1473,21 +1579,22 @@ function getProdPlanDate(T){
   return Math.max(...T.map(t=>pd(t.end)));
 }
 function pstats(p){
-  const l=LK[p.id];if(l&&l.locked&&!l.ok)return{st:'locked',locked:1,n:0,prog:0,od:0,soon:0,autoStatus:'Terkunci',prodDate:null};
+  const l=LK[p.id];if(l&&l.locked&&!l.ok)return{st:'locked',locked:1,n:0,prog:0,od:0,soon:0,prodDate:null};
   const T=S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase'),n=T.length;
-  if(!n)return{st:'empty',n:0,prog:0,od:0,soon:0,done:0,autoStatus:'Belum ada aktivitas',prodDate:null};
+  if(!n)return{st:'empty',n:0,prog:0,od:0,soon:0,done:0,prodDate:null};
   const L=t=>(pd(t.end)-pd(t.start))/DAY+1,w=T.reduce((a,t)=>a+L(t),0)||1,prog=Math.round(T.reduce((a,t)=>a+pg(t)*L(t),0)/w);
   const open=T.filter(t=>t.stat!=='done'),odL=open.filter(t=>pd(t.end)<today),soonL=open.filter(t=>pd(t.end)>=today&&pd(t.end)<=today+7*DAY);
   const s0=Math.min(...T.map(t=>pd(t.start))),e0=Math.max(...T.map(t=>pd(t.end))),cnt={};
   Object.keys(ST).forEach(k=>cnt[k]=T.filter(t=>t.stat===k).length);
   const nx=open.filter(t=>pd(t.end)>=today).sort((a,b)=>pd(a.end)-pd(b.end))[0];
   const st=!open.length?'done':odL.length?'late':(s0>today&&!T.some(t=>t.stat!=='open'||pg(t)>0))?'plan':'ok';
-  const autoStatus=getAutoTodayStatus(p,T),prodDate=getProdPlanDate(T);
-  return{st,n,prog,od:odL.length,odL,soon:soonL.length,soonL,s0,e0,cnt,done:cnt.done,nx,autoStatus,prodDate};
+  const prodDate=getProdPlanDate(T);
+  return{st,n,prog,od:odL.length,odL,soon:soonL.length,soonL,s0,e0,cnt,done:cnt.done,nx,prodDate};
 }
 const bnSort=(L,k)=>{
   const rk=id=>{const i=(S.recent||[]).indexOf(id);return i<0?999:i},due=x=>isFinite(x.s.e0)&&x.s.st!=='done'?x.s.e0:9e15;
-  const cmp={recent:(a,b)=>rk(a.p.id)-rk(b.p.id),name:(a,b)=>a.p.name.localeCompare(b.p.name,'id'),late:(a,b)=>(b.s.od||0)-(a.s.od||0),due:(a,b)=>due(a)-due(b)}[k]||(()=>0);
+  const pdv=x=>x.s.prodDate&&x.s.st!=='done'?x.s.prodDate:9e15;
+  const cmp={prod:(a,b)=>pdv(a)-pdv(b),recent:(a,b)=>rk(a.p.id)-rk(b.p.id),name:(a,b)=>a.p.name.localeCompare(b.p.name,'id'),late:(a,b)=>(b.s.od||0)-(a.s.od||0),due:(a,b)=>due(a)-due(b)}[k]||(()=>0);
   return L.map((x,i)=>[x,i]).sort((a,b)=>((b[0].p.pin?1:0)-(a[0].p.pin?1:0))||cmp(a[0],b[0])||a[1]-b[1]).map(x=>x[0]);
 };
 var PSQ='';
@@ -1513,8 +1620,10 @@ function bnCard({p,s}){
   if(s.st==='empty')return `<article class="pc" ${open}>${head}<div>${projectStatusBadge(p)}</div><div class="pc-note">${p.desc?esc(p.desc):'Buka proyek lalu tambahkan aktivitas pertama.'}</div></article>`;
   const stack=Object.keys(ST).map(k=>s.cnt[k]?`<i style="flex:${s.cnt[k]};background:${SC[k]}" title="${ST[k]}: ${s.cnt[k]}"></i>`:'').join('');
   const per=isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–';
-  const third=s.od?`<dd class="bad">${s.od} aktivitas</dd>`:s.nx?`<dd title="${esc(s.nx.title)}">${esc(s.nx.title)} · ${dmy(pd(s.nx.end))}</dd>`:`<dd>${s.st==='done'?'Semua selesai':'–'}</dd>`;
-  return `<article class="pc${s.st==='late'?' late':''}" ${open}>${head}<div>${projectStatusBadge(p)} <span class="mut" style="font-size:11px;margin-left:5px">Jadwal: ${bnBdg(s)}</span></div><div class="pc-p"><div class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></div><b>${s.prog}%</b></div><div class="pc-stack">${stack}</div><dl class="pc-m"><div><dt>Periode</dt><dd>${per}</dd></div><div><dt>Prod. Plan</dt><dd>${s.prodDate?dmy(s.prodDate):'–'}</dd></div><div class="w2"><dt>${s.od?'Terlambat':'Berikutnya'}</dt>${third}</div></dl></article>`;
+  const ac=bnActive(p).act;
+  const third=ac.length?`<dd title="${esc(ac.map(t=>t.title).join(', '))}">${esc(ac[0].title)}${ac.length>1?' +'+(ac.length-1)+' lainnya':''}</dd>`:s.st==='done'?'<dd>Semua selesai</dd>':'<dd>Belum ada yang berjalan</dd>';
+  const late=s.od?`<div class="w2"><dt>Terlambat</dt><dd class="bad">${s.od} aktivitas</dd></div>`:'';
+  return `<article class="pc${s.st==='late'?' late':''}" ${open}>${head}<div>${projectStatusBadge(p)} <span class="mut" style="font-size:11px;margin-left:5px">Jadwal: ${bnBdg(s)}</span></div><div class="pc-p"><div class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></div><b>${s.prog}%</b></div><div class="pc-stack">${stack}</div><dl class="pc-m"><div><dt>Periode</dt><dd>${per}</dd></div><div><dt>Prod. Plan</dt><dd>${s.prodDate?dmy(s.prodDate):'–'}</dd></div><div class="w2"><dt>Sedang dikerjakan</dt>${third}</div>${late}</dl></article>`;
 }
 function bnList(L){
   return `<div class="pl"><div class="pr hd"><span>Proyek</span><span>Status</span><span>Progres</span><span>Selesai</span><span>Periode</span><span></span></div>`+L.map(({p,s})=>{
@@ -1522,84 +1631,99 @@ function bnList(L){
     const prog=has?`<span class="pr-p"><span class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></span><b>${s.prog}%</b></span>`:'<span class="c-act">–</span>';
     return `<div class="pr" data-bnopen="${p.id}" tabindex="0" role="button" aria-label="Buka proyek ${esc(p.name)}"><span class="pr-n c-nm"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span><div><b>${esc(p.name)}</b><small>${lk}${esc(p.key)}${has?' · '+s.n+' aktivitas':''}</small></div></span><span>${projectStatusBadge(p)}</span><span class="c-pr">${prog}</span><span class="c-act">${has?s.done+'/'+s.n:'–'}</span><span class="c-per">${has&&isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–'}</span>${bnPin(p)}</div>`}).join('')+`</div>`;
 }
-const WORKFLOW_STAGES=[
-  'Antrian Demand','Demand','Ready to Dev','Development','Antrian Testing',
-  'SIT','UAT','Promotion Preparation','Ready to Promote','PIR','Closed','Cancel'
-];
-function autoWorkflowStage(p){
-  const all=S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase');
-  const phases=S.tasks.filter(t=>t.pid===p.id&&t.type==='phase')
-    .slice().sort((a,b)=>pd(a.start)-pd(b.start));
-  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const aliases=[
-    ['antrian demand',['antrian demand','queue demand','demand queue']],
-    ['demand',['demand']],
-    ['ready to dev',['ready to dev','ready for development']],
-    ['development',['development','develop','dev']],
-    ['antrian testing',['antrian testing','testing queue','queue testing']],
-    ['sit',['sit','system integration test','system integration testing']],
-    ['uat',['uat','user acceptance test','user acceptance testing']],
-    ['promotion preparation',['promotion preparation','preparation promotion','persiapan promotion']],
-    ['ready to promote',['ready to promote','ready for promotion']],
-    ['pir',['pir','post implementation review']],
-    ['closed',['closed','close']],
-    ['cancel',['cancel','cancelled','canceled']]
-  ];
-  const matched=phases.map(ph=>({ph,idx:aliases.findIndex(a=>a[1].some(k=>norm(ph.title)===norm(k)||norm(ph.title).includes(norm(k))))})).filter(x=>x.idx>=0);
-  if(!matched.length)return '';
-  const active=matched.find(x=>x.ph.stat!=='done');
-  if(active)return WORKFLOW_STAGES[active.idx];
-  if(all.length&&all.every(t=>t.stat==='done'))return 'Closed';
-  return WORKFLOW_STAGES[matched[matched.length-1].idx];
+const crOwner=(cr,exceptId)=>cr?S.projects.find(x=>x.id!==exceptId&&x.crId===cr):null;
+function bnActive(p){
+  const T=S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase');
+  const phases=S.tasks.filter(t=>t.pid===p.id&&t.type==='phase');
+  const phName=t=>(phases.find(x=>x.id===t.parent)||{}).title||'';
+  const open=T.filter(t=>t.stat!=='done');
+  const act=open.filter(t=>t.stat==='prog'||(pd(t.start)<=today&&pd(t.end)>=today))
+    .sort((a,b)=>(b.stat==='prog')-(a.stat==='prog')||pd(a.end)-pd(b.end));
+  return{T,open,act,phName};
+}
+function bnWarn(p){
+  const w=[];
+  if(!p.projectId)w.push('<span class="bn-w">⚠ Project ID kosong</span>');
+  if(!p.crId)w.push('<span class="bn-w">⚠ CR ID kosong</span>');
+  else{const o=crOwner(p.crId,p.id);if(o)w.push(`<span class="bn-w bad" title="CR ID harus unik">⛔ CR ID sama dengan ${esc(o.name)}</span>`)}
+  return w.join('');
+}
+function bnProdChip(s){
+  if(s.st==='done')return '<span class="bn-cd ok">✓ Selesai</span>';
+  const d=Math.round((s.prodDate-today)/DAY);
+  if(d<0)return `<span class="bn-cd bad">Lewat ${-d} hari</span>`;
+  if(d===0)return '<span class="bn-cd warn">Hari ini</span>';
+  if(d<=14)return `<span class="bn-cd warn">H-${d}</span>`;
+  return `<span class="bn-cd info">${d} hari lagi</span>`;
+}
+function bnNow(p,s){
+  if(s.locked)return '<span class="mut">🔒 Buka proyek untuk melihat</span>';
+  const {T,open,act,phName}=bnActive(p);
+  if(!T.length)return '<span class="mut">Belum ada aktivitas</span>';
+  if(!open.length)return '<span class="bn-ok">✓ Semua aktivitas selesai</span>';
+  if(!act.length){
+    const nx=open.filter(t=>pd(t.start)>today).sort((a,b)=>pd(a.start)-pd(b.start))[0];
+    if(nx)return `<span class="mut">Belum ada yang berjalan.</span><span class="bn-nx">Mulai berikutnya: <b>${esc(nx.title)}</b> · ${dmy(pd(nx.start))}</span>`;
+    return '<span class="mut">Tidak ada aktivitas berjalan hari ini</span>';
+  }
+  const phs=[...new Set(act.map(phName).filter(Boolean))].slice(0,2);
+  const rows=act.slice(0,3).map(t=>`<li title="${esc(t.title)}"><i style="background:${SC[t.stat]}"></i><span>${esc(t.title)}</span><em>s/d ${dmy(pd(t.end)).slice(0,5)}</em></li>`).join('');
+  return (phs.length?`<div class="bn-phs">${phs.map(x=>`<span class="bn-ph">${esc(x)}</span>`).join('')}</div>`:'')+`<ul class="bn-now">${rows}</ul>`+(act.length>3?`<small class="mut">+${act.length-3} aktivitas lain</small>`:'');
 }
 function bnCrTable(L){
   const rows=L.map(({p,s})=>{
     const locked=!!s.locked;
-    const isManual=!!(p.manualStatus&&p.manualStatus.trim());
-    const statusVal=locked?'🔒 Terkunci':isManual?p.manualStatus:(s.autoStatus||'–');
-    const prodTxt=!locked&&s.prodDate?dmy(s.prodDate):'–';
-    return `<tr data-crp="${p.id}">
-      <td style="width:130px"><input class="cr-in" data-crf="projectId" value="${esc(p.projectId||'')}" placeholder="Isi Project ID" aria-label="Project ID"></td>
-      <td style="width:130px"><input class="cr-in" data-crf="crId" value="${esc(p.crId||'')}" placeholder="Isi CR ID" aria-label="CR ID"></td>
-      <td style="min-width:240px">
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="pic" style="background:${p.color};width:22px;height:22px;font-size:10px">${esc(p.key.slice(0,2))}</span>
-          <a href="#" class="cr-link" data-bnopen="${p.id}">${esc(p.name)}</a>
-        </div>
-        <input class="cr-in" data-crf="desc" value="${esc(p.desc||'')}" placeholder="Tambah deskripsi proyek…" aria-label="Deskripsi" style="font-size:12px;color:var(--muted);margin-top:2px">
-      </td>
-      <td style="min-width:140px">${projectStatusBadge(p)}</td>
-      <td style="min-width:205px">
-        <select class="cr-in cr-stage-select" data-crf="processStage" aria-label="Tahapan proses">
-          <option value="" ${!p.processStage?'selected':''}>${autoWorkflowStage(p)||'Otomatis dari Timeline'}</option>
-          ${WORKFLOW_STAGES.map(st=>`<option value="${esc(st)}" ${p.processStage===st?'selected':''}>${esc(st)}</option>`).join('')}
-        </select>
-        <small class="cr-stage-hint">${p.processStage?'Diatur manual':'Ikuti fase Timeline jika nama fase sesuai'}</small>
-      </td>
-      <td style="width:155px;white-space:nowrap;font-weight:600">${prodTxt}</td>
-      <td style="width:135px">${bnBdg(s)}</td>
-    </tr>`;
+    const has=!locked&&s.n>0;
+    const col=s.st==='late'?'#C9372C':s.st==='done'?'#22A06B':'#0C66E4';
+    const stack=has?Object.keys(ST).map(k=>s.cnt[k]?`<i style="flex:${s.cnt[k]};background:${SC[k]}" title="${ST[k]}: ${s.cnt[k]}"></i>`:'').join(''):'';
+    const per=has&&isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'';
+    const wd=has&&s.prodDate?new Date(s.prodDate).toLocaleDateString('id-ID',{weekday:'long',timeZone:'UTC'}):'';
+    const rk=locked?0:rkOpen(p).length;
+    let det;
+    if(locked)det='<span class="mut">🔒 Dilindungi password</span>';
+    else if(!has)det='<span class="mut">Tambahkan aktivitas di Timeline</span>';
+    else if(s.od)det=`<span class="bn-bad">${s.od} aktivitas lewat tenggat</span>`;
+    else if(s.st==='done')det='<span class="mut">Semua aktivitas selesai</span>';
+    else det='';
+    const tags=(has&&s.soon?`<span class="bn-tg">⏰ ${s.soon} jatuh tempo ≤ 7 hari</span>`:'')+(rk?`<span class="bn-tg${rk?' rk':''}">⚠ ${rk} risiko &amp; isu</span>`:'');
+    return `<article class="bn-r st-${locked?'locked':s.st}" data-crp="${p.id}">
+      <div class="bn-c bn-c-name">
+        <div class="bn-nm"><span class="pic big" style="background:${p.color}">${esc(p.key.slice(0,2))}</span>
+          <div class="bn-nt"><a href="#" class="cr-link" data-bnopen="${p.id}" title="${esc(p.name)}">${esc(p.name)}</a>
+          <span class="bn-meta">${has?s.n+' aktivitas':locked?'Terkunci':'Belum ada aktivitas'}${per?' · '+per:''}</span></div>${bnPin(p)}</div>
+        <div class="bn-ids"><label class="${p.projectId?'':'miss'}"><span>Project ID</span><input class="cr-in" data-crf="projectId" value="${esc(p.projectId||'')}" placeholder="Isi Project ID" aria-label="Project ID"></label><label class="${!p.crId?'miss':crOwner(p.crId,p.id)?'dup':''}"><span>CR ID</span><input class="cr-in" data-crf="crId" value="${esc(p.crId||'')}" placeholder="Isi CR ID" aria-label="CR ID"></label></div>
+        <div class="bn-warn">${bnWarn(p)}</div>
+        <input class="cr-in bn-desc" data-crf="desc" value="${esc(p.desc||'')}" placeholder="Tambah deskripsi proyek…" aria-label="Deskripsi">
+      </div>
+      <div class="bn-c bn-c-stg"><span class="bn-lb">Sedang dikerjakan</span>${bnNow(p,s)}</div>
+      <div class="bn-c bn-c-prog"><span class="bn-lb">Progres</span>
+        <div class="bn-pg"><span class="bn-ring" style="--p:${has?s.prog:0};--c:${col}"><b>${has?s.prog+'%':'–'}</b></span>
+        <div class="bn-pgt">${has?`<b>${s.done}/${s.n}</b><small>aktivitas selesai</small><div class="bn-mini">${stack}</div>`:'<small>Belum ada data progres</small>'}</div></div>
+      </div>
+      <div class="bn-c bn-c-prod"><span class="bn-lb">Production plan</span>
+        ${!locked&&s.prodDate?`<b class="bn-date">${dmy(s.prodDate)}</b><small class="bn-wd">${wd}</small>${bnProdChip(s)}`:'<span class="mut">Belum ditetapkan</span>'}
+      </div>
+      <div class="bn-c bn-c-cond"><span class="bn-lb">Kondisi jadwal</span>
+        ${bnBdg(s)}<div class="bn-det">${det}</div>${tags?`<div class="bn-tgs">${tags}</div>`:''}
+      </div>
+    </article>`;
   }).join('');
-  return `<div class="cr-wrap"><table class="cr-tb"><thead><tr>
-    <th>Project ID</th>
-    <th>CR ID</th>
-    <th>Deskripsi</th>
-    <th>Status Proyek</th>
-    <th>Tahapan Proses</th>
-    <th>Production Plan Date</th>
-    <th>Kondisi Jadwal</th>
-  </tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="cr-stage-note">Tahapan Proses mengikuti fase aktif pada Timeline apabila nama fase menggunakan tahapan standar. Pilih tahapan dari daftar untuk menetapkan status secara manual; pilih opsi otomatis untuk kembali mengikuti Timeline.</p>`;
+  return `<div class="bn-rows"><div class="bn-hd"><span>Proyek</span><span>Sedang dikerjakan</span><span>Progres</span><span>Production plan</span><span>Kondisi jadwal</span></div>${rows}</div>`;
+}
+function bnHay(x){
+  const a=x.s.locked?null:bnActive(x.p);
+  return [x.p.name,x.p.key,x.p.projectId,x.p.crId,x.p.desc].concat(a?a.act.map(t=>t.title).concat(a.act.map(a.phName)):[]).filter(Boolean).join(' ').toLowerCase();
 }
 function bnRes(){
   const hp=bnP(),q=bnQ.trim().toLowerCase();
-  const L=bnSort(BA.filter(x=>bnIn(x.s,hp.f)&&(!q||[x.p.name,x.p.key,x.p.projectId,x.p.crId,x.p.desc,x.p.processStage,autoWorkflowStage(x.p)].filter(Boolean).join(' ').toLowerCase().includes(q))),hp.sort);
+  const L=bnSort(BA.filter(x=>bnIn(x.s,hp.f)&&(!q||bnHay(x).includes(q))),hp.sort);
   if(!L.length)return `<div class="empty">Tidak ada proyek yang cocok dengan pencarian atau filter ini.<br><br><button class="btn ghost" data-bnclear>Hapus pencarian dan filter</button></div>`;
   return `<div class="bn-count">${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · yang disematkan di atas':''}</div>`+(hp.mode==='card'?`<div class="pcs">${L.map(bnCard).join('')}</div>`:bnCrTable(L));
 }
 function home(){
   const hp=bnP(),had=document.activeElement&&document.activeElement.id==='bnq',ss=had?document.activeElement.selectionStart:0;
-  BA=S.projects.map(p=>({p,s:pstats(p)}));
+  S.projects.forEach(p=>{delete p.manualStatus;delete p.processStage});
+  BA=S.projects.map(p=>{const s=pstats(p);s.rk=s.locked?0:rkOpen(p).length;s.gap=!p.projectId||!p.crId||!!crOwner(p.crId,p.id);return{p,s}});
   const n=k=>BA.filter(x=>bnIn(x.s,k)).length,od=BA.reduce((a,x)=>a+(x.s.od||0),0),soon=BA.reduce((a,x)=>a+(x.s.soon||0),0),sp=BA.filter(x=>x.s.soon).length,lk=n('locked');
   const lateL=[],soonL=[];BA.forEach(x=>{(x.s.odL||[]).forEach(t=>lateL.push([x.p,t]));(x.s.soonL||[]).forEach(t=>soonL.push([x.p,t]))});
   const byEnd=(a,b)=>pd(a[1].end)-pd(b[1].end);lateL.sort(byEnd);soonL.sort(byEnd);
@@ -1611,14 +1735,14 @@ function home(){
   const rkHi=rkL.filter(([p,r])=>r.i==='tinggi').length,rkP=new Set(rkL.map(([p])=>p.id)).size;
   const rli=rkL.length?rkL.slice(0,5).map(([p,r])=>{const c=RK_I[r.i]||RK_I.sedang;return `<li data-bnr="${p.id}" title="${esc(p.name)}"><b>${esc(p.key)}</b><em class="bn-tt">${esc(r.t)}</em><span class="rkc" style="color:${c[1]};background:${c[2]}">${c[0]}</span></li>`}).join('')+(rkL.length>5?`<li class="mut">+${rkL.length-5} lainnya, buka tab Risiko &amp; isu di proyeknya</li>`:''):`<li class="mut">Tidak ada</li>`;
   const chips=bnF.filter(([k])=>k==='all'||k===hp.f||n(k)).map(([k,l])=>`<button class="bn-chip${hp.f===k?' on':''}" data-bnf="${k}" aria-pressed="${hp.f===k}">${l}<b>${n(k)}</b></button>`).join('');
-  const sortO=[['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Tenggat terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
-  $('#view').innerHTML=`<div class="bn">
-  <div class="kpis"><div class="kpi"><small>Total proyek</small><strong>${S.projects.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
-  <div class="kpi"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
-  <div class="kpi${nLate?' bad':''}"><small>Proyek terlambat</small><strong>${nLate}</strong>${od?`<span class="bn-sub">${od} aktivitas terlambat</span>`:''}</div>
-  <div class="kpi"><small>Jatuh tempo 7 hari</small><strong>${soon}</strong>${sp?`<span class="bn-sub">di ${sp} proyek</span>`:''}</div>
-  <div class="kpi${rkHi?' bad':''}"><small>Risiko &amp; isu terbuka</small><strong>${rkL.length}</strong>${rkL.length?`<span class="bn-sub">${rkHi?rkHi+' dampak tinggi · ':''}di ${rkP} proyek</span>`:''}</div></div>
-  ${od||soon||lk||rkL.length?`<details class="bn-att" open><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section><section><h3>Risiko &amp; isu terbuka <small class="mut">(${rkL.length})</small></h3><ul>${rli}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">🔒 Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}
+  const sortO=[['prod','Production plan terdekat'],['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Tenggat terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
+  $('#view').innerHTML=`<div class="bn"><div class="bn-print">Rencala · Daftar proyek <small>dicetak ${dmy(today)}</small></div>
+  <div class="kpis"><div class="kpi click${hp.f==='all'?' on':''}" data-bnf="all" data-kpi="1" role="button" tabindex="0" title="Tampilkan semua proyek"><small>Total proyek</small><strong>${S.projects.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
+  <div class="kpi click${hp.f==='ok'?' on':''}" data-bnf="ok" data-kpi="1" role="button" tabindex="0" title="Filter: sesuai jadwal"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
+  <div class="kpi click${nLate?' bad':''}${hp.f==='late'?' on':''}" data-bnf="late" data-kpi="1" role="button" tabindex="0" title="Filter: proyek terlambat"><small>Proyek terlambat</small><strong>${nLate}</strong>${od?`<span class="bn-sub">${od} aktivitas terlambat</span>`:''}</div>
+  <div class="kpi click${hp.f==='soon'?' on':''}" data-bnf="soon" data-kpi="1" role="button" tabindex="0" title="Filter: ada aktivitas jatuh tempo 7 hari"><small>Jatuh tempo 7 hari</small><strong>${soon}</strong>${sp?`<span class="bn-sub">di ${sp} proyek</span>`:''}</div>
+  <div class="kpi click${rkHi?' bad':''}${hp.f==='risk'?' on':''}" data-bnf="risk" data-kpi="1" role="button" tabindex="0" title="Filter: proyek dengan risiko terbuka"><small>Risiko &amp; isu terbuka</small><strong>${rkL.length}</strong>${rkL.length?`<span class="bn-sub">${rkHi?rkHi+' dampak tinggi · ':''}di ${rkP} proyek</span>`:''}</div></div>
+  ${od||soon||lk||rkL.length?`<details class="bn-att"${innerWidth>760?' open':''}><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section><section><h3>Risiko &amp; isu terbuka <small class="mut">(${rkL.length})</small></h3><ul>${rli}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">🔒 Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}
   <div class="bn-tool"><input id="bnq" type="search" placeholder="Cari proyek, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(bnQ)}" autocomplete="off"><div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div><span class="spacer"></span>
     <label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>
     <div class="bn-seg" role="group" aria-label="Tampilan"><button data-bnm="list" aria-pressed="${hp.mode==='list'}">☰ Daftar</button><button data-bnm="card" aria-pressed="${hp.mode==='card'}">▦ Kartu</button></div></div>
@@ -2021,8 +2145,9 @@ $("#savePj").onclick=()=>{
   const name=$("#pName").value.trim(); if(!name)return $("#pErr").textContent="Isi nama proyek dulu.";
   if($('#pStart').value.trim()&&pDMY($('#pStart').value)==null)return $("#pErr").textContent="Tanggal mulai harus berformat dd/mm/yyyy.";
   const projectId=normalizeProjectId($("#pProjId").value),crId=normalizeCrId($("#pCrId").value),desc=$("#pDesc").value.trim();
+  if(crId&&crOwner(crId)){return $("#pErr").textContent="CR ID "+crId+" sudah dipakai proyek \""+crOwner(crId).name+"\". CR ID harus unik."}
   let key=(crId||projectId||name).replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).map(w=>w[0]).join("").toUpperCase().slice(0,4)||"PRJ";
-  const p={id:uid(),name,projectId,crId,desc,manualStatus:"",key,color:COLORS[S.projects.length%COLORS.length],n:0};
+  const p={id:uid(),name,projectId,crId,desc,key,color:COLORS[S.projects.length%COLORS.length],n:0};
   S.projects.push(p);S.cur=p.id;applyTpl(p,$('#pTpl').value);if(S.view==='home')S.view=S.pview||'timeline';closeAll();render();
 };
 $("#infoProj").onclick=()=>{
@@ -2040,6 +2165,7 @@ $("#infoProj").onclick=()=>{
 $("#savePi").onclick=()=>{
   const p=proj();if(!p)return;
   const name=$("#piName").value.trim();if(!name)return $("#piErr").textContent="Isi nama proyek dulu.";
+  {const nc=normalizeCrId($("#piCrId").value),o=crOwner(nc,p.id);if(o)return $("#piErr").textContent="CR ID "+nc+" sudah dipakai proyek \""+o.name+"\". CR ID harus unik."}
   p.name=name;
   p.projectId=normalizeProjectId($("#piProjId").value);
   p.crId=normalizeCrId($("#piCrId").value);
@@ -2221,7 +2347,7 @@ $('#view').addEventListener('click',e=>{
   if(S.view!=='home')return;
   const pin=e.target.closest('[data-bnpin]');
   if(pin){const p=S.projects.find(x=>x.id===pin.dataset.bnpin);if(p){if(p.pin)delete p.pin;else p.pin=true;render()}return}
-  const f=e.target.closest('[data-bnf]');if(f){bnP().f=f.dataset.bnf;render();return}
+  const f=e.target.closest('[data-bnf]');if(f){const k=f.dataset.bnf,hp=bnP();hp.f=(f.dataset.kpi&&hp.f===k&&k!=='all')?'all':k;render();if(f.dataset.kpi){const tl=$('.bn-tool');if(tl)tl.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const m=e.target.closest('[data-bnm]');if(m){bnP().mode=m.dataset.bnm;render();return}
   const rr=e.target.closest('[data-bnr]');if(rr){S.cur=rr.dataset.bnr;RESET=1;S.view='risk';render();return}
   const t=e.target.closest('[data-bnt]');if(t){bnOpen(t.dataset.bnp,t.dataset.bnt);return}
@@ -2231,33 +2357,30 @@ $('#view').addEventListener('click',e=>{
 $('#view').addEventListener('keydown',e=>{
   if(S.view!=='home')return;
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-bnopen]')){e.preventDefault();bnOpen(e.target.dataset.bnopen)}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-kpi]')){e.preventDefault();e.target.click()}
 });
 $('#view').addEventListener('input',e=>{if(S.view==='home'&&e.target.id==='bnq'){bnQ=e.target.value;const r=$('#bnres');if(r)r.innerHTML=bnRes()}});
 $('#view').addEventListener('change',e=>{if(S.view==='home'&&e.target.id==='bnsort'){bnP().sort=e.target.value;render()}});
+/* --- isian inline Beranda: simpan tanpa menggambar ulang (fokus & Tab aman) --- */
 $('#view').addEventListener('focusout',e=>{
   if(S.view!=='home')return;
   const inp=e.target.closest&&e.target.closest('[data-crf]');if(!inp)return;
   const tr=inp.closest('[data-crp]'),p=tr&&S.projects.find(x=>x.id===tr.dataset.crp);if(!p)return;
-  const f=inp.dataset.crf,val=inp.value.trim();
-  if(f==='manualStatus'){
-    const st=pstats(p);
-    if(val&&val!==st.autoStatus)p.manualStatus=val;
-    else if(!val)p.manualStatus='';
-  }else if(f==='processStage'){
-    if(val)p.processStage=val;
-    else delete p.processStage;
-  }else{
-    p[f]=val;
+  const f=inp.dataset.crf;
+  let val=inp.value.trim();
+  if(f==='projectId')val=normalizeProjectId(val);else if(f==='crId')val=normalizeCrId(val);
+  if(val===(p[f]||''))return;
+  if(f==='crId'&&val){
+    const o=crOwner(val,p.id);
+    if(o){toast('CR ID '+val+' sudah dipakai proyek "'+o.name+'". CR ID harus unik.');inp.value=p.crId||'';inp.closest('label').classList.add('dup');return}
   }
-  render();
+  p[f]=val;inp.value=val;
+  const lb=inp.closest('label');if(lb&&(f==='projectId'||f==='crId')){lb.classList.toggle('miss',!val);lb.classList.remove('dup')}
+  const w=tr.querySelector('.bn-warn');if(w)w.innerHTML=bnWarn(p);
+  save();
 });
 $('#view').addEventListener('keydown',e=>{
   if(S.view==='home'&&e.key==='Enter'&&e.target.matches&&e.target.matches('[data-crf]')){e.preventDefault();e.target.blur()}
-});
-$('#view').addEventListener('click',e=>{
-  if(S.view!=='home')return;
-  const rst=e.target.closest('[data-crrst]');
-  if(rst){const p=S.projects.find(x=>x.id===rst.dataset.crrst);if(p){p.manualStatus='';render();toast('Status dikembalikan ke deteksi otomatis hari ini')}}
 });
 /* ===== Fitur tambahan: undo/redo, filter PIC, template, mode gelap, cetak ===== */
 var H=[],HR=[],HL,HX=0;
@@ -2399,7 +2522,7 @@ $('#dpGo').onclick=()=>{
   const nid=uid(),T=clone(tasks()),map={},reset=$('#dpReset').checked;
   T.forEach(t=>map[t.id]=uid());
   const p=Object.assign(clone(src),{id:nid,name,color:COLORS[S.projects.length%COLORS.length]});
-  delete p.bls;delete p.bsel;delete p.pin;
+  delete p.bls;delete p.bsel;delete p.pin;p.crId='';   // CR ID harus unik, isi ulang untuk salinan
   if($('#dpRisk').checked&&p.risks)p.risks=p.risks.map(r=>Object.assign({},r,{id:uid(),tk:r.tk&&map[r.tk]||''}));else delete p.risks;
   T.forEach(t=>{t.id=map[t.id];t.pid=nid;t.parent=t.parent?(map[t.parent]||''):'';
     if(reset){t.stat='open';t.status='todo';t.prog=0;t.chk=(t.chk||[]).map(z=>Object.assign({},z,{d:false}));t.cm=[]}});
@@ -2407,7 +2530,7 @@ $('#dpGo').onclick=()=>{
   if(sd!=null&&L.length){const dl=sd-Math.min(...L.map(t=>pd(t.start)));T.forEach(t=>{t.start=fd(pd(t.start)+dl);t.end=fd(pd(t.end)+dl)})}
   S.projects.push(p);S.tasks.push(...T);S.cur=nid;
   if(S.view==='home'||S.view==='params')S.view=S.pview||'timeline';
-  RESET=1;closeAll();render();toast('Proyek diduplikat: '+name)};
+  RESET=1;closeAll();render();toast('Proyek diduplikat: '+name+'. CR ID dikosongkan, isi CR ID baru.')};
 $('#dpName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#dpGo').click()});
 
 /* -- risiko dan isu -- */
@@ -3772,10 +3895,7 @@ cloudLoad();
 }
 </style>
 <script id="rencala-hardening-v2">
-(function(){catch(e){if(typeof toast==='function')toast('Gagal mengekspor CSV')}
-    });
-    slot.appendChild(b);
-  }
+(function(){
   // Peringatan siklus predecessor bila terdeteksi setelah render
   let lastCycKey='';
   const origSched=window.schedule;
@@ -3846,9 +3966,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-1">
           <span class="rc-step-num">1</span>
           <h3>Mulai dari Beranda dan buat proyek</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Beranda">
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Beranda">
             <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Beranda</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Daftar Proyek</strong><span>+ Proyek baru</span><span>Nama proyek  |  Project ID  |  CR ID</span></div></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><text x="16" y="22" font-size="11" fill="#17345F" font-weight="700" text-anchor="start">Daftar Proyek</text><rect x="296" y="8" width="108" height="22" rx="6" fill="#0C66E4"/><text x="350" y="23" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">+ Proyek baru</text><rect x="16" y="40" width="120" height="98" rx="8" fill="#fff" stroke="#B8D8FF"/><rect x="26" y="50" width="22" height="22" rx="6" fill="#0C66E4"/><text x="37" y="65" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">OD</text><rect x="54" y="53" width="64" height="6" rx="3" fill="#17345F" opacity=".8"/><rect x="54" y="64" width="40" height="5" rx="2.5" fill="#B7C2D3"/><rect x="26" y="82" width="62" height="15" rx="7.5" fill="#E9F2FF"/><text x="57" y="92.5" font-size="8" fill="#0055CC" font-weight="700" text-anchor="middle">Development</text><rect x="26" y="108" width="100" height="6" rx="3" fill="#E3E6EB"/><rect x="26" y="108" width="72" height="6" rx="3" fill="#0C66E4"/><text x="26" y="128" font-size="8" fill="#68778D" font-weight="400" text-anchor="start">72% selesai</text><rect x="146" y="40" width="120" height="98" rx="8" fill="#fff" stroke="#B8D8FF"/><rect x="156" y="50" width="22" height="22" rx="6" fill="#22A06B"/><text x="167" y="65" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">AP</text><rect x="184" y="53" width="64" height="6" rx="3" fill="#17345F" opacity=".8"/><rect x="184" y="64" width="40" height="5" rx="2.5" fill="#B7C2D3"/><rect x="156" y="82" width="62" height="15" rx="7.5" fill="#DCFFF1"/><text x="187" y="92.5" font-size="8" fill="#1F845A" font-weight="700" text-anchor="middle">SIT</text><rect x="156" y="108" width="100" height="6" rx="3" fill="#E3E6EB"/><rect x="156" y="108" width="45" height="6" rx="3" fill="#22A06B"/><text x="156" y="128" font-size="8" fill="#68778D" font-weight="400" text-anchor="start">45% selesai</text><rect x="276" y="40" width="120" height="98" rx="8" fill="#fff" stroke="#B8D8FF"/><rect x="286" y="50" width="22" height="22" rx="6" fill="#8270DB"/><text x="297" y="65" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">WE</text><rect x="314" y="53" width="64" height="6" rx="3" fill="#17345F" opacity=".8"/><rect x="314" y="64" width="40" height="5" rx="2.5" fill="#B7C2D3"/><rect x="286" y="82" width="62" height="15" rx="7.5" fill="#F1F2F4"/><text x="317" y="92.5" font-size="8" fill="#44546F" font-weight="700" text-anchor="middle">Demand</text><rect x="286" y="108" width="100" height="6" rx="3" fill="#E3E6EB"/><rect x="286" y="108" width="18" height="6" rx="3" fill="#8270DB"/><text x="286" y="128" font-size="8" fill="#68778D" font-weight="400" text-anchor="start">18% selesai</text></svg>
           </div>
           <ol>
             <li>Buka menu <strong>Beranda</strong> untuk melihat daftar atau kartu proyek yang sudah ada.</li>
@@ -3862,9 +3982,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-2">
           <span class="rc-step-num">2</span>
           <h3>Siapkan kalender kerja proyek</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Pengaturan">
-            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Pengaturan</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Kalender Proyek</strong><span>Hari kerja  •  Akhir pekan</span><span>Hari libur  •  Cuti bersama</span></div></div>
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Pengaturan">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Pengaturan · Kalender proyek</b></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><text x="16" y="20" font-size="10.5" fill="#17345F" font-weight="700" text-anchor="start">Desember 2026</text><text x="30" y="36" font-size="7.5" fill="#68778D" font-weight="600" text-anchor="middle">Sen</text><text x="54" y="36" font-size="7.5" fill="#68778D" font-weight="600" text-anchor="middle">Sel</text><text x="78" y="36" font-size="7.5" fill="#68778D" font-weight="600" text-anchor="middle">Rab</text><text x="102" y="36" font-size="7.5" fill="#68778D" font-weight="600" text-anchor="middle">Kam</text><text x="126" y="36" font-size="7.5" fill="#68778D" font-weight="600" text-anchor="middle">Jum</text><text x="150" y="36" font-size="7.5" fill="#C9372C" font-weight="600" text-anchor="middle">Sab</text><text x="174" y="36" font-size="7.5" fill="#C9372C" font-weight="600" text-anchor="middle">Min</text><rect x="18" y="42" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="28.5" y="54.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">1</text><rect x="42" y="42" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="52.5" y="54.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">2</text><rect x="66" y="42" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="76.5" y="54.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">3</text><rect x="90" y="42" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="100.5" y="54.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">4</text><rect x="114" y="42" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="124.5" y="54.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">5</text><rect x="138" y="42" width="21" height="18" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="148.5" y="54.5" font-size="8" fill="#AE2E24" font-weight="600" text-anchor="middle">6</text><rect x="162" y="42" width="21" height="18" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="172.5" y="54.5" font-size="8" fill="#AE2E24" font-weight="600" text-anchor="middle">7</text><rect x="18" y="64" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="28.5" y="76.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">8</text><rect x="42" y="64" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="52.5" y="76.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">9</text><rect x="66" y="64" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="76.5" y="76.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">10</text><rect x="90" y="64" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="100.5" y="76.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">11</text><rect x="114" y="64" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="124.5" y="76.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">12</text><rect x="138" y="64" width="21" height="18" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="148.5" y="76.5" font-size="8" fill="#AE2E24" font-weight="600" text-anchor="middle">13</text><rect x="162" y="64" width="21" height="18" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="172.5" y="76.5" font-size="8" fill="#AE2E24" font-weight="600" text-anchor="middle">14</text><rect x="18" y="86" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="28.5" y="98.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">15</text><rect x="42" y="86" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="52.5" y="98.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">16</text><rect x="66" y="86" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="76.5" y="98.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">17</text><rect x="90" y="86" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="100.5" y="98.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">18</text><rect x="114" y="86" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="124.5" y="98.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">19</text><rect x="138" y="86" width="21" height="18" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="148.5" y="98.5" font-size="8" fill="#AE2E24" font-weight="600" text-anchor="middle">20</text><rect x="162" y="86" width="21" height="18" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="172.5" y="98.5" font-size="8" fill="#AE2E24" font-weight="600" text-anchor="middle">21</text><rect x="18" y="108" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="28.5" y="120.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">22</text><rect x="42" y="108" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="52.5" y="120.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">23</text><rect x="66" y="108" width="21" height="18" rx="4" fill="#FFF3DB" stroke="#F5D7A5"/><text x="76.5" y="120.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">24</text><rect x="90" y="108" width="21" height="18" rx="4" fill="#FFE08A" stroke="#E2B203"/><text x="100.5" y="120.5" font-size="8" fill="#7A5300" font-weight="600" text-anchor="middle">25</text><rect x="114" y="108" width="21" height="18" rx="4" fill="#fff" stroke="#DCE8E2"/><text x="124.5" y="120.5" font-size="8" fill="#2B4A3E" font-weight="600" text-anchor="middle">26</text><rect x="138" y="108" width="21" height="18" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="148.5" y="120.5" font-size="8" fill="#AE2E24" font-weight="600" text-anchor="middle">27</text><rect x="162" y="108" width="21" height="18" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="172.5" y="120.5" font-size="8" fill="#AE2E24" font-weight="600" text-anchor="middle">28</text><path d="M201 126l4-4" stroke="none"/><rect x="224" y="44" width="16" height="16" rx="4" fill="#fff" stroke="#B7D8C8"/><text x="248" y="56" font-size="9.5" fill="#2B4A3E" font-weight="600" text-anchor="start">Hari kerja</text><rect x="224" y="70" width="16" height="16" rx="4" fill="#FFEBE6" stroke="#F5C6BE"/><text x="248" y="82" font-size="9.5" fill="#2B4A3E" font-weight="600" text-anchor="start">Akhir pekan</text><rect x="224" y="96" width="16" height="16" rx="4" fill="#FFE08A" stroke="#E2B203"/><text x="248" y="108" font-size="9.5" fill="#2B4A3E" font-weight="600" text-anchor="start">Hari libur / cuti</text><rect x="224" y="122" width="176" height="22" rx="11" fill="#DFF5EB" stroke="#B8E4D3"/><text x="312" y="137" font-size="8.5" fill="#1F845A" font-weight="700" text-anchor="middle">✔ Kalender dipakai di Timeline</text></svg>
           </div>
           <ol>
             <li>Buka <strong>Pengaturan → Kalender proyek</strong>.</li>
@@ -3877,9 +3997,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-3">
           <span class="rc-step-num">3</span>
           <h3>Lengkapi informasi proyek</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Aksi Proyek">
-            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Aksi Proyek</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Info Proyek</strong><span>Nama proyek  |  Project ID</span><span>CR ID  |  Prioritas  |  Deskripsi</span></div></div>
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Aksi Proyek">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Proyek baru</b></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="14" y="10" width="392" height="130" rx="10" fill="#fff" stroke="#F5D7A5"/><text x="26" y="28" font-size="7.5" fill="#9A6A1F" font-weight="700" text-anchor="start">NAMA PROYEK</text><rect x="26" y="32" width="368" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"/><text x="33" y="45" font-size="9" fill="#3B2A0A" font-weight="600" text-anchor="start">ODS Digital Loan</text><text x="26" y="62" font-size="7.5" fill="#9A6A1F" font-weight="700" text-anchor="start">PROJECT ID</text><rect x="26" y="66" width="110" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"/><text x="33" y="79" font-size="9" fill="#3B2A0A" font-weight="600" text-anchor="start">P1A2B3</text><text x="146" y="62" font-size="7.5" fill="#9A6A1F" font-weight="700" text-anchor="start">CR ID</text><rect x="146" y="66" width="110" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"/><text x="153" y="79" font-size="9" fill="#3B2A0A" font-weight="600" text-anchor="start">123456</text><text x="266" y="62" font-size="7.5" fill="#9A6A1F" font-weight="700" text-anchor="start">PRIORITAS</text><rect x="266" y="66" width="128" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"/><text x="273" y="79" font-size="9" fill="#3B2A0A" font-weight="600" text-anchor="start">Tinggi  ▾</text><text x="26" y="96" font-size="7.5" fill="#9A6A1F" font-weight="700" text-anchor="start">DESKRIPSI</text><rect x="26" y="100" width="260" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"/><text x="33" y="113" font-size="9" fill="#B7B0A0" font-weight="400" text-anchor="start">Ruang lingkup singkat…</text><rect x="298" y="104" width="96" height="24" rx="7" fill="#E56910"/><text x="346" y="120" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">Buat proyek</text></svg>
           </div>
           <ol>
             <li>Di halaman proyek, buka menu <strong>Aksi → Info proyek</strong>.</li>
@@ -3892,9 +4012,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-4">
           <span class="rc-step-num">4</span>
           <h3>Susun fase dan aktivitas pekerjaan</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Papan Kanban">
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Papan Kanban">
             <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Papan Kanban</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Fase & Aktivitas</strong><span>To Do  |  In Progress</span><span>Done  |  Milestone</span></div></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="14" y="10" width="126" height="130" rx="9" fill="#F3EFFF" stroke="#D7C9FF"/><circle cx="26" cy="24" r="4" fill="#8590A2"/><text x="36" y="27.5" font-size="9.5" fill="#3B2F7A" font-weight="700" text-anchor="start">To Do</text><rect x="22" y="38" width="110" height="30" rx="6" fill="#fff" stroke="#DDD3FA"/><rect x="22" y="38" width="4" height="30" rx="2" fill="#8590A2"/><text x="33" y="51" font-size="8.5" fill="#2A2160" font-weight="650" text-anchor="start">Susun FSD</text><rect x="33" y="57" width="40" height="4" rx="2" fill="#D9D2F2"/><rect x="22" y="74" width="110" height="30" rx="6" fill="#fff" stroke="#DDD3FA"/><rect x="22" y="74" width="4" height="30" rx="2" fill="#8590A2"/><text x="33" y="87" font-size="8.5" fill="#2A2160" font-weight="650" text-anchor="start">Review TSD</text><rect x="33" y="93" width="40" height="4" rx="2" fill="#D9D2F2"/><rect x="148" y="10" width="126" height="130" rx="9" fill="#F3EFFF" stroke="#D7C9FF"/><circle cx="160" cy="24" r="4" fill="#1D7AFC"/><text x="170" y="27.5" font-size="9.5" fill="#3B2F7A" font-weight="700" text-anchor="start">In Progress</text><rect x="156" y="38" width="110" height="30" rx="6" fill="#fff" stroke="#DDD3FA"/><rect x="156" y="38" width="4" height="30" rx="2" fill="#1D7AFC"/><text x="167" y="51" font-size="8.5" fill="#2A2160" font-weight="650" text-anchor="start">Coding API</text><rect x="167" y="57" width="40" height="4" rx="2" fill="#D9D2F2"/><rect x="282" y="10" width="126" height="130" rx="9" fill="#F3EFFF" stroke="#D7C9FF"/><circle cx="294" cy="24" r="4" fill="#22A06B"/><text x="304" y="27.5" font-size="9.5" fill="#3B2F7A" font-weight="700" text-anchor="start">Done</text><rect x="290" y="38" width="110" height="30" rx="6" fill="#fff" stroke="#DDD3FA"/><rect x="290" y="38" width="4" height="30" rx="2" fill="#22A06B"/><text x="301" y="51" font-size="8.5" fill="#2A2160" font-weight="650" text-anchor="start">Setup env</text><rect x="301" y="57" width="40" height="4" rx="2" fill="#D9D2F2"/><rect x="290" y="74" width="110" height="30" rx="6" fill="#fff" stroke="#DDD3FA"/><rect x="290" y="74" width="4" height="30" rx="2" fill="#22A06B"/><text x="301" y="87" font-size="8.5" fill="#2A2160" font-weight="650" text-anchor="start">Kickoff</text><rect x="301" y="93" width="40" height="4" rx="2" fill="#D9D2F2"/><path d="M128 70 C148 50 150 50 160 62" fill="none" stroke="#8270DB" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M158 56l6 7-9 1z" fill="#8270DB"/></svg>
           </div>
           <ol>
             <li>Pilih tab <strong>Papan Kanban</strong> atau <strong>Timeline</strong> untuk mulai menyusun pekerjaan.</li>
@@ -3909,9 +4029,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-5">
           <span class="rc-step-num">5</span>
           <h3>Atur predecessor dan tanggal rencana</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Timeline">
-            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Timeline</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Predecessor</strong><span>Aktivitas A  ─────►  Aktivitas B</span><span>FS  •  SS  •  FF  •  SF</span></div></div>
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Timeline">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Timeline · Predecessor</b></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><line x1="120" y1="14" x2="120" y2="138" stroke="#D5EBEF"/><line x1="156" y1="14" x2="156" y2="138" stroke="#D5EBEF"/><line x1="192" y1="14" x2="192" y2="138" stroke="#D5EBEF"/><line x1="228" y1="14" x2="228" y2="138" stroke="#D5EBEF"/><line x1="264" y1="14" x2="264" y2="138" stroke="#D5EBEF"/><line x1="300" y1="14" x2="300" y2="138" stroke="#D5EBEF"/><line x1="336" y1="14" x2="336" y2="138" stroke="#D5EBEF"/><line x1="372" y1="14" x2="372" y2="138" stroke="#D5EBEF"/><text x="14" y="34" font-size="9.5" fill="#164E5A" font-weight="650" text-anchor="start">Analisa</text><rect x="120" y="22" width="72" height="16" rx="4" fill="#1D9AAA"/><text x="14" y="64" font-size="9.5" fill="#164E5A" font-weight="650" text-anchor="start">Desain</text><rect x="192" y="52" width="72" height="16" rx="4" fill="#1D9AAA"/><text x="14" y="94" font-size="9.5" fill="#164E5A" font-weight="650" text-anchor="start">Coding</text><rect x="192" y="82" width="108" height="16" rx="4" fill="#0C66E4"/><text x="14" y="124" font-size="9.5" fill="#164E5A" font-weight="650" text-anchor="start">Testing</text><rect x="300" y="112" width="72" height="16" rx="4" fill="#22A06B"/><path d="M192 30 H198 V60" fill="none" stroke="#164E5A" stroke-width="1.4"/><path d="M192 60 H182 V90 H190" fill="none" stroke="#C9372C" stroke-width="1.4"/><path d="M190 86l5 4-5 4z" fill="#C9372C"/><path d="M300 90 H306 V120" fill="none" stroke="#164E5A" stroke-width="1.4"/><path d="M192 56l0 0" stroke="none"/><path d="M194 56l4 5h-8z" fill="#164E5A"/><path d="M302 116l4 5h-8z" fill="#164E5A"/><rect x="318" y="2" width="24" height="12" rx="6" fill="#164E5A"/><text x="330" y="11" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">FS</text><rect x="346" y="2" width="24" height="12" rx="6" fill="#C9372C"/><text x="358" y="11" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">SS</text><rect x="374" y="2" width="24" height="12" rx="6" fill="#8590A2"/><text x="386" y="11" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">FF</text></svg>
           </div>
           <ol>
             <li>Pada aktivitas yang bergantung pada pekerjaan lain, isi kolom <strong>Predecessor</strong> dengan ID aktivitas pendahulu.</li>
@@ -3926,9 +4046,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-6">
           <span class="rc-step-num">6</span>
           <h3>Simpan baseline sebagai rencana pembanding</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Baseline">
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Baseline">
             <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Baseline</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Simpan Baseline</strong><span>Rencana awal tersimpan</span><span>Bandingkan dengan jadwal aktual</span></div></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="14" y="10" width="128" height="130" rx="9" fill="#fff" stroke="#F4C4D5"/><text x="24" y="27" font-size="9" fill="#8A2D54" font-weight="700" text-anchor="start">Baseline tersimpan</text><rect x="22" y="36" width="112" height="28" rx="6" fill="#FFF3F7" stroke="#E88BAD"/><circle cx="34" cy="50" r="5" fill="#C9376F" stroke="#C9376F"/><text x="45" y="48" font-size="8.5" fill="#5B1E3A" font-weight="700" text-anchor="start">Rencana awal</text><text x="45" y="59" font-size="7.5" fill="#9A6B7E" font-weight="400" text-anchor="start">12/12 10.30</text><rect x="22" y="70" width="112" height="28" rx="6" fill="#fff" stroke="#F0D6E0"/><circle cx="34" cy="84" r="5" fill="#fff" stroke="#C9376F"/><text x="45" y="82" font-size="8.5" fill="#5B1E3A" font-weight="700" text-anchor="start">Revisi 1</text><text x="45" y="93" font-size="7.5" fill="#9A6B7E" font-weight="400" text-anchor="start">20/12 08.15</text><rect x="22" y="104" width="112" height="28" rx="6" fill="#fff" stroke="#F0D6E0"/><circle cx="34" cy="118" r="5" fill="#fff" stroke="#C9376F"/><text x="45" y="116" font-size="8.5" fill="#5B1E3A" font-weight="700" text-anchor="start">Revisi 2</text><text x="45" y="127" font-size="7.5" fill="#9A6B7E" font-weight="400" text-anchor="start">03/01 14.00</text><text x="160" y="24" font-size="9" fill="#8A2D54" font-weight="700" text-anchor="start">Rencana vs aktual</text><text x="160" y="36" font-size="8.5" fill="#5B1E3A" font-weight="650" text-anchor="start">Desain</text><rect x="160" y="40" width="90" height="7" rx="3.5" fill="#B3B9C4"/><rect x="170" y="49" width="100" height="10" rx="4" fill="#22A06B"/><text x="160" y="70" font-size="8.5" fill="#5B1E3A" font-weight="650" text-anchor="start">Coding</text><rect x="200" y="74" width="110" height="7" rx="3.5" fill="#B3B9C4"/><rect x="212" y="83" width="130" height="10" rx="4" fill="#E56910"/><text x="160" y="104" font-size="8.5" fill="#5B1E3A" font-weight="650" text-anchor="start">Testing</text><rect x="270" y="108" width="80" height="7" rx="3.5" fill="#B3B9C4"/><rect x="300" y="117" width="90" height="10" rx="4" fill="#E56910"/><rect x="160" y="124" width="8" height="8" rx="2" fill="#B3B9C4"/><text x="172" y="131" font-size="8" fill="#68778D" font-weight="400" text-anchor="start">Baseline</text><rect x="224" y="124" width="8" height="8" rx="2" fill="#E56910"/><text x="236" y="131" font-size="8" fill="#68778D" font-weight="400" text-anchor="start">Mundur dari rencana</text></svg>
           </div>
           <ol>
             <li>Setelah jadwal awal disepakati, buka tab <strong>Timeline</strong>.</li>
@@ -3942,9 +4062,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-7">
           <span class="rc-step-num">7</span>
           <h3>Jalankan pekerjaan dan perbarui progres</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Overview">
-            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Overview</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Status & Progress</strong><span>Open  |  On Progress  |  Done</span><span>Progress  ▰▰▰▰▱  80%</span></div></div>
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Overview">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Overview · Status &amp; progres</b></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><circle cx="86" cy="76" r="44" fill="none" stroke="#DDE8C2" stroke-width="14"/><circle cx="86" cy="76" r="44" fill="none" stroke="#6B9F1E" stroke-width="14" stroke-linecap="round" stroke-dasharray="199.1 276.5" transform="rotate(-90 86 76)"/><text x="86" y="81" font-size="17" fill="#2F4A0C" font-weight="700" text-anchor="middle">72%</text><text x="86" y="94" font-size="8" fill="#68778D" font-weight="400" text-anchor="middle">selesai</text><rect x="170" y="30" width="64" height="16" rx="8" fill="#8590A2"/><text x="202" y="41.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Open</text><rect x="244" y="34" width="150" height="8" rx="4" fill="#E3E6EB"/><rect x="244" y="34" width="36" height="8" rx="4" fill="#8590A2"/><rect x="170" y="57" width="64" height="16" rx="8" fill="#1D7AFC"/><text x="202" y="68.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">On Progress</text><rect x="244" y="61" width="150" height="8" rx="4" fill="#E3E6EB"/><rect x="244" y="61" width="66" height="8" rx="4" fill="#1D7AFC"/><rect x="170" y="84" width="64" height="16" rx="8" fill="#E2B203"/><text x="202" y="95.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Pending</text><rect x="244" y="88" width="150" height="8" rx="4" fill="#E3E6EB"/><rect x="244" y="88" width="18" height="8" rx="4" fill="#E2B203"/><rect x="170" y="111" width="64" height="16" rx="8" fill="#22A06B"/><text x="202" y="122.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Done</text><rect x="244" y="115" width="150" height="8" rx="4" fill="#E3E6EB"/><rect x="244" y="115" width="108" height="8" rx="4" fill="#22A06B"/></svg>
           </div>
           <ol>
             <li>Gunakan <strong>Papan Kanban</strong> untuk melihat aktivitas berdasarkan status: Open, On Progress, Pending, dan Done.</li>
@@ -3958,9 +4078,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-8">
           <span class="rc-step-num">8</span>
           <h3>Catat risiko dan isu</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Risiko & Isu">
-            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Risiko & Isu</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Daftar Risiko</strong><span>Deskripsi  |  Dampak  |  Mitigasi</span><span>PIC  |  Status tindak lanjut</span></div></div>
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Risiko &amp; Isu">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Risiko &amp; isu</b></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><text x="14" y="20" font-size="10" fill="#8A4B1F" font-weight="700" text-anchor="start">Risiko &amp; isu</text><rect x="14" y="30" width="224" height="32" rx="7" fill="#fff" stroke="#F2C9A8"/><rect x="14" y="30" width="5" height="32" rx="2.5" fill="#C9372C"/><text x="28" y="44" font-size="9" fill="#3B2308" font-weight="700" text-anchor="start">Vendor terlambat</text><text x="28" y="56" font-size="7.5" fill="#9A7A5C" font-weight="400" text-anchor="start">Mitigasi · PIC · Tenggat</text><rect x="180" y="38" width="50" height="16" rx="8" fill="#FFECEB"/><text x="205" y="49.5" font-size="8" fill="#C9372C" font-weight="700" text-anchor="middle">Tinggi</text><rect x="14" y="68" width="224" height="32" rx="7" fill="#fff" stroke="#F2C9A8"/><rect x="14" y="68" width="5" height="32" rx="2.5" fill="#974F0C"/><text x="28" y="82" font-size="9" fill="#3B2308" font-weight="700" text-anchor="start">Data uji belum siap</text><text x="28" y="94" font-size="7.5" fill="#9A7A5C" font-weight="400" text-anchor="start">Mitigasi · PIC · Tenggat</text><rect x="180" y="76" width="50" height="16" rx="8" fill="#FFF3DB"/><text x="205" y="87.5" font-size="8" fill="#974F0C" font-weight="700" text-anchor="middle">Sedang</text><rect x="14" y="106" width="224" height="32" rx="7" fill="#fff" stroke="#F2C9A8"/><rect x="14" y="106" width="5" height="32" rx="2.5" fill="#1F845A"/><text x="28" y="120" font-size="9" fill="#3B2308" font-weight="700" text-anchor="start">Cuti tim inti</text><text x="28" y="132" font-size="7.5" fill="#9A7A5C" font-weight="400" text-anchor="start">Mitigasi · PIC · Tenggat</text><rect x="180" y="114" width="50" height="16" rx="8" fill="#DCFFF1"/><text x="205" y="125.5" font-size="8" fill="#1F845A" font-weight="700" text-anchor="middle">Rendah</text><text x="300" y="20" font-size="8.5" fill="#8A4B1F" font-weight="700" text-anchor="middle">Dampak × Peluang</text><rect x="252" y="30" width="30" height="30" rx="5" fill="#FFE08A"/><rect x="284" y="30" width="30" height="30" rx="5" fill="#F5A25D"/><rect x="316" y="30" width="30" height="30" rx="5" fill="#E5604D"/><rect x="252" y="62" width="30" height="30" rx="5" fill="#CFE8B0"/><rect x="284" y="62" width="30" height="30" rx="5" fill="#FFE08A"/><rect x="316" y="62" width="30" height="30" rx="5" fill="#F5A25D"/><rect x="252" y="94" width="30" height="30" rx="5" fill="#CFE8B0"/><rect x="284" y="94" width="30" height="30" rx="5" fill="#CFE8B0"/><rect x="316" y="94" width="30" height="30" rx="5" fill="#FFE08A"/><circle cx="316" cy="45" r="6" fill="#fff" stroke="#C9372C" stroke-width="2"/><circle cx="284" cy="77" r="6" fill="#fff" stroke="#974F0C" stroke-width="2"/><circle cx="348" cy="109" r="0" fill="none"/></svg>
           </div>
           <ol>
             <li>Buka tab <strong>Risiko &amp; isu</strong> pada proyek.</li>
@@ -3974,9 +4094,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-9">
           <span class="rc-step-num">9</span>
           <h3>Buat laporan dan ekspor</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Unduh PPT">
-            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Unduh PPT</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Pilihan Ekspor</strong><span>Timeline saja</span><span>Progress keseluruhan</span></div></div>
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Unduh PPT">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Ekspor laporan</b></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><g transform="rotate(-8 76 72)"><rect x="26" y="36" width="100" height="72" rx="6" fill="#E6ECFF" stroke="#BFCBEA"/><rect x="34" y="44" width="48" height="6" rx="3" fill="#3B5BDB"/><rect x="34" y="58" width="20" height="5" rx="2.5" fill="#22A06B"/><rect x="34" y="68" width="38" height="5" rx="2.5" fill="#0C66E4"/><rect x="34" y="78" width="56" height="5" rx="2.5" fill="#E56910"/></g><g transform="rotate(-2 96 66)"><rect x="46" y="30" width="100" height="72" rx="6" fill="#F2F5FF" stroke="#BFCBEA"/><rect x="54" y="38" width="48" height="6" rx="3" fill="#3B5BDB"/><rect x="54" y="52" width="26" height="5" rx="2.5" fill="#22A06B"/><rect x="54" y="62" width="44" height="5" rx="2.5" fill="#0C66E4"/><rect x="54" y="72" width="62" height="5" rx="2.5" fill="#E56910"/></g><g transform="rotate(5 116 60)"><rect x="66" y="24" width="100" height="72" rx="6" fill="#fff" stroke="#BFCBEA"/><rect x="74" y="32" width="48" height="6" rx="3" fill="#3B5BDB"/><rect x="74" y="46" width="32" height="5" rx="2.5" fill="#22A06B"/><rect x="74" y="56" width="50" height="5" rx="2.5" fill="#0C66E4"/><rect x="74" y="66" width="68" height="5" rx="2.5" fill="#E56910"/></g><path d="M170 70h44" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round"/><path d="M210 62l12 8-12 8z" fill="#3B5BDB"/><rect x="236" y="22" width="160" height="100" rx="10" fill="#fff" stroke="#BFCBEA"/><rect x="252" y="36" width="30" height="36" rx="4" fill="#D24726"/><text x="267" y="59" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">PPT</text><text x="292" y="50" font-size="10" fill="#1B2A59" font-weight="700" text-anchor="start">Rencala.pptx</text><text x="292" y="64" font-size="7" fill="#68778D" font-weight="400" text-anchor="start">Sampul · Ringkasan · Timeline</text><rect x="252" y="84" width="128" height="26" rx="8" fill="#3B5BDB"/><path d="M276 92v10m0 0l-4-4m4 4l4-4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="328" y="101" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">Unduh PPT</text></svg>
           </div>
           <ol>
             <li>Buka menu <strong>Aksi → Unduh PPT</strong> pada proyek.</li>
@@ -3989,9 +4109,9 @@ cloudLoad();
         <article class="rc-card rc-searchable rc-flow-step rc-step-10">
           <span class="rc-step-num">10</span>
           <h3>Selesaikan proyek dan lakukan evaluasi akhir</h3>
-          <div class="rc-mini-shot" aria-label="Ilustrasi area Evaluasi Akhir">
-            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Evaluasi Akhir</b></div>
-            <div class="rc-mini-screen"><div class="rc-mini-side"><i></i><i></i><i></i></div><div class="rc-mini-content"><strong>Pemeriksaan Proyek</strong><span>Deliverable ✓  Milestone ✓</span><span>Risiko ditinjau  •  Evaluasi akhir</span></div></div>
+          <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi area Evaluasi Akhir">
+            <div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Evaluasi akhir</b></div>
+            <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="14" y="18" width="220" height="24" rx="7" fill="#fff" stroke="#A8DCCB"/><rect x="24" y="23" width="14" height="14" rx="4" fill="#22A06B" stroke="#22A06B" stroke-width="1.5"/><path d="M27 30l3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="34" font-size="9" fill="#14463A" font-weight="650" text-anchor="start">Semua aktivitas Done</text><rect x="14" y="48" width="220" height="24" rx="7" fill="#fff" stroke="#A8DCCB"/><rect x="24" y="53" width="14" height="14" rx="4" fill="#22A06B" stroke="#22A06B" stroke-width="1.5"/><path d="M27 60l3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="64" font-size="9" fill="#14463A" font-weight="650" text-anchor="start">Milestone tercapai</text><rect x="14" y="78" width="220" height="24" rx="7" fill="#fff" stroke="#A8DCCB"/><rect x="24" y="83" width="14" height="14" rx="4" fill="#22A06B" stroke="#22A06B" stroke-width="1.5"/><path d="M27 90l3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="94" font-size="9" fill="#14463A" font-weight="650" text-anchor="start">Risiko &amp; isu ditinjau</text><rect x="14" y="108" width="220" height="24" rx="7" fill="#fff" stroke="#A8DCCB"/><rect x="24" y="113" width="14" height="14" rx="4" fill="#fff" stroke="#22A06B" stroke-width="1.5"/><text x="46" y="124" font-size="9" fill="#14463A" font-weight="650" text-anchor="start">Evaluasi akhir (PIR)</text><line x1="290" y1="30" x2="290" y2="118" stroke="#14463A" stroke-width="3" stroke-linecap="round"/><path d="M292 32h56l-12 14 12 14h-56z" fill="#22A06B"/><text x="318" y="50" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">Closed</text><circle cx="290" cy="122" r="6" fill="#14463A"/><circle cx="376" cy="104" r="16" fill="#DCFFF1" stroke="#22A06B" stroke-width="2"/><path d="M368 104l6 6 11-12" fill="none" stroke="#22A06B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <ol>
             <li>Pastikan seluruh aktivitas sudah memiliki status dan persentase penyelesaian yang sesuai dengan kondisi aktual.</li>
@@ -4015,7 +4135,8 @@ cloudLoad();
           <h3>Aturan Format Identitas Proyek</h3>
           <ul>
             <li><strong>Project ID:</strong> awalan huruf <code class="rc-code">P</code> diikuti 5 karakter sesuai format <code class="rc-code">PXXXXX</code>.</li>
-            <li><strong>CR ID:</strong> wajib angka saja dengan format 6 digit <code class="rc-code">xxxxxx</code>.</li>
+            <li><strong>Project ID:</strong> boleh dipakai bersama oleh beberapa CR (satu Project ID bisa punya banyak CR).</li>
+            <li><strong>CR ID:</strong> wajib angka saja dengan format 6 digit <code class="rc-code">xxxxxx</code> dan <strong>harus unik</strong>. Rencala menolak CR ID yang sudah dipakai proyek lain. Saat proyek diduplikat, CR ID salinan dikosongkan agar diisi ulang.</li>
             <li><strong>Prioritas &amp; Description:</strong> tentukan tingkat prioritas dan deskripsi singkat ruang lingkup pekerjaan.</li>
           </ul>
         </article>
@@ -4024,10 +4145,10 @@ cloudLoad();
           <p>Di dalam halaman detail proyek, panel <strong>Info Proyek</strong> menyimpan metadata inti tanpa kolom status terbaru. Status terbaru dipantau terpusat pada tampilan monitoring agar pembaruan harian tetap konsisten.</p>
         </article>
         <article class="rc-card rc-searchable">
-          <h3>Tahapan Proses &amp; Sinkronisasi Timeline</h3>
-          <p>Kolom <strong>Tahapan Proses</strong> pada tabel Beranda menunjukkan posisi pekerjaan dalam alur CR: Antrian Demand, Demand, Ready to Dev, Development, Antrian Testing, SIT, UAT, Promotion Preparation, Ready to Promote, PIR, Closed, atau Cancel.</p>
-          <p>Agar tahapan terbaca otomatis, gunakan nama tahapan tersebut sebagai nama fase (phase) di Timeline. Rencala akan mengambil fase yang belum selesai sebagai tahapan aktif. Jika perlu, tahapan juga bisa dipilih manual dari tabel Beranda; pilih opsi otomatis untuk kembali mengikuti Timeline.</p>
-          <div class="rc-callout"><strong>Catatan:</strong> Status Proyek dan Tahapan Proses memiliki fungsi berbeda. Status Proyek menunjukkan kondisi umum, sedangkan Tahapan Proses menunjukkan posisi pekerjaan dalam siklus delivery.</div>
+          <h3>Kolom &ldquo;Sedang dikerjakan&rdquo; di Beranda</h3>
+          <p>Kolom <strong>Sedang dikerjakan</strong> pada daftar Beranda terisi otomatis dari Timeline. Isinya fase dan aktivitas yang berjalan hari ini (berstatus On Progress atau tanggalnya mencakup hari ini), maksimal tiga aktivitas beserta tanggal selesainya.</p>
+          <p>Jika belum ada yang berjalan, kolom menampilkan aktivitas yang akan mulai berikutnya. Jika semua aktivitas sudah Done, kolom menampilkan &ldquo;Semua aktivitas selesai&rdquo;. Tidak ada yang perlu diisi manual; cukup perbarui status dan tanggal di Timeline.</p>
+          <div class="rc-callout"><strong>Catatan:</strong> Kolom <strong>Kondisi jadwal</strong> menunjukkan apakah proyek sesuai jadwal atau terlambat, sedangkan <strong>Sedang dikerjakan</strong> menunjukkan pekerjaan yang aktif saat ini.</div>
         </article>
 
       </section>
