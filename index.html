@@ -477,22 +477,58 @@ header{box-shadow:0 1px 3px #091E4210}
       <button class="menu-btn" id="menuBtn" aria-label="Buka menu navigasi" aria-controls="side" aria-expanded="false">☰</button>
       <h2 id="ptitle"></h2><span class="lkchip" id="lkChip" hidden></span>
       <span class="spacer"></span>
-      <button class="more-btn" id="moreBtn" aria-label="Aksi proyek lainnya" aria-haspopup="menu" aria-expanded="false" aria-controls="hMore" hidden>⋯</button>
-      <div class="hmore" id="hMore">
-      <button class="btn ghost" id="infoProj" title="Ubah Project ID, CR ID, dan deskripsi proyek">Info proyek</button>
-      <button class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button>
-      <button class="btn ghost" id="delProj">Hapus proyek</button>
-      <button class="btn ghost" id="verBtn">Baseline &amp; versi</button>
-      <button class="btn ghost" id="pwBtn" hidden>🔓 Beri password</button>
-      <button class="btn ghost" id="lockNowBtn" hidden>Kunci sekarang</button>
-      <span class="dd"><button class="btn ghost" id="dlPpt" aria-haspopup="menu" aria-expanded="false">Unduh PPT ▾</button>
-        <div class="ddm" id="ddPpt" role="menu" hidden>
-          <button role="menuitem" data-m="timeline"><b>Timeline saja</b><small>1 slide timeline gaya Gantt, tanpa status dan persentase</small></button>
-          <button role="menuitem" data-m="progress"><b>Progress keseluruhan</b><small>Ringkasan, status, persentase, dan timeline</small></button>
-        </div></span>
+      <div class="hactions" id="hActions">
+        <div class="hgroup" id="expGroup">
+          <button type="button" class="btn ghost htrigger" id="expBtn" aria-label="Menu ekspor" aria-haspopup="menu" aria-expanded="false" aria-controls="expMenu">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="M5 7l3 3 3-3"/><path d="M2.5 12.5h11"/></svg>
+            <span>Ekspor</span>
+            <span class="hcaret" aria-hidden="true">▾</span>
+          </button>
+          <div class="hpop" id="expMenu" role="menu" aria-label="Opsi ekspor">
+            <div class="hsec" data-sec="ppt">
+              <div class="hsec-lbl">Presentasi</div>
+              <span class="dd">
+                <button type="button" class="btn ghost hpop-item" id="dlPpt" aria-haspopup="menu" aria-expanded="false">Unduh PPT ▾</button>
+                <div class="ddm" id="ddPpt" role="menu" hidden>
+                  <button type="button" role="menuitem" data-m="timeline"><b>Timeline saja</b><small>1 slide timeline gaya Gantt, tanpa status dan persentase</small></button>
+                  <button type="button" role="menuitem" data-m="progress"><b>Progress keseluruhan</b><small>Ringkasan, status, persentase, dan timeline</small></button>
+                </div>
+              </span>
+            </div>
+            <div class="hsec" data-sec="xls" id="expXlsSlot">
+              <div class="hsec-lbl">Spreadsheet</div>
+            </div>
+          </div>
+        </div>
+        <div class="hgroup" id="moreGroup">
+          <button type="button" class="btn ghost more-btn htrigger" id="moreBtn" aria-label="Kelola proyek dan aksi lainnya" aria-haspopup="menu" aria-expanded="false" aria-controls="hMore" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.2" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12.8" cy="8" r="1.1"/></svg>
+            <span class="more-lbl">Kelola</span>
+            <span class="hcaret" aria-hidden="true">▾</span>
+          </button>
+          <div class="hmore hpop" id="hMore" role="menu" aria-label="Kelola proyek">
+            <div class="hsec" data-sec="proj" id="hSecProj">
+              <div class="hsec-lbl">Proyek</div>
+              <button type="button" class="btn ghost" id="infoProj" title="Ubah Project ID, CR ID, dan deskripsi proyek">Info proyek</button>
+              <button type="button" class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button>
+            </div>
+            <div class="hsec" data-sec="ver" id="hSecVer">
+              <div class="hsec-lbl">Versi &amp; riwayat</div>
+              <button type="button" class="btn ghost" id="verBtn">Baseline &amp; versi</button>
+            </div>
+            <div class="hsec" data-sec="sec" id="hSecSec">
+              <div class="hsec-lbl">Keamanan</div>
+              <button type="button" class="btn ghost" id="pwBtn" hidden>🔓 Beri password</button>
+              <button type="button" class="btn ghost" id="lockNowBtn" hidden>Kunci sekarang</button>
+            </div>
+            <div class="hsec hsec-danger" data-sec="danger" id="hSecDanger">
+              <button type="button" class="btn ghost" id="delProj">Hapus proyek</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn hcta" id="addTask">+ Buat aktivitas</button>
+        <button type="button" class="btn hcta" id="addProjHome" hidden>+ Proyek baru</button>
       </div>
-      <button class="btn" id="addTask">Buat aktivitas</button>
-      <button class="btn" id="addProjHome" hidden>+ Proyek baru</button>
     </div>
     <div class="tabs" role="tablist">
       <div class="tabrow" role="presentation">
@@ -2293,20 +2329,67 @@ function loadPptx(){
     setTimeout(()=>{try{const e=document.createElement('script');e.textContent=src.textContent;document.head.appendChild(e);e.remove();res()}catch(x){PPTP=null;rej(x)}},0);
   });
 }
-function closeMore(){const h=$('#hMore'),b=$('#moreBtn');h.classList.remove('open');b.setAttribute('aria-expanded','false')}
+function closeExp(){const m=$('#expMenu'),b=$('#expBtn');if(m)m.classList.remove('open');if(b)b.setAttribute('aria-expanded','false')}
+function closeMore(){const h=$('#hMore'),b=$('#moreBtn');if(h)h.classList.remove('open');if(b)b.setAttribute('aria-expanded','false')}
 function setDrawer(on){document.body.classList.toggle('drawer',on);$('#menuBtn').setAttribute('aria-expanded',String(on))}
+function syncHeaderSections(){
+  const syncBox=(box)=>{
+    if(!box)return false;
+    let totalVis=0;
+    box.querySelectorAll('.hsec').forEach(sec=>{
+      const btns=[...sec.querySelectorAll('button.btn')];
+      const vis=btns.some(b=>!b.hidden);
+      sec.hidden=!vis;
+      if(vis)totalVis++;
+    });
+    return totalVis>0;
+  };
+  const hasMore=syncBox($('#hMore'));
+  const mb=$('#moreBtn');if(mb){mb.hidden=!hasMore;if(!hasMore)closeMore()}
+  const hasExp=syncBox($('#expMenu'));
+  const eg=$('#expGroup');if(eg){eg.hidden=!hasExp;if(!hasExp)closeExp()}
+}
 function syncChrome(){
-  const any=[...$('#hMore').children].some(c=>c.matches('.btn')?!c.hidden:[...c.querySelectorAll('.btn')].some(b=>!b.hidden));
-  $('#moreBtn').hidden=!any;if(!any)closeMore();
+  syncHeaderSections();
   $('#psq').hidden=S.projects.length<=5&&!PSQ;
 }
 {
   $('#menuBtn').onclick=()=>setDrawer(!document.body.classList.contains('drawer'));
   $('#scrim').onclick=()=>setDrawer(false);
-  $('#moreBtn').onclick=e=>{e.stopPropagation();const h=$('#hMore'),o=!h.classList.contains('open');h.classList.toggle('open',o);$('#moreBtn').setAttribute('aria-expanded',String(o))};
-  $('#hMore').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='dlPpt')closeMore()});
-  document.addEventListener('click',e=>{if(!e.target.closest('#hMore,#moreBtn'))closeMore()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('drawer')){setDrawer(false);$('#menuBtn').focus()}closeMore()}});
+  const eb=$('#expBtn'),em=$('#expMenu');
+  if(eb&&em){
+    eb.onclick=e=>{
+      e.stopPropagation();
+      closeMore();
+      const o=!em.classList.contains('open');
+      em.classList.toggle('open',o);
+      eb.setAttribute('aria-expanded',String(o));
+      if(o){
+        const dl=$('#dlPpt'),dd=$('#ddPpt');
+        if(dl&&dd&&!dl.hidden){dd.hidden=false;dl.setAttribute('aria-expanded','true');if(typeof loadPptx==='function')loadPptx().catch(()=>{});}
+      }
+    };
+    em.addEventListener('click',e=>{
+      const b=e.target.closest('button');
+      if(b&&b.id!=='dlPpt')closeExp();
+    });
+  }
+  $('#moreBtn').onclick=e=>{e.stopPropagation();closeExp();const h=$('#hMore'),o=!h.classList.contains('open');h.classList.toggle('open',o);$('#moreBtn').setAttribute('aria-expanded',String(o))};
+  $('#hMore').addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b||b.id==='dlPpt')return;
+    if(b.id==='delProj'){
+      // Biarkan menu tetap terbuka saat langkah 1 ("Klik lagi untuk hapus")
+      setTimeout(()=>{if(armed)return;closeMore()},0);
+      return;
+    }
+    closeMore();
+  });
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('#hMore,#moreBtn'))closeMore();
+    if(!e.target.closest('#expMenu,#expBtn'))closeExp();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('drawer')){setDrawer(false);$('#menuBtn').focus()}closeMore();closeExp()}});
   addEventListener('resize',()=>{if(innerWidth>760)setDrawer(false)});
   $('#side').addEventListener('click',e=>{
     if(e.target.closest('[data-p]')&&PSQ){PSQ='';$('#psq').value='';$('#projects').innerHTML=sideHTML()}
@@ -3162,8 +3245,11 @@ cloudLoad();
       exportProjectToExcel(pName, tasks, risks);
     });
 
-    more.appendChild(saveTplBtn);
-    more.appendChild(exportXlsBtn);
+    const projSec = document.getElementById('hSecProj') || more;
+    const xlsSlot = document.getElementById('expXlsSlot') || more;
+    projSec.appendChild(saveTplBtn);
+    xlsSlot.appendChild(exportXlsBtn);
+    if (typeof syncHeaderSections === 'function') syncHeaderSections();
   }
 
   function init() {
@@ -3198,6 +3284,61 @@ cloudLoad();
     saveProjectAsTemplate,
     exportProjectToExcel
   };
+})();
+</script>
+<style id="rencala-header-polish">
+.title-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin:2px 0 10px}
+.title-row h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.25px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hactions{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.hgroup{position:relative;display:inline-flex;align-items:center}
+.hgroup[hidden]{display:none!important}
+.htrigger{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border:1px solid #DFE1E6;border-radius:8px;background:#fff;color:#344563;font-size:13px;font-weight:600;box-shadow:0 1px 2px #091E420A;transition:background .14s,border-color .14s,color .14s}
+.htrigger:hover{background:#F4F5F7;border-color:#C1C7D0;color:#172B4D}
+.htrigger[aria-expanded="true"]{background:#E9F2FF;border-color:#85B8FF;color:#0C66E4}
+.hcaret{font-size:11px;opacity:.72;margin-left:1px}
+.hcta{height:34px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:650;box-shadow:0 1px 3px #0C66E433;white-space:nowrap}
+.more-btn.htrigger{display:inline-flex!important;width:auto;height:34px;border-radius:8px;font-size:13px}
+.more-btn.htrigger[hidden]{display:none!important}
+.hmore.hpop,.hpop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:85;width:258px;max-width:calc(100vw - 24px);padding:6px;background:var(--surface,#fff);border:1px solid #DFE1E6;border-radius:12px;box-shadow:0 14px 36px #091E4226,0 2px 6px #091E4212;flex-direction:column;gap:0}
+.hmore.hpop.open,.hpop.open{display:flex;animation:hPopIn .13s ease-out}
+@keyframes hPopIn{from{opacity:0;transform:translateY(-4px) scale(.985)}to{opacity:1;transform:none}}
+.hsec{display:flex;flex-direction:column;gap:2px;padding:4px 0}
+.hsec[hidden]{display:none!important}
+.hsec+.hsec{border-top:1px solid #EBECF0;margin-top:4px;padding-top:6px}
+.hsec-lbl{font-size:10.5px;font-weight:700;letter-spacing:.45px;text-transform:uppercase;color:#7A869A;padding:3px 10px 4px}
+.hpop .btn{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:34px;padding:6px 10px;border:0;border-radius:7px;background:transparent;color:#172B4D;font-size:13px;font-weight:550;text-align:left;transition:background .12s,color .12s}
+.hpop .btn:hover,.hpop .btn:focus-visible{background:#F1F4F9;color:#0C66E4}
+.hpop .btn[hidden]{display:none!important}
+.hpop .dd{display:block;width:100%}
+.hpop .ddm{position:static;min-width:0;width:100%;border:0;box-shadow:none;background:#F7F8FA;border-radius:8px;padding:4px;margin-top:3px}
+.hpop .ddm button{padding:7px 9px;border-radius:6px}
+.hpop .ddm button:hover{background:#E9F2FF}
+.hpop .ddm b{font-size:12.5px;color:#172B4D}
+.hpop .ddm small{font-size:11px;line-height:1.35;color:#626F86}
+.hsec-danger .btn{color:#C9372C}
+.hsec-danger .btn:hover,.hsec-danger .btn:focus-visible{background:#FFECEB;color:#AE2A19}
+.hsec-danger .btn.danger{background:#FFECEB;color:#AE2A19;font-weight:700}
+@media (max-width:760px){
+  .title-row{gap:6px}
+  .hactions{gap:6px}
+  .htrigger{height:36px;padding:0 10px;font-size:12.5px}
+  .htrigger .more-lbl{display:none}
+  .hpop,.hmore.hpop{width:min(272px,calc(100vw - 24px));border-radius:14px}
+  .hpop .btn{min-height:42px;font-size:14px}
+}
+</style>
+<script id="rencala-header-sync">
+(function(){
+  function wire(){
+    if(typeof syncHeaderSections==='function')syncHeaderSections();
+    const obs=new MutationObserver(()=>{if(typeof syncHeaderSections==='function')syncHeaderSections()});
+    ['hMore','expMenu'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el)obs.observe(el,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);
+  else wire();
 })();
 </script>
 </body>
