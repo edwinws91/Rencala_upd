@@ -694,6 +694,27 @@ code.rc-code{
 .is-hidden-by-search{
   display:none !important;
 }
+
+.rc-guide-progress{
+  border:1px solid var(--rc-accent-border);
+  background:#F7FAFF;
+  border-radius:12px;
+  padding:13px 15px;
+}
+.rc-guide-progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.rc-guide-progress-top strong{display:block;color:var(--rc-text);font-size:13px}
+.rc-guide-progress-top span{display:block;color:var(--rc-muted);font-size:12px;margin-top:2px}
+.rc-guide-track{height:8px;background:#E5EAF2;border-radius:999px;overflow:hidden}
+.rc-guide-track span{display:block;width:0;height:100%;background:var(--rc-accent);border-radius:999px;transition:width .2s ease}
+.rc-guide-progress p{margin:8px 0 0;color:var(--rc-muted);font-size:11.5px;line-height:1.45}
+.rc-guide-reset{border:1px solid var(--rc-border);background:#fff;color:var(--rc-muted);padding:6px 9px;border-radius:8px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.rc-guide-reset:hover{border-color:var(--rc-accent);color:var(--rc-accent)}
+.rc-step-check{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #EEF0F3;color:var(--rc-muted);font-size:12px;cursor:pointer;user-select:none}
+.rc-step-check input{width:16px;height:16px;margin:0;accent-color:var(--rc-accent);cursor:pointer;flex-shrink:0}
+.rc-step-check:has(input:checked){color:#16803C;font-weight:600}
+.rc-card:has(.rc-step-check input:checked){border-color:#A6D8B5;background:#FBFEFC}
+.rc-card:has(.rc-step-check input:checked) .rc-step-num{background:#E6F6EA;color:#16803C}
+@media(max-width:600px){.rc-guide-progress-top{align-items:flex-start}.rc-guide-reset{font-size:11px}}
 </style>
 </head>
 <body>
@@ -3690,13 +3711,13 @@ cloudLoad();
     <div class="rc-help-header">
       <div>
         <h2 id="rencalaHelpTitle">Panduan Cepat Rencala</h2>
-        <p>Panduan dari membuat proyek baru, menyusun rencana, menjalankan aktivitas, memantau progres, sampai ekspor laporan dan backup data.</p>
+        <p>Panduan interaktif dari membuat proyek baru, menyusun rencana, menjalankan aktivitas, memantau progres, hingga menyelesaikan dan mengevaluasi proyek.</p>
       </div>
       <button type="button" class="rc-help-close" id="btnCloseRencalaHelp" aria-label="Tutup panduan">&times;</button>
     </div>
 
     <div class="rc-help-toolbar">
-      <input type="search" class="rc-help-search" id="rcHelpSearch" placeholder="Cari topik: buat proyek, kalender, aktivitas, predecessor, baseline, risiko, ekspor, backup..." />
+      <input type="search" class="rc-help-search" id="rcHelpSearch" placeholder="Cari topik: buat proyek, kalender, aktivitas, predecessor, baseline, risiko, ekspor, evaluasi..." />
       <div class="rc-help-tabs" role="tablist">
         <button type="button" class="rc-help-tab is-active" data-tab="mulai" role="tab" aria-selected="true">Mulai Cepat</button>
         <button type="button" class="rc-help-tab" data-tab="alur" role="tab" aria-selected="false">Alur End-to-End</button>
@@ -3731,8 +3752,16 @@ cloudLoad();
       </section>
 
       <section class="rc-help-panel" data-panel="alur">
+        <div class="rc-guide-progress" aria-live="polite">
+          <div class="rc-guide-progress-top">
+            <div><strong>Progres panduan</strong><span id="rcGuideProgressText">0 dari 10 langkah selesai</span></div>
+            <button type="button" class="rc-guide-reset" id="rcGuideReset">Reset checklist</button>
+          </div>
+          <div class="rc-guide-track"><span id="rcGuideProgressBar"></span></div>
+          <p>Centang setiap langkah setelah selesai dilakukan di Rencala. Progres checklist ini tersimpan di browser yang sedang digunakan.</p>
+        </div>
         <div class="rc-callout rc-searchable">
-          <strong>Tujuan panduan:</strong> ikuti urutan dari membuat proyek baru, menyusun rencana kerja, menjalankan aktivitas, memantau progres, sampai membuat laporan dan mencadangkan data. Nama menu di bawah mengikuti fitur yang tersedia di Rencala.
+          <strong>Tujuan panduan:</strong> ikuti urutan dari membuat proyek baru, menyusun rencana kerja, menjalankan aktivitas, memantau progres, sampai menyelesaikan dan mengevaluasi proyek. Nama menu di bawah mengikuti fitur yang tersedia di Rencala.
         </div>
 
         <article class="rc-card rc-searchable">
@@ -3745,6 +3774,7 @@ cloudLoad();
             <li>Lengkapi prioritas serta deskripsi/ruang lingkup agar proyek mudah dikenali, lalu tekan <strong>Buat proyek</strong>.</li>
             <li>Setelah proyek dibuat, pilih proyek tersebut untuk masuk ke halaman detailnya.</li>
           </ol>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="1"><span>Tandai langkah 1 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
@@ -3756,6 +3786,7 @@ cloudLoad();
             <li>Simpan pengaturan sebelum menyusun tanggal aktivitas.</li>
           </ol>
           <p>Kalender ini menjadi acuan perhitungan durasi dalam hari kerja dan pergeseran jadwal.</p>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="2"><span>Tandai langkah 2 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
@@ -3767,6 +3798,7 @@ cloudLoad();
             <li>Pastikan identitas proyek konsisten dengan pencatatan atau referensi CR yang digunakan tim.</li>
           </ol>
           <p>Gunakan <strong>Duplikat proyek</strong> bila ingin menjadikan proyek yang sudah ada sebagai titik awal proyek/CR baru. Periksa kembali nama dan identitas hasil duplikasi sebelum melanjutkan.</p>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="3"><span>Tandai langkah 3 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
@@ -3780,6 +3812,7 @@ cloudLoad();
             <li>Ulangi sampai seluruh ruang lingkup proyek sudah tercatat.</li>
           </ol>
           <p>Untuk pekerjaan pengembangan/CR, gunakan template siklus yang tersedia bila sesuai dengan kebutuhan proyek. Periksa kembali daftar aktivitas, durasi, dan urutannya sebelum digunakan.</p>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="4"><span>Tandai langkah 4 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
@@ -3793,6 +3826,7 @@ cloudLoad();
             <li>Jika perlu mengubah banyak tanggal sekaligus, gunakan fitur <strong>Geser jadwal</strong> dan tentukan cakupan pergeserannya.</li>
           </ol>
           <p>Perhitungan jadwal mengikuti kalender proyek. Periksa hasil tanggal setelah mengubah durasi atau predecessor.</p>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="5"><span>Tandai langkah 5 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
@@ -3805,6 +3839,7 @@ cloudLoad();
             <li>Pilih baseline pada kontrol di Timeline untuk menampilkan pembandingnya.</li>
           </ol>
           <p>Simpan baseline ketika rencana sudah cukup matang. Baseline berguna untuk melihat perubahan jadwal selama pelaksanaan.</p>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="6"><span>Tandai langkah 6 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
@@ -3817,6 +3852,7 @@ cloudLoad();
             <li>Gunakan pencarian dan filter status di bagian atas untuk menemukan aktivitas tertentu.</li>
             <li>Buka <strong>Overview</strong> secara berkala untuk memeriksa ringkasan proyek, progres, milestone, dan informasi monitoring.</li>
           </ol>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="7"><span>Tandai langkah 7 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
@@ -3829,6 +3865,7 @@ cloudLoad();
             <li>Pantau jumlah risiko dan isu terbuka melalui ringkasan proyek pada Overview.</li>
           </ol>
           <p>Gunakan catatan yang jelas: apa masalahnya, dampaknya terhadap proyek, siapa/tim yang menindaklanjuti, dan langkah berikutnya.</p>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="8"><span>Tandai langkah 8 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
@@ -3840,23 +3877,27 @@ cloudLoad();
             <li>Pilih <strong>Progress keseluruhan</strong> untuk ringkasan proyek, status, persentase, dan timeline.</li>
             <li>Periksa kembali tanggal, nama aktivitas, dan progres sebelum membagikan hasil ekspor.</li>
           </ol>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="9"><span>Tandai langkah 9 selesai</span></label>
         </article>
 
         <article class="rc-card rc-searchable">
           <span class="rc-step-num">10</span>
-          <h3>Cadangkan data dan tutup siklus proyek</h3>
+          <h3>Selesaikan proyek dan lakukan evaluasi akhir</h3>
           <ol>
-            <li>Kembali ke <strong>Beranda</strong> dan buka <strong>Pengaturan → Cadangkan data</strong> untuk mengunduh cadangan JSON.</li>
-            <li>Simpan file cadangan di lokasi penyimpanan tim yang aman dan mudah ditemukan.</li>
-            <li>Jika perlu memulihkan data, gunakan <strong>Pulihkan data</strong> dan pilih file cadangan JSON yang benar.</li>
-            <li>Sebelum menyelesaikan proyek, pastikan aktivitas, milestone, risiko/isu, dan progres sudah diperbarui.</li>
+            <li>Pastikan seluruh aktivitas sudah memiliki status dan persentase penyelesaian yang sesuai dengan kondisi aktual.</li>
+            <li>Periksa milestone utama dan pastikan hasil atau deliverable proyek telah dikonfirmasi.</li>
+            <li>Tinjau kembali risiko dan isu yang masih terbuka. Pastikan tindak lanjut, penanggung jawab, atau status akhirnya sudah diperbarui.</li>
+            <li>Bandingkan jadwal aktual dengan <strong>Baseline</strong> untuk melihat perubahan atau keterlambatan selama pelaksanaan.</li>
+            <li>Perbarui catatan akhir proyek, lalu ekspor laporan melalui <strong>Aksi → Unduh PPT</strong> bila diperlukan.</li>
+            <li>Lakukan evaluasi singkat: apa yang berjalan baik, kendala utama, dan hal yang perlu ditingkatkan pada proyek berikutnya.</li>
           </ol>
-          <p><strong>Catatan:</strong> data aplikasi tersimpan di browser/perangkat sesuai mekanisme penyimpanan yang digunakan. Lakukan backup berkala dan jangan mengandalkan satu perangkat atau satu browser saja.</p>
+          <p><strong>Proyek siap ditutup</strong> ketika pekerjaan dan deliverable telah dikonfirmasi, progres akhir sudah diperbarui, serta risiko/isu telah ditinjau dan memiliki status tindak lanjut yang jelas.</p>
+          <label class="rc-step-check"><input type="checkbox" data-rc-guide-step="10"><span>Tandai langkah 10 selesai</span></label>
         </article>
 
         <div class="rc-callout rc-searchable">
           <strong>Checklist sebelum proyek dianggap selesai:</strong>
-          identitas proyek benar · seluruh aktivitas diperbarui · milestone utama tercapai · status dan persentase sesuai kondisi · risiko/isu ditindaklanjuti · laporan diekspor bila diperlukan · file backup tersimpan.
+          identitas proyek benar · seluruh aktivitas diperbarui · milestone/deliverable dikonfirmasi · status dan persentase sesuai kondisi · risiko/isu ditinjau · baseline dibandingkan · evaluasi dan laporan akhir disiapkan.
         </div>
       </section>
 
@@ -3982,6 +4023,39 @@ cloudLoad();
 
   if(searchInput){
     searchInput.addEventListener("input",e=>applyFilter(e.target.value));
+  }
+
+  // Checklist panduan end-to-end: disimpan secara lokal pada browser ini.
+  const guideChecks=Array.from(document.querySelectorAll("[data-rc-guide-step]"));
+  const guideProgressText=document.getElementById("rcGuideProgressText");
+  const guideProgressBar=document.getElementById("rcGuideProgressBar");
+  const guideReset=document.getElementById("rcGuideReset");
+  const guideStorageKey="rencala_user_manual_progress_v1";
+  function readGuideProgress(){
+    try{return JSON.parse(localStorage.getItem(guideStorageKey)||"{}")}catch(_){return {}}
+  }
+  function updateGuideProgress(save=true){
+    const done=guideChecks.filter(input=>input.checked).length;
+    const total=guideChecks.length;
+    if(guideProgressText)guideProgressText.textContent=done+" dari "+total+" langkah selesai";
+    if(guideProgressBar)guideProgressBar.style.width=(total?(done/total)*100:0)+"%";
+    if(save){
+      const state={};
+      guideChecks.forEach(input=>{state[input.dataset.rcGuideStep]=input.checked});
+      try{localStorage.setItem(guideStorageKey,JSON.stringify(state))}catch(_){}
+    }
+  }
+  const savedGuideProgress=readGuideProgress();
+  guideChecks.forEach(input=>{
+    input.checked=Boolean(savedGuideProgress[input.dataset.rcGuideStep]);
+    input.addEventListener("change",()=>updateGuideProgress(true));
+  });
+  updateGuideProgress(false);
+  if(guideReset){
+    guideReset.addEventListener("click",()=>{
+      guideChecks.forEach(input=>{input.checked=false});
+      updateGuideProgress(true);
+    });
   }
 
   document.addEventListener("keydown",e=>{
