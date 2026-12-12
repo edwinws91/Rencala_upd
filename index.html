@@ -87,6 +87,30 @@
 .rc-help-body{gap:22px}
 .rc-help-panel,.rc-help-panel.is-active{display:flex!important;gap:12px}
 .rc-manual-heading{font-size:16px;margin:4px 0 2px;color:var(--rc-text);padding-bottom:8px;border-bottom:1px solid var(--rc-border)}
+
+/* Variasi visual untuk setiap ilustrasi langkah user manual */
+.rc-step-1 .rc-mini-shot{border-color:#B8D8FF;background:linear-gradient(135deg,#F1F7FF,#FFFFFF)}
+.rc-step-2 .rc-mini-shot{border-color:#B8E4D3;background:linear-gradient(135deg,#EFFBF6,#FFFFFF)}
+.rc-step-3 .rc-mini-shot{border-color:#F5D7A5;background:linear-gradient(135deg,#FFF8EC,#FFFFFF)}
+.rc-step-4 .rc-mini-shot{border-color:#D7C9FF;background:linear-gradient(135deg,#F6F2FF,#FFFFFF)}
+.rc-step-5 .rc-mini-shot{border-color:#A9DDE5;background:linear-gradient(135deg,#EFFBFD,#FFFFFF)}
+.rc-step-6 .rc-mini-shot{border-color:#F4C4D5;background:linear-gradient(135deg,#FFF3F7,#FFFFFF)}
+.rc-step-7 .rc-mini-shot{border-color:#C8D6A5;background:linear-gradient(135deg,#F7FBEF,#FFFFFF)}
+.rc-step-8 .rc-mini-shot{border-color:#F2C9A8;background:linear-gradient(135deg,#FFF6EF,#FFFFFF)}
+.rc-step-9 .rc-mini-shot{border-color:#BFCBEA;background:linear-gradient(135deg,#F2F5FF,#FFFFFF)}
+.rc-step-10 .rc-mini-shot{border-color:#A8DCCB;background:linear-gradient(135deg,#EFFAF5,#FFFFFF)}
+.rc-step-1 .rc-mini-top{background:#E5F0FF}
+.rc-step-2 .rc-mini-top{background:#DFF5EB}
+.rc-step-3 .rc-mini-top{background:#FFF0D8}
+.rc-step-4 .rc-mini-top{background:#ECE5FF}
+.rc-step-5 .rc-mini-top{background:#DFF5F8}
+.rc-step-6 .rc-mini-top{background:#FFE5EE}
+.rc-step-7 .rc-mini-top{background:#EDF5D9}
+.rc-step-8 .rc-mini-top{background:#FFEBDD}
+.rc-step-9 .rc-mini-top{background:#E7ECFF}
+.rc-step-10 .rc-mini-top{background:#DDF4E9}
+.rc-mini-shot{transition:transform .18s ease,box-shadow .18s ease}
+.rc-mini-shot:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(25,45,75,.10)}
 .rc-mini-shot{margin:10px 0 12px;border:1px solid #DCE3ED;border-radius:9px;overflow:hidden;background:#F8FAFD;max-width:420px;box-shadow:0 2px 7px rgba(25,45,75,.05)}
 .rc-mini-top{height:25px;display:flex;align-items:center;gap:4px;padding:0 8px;background:#EEF2F7;border-bottom:1px solid #E0E6EF;color:#58677D;font-size:9px}
 .rc-mini-top b{margin-left:7px;font-size:10px;font-weight:700}
@@ -438,6 +462,10 @@ header{box-shadow:0 1px 3px #091E4210}
 .cr-tb th:last-child{border-right:0}
 .cr-tb td{padding:8px 10px;border-bottom:1px solid #EBECF0;vertical-align:middle}
 .cr-tb tr:hover td{background:#F8FAFC}
+
+.cr-stage-select{border:1px solid #D9E2EF!important;background:#F8FAFC!important;border-radius:7px!important;font-weight:650;color:#24466B!important;min-width:185px}
+.cr-stage-hint{display:block;padding:2px 6px 0;color:var(--muted);font-size:10px;white-space:normal}
+.cr-stage-note{margin:9px 2px 0;color:var(--muted);font-size:11px;line-height:1.5}
 .cr-in{width:100%;border:1px solid transparent;background:transparent;padding:4px 6px;border-radius:4px;font:inherit;color:inherit}
 .cr-in:hover{border-color:var(--line);background:#fff}
 .cr-in:focus{border-color:var(--accent);background:#fff;outline:0}
@@ -1494,6 +1522,36 @@ function bnList(L){
     const prog=has?`<span class="pr-p"><span class="pbar"><i style="width:${s.prog}%;background:${s.st==='done'?'var(--done)':'var(--accent)'}"></i></span><b>${s.prog}%</b></span>`:'<span class="c-act">–</span>';
     return `<div class="pr" data-bnopen="${p.id}" tabindex="0" role="button" aria-label="Buka proyek ${esc(p.name)}"><span class="pr-n c-nm"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span><div><b>${esc(p.name)}</b><small>${lk}${esc(p.key)}${has?' · '+s.n+' aktivitas':''}</small></div></span><span>${projectStatusBadge(p)}</span><span class="c-pr">${prog}</span><span class="c-act">${has?s.done+'/'+s.n:'–'}</span><span class="c-per">${has&&isFinite(s.s0)&&isFinite(s.e0)?dmy(s.s0)+' – '+dmy(s.e0):'–'}</span>${bnPin(p)}</div>`}).join('')+`</div>`;
 }
+const WORKFLOW_STAGES=[
+  'Antrian Demand','Demand','Ready to Dev','Development','Antrian Testing',
+  'SIT','UAT','Promotion Preparation','Ready to Promote','PIR','Closed','Cancel'
+];
+function autoWorkflowStage(p){
+  const all=S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase');
+  const phases=S.tasks.filter(t=>t.pid===p.id&&t.type==='phase')
+    .slice().sort((a,b)=>pd(a.start)-pd(b.start));
+  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const aliases=[
+    ['antrian demand',['antrian demand','queue demand','demand queue']],
+    ['demand',['demand']],
+    ['ready to dev',['ready to dev','ready for development']],
+    ['development',['development','develop','dev']],
+    ['antrian testing',['antrian testing','testing queue','queue testing']],
+    ['sit',['sit','system integration test','system integration testing']],
+    ['uat',['uat','user acceptance test','user acceptance testing']],
+    ['promotion preparation',['promotion preparation','preparation promotion','persiapan promotion']],
+    ['ready to promote',['ready to promote','ready for promotion']],
+    ['pir',['pir','post implementation review']],
+    ['closed',['closed','close']],
+    ['cancel',['cancel','cancelled','canceled']]
+  ];
+  const matched=phases.map(ph=>({ph,idx:aliases.findIndex(a=>a[1].some(k=>norm(ph.title)===norm(k)||norm(ph.title).includes(norm(k))))})).filter(x=>x.idx>=0);
+  if(!matched.length)return '';
+  const active=matched.find(x=>x.ph.stat!=='done');
+  if(active)return WORKFLOW_STAGES[active.idx];
+  if(all.length&&all.every(t=>t.stat==='done'))return 'Closed';
+  return WORKFLOW_STAGES[matched[matched.length-1].idx];
+}
 function bnCrTable(L){
   const rows=L.map(({p,s})=>{
     const locked=!!s.locked;
@@ -1510,7 +1568,14 @@ function bnCrTable(L){
         </div>
         <input class="cr-in" data-crf="desc" value="${esc(p.desc||'')}" placeholder="Tambah deskripsi proyek…" aria-label="Deskripsi" style="font-size:12px;color:var(--muted);margin-top:2px">
       </td>
-      <td style="min-width:150px">${projectStatusBadge(p)}</td>
+      <td style="min-width:140px">${projectStatusBadge(p)}</td>
+      <td style="min-width:205px">
+        <select class="cr-in cr-stage-select" data-crf="processStage" aria-label="Tahapan proses">
+          <option value="" ${!p.processStage?'selected':''}>${autoWorkflowStage(p)||'Otomatis dari Timeline'}</option>
+          ${WORKFLOW_STAGES.map(st=>`<option value="${esc(st)}" ${p.processStage===st?'selected':''}>${esc(st)}</option>`).join('')}
+        </select>
+        <small class="cr-stage-hint">${p.processStage?'Diatur manual':'Ikuti fase Timeline jika nama fase sesuai'}</small>
+      </td>
       <td style="width:155px;white-space:nowrap;font-weight:600">${prodTxt}</td>
       <td style="width:135px">${bnBdg(s)}</td>
     </tr>`;
@@ -1520,13 +1585,15 @@ function bnCrTable(L){
     <th>CR ID</th>
     <th>Deskripsi</th>
     <th>Status Proyek</th>
+    <th>Tahapan Proses</th>
     <th>Production Plan Date</th>
     <th>Kondisi Jadwal</th>
-  </tr></thead><tbody>${rows}</tbody></table></div>`;
+  </tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="cr-stage-note">Tahapan Proses mengikuti fase aktif pada Timeline apabila nama fase menggunakan tahapan standar. Pilih tahapan dari daftar untuk menetapkan status secara manual; pilih opsi otomatis untuk kembali mengikuti Timeline.</p>`;
 }
 function bnRes(){
   const hp=bnP(),q=bnQ.trim().toLowerCase();
-  const L=bnSort(BA.filter(x=>bnIn(x.s,hp.f)&&(!q||[x.p.name,x.p.key,x.p.projectId,x.p.crId,x.p.desc].filter(Boolean).join(' ').toLowerCase().includes(q))),hp.sort);
+  const L=bnSort(BA.filter(x=>bnIn(x.s,hp.f)&&(!q||[x.p.name,x.p.key,x.p.projectId,x.p.crId,x.p.desc,x.p.processStage,autoWorkflowStage(x.p)].filter(Boolean).join(' ').toLowerCase().includes(q))),hp.sort);
   if(!L.length)return `<div class="empty">Tidak ada proyek yang cocok dengan pencarian atau filter ini.<br><br><button class="btn ghost" data-bnclear>Hapus pencarian dan filter</button></div>`;
   return `<div class="bn-count">${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · yang disematkan di atas':''}</div>`+(hp.mode==='card'?`<div class="pcs">${L.map(bnCard).join('')}</div>`:bnCrTable(L));
 }
@@ -2176,6 +2243,9 @@ $('#view').addEventListener('focusout',e=>{
     const st=pstats(p);
     if(val&&val!==st.autoStatus)p.manualStatus=val;
     else if(!val)p.manualStatus='';
+  }else if(f==='processStage'){
+    if(val)p.processStage=val;
+    else delete p.processStage;
   }else{
     p[f]=val;
   }
@@ -3773,7 +3843,7 @@ cloudLoad();
           <strong>Tujuan panduan:</strong> ikuti urutan dari membuat proyek baru, menyusun rencana kerja, menjalankan aktivitas, memantau progres, sampai menyelesaikan dan mengevaluasi proyek. Nama menu di bawah mengikuti fitur yang tersedia di Rencala.
         </div>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-1">
           <span class="rc-step-num">1</span>
           <h3>Mulai dari Beranda dan buat proyek</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Beranda">
@@ -3789,7 +3859,7 @@ cloudLoad();
           </ol>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-2">
           <span class="rc-step-num">2</span>
           <h3>Siapkan kalender kerja proyek</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Pengaturan">
@@ -3804,7 +3874,7 @@ cloudLoad();
           <p>Kalender ini menjadi acuan perhitungan durasi dalam hari kerja dan pergeseran jadwal.</p>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-3">
           <span class="rc-step-num">3</span>
           <h3>Lengkapi informasi proyek</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Aksi Proyek">
@@ -3819,7 +3889,7 @@ cloudLoad();
           <p>Gunakan <strong>Duplikat proyek</strong> bila ingin menjadikan proyek yang sudah ada sebagai titik awal proyek/CR baru. Periksa kembali nama dan identitas hasil duplikasi sebelum melanjutkan.</p>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-4">
           <span class="rc-step-num">4</span>
           <h3>Susun fase dan aktivitas pekerjaan</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Papan Kanban">
@@ -3836,7 +3906,7 @@ cloudLoad();
           <p>Untuk pekerjaan pengembangan/CR, gunakan template siklus yang tersedia bila sesuai dengan kebutuhan proyek. Periksa kembali daftar aktivitas, durasi, dan urutannya sebelum digunakan.</p>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-5">
           <span class="rc-step-num">5</span>
           <h3>Atur predecessor dan tanggal rencana</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Timeline">
@@ -3853,7 +3923,7 @@ cloudLoad();
           <p>Perhitungan jadwal mengikuti kalender proyek. Periksa hasil tanggal setelah mengubah durasi atau predecessor.</p>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-6">
           <span class="rc-step-num">6</span>
           <h3>Simpan baseline sebagai rencana pembanding</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Baseline">
@@ -3869,7 +3939,7 @@ cloudLoad();
           <p>Simpan baseline ketika rencana sudah cukup matang. Baseline berguna untuk melihat perubahan jadwal selama pelaksanaan.</p>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-7">
           <span class="rc-step-num">7</span>
           <h3>Jalankan pekerjaan dan perbarui progres</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Overview">
@@ -3885,7 +3955,7 @@ cloudLoad();
           </ol>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-8">
           <span class="rc-step-num">8</span>
           <h3>Catat risiko dan isu</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Risiko & Isu">
@@ -3901,7 +3971,7 @@ cloudLoad();
           <p>Gunakan catatan yang jelas: apa masalahnya, dampaknya terhadap proyek, siapa/tim yang menindaklanjuti, dan langkah berikutnya.</p>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-9">
           <span class="rc-step-num">9</span>
           <h3>Buat laporan dan ekspor</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Unduh PPT">
@@ -3916,7 +3986,7 @@ cloudLoad();
           </ol>
         </article>
 
-        <article class="rc-card rc-searchable">
+        <article class="rc-card rc-searchable rc-flow-step rc-step-10">
           <span class="rc-step-num">10</span>
           <h3>Selesaikan proyek dan lakukan evaluasi akhir</h3>
           <div class="rc-mini-shot" aria-label="Ilustrasi area Evaluasi Akhir">
@@ -3953,6 +4023,13 @@ cloudLoad();
           <h3>Info Proyek vs. Monitoring</h3>
           <p>Di dalam halaman detail proyek, panel <strong>Info Proyek</strong> menyimpan metadata inti tanpa kolom status terbaru. Status terbaru dipantau terpusat pada tampilan monitoring agar pembaruan harian tetap konsisten.</p>
         </article>
+        <article class="rc-card rc-searchable">
+          <h3>Tahapan Proses &amp; Sinkronisasi Timeline</h3>
+          <p>Kolom <strong>Tahapan Proses</strong> pada tabel Beranda menunjukkan posisi pekerjaan dalam alur CR: Antrian Demand, Demand, Ready to Dev, Development, Antrian Testing, SIT, UAT, Promotion Preparation, Ready to Promote, PIR, Closed, atau Cancel.</p>
+          <p>Agar tahapan terbaca otomatis, gunakan nama tahapan tersebut sebagai nama fase (phase) di Timeline. Rencala akan mengambil fase yang belum selesai sebagai tahapan aktif. Jika perlu, tahapan juga bisa dipilih manual dari tabel Beranda; pilih opsi otomatis untuk kembali mengikuti Timeline.</p>
+          <div class="rc-callout"><strong>Catatan:</strong> Status Proyek dan Tahapan Proses memiliki fungsi berbeda. Status Proyek menunjukkan kondisi umum, sedangkan Tahapan Proses menunjukkan posisi pekerjaan dalam siklus delivery.</div>
+        </article>
+
       </section>
 
       <section class="rc-help-panel rc-manual-section" data-panel="timeline"><h2 class="rc-manual-heading">Timeline &amp; Status</h2>
