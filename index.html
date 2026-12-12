@@ -486,7 +486,7 @@ header{box-shadow:0 1px 3px #091E4210}
           </button>
           <div class="hpop" id="expMenu" role="menu" aria-label="Opsi ekspor">
             <div class="hsec" data-sec="ppt">
-              <div class="hsec-lbl">Presentasi</div>
+              <div class="hsec-lbl">PowerPoint</div>
               <span class="dd">
                 <button type="button" class="btn ghost hpop-item" id="dlPpt" aria-haspopup="menu" aria-expanded="false">Unduh PPT ▾</button>
                 <div class="ddm" id="ddPpt" role="menu" hidden>
@@ -503,21 +503,21 @@ header{box-shadow:0 1px 3px #091E4210}
         <div class="hgroup" id="moreGroup">
           <button type="button" class="btn ghost more-btn htrigger" id="moreBtn" aria-label="Kelola proyek dan aksi lainnya" aria-haspopup="menu" aria-expanded="false" aria-controls="hMore" hidden>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.2" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12.8" cy="8" r="1.1"/></svg>
-            <span class="more-lbl">Kelola</span>
+            <span class="more-lbl">Kelola proyek</span>
             <span class="hcaret" aria-hidden="true">▾</span>
           </button>
           <div class="hmore hpop" id="hMore" role="menu" aria-label="Kelola proyek">
             <div class="hsec" data-sec="proj" id="hSecProj">
-              <div class="hsec-lbl">Proyek</div>
+              <div class="hsec-lbl">Pengaturan proyek</div>
               <button type="button" class="btn ghost" id="infoProj" title="Ubah Project ID, CR ID, dan deskripsi proyek">Info proyek</button>
               <button type="button" class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button>
             </div>
             <div class="hsec" data-sec="ver" id="hSecVer">
-              <div class="hsec-lbl">Versi &amp; riwayat</div>
-              <button type="button" class="btn ghost" id="verBtn">Baseline &amp; versi</button>
+              <div class="hsec-lbl">Riwayat &amp; versi</div>
+              <button type="button" class="btn ghost" id="verBtn">Baseline &amp; versi proyek</button>
             </div>
             <div class="hsec" data-sec="sec" id="hSecSec">
-              <div class="hsec-lbl">Keamanan</div>
+              <div class="hsec-lbl">Keamanan proyek</div>
               <button type="button" class="btn ghost" id="pwBtn" hidden>🔓 Beri password</button>
               <button type="button" class="btn ghost" id="lockNowBtn" hidden>Kunci sekarang</button>
             </div>
@@ -2019,12 +2019,12 @@ function syncBar(){let b=$('#syncBar');if(!b){b=document.createElement('div');b.
 async function pollRevs(){if(!SB_ON||!cloudReady||NOS2||pushing||cloudTimer||document.hidden)return;try{const r=await rpc('proj_revs'),p=proj();if(p&&r[p.id]&&r[p.id].rev>(REV[p.id]||0)&&!CONF[p.id]){REMX[p.id]=1;syncBar()}}catch(e){}}
 setInterval(pollRevs,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollRevs()});
 function histUI(){const p=proj();let o=$('#ovHist');if(!o){o=document.createElement('div');o.className='ov';o.id='ovHist';
-    o.innerHTML='<div class="modal wide" role="dialog" aria-modal="true"><h3>Riwayat versi di server</h3><p style="margin:0 0 8px;color:#626F86;font-size:13px">Setiap simpan ke server dicatat otomatis (30 versi terakhir). Memulihkan menjadi versi terbaru, jadi masih bisa dibatalkan dari riwayat ini.</p><div id="hBody"></div><div class="acts"><button class="btn ghost" id="hClose">Tutup</button></div></div>';document.body.appendChild(o);$('#hClose').onclick=closeAll;
+    o.innerHTML='<div class="modal wide" role="dialog" aria-modal="true"><h3>Riwayat perubahan di server</h3><p style="margin:0 0 8px;color:#626F86;font-size:13px">Setiap simpan ke server dicatat otomatis (30 versi terakhir). Memulihkan menjadi versi terbaru, jadi masih bisa dibatalkan dari riwayat ini.</p><div id="hBody"></div><div class="acts"><button class="btn ghost" id="hClose">Tutup</button></div></div>';document.body.appendChild(o);$('#hClose').onclick=closeAll;
     $('#hBody').onclick=async e=>{const b=e.target.closest('[data-rv]');if(!b)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Klik lagi untuk memulihkan';return}
       const q=proj();try{const g=await rpc('proj_version_get',{p_id:q.id,p_pw:PW[q.id]||null,p_rev:+b.dataset.rv});if(!g.ok)return toast('Gagal memuat versi');putP(q.id,g.data);closeAll();render();toast('Versi dipulihkan')}catch(x){toast('Gagal memulihkan')}}}
   $('#hBody').textContent='Memuat…';o.classList.add('on');
   rpc('proj_versions',{p_id:p.id,p_pw:PW[p.id]||null}).then(r=>{const h=$('#hBody');if(!r.ok)return h.textContent='Tidak bisa memuat riwayat.';h.innerHTML=r.items.length?r.items.map(i=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1">${stamp(Date.parse(i.saved_at))} · ${i.n_tasks} aktivitas</span><button class="btn ghost" data-rv="${i.rev}">Pulihkan</button></div>`).join(''):'Belum ada riwayat. Riwayat mulai tercatat dari simpan berikutnya.'}).catch(()=>{$('#hBody').textContent='Tidak bisa memuat riwayat.'})}
-{const hb=document.createElement('button');hb.id='hBtn';hb.className='btn ghost';hb.textContent='⏱ Riwayat server';hb.onclick=histUI;$('#verBtn').before(hb)}
+{const hb=document.createElement('button');hb.id='hBtn';hb.className='btn ghost';hb.textContent='Riwayat perubahan';hb.onclick=histUI;$('#hSecVer').appendChild(hb)}
 /* ===== Checklist dan komentar per aktivitas ===== */
 var CKL=[],CMT=[];
 function drawCK(){const b=$('#ckBox');if(!b)return;const k0=$('#ckNew')?$('#ckNew').value:'',m0=$('#cmNew')?$('#cmNew').value:'';let by=$('#cmBy')?$('#cmBy').value:'';if(!by)try{by=localStorage.getItem('rencala.me')||''}catch(e){}
@@ -3325,6 +3325,24 @@ cloudLoad();
   .htrigger .more-lbl{display:none}
   .hpop,.hmore.hpop{width:min(272px,calc(100vw - 24px));border-radius:14px}
   .hpop .btn{min-height:42px;font-size:14px}
+}
+
+/* Rencala toolbar refinement: keep actions grouped instead of exposing every command. */
+#hMore.hmore.hpop{display:none}
+#hMore.hmore.hpop.open{display:flex}
+#moreBtn.more-btn.htrigger{display:inline-flex!important}
+#moreBtn.more-btn.htrigger[hidden]{display:none!important}
+#hSecVer #hBtn{order:2}
+#hSecVer #verBtn{order:1}
+#expMenu .hsec[data-sec="xls"]{padding-bottom:5px}
+@media(min-width:761px){
+  .hactions{gap:8px}
+  .htrigger{height:36px;padding:0 12px}
+  .hcta{height:36px}
+}
+@media(max-width:760px){
+  .more-btn.htrigger .more-lbl{display:inline!important}
+  #moreBtn.more-btn.htrigger{width:auto;padding:0 11px}
 }
 </style>
 <script id="rencala-header-sync">
