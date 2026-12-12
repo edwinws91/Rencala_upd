@@ -462,6 +462,7 @@ header{box-shadow:0 1px 3px #091E4210}
     <button class="proj" id="goPar"><span class="pic" style="background:#626F86">⚙</span>Kalender proyek</button>
     <button class="proj" id="bkp"><span class="pic" style="background:#626F86">⬇</span>Cadangkan data</button>
     <button class="proj" id="rst"><span class="pic" style="background:#626F86">⬆</span>Pulihkan data</button><input type="file" id="impFile" accept="application/json,.json" hidden>
+    <button class="proj" id="goMe" title="Nama ini dipakai untuk penanda &quot;terakhir diubah oleh&quot;"><span class="pic" style="background:#626F86">👤</span><span id="goMeT">Nama saya</span></button>
     <button class="proj" id="goAdmin"><span class="pic" style="background:#263D65">✦</span>Admin</button>
   </details>
   
@@ -2322,8 +2323,128 @@ cloudLoad();
   const sync=()=>{if(n>0){if(!t&&!bar.classList.contains('on'))t=setTimeout(()=>{t=null;if(n>0){bar.classList.add('on');bar.setAttribute('aria-hidden','false')}},150)}
     else{if(t){clearTimeout(t);t=null}bar.classList.remove('on');bar.setAttribute('aria-hidden','true')}};
   window.rcBusy=async function(p){n++;sync();try{return await p}finally{n=Math.max(0,n-1);sync()}};
-  if(window.fetch){const of=window.fetch.bind(window);window.fetch=function(u,o){const q=String(u&&u.url||u||'');if(q.indexOf('/rpc/proj_revs')>-1||(o&&o.keepalive))return of.apply(null,arguments);return window.rcBusy(of.apply(null,arguments))}}
+  if(window.fetch){const of=window.fetch.bind(window);window.fetch=function(u,o){const q=String(u&&u.url||u||'');if(q.indexOf('/rpc/proj_revs')>-1||q.indexOf('/rpc/presence_')>-1||(o&&o.keepalive))return of.apply(null,arguments);return window.rcBusy(of.apply(null,arguments))}}
   if(typeof runPpt==='function'){const or=runPpt;runPpt=function(){return window.rcBusy(or.apply(this,arguments))}}
+})();
+</script>
+
+<style id="rencala-who">
+.rc-last{font-size:12px;color:var(--muted);margin:-2px 0 8px}
+.rc-by{display:block;font-size:12px;color:var(--muted);margin:-6px 0 10px}
+.rc-warn{background:#FFF7D6;border:1px solid #F5CD47;color:#172B4D;border-radius:8px;padding:8px 10px;font-size:13px;margin:0 0 10px}
+.rcpres{display:inline-block;max-width:100%;font-size:11px;font-weight:600;line-height:18px;color:#7F3B00;background:#FFF3E0;border:1px solid #F5CD47;border-radius:10px;padding:0 8px;margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.tl-left .rcpres{margin:0 0 0 6px}
+</style>
+<script>
+/* ===== Nama editor, "terakhir diubah oleh", dan penanda "sedang dibuka" ===== */
+(function(){
+  const ME='rencala.me',DV='rencala.dev';
+  const myName=()=>{try{return(localStorage.getItem(ME)||'').trim()}catch(e){return''}};
+  const DEV=(()=>{try{let d=localStorage.getItem(DV);if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(DV,d)}return d}catch(e){return'x'+Math.random().toString(36).slice(2)}})();
+
+  /* --- 1. nama editor --- */
+  function meLabel(){const e=document.getElementById('goMeT');if(e)e.textContent=myName()?'Nama saya: '+myName():'Nama saya'}
+  function nameUI(){
+    let o=document.getElementById('ovName');
+    if(!o){
+      o=document.createElement('div');o.className='ov';o.id='ovName';
+      o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mnm"><h3 id="mnm">Siapa nama Anda?</h3><p class="hint">Dipakai untuk penanda "terakhir diubah oleh" dan nama di komentar. Disimpan di perangkat ini.</p><label class="f"><span>Nama</span><input id="meName" maxlength="30" autocomplete="name" placeholder="Nama Anda"></label><div class="acts"><button class="btn" id="meSave">Simpan</button><button class="btn ghost" data-close>Batal</button></div></div>';
+      document.body.appendChild(o);
+      const save=()=>{const v=o.querySelector('#meName').value.trim();if(!v)return;try{localStorage.setItem(ME,v)}catch(e){}o.classList.remove('on');meLabel();if(typeof toast==='function')toast('Nama disimpan: '+v)};
+      o.querySelector('#meSave').onclick=save;
+      o.querySelector('#meName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save()}});
+    }
+    o.querySelector('#meName').value=myName();o.classList.add('on');setTimeout(()=>o.querySelector('#meName').focus(),30);
+  }
+  document.getElementById('goMe').onclick=nameUI;meLabel();
+  {let tries=0;const w=setInterval(()=>{tries++;if(myName()||tries>40){clearInterval(w);return}if(typeof gateEl==='undefined'||!gateEl){clearInterval(w);setTimeout(()=>{if(!myName())nameUI()},800)}},500)}
+
+  /* --- 2. terakhir diubah oleh --- */
+  const stable=o=>Array.isArray(o)?'['+o.map(stable).join(',')+']':(o&&typeof o==='object')?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}':JSON.stringify(o);
+  const strip=t=>{const o=Object.assign({},t);delete o.mby;delete o.mat;return stable(o)};
+  const cache={};
+  function baseOf(pid){
+    const js=SYNCED[pid];if(!js)return null;
+    const c=cache[pid];if(c&&c.js===js)return c.map;
+    try{const d=JSON.parse(js),m={};(d.tasks||[]).forEach(t=>m[t.id]=strip(t));cache[pid]={js,map:m};return m}catch(e){return null}
+  }
+  function stampChanged(){
+    const me=myName(),now=Date.now();
+    S.projects.forEach(p=>{
+      const l=LK[p.id];if((l&&l.locked&&!l.ok)||CONF[p.id])return;
+      const base=baseOf(p.id);if(!base)return;
+      S.tasks.forEach(t=>{if(t.pid!==p.id)return;const b=base[t.id];if(b===undefined||b!==strip(t)){t.mby=me;t.mat=now}});
+    });
+  }
+  {const orig=cloudPush;cloudPush=function(){try{stampChanged()}catch(e){}return orig.apply(this,arguments)}}
+
+  let hdr=null;
+  function header(){
+    if(!hdr){const tr=document.querySelector('.title-row');if(!tr)return;hdr=document.createElement('div');hdr.className='rc-last';hdr.hidden=true;tr.insertAdjacentElement('afterend',hdr)}
+    let best=null;
+    if(['dash','board','timeline','risk'].includes(S.view)&&!LOCKED()){S.tasks.forEach(t=>{if(t.pid===S.cur&&t.mat&&(!best||t.mat>best.mat))best=t})}
+    hdr.hidden=!best;
+    if(best)hdr.textContent='Terakhir diubah'+(best.mby?' oleh '+best.mby:'')+' · '+stamp(best.mat)+' · '+keyOf(best);
+  }
+
+  /* --- 3. sedang dibuka (butuh SQL presence di Supabase; tanpa itu fitur ini mati diam-diam) --- */
+  let PRES={},OFF=false,PT=null,PTASK=null,PPROJ=null,PCUR=null;
+  const toMap=l=>{const m={};(Array.isArray(l)?l:[]).forEach(x=>{const k=String(x.task_id);(m[k]=m[k]||[]).push(x.editor||'Seseorang')});return m};
+  const prpc=(fn,a,keep)=>{if(OFF||!SB_ON||!cloudReady)return Promise.reject(new Error('off'));return rpc(fn,a,keep).catch(e=>{if(e&&e.message==='404')OFF=true;throw e})};
+  let warn=null,by=null;
+  function popupEls(){
+    if(warn)return;const mt=document.getElementById('mt');if(!mt)return;
+    by=document.createElement('small');by.className='rc-by';by.hidden=true;
+    warn=document.createElement('div');warn.className='rc-warn';warn.hidden=true;
+    mt.insertAdjacentElement('afterend',by);by.insertAdjacentElement('afterend',warn);
+  }
+  function showWarn(){
+    popupEls();if(!warn)return;
+    const n=editing&&PRES[String(editing.id)];
+    warn.hidden=!(n&&n.length);
+    if(n&&n.length)warn.textContent='⚠ '+n.join(', ')+' sedang membuka aktivitas ini. Perubahan bisa saling menimpa, koordinasikan dulu.';
+  }
+  function decorate(){
+    document.querySelectorAll('.rcpres').forEach(e=>e.remove());
+    Object.keys(PRES).forEach(id=>{
+      const txt='● '+PRES[id].join(', '),tip=PRES[id].join(', ')+' sedang membuka aktivitas ini',q=window.CSS&&CSS.escape?CSS.escape(id):id;
+      const mk=()=>{const b=document.createElement('span');b.className='rcpres';b.textContent=txt;b.title=tip;return b};
+      const c=document.querySelector('.card[data-id="'+q+'"]');if(c)c.insertAdjacentElement('afterbegin',mk());
+      const r=document.querySelector('.tl-left[data-id="'+q+'"] .nm');if(r)r.appendChild(mk());
+    });
+  }
+  function ping(){
+    const p=proj();if(!p||PTASK==null)return;
+    prpc('presence_ping',{p_project:PPROJ,p_task:PTASK,p_editor:myName()||'Seseorang',p_device:DEV}).then(l=>{PRES=toMap(l);showWarn();decorate()}).catch(()=>{});
+  }
+  function listNow(){
+    const p=proj();if(!p||document.hidden||PTASK!=null||!['board','timeline'].includes(S.view)||LOCKED())return;
+    prpc('presence_list',{p_project:p.id,p_device:DEV}).then(l=>{PRES=toMap(l);decorate()}).catch(()=>{});
+  }
+  function presStart(){if(!editing)return;PTASK=String(editing.id);PPROJ=S.cur;ping();clearInterval(PT);PT=setInterval(ping,25000)}
+  function presStop(){
+    clearInterval(PT);PT=null;
+    if(PTASK!=null){prpc('presence_leave',{p_project:PPROJ,p_task:PTASK,p_device:DEV},true).catch(()=>{});PTASK=null}
+    if(warn)warn.hidden=true;
+    setTimeout(listNow,600);
+  }
+  setInterval(listNow,30000);
+  addEventListener('pagehide',()=>{if(PTASK!=null)presStop()});
+
+  /* popup aktivitas: isi baris "terakhir diubah", mulai/stop presence */
+  {const ov=document.getElementById('ovTask');let was=false,asked=false;
+    new MutationObserver(()=>{
+      const on=ov.classList.contains('on');
+      if(on&&!was){was=true;popupEls();
+        if(by){by.hidden=!(editing&&editing.mat);if(editing&&editing.mat)by.textContent='Terakhir diubah'+(editing.mby?' oleh '+editing.mby:'')+' · '+stamp(editing.mat)}
+        if(warn)warn.hidden=true;
+        if(editing)presStart()}
+      else if(!on&&was){was=false;presStop();if(!myName()&&!asked){asked=true;setTimeout(nameUI,300)}}
+    }).observe(ov,{attributes:true,attributeFilter:['class']})}
+
+  /* setelah setiap render */
+  {const orig=render;render=function(){const r=orig.apply(this,arguments);try{header();if(S.cur!==PCUR){PCUR=S.cur;PRES={};setTimeout(listNow,400)}decorate()}catch(e){}return r}}
+  try{header();decorate()}catch(e){}
 })();
 </script>
 
