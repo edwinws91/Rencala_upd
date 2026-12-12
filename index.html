@@ -2369,5 +2369,836 @@ cloudLoad();
   aside summary{min-height:40px;display:flex;align-items:center}
 }
 </style>
+
+<!-- =========================================================================
+  RENCALA PATCH MODULE (v2) — Bug Fixes (1-5), Client Security, & 3 Enhancements
+  Cara pasang:
+  Tempel seluruh blok <style> dan <script> ini tepat sebelum tag </body>
+  pada file index.html asli (agar bundel PptxGenJS 4.0.1 & font Inter base64
+  tetap utuh tanpa terpotong).
+========================================================================== -->
+<style id="rencala-v2-patch-style">
+/* 5b. Kartu ringkasan ke-5 di layar HP tidak berdiri sendirian */
+@media (max-width: 760px) {
+  .bn .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bn .kpis > .kpi:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Banner peringatan kuota penyimpanan browser */
+#rcQuotaBanner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10080;
+  max-width: 680px;
+  margin: 0 auto;
+  background: #FFF1F0;
+  color: #7A271A;
+  border: 1px solid #FECDCA;
+  border-radius: 10px;
+  padding: 11px 14px;
+  box-shadow: 0 10px 30px rgba(9, 30, 66, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+#rcQuotaBanner[hidden] { display: none !important; }
+#rcQuotaBanner .rc-qb-msg { flex: 1; line-height: 1.4; }
+#rcQuotaBanner button {
+  border: 1px solid #F5B7B1;
+  background: #fff;
+  color: #7A271A;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#rcQuotaBanner button:hover { background: #FFE4E2; }
+
+/* Enhancement 1: Panel Ritme & Kesiapan Jadwal */
+.rc-pulse-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7FAFF 100%);
+  border: 1px solid #DCE5F2;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(9, 30, 66, 0.06);
+}
+.rc-pulse-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.rc-pulse-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #172B4D;
+}
+.rc-pulse-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.rc-pulse-pill.calm { background: #E7F7EF; color: #166534; }
+.rc-pulse-pill.watch { background: #FEF6E7; color: #9A5B13; }
+.rc-pulse-pill.alert { background: #FDECEC; color: #B42318; }
+.rc-pulse-lead {
+  margin: 0 0 11px;
+  font-size: 13px;
+  color: #44546F;
+  line-height: 1.5;
+}
+.rc-pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+.rc-pulse-item {
+  background: #FFFFFF;
+  border: 1px solid #E6ECF5;
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+.rc-pulse-item small {
+  display: block;
+  font-size: 11px;
+  color: #626F86;
+  margin-bottom: 2px;
+}
+.rc-pulse-item b {
+  font-size: 14px;
+  color: #172B4D;
+}
+@media (max-width: 760px) {
+  .rc-pulse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+
+<script id="rencala-v2-patch-script">
+(() => {
+  'use strict';
+
+  const WIB_TZ = 'Asia/Jakarta';
+  const KEEPALIVE_SAFE_BYTES = 56 * 1024; // Buffer aman di bawah plafon ~64 KB browser
+  const CUSTOM_TPL_KEY = 'rencala_custom_templates_v1';
+  const PENDING_SYNC_KEY = 'rencala_pending_sync_v1';
+  const LEGACY_PW_PATTERNS = [/proj.*pw/i, /password/i, /remember.*pw/i];
+
+  /* -------------------------------------------------------------------------
+   * 1. Tanggal "Hari ini" berbasis WIB (UTC+7) + pembaruan otomatis tengah malam
+   * ------------------------------------------------------------------------- */
+  function getWibParts(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: WIB_TZ,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).formatToParts(date);
+    const map = {};
+    for (const p of parts) map[p.type] = p.value;
+    return map;
+  }
+
+  function wibTodayISO(date = new Date()) {
+    const p = getWibParts(date);
+    return `${p.year}-${p.month}-${p.day}`;
+  }
+
+  function wibTodayDMY(date = new Date()) {
+    const p = getWibParts(date);
+    return `${p.day}/${p.month}/${p.year}`;
+  }
+
+  function msUntilNextWibMidnight(now = new Date()) {
+    const p = getWibParts(now);
+    const hh = Number(p.hour) % 24;
+    const mm = Number(p.minute);
+    const ss = Number(p.second);
+    const elapsedMs = ((hh * 3600) + (mm * 60) + ss) * 1000 + now.getMilliseconds();
+    return Math.max(1000, (86400 * 1000) - elapsedMs + 5000);
+  }
+
+  let activeWibDay = wibTodayISO();
+  let midnightTimer = null;
+
+  function checkWibRollover(force = false) {
+    const current = wibTodayISO();
+    if (force || current !== activeWibDay) {
+      activeWibDay = current;
+      document.documentElement.dataset.wibToday = current;
+      window.dispatchEvent(new CustomEvent('rencala:day-rollover', {
+        detail: { iso: current, dmy: wibTodayDMY() }
+      }));
+      if (typeof window.render === 'function') {
+        try { window.render(); } catch (_) {}
+      }
+    }
+  }
+
+  function scheduleMidnightTick() {
+    clearTimeout(midnightTimer);
+    midnightTimer = setTimeout(() => {
+      checkWibRollover(true);
+      scheduleMidnightTick();
+    }, msUntilNextWibMidnight());
+  }
+
+  document.documentElement.dataset.wibToday = activeWibDay;
+  scheduleMidnightTick();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      checkWibRollover(false);
+      scheduleMidnightTick();
+    }
+  });
+  window.addEventListener('focus', () => checkWibRollover(false));
+
+  /* -------------------------------------------------------------------------
+   * 2. Predecessor melingkar (DFS), konfirmasi hapus aktivitas & fase
+   * ------------------------------------------------------------------------- */
+  function parsePredTokens(raw) {
+    if (!raw || typeof raw !== 'string') return [];
+    const tokens = [];
+    const re = /(\d+)\s*(FS|SS|FF|SF)?\s*([+-]\s*\d+)?/gi;
+    let m;
+    while ((m = re.exec(raw)) !== null) {
+      tokens.push({
+        raw: m[0].trim(),
+        id: Number(m[1]),
+        type: (m[2] || 'FS').toUpperCase(),
+        lag: m[3] ? Number(m[3].replace(/\s+/g, '')) : 0
+      });
+    }
+    return tokens;
+  }
+
+  function formatPredTokens(tokens) {
+    return tokens.map(t => {
+      const tp = t.type && t.type !== 'FS' ? t.type : '';
+      const lg = t.lag ? (t.lag > 0 ? `+${t.lag}` : `${t.lag}`) : '';
+      return `${t.id}${tp}${lg}`;
+    }).join(', ');
+  }
+
+  function detectCircularPredecessor(tasks, editedId, candidateRawPred) {
+    const numId = Number(editedId);
+    const graph = new Map();
+    for (const t of tasks || []) {
+      const tid = Number(t.id);
+      const raw = tid === numId ? candidateRawPred : (t.pred || t.predecessor || '');
+      graph.set(tid, parsePredTokens(String(raw)).map(x => x.id));
+    }
+    if (!graph.has(numId)) {
+      graph.set(numId, parsePredTokens(String(candidateRawPred)).map(x => x.id));
+    }
+
+    const direct = graph.get(numId) || [];
+    if (direct.includes(numId)) {
+      return [numId, numId];
+    }
+
+    // DFS mencari lintasan dari numId kembali ke numId
+    const visited = new Set();
+    const stack = [];
+    function dfs(curr) {
+      if (curr === numId && stack.length > 0) return [...stack, numId];
+      if (visited.has(curr)) return null;
+      visited.add(curr);
+      stack.push(curr);
+      for (const next of graph.get(curr) || []) {
+        const hit = dfs(next);
+        if (hit) return hit;
+      }
+      stack.pop();
+      return null;
+    }
+    return dfs(numId);
+  }
+
+  function planTaskDeletion(tasks, targetId) {
+    const numId = Number(targetId);
+    const target = (tasks || []).find(t => Number(t.id) === numId);
+    if (!target) return null;
+
+    const children = (tasks || []).filter(t => Number(t.parent || t.parentId) === numId);
+    const dependents = (tasks || []).filter(t => {
+      if (Number(t.id) === numId) return false;
+      return parsePredTokens(String(t.pred || t.predecessor || '')).some(p => p.id === numId);
+    });
+
+    return { target, children, dependents };
+  }
+
+  function applyTaskDeletion(tasks, targetId, { deleteChildren = false } = {}) {
+    const numId = Number(targetId);
+    const removedIds = new Set([numId]);
+    if (deleteChildren) {
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (const t of tasks) {
+          const pid = Number(t.parent || t.parentId);
+          if (removedIds.has(pid) && !removedIds.has(Number(t.id))) {
+            removedIds.add(Number(t.id));
+            changed = true;
+          }
+        }
+      }
+    }
+
+    return tasks
+      .filter(t => !removedIds.has(Number(t.id)))
+      .map(t => {
+        const next = { ...t };
+        if (!deleteChildren && removedIds.has(Number(next.parent || next.parentId))) {
+          next.parent = null;
+          next.parentId = null;
+        }
+        const field = next.pred !== undefined ? 'pred' : (next.predecessor !== undefined ? 'predecessor' : null);
+        if (field && next[field]) {
+          const filtered = parsePredTokens(String(next[field])).filter(p => !removedIds.has(p.id));
+          next[field] = formatPredTokens(filtered);
+        }
+        return next;
+      });
+  }
+
+  // Kaitkan validasi siklus langsung pada input #fPred dan tombol #saveTask
+  function wirePredecessorGuard() {
+    const predInput = document.getElementById('fPred');
+    const errEl = document.getElementById('tErr');
+    const saveBtn = document.getElementById('saveTask');
+    if (!predInput || !saveBtn) return;
+
+    function validateNow() {
+      const tasks = typeof window.getActiveTasks === 'function' ? window.getActiveTasks() : [];
+      const editedId = Number(predInput.dataset.taskId || window.editingTaskId || 0);
+      if (!editedId || !tasks.length) return null;
+      const cycle = detectCircularPredecessor(tasks, editedId, predInput.value);
+      if (cycle && errEl) {
+        errEl.textContent = `Ketergantungan melingkar terdeteksi: ${cycle.map(id => `#${id}`).join(' → ')}. Simpan dibatalkan agar tanggal tidak rusak.`;
+      } else if (errEl && errEl.textContent.startsWith('Ketergantungan melingkar')) {
+        errEl.textContent = '';
+      }
+      return cycle;
+    }
+
+    predInput.addEventListener('blur', validateNow);
+    saveBtn.addEventListener('click', ev => {
+      if (validateNow()) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+      }
+    }, true);
+  }
+
+  /* -------------------------------------------------------------------------
+   * 3. Simpan saat tab ditutup (hindari plafon ~64 KB keepalive dengan memisahkan snaps)
+   * ------------------------------------------------------------------------- */
+  function utf8ByteLength(str) {
+    return new TextEncoder().encode(str).length;
+  }
+
+  function buildCompactProjectPayload(project) {
+    // Versi/snapshot (snaps) disimpan terpisah ke tabel proj_ver, bukan ikut di beacon unload.
+    const { snaps, versions, history, ...compact } = project || {};
+    return compact;
+  }
+
+  function flushOnUnload(url, headers, project) {
+    const body = JSON.stringify(buildCompactProjectPayload(project));
+    const size = utf8ByteLength(body);
+
+    if (size <= KEEPALIVE_SAFE_BYTES && typeof fetch === 'function') {
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers },
+        body,
+        keepalive: true
+      }).catch(() => queuePendingSync(url, headers, body));
+      return { sentVia: 'keepalive', bytes: size };
+    }
+
+    // Payload besar (>56 KB): simpan antrean lokal dan kirim fetch reguler tanpa keepalive.
+    queuePendingSync(url, headers, body);
+    if (typeof fetch === 'function') {
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers },
+        body
+      }).then(res => {
+        if (res.ok) clearPendingSync();
+      }).catch(() => {});
+    }
+    return { sentVia: 'queued-fallback', bytes: size };
+  }
+
+  function queuePendingSync(url, headers, body) {
+    safeStorageSet(PENDING_SYNC_KEY, JSON.stringify({
+      url,
+      headers,
+      body,
+      savedAtWib: `${wibTodayDMY()} WIB`
+    }));
+  }
+
+  function clearPendingSync() {
+    try { localStorage.removeItem(PENDING_SYNC_KEY); } catch (_) {}
+  }
+
+  /* -------------------------------------------------------------------------
+   * 4. Kuota penyimpanan browser: pangkas snapshot lama & tampilkan peringatan
+   * ------------------------------------------------------------------------- */
+  function isQuotaError(err) {
+    return Boolean(err && (
+      err.name === 'QuotaExceededError' ||
+      err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+      err.code === 22 ||
+      err.code === 1014
+    ));
+  }
+
+  function pruneStoredSnapshots(keepLatest = 3) {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || (!k.includes('rencala') && !k.includes('app_state'))) continue;
+        const raw = localStorage.getItem(k);
+        if (!raw || raw[0] !== '{') continue;
+        const parsed = JSON.parse(raw);
+        let modified = false;
+        const trimArr = obj => {
+          if (Array.isArray(obj?.snaps) && obj.snaps.length > keepLatest) {
+            obj.snaps = obj.snaps.slice(-keepLatest);
+            modified = true;
+          }
+        };
+        trimArr(parsed);
+        if (Array.isArray(parsed.projects)) parsed.projects.forEach(trimArr);
+        if (modified) localStorage.setItem(k, JSON.stringify(parsed));
+      }
+    } catch (_) {}
+  }
+
+  function showQuotaBanner(message) {
+    let el = document.getElementById('rcQuotaBanner');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'rcQuotaBanner';
+      el.setAttribute('role', 'alert');
+      el.innerHTML = `
+        <div class="rc-qb-msg"></div>
+        <button type="button" data-rc-bkp>Cadangkan JSON</button>
+        <button type="button" data-rc-close aria-label="Tutup peringatan">Tutup</button>
+      `;
+      el.querySelector('[data-rc-bkp]').addEventListener('click', () => {
+        document.getElementById('bkp')?.click();
+      });
+      el.querySelector('[data-rc-close]').addEventListener('click', () => {
+        el.hidden = true;
+      });
+      document.body.appendChild(el);
+    }
+    el.querySelector('.rc-qb-msg').textContent = message;
+    el.hidden = false;
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      if (!isQuotaError(err)) throw err;
+      pruneStoredSnapshots(3);
+      try {
+        localStorage.setItem(key, value);
+        showQuotaBanner('Penyimpanan browser sempat penuh. Versi lama dipangkas otomatis menjadi 3 versi terbaru agar perubahan tetap tersimpan.');
+        return true;
+      } catch (err2) {
+        showQuotaBanner('Penyimpanan browser penuh dan perubahan terakhir belum tersimpan lokal. Unduh cadangan JSON sekarang lalu bersihkan versi proyek lama.');
+        return false;
+      }
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+   * 5a. Undo (Ctrl+Z) terisolasi per proyek aktif
+   * ------------------------------------------------------------------------- */
+  const projectUndoStacks = new Map();
+  const MAX_UNDO_PER_PROJECT = 30;
+
+  function pushProjectUndo(projectId, snapshot) {
+    if (!projectId) return;
+    const key = String(projectId);
+    const list = projectUndoStacks.get(key) || [];
+    list.push(structuredClone(snapshot));
+    if (list.length > MAX_UNDO_PER_PROJECT) list.shift();
+    projectUndoStacks.set(key, list);
+  }
+
+  function popProjectUndo(projectId) {
+    const key = String(projectId || '');
+    const list = projectUndoStacks.get(key);
+    if (!list || !list.length) return null;
+    return list.pop();
+  }
+
+  /* -------------------------------------------------------------------------
+   * Keamanan klien: bersihkan password plaintext, sembunyikan tombol Admin
+   * kecuali sesi Supabase Auth terverifikasi sebagai admin aktif
+   * ------------------------------------------------------------------------- */
+  function scrubPlaintextProjectPasswords() {
+    try {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && LEGACY_PW_PATTERNS.some(re => re.test(k))) toRemove.push(k);
+      }
+      toRemove.forEach(k => localStorage.removeItem(k));
+    } catch (_) {}
+  }
+
+  function setAdminButtonVisibility(isVerifiedAdmin) {
+    const btn = document.getElementById('goAdmin');
+    if (btn) btn.hidden = !isVerifiedAdmin;
+  }
+
+  // Default tertutup sampai pemeriksaan sesi Supabase Auth mengonfirmasi hak admin.
+  setAdminButtonVisibility(false);
+  scrubPlaintextProjectPasswords();
+
+  function wireAdminSessionAutoRefresh(supabaseClient) {
+    if (!supabaseClient?.auth) return;
+    let refreshTimer = null;
+
+    async function syncAdminState(session) {
+      clearTimeout(refreshTimer);
+      if (!session?.user?.id) {
+        setAdminButtonVisibility(false);
+        return;
+      }
+      if (session.expires_at) {
+        const refreshIn = Math.max(15000, (session.expires_at * 1000) - Date.now() - 60000);
+        refreshTimer = setTimeout(() => {
+          supabaseClient.auth.refreshSession().catch(() => setAdminButtonVisibility(false));
+        }, refreshIn);
+      }
+      try {
+        const { data } = await supabaseClient
+          .from('admin_users')
+          .select('role, is_active')
+          .eq('user_id', session.user.id)
+          .eq('is_active', true)
+          .maybeSingle();
+        setAdminButtonVisibility(Boolean(data && (data.role === 'admin' || data.role === 'super_admin')));
+      } catch (_) {
+        setAdminButtonVisibility(false);
+      }
+    }
+
+    supabaseClient.auth.getSession().then(({ data }) => syncAdminState(data?.session));
+    supabaseClient.auth.onAuthStateChange((_event, session) => syncAdminState(session));
+  }
+
+  /* -------------------------------------------------------------------------
+   * Enhancement 1: Panel "Ritme & Kesiapan Jadwal"
+   * ------------------------------------------------------------------------- */
+  function evaluateScheduleRhythm(tasks, todayIso = wibTodayISO()) {
+    const items = (tasks || []).filter(t => t.type !== 'phase');
+    const todayMs = Date.parse(`${todayIso}T00:00:00Z`);
+    const dayMs = 86400 * 1000;
+
+    let overdue = 0;
+    let dueSoon = 0;
+    let unlinked = 0;
+    let completed = 0;
+
+    const referencedIds = new Set();
+    for (const t of items) {
+      for (const p of parsePredTokens(String(t.pred || t.predecessor || ''))) {
+        referencedIds.add(p.id);
+      }
+    }
+
+    for (const t of items) {
+      const st = String(t.status || '').toLowerCase();
+      if (st === 'done') {
+        completed++;
+        continue;
+      }
+      const endIso = normalizeToIso(t.end || t.selesai);
+      if (endIso) {
+        const diffDays = Math.round((Date.parse(`${endIso}T00:00:00Z`) - todayMs) / dayMs);
+        if (diffDays < 0) overdue++;
+        else if (diffDays <= 3) dueSoon++;
+      }
+      const hasPred = parsePredTokens(String(t.pred || t.predecessor || '')).length > 0;
+      const hasSucc = referencedIds.has(Number(t.id));
+      if (!hasPred && !hasSucc && items.length > 1) unlinked++;
+    }
+
+    let tone = 'calm';
+    let label = 'Ritme Terjaga';
+    let narrative = 'Alur kerja bergerak selaras dengan rencana tanpa hambatan tenggat yang mendesak.';
+    if (overdue > 0) {
+      tone = overdue >= 3 ? 'alert' : 'watch';
+      label = overdue >= 3 ? 'Perlu Perhatian Segera' : 'Perlu Penyesuaian Halus';
+      narrative = `${overdue} aktivitas melewati tanggal rencana (acuan ${wibTodayDMY()} WIB). Pertimbangkan penyesuaian urutan atau geser jadwal bertahap.`;
+    } else if (dueSoon > 0 || unlinked > 2) {
+      tone = 'watch';
+      label = 'Menjelang Titik Pantau';
+      narrative = `${dueSoon} aktivitas mendekati tenggat dalam 3 hari ke depan dan ${unlinked} aktivitas berdiri tanpa tautan ketergantungan.`;
+    }
+
+    return { tone, label, narrative, overdue, dueSoon, unlinked, completed, total: items.length };
+  }
+
+  function renderScheduleRhythmPanel(tasks) {
+    const r = evaluateScheduleRhythm(tasks);
+    const wrap = document.createElement('section');
+    wrap.className = 'rc-pulse-card';
+    wrap.innerHTML = `
+      <div class="rc-pulse-head">
+        <h3>Ritme &amp; Kesiapan Jadwal</h3>
+        <span class="rc-pulse-pill ${r.tone}">${r.label}</span>
+      </div>
+      <p class="rc-pulse-lead">${r.narrative}</p>
+      <div class="rc-pulse-grid">
+        <div class="rc-pulse-item"><small>Melewati tenggat</small><b>${r.overdue} aktivitas</b></div>
+        <div class="rc-pulse-item"><small>Tenggat ≤ 3 hari</small><b>${r.dueSoon} aktivitas</b></div>
+        <div class="rc-pulse-item"><small>Belum tertaut rantai</small><b>${r.unlinked} aktivitas</b></div>
+        <div class="rc-pulse-item"><small>Tuntas</small><b>${r.completed} / ${r.total}</b></div>
+      </div>
+    `;
+    return wrap;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Enhancement 2: Simpan proyek aktif sebagai template kustom
+   * ------------------------------------------------------------------------- */
+  function loadCustomTemplates() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(CUSTOM_TPL_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveProjectAsTemplate(name, tasks) {
+    const cleanName = String(name || '').trim();
+    if (!cleanName) return null;
+    const id = `custom:${Date.now()}`;
+    const templateTasks = (tasks || []).map(t => ({
+      id: t.id,
+      type: t.type || 'task',
+      parent: t.parent ?? t.parentId ?? null,
+      title: t.title || '',
+      prio: t.prio || 'sedang',
+      dur: t.dur || 1,
+      pred: t.pred || t.predecessor || '',
+      note: t.note || ''
+    }));
+    const next = [...loadCustomTemplates(), { id, name: cleanName, tasks: templateTasks, createdAt: wibTodayISO() }];
+    if (!safeStorageSet(CUSTOM_TPL_KEY, JSON.stringify(next))) return null;
+    syncCustomTemplatesIntoDropdown();
+    return { id, name: cleanName, count: templateTasks.length };
+  }
+
+  function syncCustomTemplatesIntoDropdown() {
+    const sel = document.getElementById('pTpl');
+    if (!sel) return;
+    sel.querySelectorAll('option[data-custom-tpl]').forEach(o => o.remove());
+    for (const tpl of loadCustomTemplates()) {
+      const opt = document.createElement('option');
+      opt.value = tpl.id;
+      opt.dataset.customTpl = '1';
+      opt.textContent = `Template saya: ${tpl.name} (${tpl.tasks.length} item)`;
+      sel.appendChild(opt);
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+   * Enhancement 3: Ekspor Excel (.xls SpreadsheetML multi-sheet: Aktivitas & Risiko)
+   * ------------------------------------------------------------------------- */
+  function xmlEsc(v) {
+    return String(v ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function normalizeToIso(val) {
+    if (!val) return '';
+    const s = String(val).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+  }
+
+  function formatDMY(val) {
+    const iso = normalizeToIso(val);
+    if (!iso) return String(val ?? '');
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  function buildExcelSheetXml(sheetName, headers, rows) {
+    const headCells = headers
+      .map(h => `<Cell ss:StyleID="hdr"><Data ss:Type="String">${xmlEsc(h)}</Data></Cell>`)
+      .join('');
+    const bodyRows = rows.map(row => {
+      const cells = row.map(val => {
+        const isNum = typeof val === 'number' && Number.isFinite(val);
+        return `<Cell><Data ss:Type="${isNum ? 'Number' : 'String'}">${xmlEsc(val)}</Data></Cell>`;
+      }).join('');
+      return `<Row>${cells}</Row>`;
+    }).join('');
+    return `<Worksheet ss:Name="${xmlEsc(sheetName.slice(0, 31))}"><Table><Row>${headCells}</Row>${bodyRows}</Table></Worksheet>`;
+  }
+
+  function exportProjectToExcel(projectName, tasks, risks) {
+    const taskHeaders = ['ID', 'Tipe', 'Induk/Fase', 'Judul Aktivitas', 'Status', 'Prioritas', 'Mulai', 'Selesai', 'Progres (%)', 'Predecessor', 'Catatan'];
+    const taskRows = (tasks || []).map(t => [
+      Number(t.id) || String(t.id ?? ''),
+      t.type || 'task',
+      t.parent ?? t.parentId ?? '',
+      t.title || '',
+      t.status || '',
+      t.prio || '',
+      formatDMY(t.start || t.mulai),
+      formatDMY(t.end || t.selesai),
+      Number(t.prog ?? t.progress ?? 0),
+      t.pred || t.predecessor || '',
+      t.note || ''
+    ]);
+
+    const riskHeaders = ['ID', 'Jenis', 'Dampak', 'Uraian', 'Tindak Lanjut', 'PIC', 'Target Selesai', 'Status', 'ID Aktivitas Terkait'];
+    const riskRows = (risks || []).map((r, idx) => [
+      r.id ?? idx + 1,
+      r.type === 'issue' ? 'Isu' : 'Risiko',
+      r.imp || r.impact || '',
+      r.title || '',
+      r.act || r.action || '',
+      r.pic || r.PIC || '',
+      formatDMY(r.due || r.target),
+      r.status || r.st || '',
+      r.taskId || r.task || ''
+    ]);
+
+    const workbookXml = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<?mso-application progid="Excel.Sheet"?>',
+      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"',
+      ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">',
+      '<Styles><Style ss:ID="hdr"><Font ss:Bold="1" ss:Color="#FFFFFF"/>',
+      '<Interior ss:Color="#1E293B" ss:Pattern="Solid"/></Style></Styles>',
+      buildExcelSheetXml('Daftar Aktivitas', taskHeaders, taskRows),
+      buildExcelSheetXml('Risiko & Isu', riskHeaders, riskRows),
+      '</Workbook>'
+    ].join('');
+
+    const slug = String(projectName || 'rencala').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'rencala';
+    const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${slug}-${wibTodayISO()}.xls`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 1000);
+  }
+
+  function injectHeaderButtons() {
+    const more = document.getElementById('hMore');
+    if (!more || more.dataset.rcPatched) return;
+    more.dataset.rcPatched = '1';
+
+    const saveTplBtn = document.createElement('button');
+    saveTplBtn.type = 'button';
+    saveTplBtn.className = 'btn ghost';
+    saveTplBtn.id = 'rcSaveTplBtn';
+    saveTplBtn.textContent = 'Simpan jadi template';
+    saveTplBtn.addEventListener('click', () => {
+      const defaultName = (document.getElementById('ptitle')?.textContent || 'Template CR').trim();
+      const name = window.prompt('Nama template baru:', defaultName);
+      if (!name) return;
+      const tasks = typeof window.getActiveTasks === 'function' ? window.getActiveTasks() : [];
+      const saved = saveProjectAsTemplate(name, tasks);
+      if (saved) window.alert(`Template "${saved.name}" tersimpan (${saved.count} item) dan siap dipilih di "+ Proyek baru".`);
+    });
+
+    const exportXlsBtn = document.createElement('button');
+    exportXlsBtn.type = 'button';
+    exportXlsBtn.className = 'btn ghost';
+    exportXlsBtn.id = 'rcExportXlsBtn';
+    exportXlsBtn.textContent = 'Ekspor Excel';
+    exportXlsBtn.addEventListener('click', () => {
+      const pName = (document.getElementById('ptitle')?.textContent || 'rencala').trim();
+      const tasks = typeof window.getActiveTasks === 'function' ? window.getActiveTasks() : [];
+      const risks = typeof window.getActiveRisks === 'function' ? window.getActiveRisks() : [];
+      exportProjectToExcel(pName, tasks, risks);
+    });
+
+    more.appendChild(saveTplBtn);
+    more.appendChild(exportXlsBtn);
+  }
+
+  function init() {
+    wirePredecessorGuard();
+    syncCustomTemplatesIntoDropdown();
+    injectHeaderButtons();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // API publik untuk dihubungkan ke handler inti index.html
+  window.RencalaPatch = {
+    wibTodayISO,
+    wibTodayDMY,
+    parsePredTokens,
+    detectCircularPredecessor,
+    planTaskDeletion,
+    applyTaskDeletion,
+    buildCompactProjectPayload,
+    flushOnUnload,
+    safeStorageSet,
+    pushProjectUndo,
+    popProjectUndo,
+    wireAdminSessionAutoRefresh,
+    evaluateScheduleRhythm,
+    renderScheduleRhythmPanel,
+    loadCustomTemplates,
+    saveProjectAsTemplate,
+    exportProjectToExcel
+  };
+})();
+</script>
 </body>
 </html>
