@@ -1269,24 +1269,8 @@ code.rc-code{
 .ov .modal.rc-flex>.rc-mbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--my) var(--mx) 4px}
 .ov .modal.rc-flex>.acts{flex:none;position:static;margin:0;padding:12px var(--mx) var(--my)}
 .ov .modal>.acts{position:sticky;bottom:0;z-index:3;margin:12px calc(var(--mx) * -1) 0;padding:12px var(--mx) var(--my);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 12px -10px #091E4240}
-</style>
-<script>
-/* popup: isi bisa di-scroll, baris tombol (Simpan/Batal/...) selalu menempel di bawah layar */
-(function(){
-  function fix(m){
-    if(!m||m.classList.contains('rc-flex')||!m.matches('.ov .modal'))return;
-    const a=[...m.children].find(c=>c.classList.contains('acts'));if(!a)return;
-    const b=document.createElement('div');b.className='rc-mbody';
-    [...m.childNodes].forEach(n=>{if(n!==a)b.appendChild(n)});
-    m.insertBefore(b,a);m.classList.add('rc-flex');
-  }
-  const all=()=>document.querySelectorAll('.ov .modal').forEach(fix);
-  document.addEventListener('DOMContentLoaded',()=>{all();
-    new MutationObserver(ms=>{ms.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('.ov .modal'))fix(n);n.querySelectorAll&&n.querySelectorAll('.ov .modal').forEach(fix)}))}).observe(document.body,{childList:true,subtree:true});
-  });
-})();
-</script>
-<style>
+
+/* ===== (digabung) Peran viewer / editor ===== */
 /* ===== Peran viewer / editor ===== */
 .rochip{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;line-height:1;padding:5px 10px;border-radius:999px;background:#F1F2F4;color:#44546F;border:1px solid #DCDFE4;white-space:nowrap}
 .rochip[hidden]{display:none}
@@ -1913,10 +1897,24 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
   </div>
 </div>
 <script>
+/* popup: isi bisa di-scroll, baris tombol (Simpan/Batal/...) selalu menempel di bawah layar */
+(function(){
+  function fix(m){
+    if(!m||m.classList.contains('rc-flex')||!m.matches('.ov .modal'))return;
+    const a=[...m.children].find(c=>c.classList.contains('acts'));if(!a)return;
+    const b=document.createElement('div');b.className='rc-mbody';
+    [...m.childNodes].forEach(n=>{if(n!==a)b.appendChild(n)});
+    m.insertBefore(b,a);m.classList.add('rc-flex');
+  }
+  const all=()=>document.querySelectorAll('.ov .modal').forEach(fix);
+  document.addEventListener('DOMContentLoaded',()=>{all();
+    new MutationObserver(ms=>{ms.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('.ov .modal'))fix(n);n.querySelectorAll&&n.querySelectorAll('.ov .modal').forEach(fix)}))}).observe(document.body,{childList:true,subtree:true});
+  });
+})();
+;
 /* Logo dan ikon (data URI) dipakai juga oleh ekspor PPT, jadi tetap berupa data URI. */
 const LOGO='data:image/png;base64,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',ICON='data:image/png;base64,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';
-</script>
-<script>
+;
 /* Rencala · app.js (gabungan semua blok <script> lama, urutan eksekusi dipertahankan).
    Sengaja BUKAN modul/IIFE: beberapa bagian menimpa fungsi global (schedule, render) lewat window. */
 
@@ -1973,16 +1971,19 @@ const SB_H=SB_KEY.startsWith("sb_")?{apikey:SB_KEY,"Content-Type":"application/j
    Setiap browser otomatis punya auth.uid() yang menetap, tanpa daftar.
    Sesi Admin (login email/password) disimpan dan diperpanjang otomatis dengan refresh token,
    jadi Admin tidak perlu login ulang tiap membuka web, sampai dia menekan Keluar. */
+/* catatan error non-fatal: jangan ditelan diam-diam (lihat console) */
+console.info('[rencala] build 2026-12-13-c (log admin + catch diperbaiki)');
+const warn=(t,e)=>{try{console.warn('[rencala] '+t,e)}catch(_){}};
 const AUTH=(()=>{
   const KA='rencala.auth.anon',KM='rencala.auth.admin';
   const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-  const sv=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}};
+  const sv=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){warn('simpan sesi login',e)}};
   let anon=ld(KA),adm=ld(KM),inflight=null,lastFail=null;const subs=[];
   const now=()=>Math.floor(Date.now()/1000);
   const norm=d=>({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||(now()+(d.expires_in||3600)),user_id:(d.user&&d.user.id)||null,email:(d.user&&d.user.email)||''});
   const cur=()=>adm||anon;
   const fresh=()=>{const s=cur();return !!(s&&s.access_token&&s.expires_at-now()>60)};
-  const fire=()=>subs.forEach(f=>{try{f()}catch(e){}});
+  const fire=()=>subs.forEach(f=>{try{f()}catch(e){warn('listener auth',e)}});
   const bad=e=>!!(e&&e.status&&e.status>=400&&e.status<500);
   async function post(path,body){
     const r=await fetch(SB_URL+path,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -2051,7 +2052,7 @@ try{const ids=JSON.parse(localStorage.getItem("alurkerja.lk")||"[]");
   ids.forEach(id=>{if(!PW[id])LK[id]={locked:true,ok:false}});
   const gone=new Set(ids.filter(id=>!PW[id]));
   if(gone.size){S.tasks=(S.tasks||[]).filter(t=>!gone.has(t.pid));S.snaps=(S.snaps||[]).filter(x=>!(x.p&&gone.has(x.p.id)))}
-}catch(e){}
+}catch(e){warn('baca cache kunci',e)}
 const FIRST=SB_ON&&!localStorage.getItem("alurkerja.v2");   // browser baru: belum ada cache
 let gateEl=null;
 function bootGate(on){
@@ -2061,6 +2062,11 @@ function bootGate(on){
 if(FIRST){bootGate(true);setTimeout(()=>bootGate(false),6000)}   // batas 6 detik kalau server tidak menjawab
 function badge(t,ok){let b=document.getElementById("cloudBadge");if(!b){b=document.createElement("div");b.id="cloudBadge";b.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9999;padding:4px 10px;border-radius:999px;font:12px system-ui;background:#111;color:#fff;opacity:.85;pointer-events:none";document.body.appendChild(b)}b.textContent=t;b.style.background=ok?"#15803d":"#b91c1c"}
 const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:p,tasks:S.tasks.filter(t=>t.pid===id),snaps:(S.snaps||[]).filter(x=>x.p&&x.p.id===id)}:null};
+let retryT=0;const DK='alurkerja.dirty';
+const dirtyGet=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return{}}};
+const dirtySet=d=>{try{localStorage.setItem(DK,JSON.stringify(d))}catch(e){console.warn('dirty tidak tersimpan',e)}};
+const markDirty=id=>{const d=dirtyGet();if(d[id]===undefined){d[id]=REV[id]||0;dirtySet(d)}};   // simpan rev dasar: bentrok tetap terdeteksi
+const clearDirty=id=>{const d=dirtyGet();if(id in d){delete d[id];dirtySet(d)}};
 async function cloudPush(keep){
   if(!SB_ON||!cloudReady)return;
   if(pushing){pushAgain=true;return}
@@ -2072,26 +2078,26 @@ async function cloudPush(keep){
       const d=pay(p.id);if(!d||CONF[p.id])continue;const js=JSON.stringify(d);
       if(SYNCED[p.id]===js)continue;
       try{
+        markDirty(p.id);
         const r=await saveP(p.id,d,keep);
-        if(r.ok){if(r.rev!=null)REV[p.id]=r.rev;delete CONF[p.id];delete REMX[p.id];delete FORCE[p.id];SYNCED[p.id]=js;if(!LK[p.id])LK[p.id]={locked:false,ok:true}}
+        if(r.ok){clearDirty(p.id);if(r.rev!=null)REV[p.id]=r.rev;delete CONF[p.id];delete REMX[p.id];delete FORCE[p.id];SYNCED[p.id]=js;if(!LK[p.id])LK[p.id]={locked:false,ok:true}}
         else{ok=false;if(r.err==="conflict")onConflict(p.id);else if(r.err==="badpw"||r.locked){if(r.locked&&typeof toast==="function")toast(lockMsg(r));LK[p.id]={locked:true,ok:false};delPW(p.id);render()}}
-      }catch(e){ok=false}
+      }catch(e){ok=false;console.warn('simpan proyek gagal',p.id,e)}
     }
     const sj=JSON.stringify({par:S.par});
     if(SYNCED.__s!==sj&&(typeof ROLE==='undefined'||ROLE.isAdm())){
-      try{const a={p_id:"__settings",p_pw:null,p_name:"",p_meta:{par:S.par},p_tasks:[],p_snaps:[]};let r;
-        if(!NOS2)try{r=await rpc("proj_save2",Object.assign(a,{p_base:0,p_force:true}),keep)}catch(e){if(e.message!=="404")throw e;NOS2=1}
-        if(!r)r=await rpc("proj_save",a,keep);
-        if(r.ok)SYNCED.__s=sj;else ok=false}catch(e){ok=false}
+      try{const a={p_id:"__settings",p_pw:null,p_name:"",p_meta:{par:S.par},p_tasks:[],p_snaps:[]};const r=await rpc("proj_save2",Object.assign(a,{p_base:0,p_force:true}),keep);
+        if(r.ok)SYNCED.__s=sj;else ok=false}catch(e){ok=false;console.warn('simpan pengaturan gagal',e)}
     }
   }finally{pushing=false}
   badge(ok?"☁ tersimpan":"☁ sebagian gagal simpan (data aman di browser)",ok);
+  if(!ok&&!retryT)retryT=setTimeout(()=>{retryT=0;cloudPush()},15000);   // coba lagi otomatis
   if(pushAgain){pushAgain=false;cloudPush()}
 }
 function cloudDelete(id){
   if(!SB_ON||!cloudReady)return;
-  ((window.ROLE&&ROLE.state.legacy)?rpc("proj_delete",{p_id:id,p_pw:PW[id]||null}):adminRpc("admin_delete_project",{p_project:id})).then(r=>{
-    if(r.ok){delete SYNCED[id];delete LK[id];delPW(id);rpc("proj_cleanup").catch(()=>{});badge("☁ proyek dihapus",true)}
+  adminRpc("admin_delete_project",{p_project:id}).then(r=>{
+    if(r.ok){delete SYNCED[id];delete LK[id];delPW(id);rpc("proj_cleanup").catch(e=>warn("proj_cleanup",e));badge("☁ proyek dihapus",true)}
     else badge("☁ gagal hapus di server (password salah?)",false)
   }).catch(()=>badge("☁ gagal hapus di server",false));
 }
@@ -2099,7 +2105,7 @@ async function cloudLoad(){
   if(!SB_ON)return;
   try{
     await loadRevs();
-    const [list,st]=await Promise.all([rpc("proj_list"),rpc("proj_get",{p_id:"__settings",p_pw:null}).catch(()=>null)]);
+    const [list,st]=await Promise.all([rpc("proj_list"),rpc("proj_get",{p_id:"__settings",p_pw:null}).catch(e=>{warn("muat pengaturan",e);return null})]);
     if(!list.length){cloudReady=true;badge("☁ terhubung (data pertama dikirim)",true);cloudPush();return}
     const got=await Promise.all(list.map(async it=>{
       const id=it.id,l={locked:!!it.locked,ok:!it.locked};let g=null;
@@ -2110,8 +2116,12 @@ async function cloudLoad(){
       return {id,it,l,g:g&&g.ok?g:null};
     }));
     const projects=[],tasks=[],snaps=[];LK={};
+    const dirty=dirtyGet(),keepLocal={};   // perubahan lokal yang belum pernah dikonfirmasi server: JANGAN ditimpa
+    for(const id of Object.keys(dirty)){const d=pay(id);if(d&&d.tasks)keepLocal[id]=d}
     for(const x of got){
       LK[x.id]=x.l;
+      const kl=x.g&&keepLocal[x.id];
+      if(kl){projects.push(Object.assign({},kl.meta,{id:x.id}));tasks.push(...kl.tasks);snaps.push(...kl.snaps);REV[x.id]=dirty[x.id];continue}
       const meta=Object.assign({},x.g?x.g.meta:x.it.meta,{id:x.id});
       projects.push(meta);
       if(x.g){tasks.push(...x.g.tasks);snaps.push(...(x.g.snaps||[]))}
@@ -2121,9 +2131,10 @@ async function cloudLoad(){
     S.par=S.par||{work:[1,2,3,4,5],cuti:true,off:{},custom:[]};
     (S.tasks||[]).forEach(t=>{if(!t.stat)t.stat={done:'done',doing:'prog',todo:'open'}[t.status]||'open'});
     SYNCED={};
-    for(const p of projects){if(LK[p.id].ok)SYNCED[p.id]=JSON.stringify(pay(p.id))}
+    for(const p of projects){if(LK[p.id].ok&&!keepLocal[p.id])SYNCED[p.id]=JSON.stringify(pay(p.id))}
     SYNCED.__s=JSON.stringify({par:S.par});
     bootGate(false);cloudReady=true;badge("☁ terhubung",true);render();
+    if(Object.keys(keepLocal).length){badge("☁ ada perubahan lokal belum terkirim, mengirim ulang…",false);cloudPush()}
   }catch(e){badge(e.message==="404"?"☁ jalankan SQL v2 di Supabase dulu":"☁ offline ("+e.message+"), pakai data browser",false)}finally{bootGate(false)}
 }
 const save=()=>{
@@ -2144,7 +2155,7 @@ const save=()=>{
       }
     }
     localStorage.setItem("alurkerja.lk",JSON.stringify(Object.keys(LK).filter(id=>LK[id].locked)));
-  }catch(e){}
+  }catch(e){warn("simpan cache lokal",e);if(typeof badge==="function")badge("☁ gagal menyimpan cache di browser",false)}
   if(SB_ON&&cloudReady){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudPush(),800)}
 };
 addEventListener("pagehide",()=>{if(cloudTimer){clearTimeout(cloudTimer);cloudPush(true)}});
@@ -3238,10 +3249,9 @@ function applyTpl(p,k){
     ch.forEach(([t,off,d])=>S.tasks.push(mk({num:++p.n,ord:++o,type:d?'task':'milestone',title:t,parent:P.id,start:fd(base+off*DAY),end:fd(base+(off+Math.max(d,1)-1)*DAY),dur:d})))});$('#pTpl').value=''}
 /* ===== Sinkron: pengaman bentrok + riwayat versi di server ===== */
 var REV={},CONF={},REMX={},FORCE={},NOS2=0;
-async function loadRevs(){try{const r=await rpc('proj_revs');if(r&&typeof r==='object')Object.keys(r).forEach(k=>{if(r[k]&&r[k].rev!=null)REV[k]=r[k].rev})}catch(e){if(e.message==='404')NOS2=1}}
+async function loadRevs(){try{const r=await rpc('proj_revs');if(r&&typeof r==='object')Object.keys(r).forEach(k=>{if(r[k]&&r[k].rev!=null)REV[k]=r[k].rev})}catch(e){console.warn('proj_revs gagal',e)}}
 async function saveP(id,d,keep){const a={p_id:id,p_pw:PW[id]||null,p_name:d.name,p_meta:d.meta,p_tasks:d.tasks,p_snaps:d.snaps};
-  if(!NOS2)try{return await rpc('proj_save2',Object.assign(a,{p_base:REV[id]||0,p_force:!!FORCE[id]}),keep)}catch(e){if(e.message!=='404')throw e;NOS2=1}
-  return rpc('proj_save',a,keep)}
+  return rpc('proj_save2',Object.assign(a,{p_base:REV[id]||0,p_force:!!FORCE[id]}),keep)}
 function onConflict(id){CONF[id]=1;syncBar()}
 function putP(id,g){const m=Object.assign({},g.meta,{id});S.projects=S.projects.map(x=>x.id===id?m:x);S.tasks=S.tasks.filter(t=>t.pid!==id).concat(g.tasks||[]);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id)).concat(g.snaps||[])}
 async function reloadP(id){try{const g=await rpc('proj_get',{p_id:id,p_pw:PW[id]||null});if(!g.ok)return toast('Gagal memuat ulang');await loadRevs();putP(id,g);delete CONF[id];delete REMX[id];SYNCED[id]=JSON.stringify(pay(id));HX=1;try{render()}finally{HX=0}toast('Proyek dimuat ulang dari server')}catch(e){toast('Gagal memuat ulang')}}
@@ -3250,7 +3260,7 @@ function syncBar(){let b=$('#syncBar');if(!b){b=document.createElement('div');b.
   const p=proj(),c=p&&CONF[p.id],r=p&&REMX[p.id];b.hidden=!(c||r);
   if(c||r){$('#sbT').textContent=c?'Proyek ini sudah diubah dari perangkat lain, dan ada perubahan di perangkat ini yang belum tersimpan. Muat ulang akan membuang perubahan di perangkat ini.':'Proyek ini sudah diubah dari perangkat lain. Muat ulang?';$('#sbF').hidden=!c}
   const hb=$('#hBtn');if(hb)hb.hidden=$('#verBtn').hidden||NOS2||!SB_ON}
-async function pollRevs(){if(!SB_ON||!cloudReady||NOS2||pushing||cloudTimer||document.hidden)return;try{const r=await rpc('proj_revs'),p=proj();if(p&&r[p.id]&&r[p.id].rev>(REV[p.id]||0)&&!CONF[p.id]){REMX[p.id]=1;syncBar()}}catch(e){}}
+async function pollRevs(){if(!SB_ON||!cloudReady||NOS2||pushing||cloudTimer||document.hidden)return;try{const r=await rpc('proj_revs'),p=proj();if(p&&r[p.id]&&r[p.id].rev>(REV[p.id]||0)&&!CONF[p.id]){REMX[p.id]=1;syncBar()}}catch(e){warn('pollRevs',e)}}
 setInterval(pollRevs,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollRevs()});
 function histUI(){const p=proj();let o=$('#ovHist');if(!o){o=document.createElement('div');o.className='ov';o.id='ovHist';
     o.innerHTML='<div class="modal wide" role="dialog" aria-modal="true"><h3>Riwayat versi di server</h3><p style="margin:0 0 8px;color:#626F86;font-size:13px">Setiap simpan ke server dicatat otomatis (30 versi terakhir). Memulihkan menjadi versi terbaru, jadi masih bisa dibatalkan dari riwayat ini.</p><div id="hBody"></div><div class="acts"><button class="btn ghost" id="hClose">Tutup</button></div></div>';document.body.appendChild(o);$('#hClose').onclick=closeAll;
@@ -3508,6 +3518,10 @@ uxObserver.observe(document.body,{childList:true,subtree:true});
 let ADMIN_SESSION=null,ADMIN_EMAIL='';
 function syncAdminVars(){const a=AUTH.admin();ADMIN_SESSION=a||null;ADMIN_EMAIL=(a&&a.email)||''}
 AUTH.onChange(syncAdminVars);syncAdminVars();
+/* log Admin (dulu di blok terpisah + pembungkus adminSignIn/adminUnlock; sekarang langsung di fungsinya) */
+const DEVID=(()=>{try{return(localStorage.getItem('rencala.dev')||'').slice(0,6)}catch(e){return''}})();
+const devInfo=()=>{const u=navigator.userAgent||'',b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser',o=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Mac OS/.test(u)?'macOS':/Linux/.test(u)?'Linux':'OS';return b+' · '+o+(DEVID?' · #'+DEVID:'')};
+const logEv=(action,pid)=>{const p=S.projects.find(x=>x.id===pid);return adminRpc('admin_log_event',{p_action:action,p_project_id:pid||'',p_project_name:p?p.name:'',p_device:devInfo()}).catch(e=>{console.warn('log admin gagal ('+action+')',e);})};
 async function adminSignIn(email,password){
   const s=await AUTH.passwordSignIn(email,password);
   let ok;
@@ -3521,11 +3535,12 @@ async function adminSignIn(email,password){
   if(ok!==true)throw new Error('Akun ini tidak memiliki akses Admin.');
   AUTH.setAdmin(Object.assign(s,{email}));      // tersimpan di browser, diperpanjang otomatis
   if(window.ROLE)await ROLE.load();
+  logEv('login');
   return true;
 }
 function adminSignOut(){
+  if(window.ROLE)ROLE.reset();                  // reset peran DULU supaya tidak ada panggilan admin dgn token anon
   AUTH.setAdmin(null);                          // kembali ke identitas biasa (viewer/editor)
-  if(window.ROLE)ROLE.reset();
   S.view='home';render();
   if(window.ROLE)ROLE.load();
 }
@@ -3546,13 +3561,14 @@ function adminView(){
   $('#view').innerHTML=`<div class="admin-wrap"><div class="admin-head"><div><h2>Admin Control Center</h2><div class="mut" style="font-size:12px;margin-top:4px">Pengelolaan akses proyek Rencala</div></div><span class="admin-user">${esc(ADMIN_EMAIL)}</span><button class="btn ghost" id="adminLogout">Keluar</button></div><div class="admin-kpis"><div class="admin-kpi"><small>Total proyek pada perangkat ini</small><strong>${ps.length}</strong></div><div class="admin-kpi"><small>Proyek terkunci</small><strong>${locked}</strong></div><div class="admin-kpi"><small>Role</small><strong style="font-size:18px">Super Admin</strong></div></div><section class="admin-panel"><h3>Akses proyek</h3><p class="admin-note">Daftar ini menampilkan proyek yang telah dimuat pada perangkat ini. Pembukaan kunci dilakukan di server dan hanya diizinkan untuk Super Admin.</p>${rows?`<div style="overflow:auto"><table class="admin-table"><thead><tr><th>Proyek</th><th>Project key</th><th>Akses</th><th style="text-align:right">Tindakan</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="admin-empty">Belum ada proyek yang dimuat.</div>'}</section></div>`;
 }
 async function adminUnlock(id,button){
+  const was=!!(LK[id]&&LK[id].locked);
   if(!confirm('Buka kunci proyek ini? Password proyek akan dihapus dari server.'))return;
   button.disabled=true;button.textContent='Memproses…';
   try{const result=await adminRpc('admin_unlock_project',{p_id:id});if(!result||result.ok!==true)throw new Error(result&&result.err==='notfound'?'Proyek tidak ditemukan di server.':'Server menolak pembukaan kunci.');
     delete LK[id];delPW(id);
     // Muat ulang data proyek tanpa password setelah password server dihapus
     const g=await rpc('proj_get',{p_id:id,p_pw:''});
-    if(g&&g.ok){const p=S.projects.find(x=>x.id===id);if(p&&g.meta)Object.assign(p,g.meta,{id});S.tasks=S.tasks.filter(t=>t.pid!==id).concat(g.tasks||[]);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id)).concat(g.snaps||[]);LK[id]={locked:false,ok:true};SYNCED[id]=JSON.stringify(pay(id));}
+    if(g&&g.ok){const p=S.projects.find(x=>x.id===id);if(p&&g.meta)Object.assign(p,g.meta,{id});S.tasks=S.tasks.filter(t=>t.pid!==id).concat(g.tasks||[]);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id)).concat(g.snaps||[]);LK[id]={locked:false,ok:true};SYNCED[id]=JSON.stringify(pay(id));if(was)logEv('unlock',id);}
     render();badge('Proyek berhasil dibuka',true);
   }catch(e){alert(e.message||'Gagal membuka kunci proyek.');button.disabled=false;button.textContent='Buka kunci'}
 }
@@ -3712,7 +3728,7 @@ cloudLoad();
       S.tasks.forEach(t=>{if(t.pid!==p.id)return;const b=base[t.id];if(b===undefined||b!==strip(t)){const en=window.rcDiff(((cache[p.id]||{}).ob||{})[t.id],t,me,now);if(en){t.log=(t.log||[]).concat([en]).slice(-15)}t.mby=me;t.mat=now}});
     });
   }
-  {const orig=cloudPush;cloudPush=function(){try{stampChanged()}catch(e){}return orig.apply(this,arguments)}}
+  {const orig=cloudPush;cloudPush=function(){try{stampChanged()}catch(e){warn('stampChanged',e)}return orig.apply(this,arguments)}}
 
   let hdr=null;
   function header(){
@@ -3816,8 +3832,8 @@ cloudLoad();
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(dlgOn()){e.stopImmediatePropagation();e.preventDefault();dlgHide();return}{const im=document.getElementById('rcImpact');if(im&&im.classList.contains('on')){e.stopImmediatePropagation();e.preventDefault();window.rcHideImpact&&window.rcHideImpact();return}}if(dirty()){e.stopImmediatePropagation();e.preventDefault();askDiscard()}},true);
 
   /* setelah setiap render */
-  {const orig=render;render=function(){const r=orig.apply(this,arguments);try{meLabel();decorTasks();header();if(S.cur!==PCUR){PCUR=S.cur;PRES={};setTimeout(listNow,400)}decorate()}catch(e){}return r}}
-  try{decorTasks();header();decorate()}catch(e){}
+  {const orig=render;render=function(){const r=orig.apply(this,arguments);try{meLabel();decorTasks();header();if(S.cur!==PCUR){PCUR=S.cur;PRES={};setTimeout(listNow,400)}decorate()}catch(e){warn('render presence',e)}return r}}
+  try{decorTasks();header();decorate()}catch(e){warn('init presence',e)}
 })();
 
 /* ======================================================================
@@ -3832,11 +3848,6 @@ cloudLoad();
   {const ov=document.getElementById('ovTask');let was=false;new MutationObserver(()=>{const on=ov.classList.contains('on');if(on&&!was)CKEDIT=null;was=on}).observe(ov,{attributes:true,attributeFilter:['class']})}
 
   /* log Admin */
-  const DEVID=(()=>{try{return(localStorage.getItem('rencala.dev')||'').slice(0,6)}catch(e){return''}})();
-  const devInfo=()=>{const u=navigator.userAgent||'',b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser',o=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Mac OS/.test(u)?'macOS':/Linux/.test(u)?'Linux':'OS';return b+' · '+o+(DEVID?' · #'+DEVID:'')};
-  const logEv=(action,pid)=>{const p=S.projects.find(x=>x.id===pid);return adminRpc('admin_log_event',{p_action:action,p_project_id:pid||'',p_project_name:p?p.name:'',p_device:devInfo()}).catch(()=>{})};
-  {const o=adminSignIn;adminSignIn=async function(){const r=await o.apply(this,arguments);logEv('login');return r}}
-  {const o=adminUnlock;adminUnlock=async function(id){const was=LK[id]&&LK[id].locked;const r=await o.apply(this,arguments);if(was&&LK[id]&&!LK[id].locked)logEv('unlock',id);return r}}
 
   const askPw=()=>new Promise(res=>{
     const d=document.createElement('div');d.className='rcdlg on';
@@ -3882,8 +3893,8 @@ cloudLoad();
     if(e.target.closest('#rcLogReload'))loadLog(document.getElementById('rcLogBox'));
     if(e.target.closest('[data-admin-unlock]'))setTimeout(()=>{const bx=document.getElementById('rcLogBox');if(bx&&S.view==='admin')loadLog(bx)},2500);
   });
-  {const o=render;render=function(){const r=o.apply(this,arguments);try{xb.hidden=!(S.view==='timeline'&&!LOCKED());if(S.view==='admin')decorAdmin()}catch(e){}return r}}
-  try{if(S.view==='admin')decorAdmin()}catch(e){}
+  {const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.view==='admin')decorAdmin()}catch(e){console.warn('decorAdmin gagal',e)}return r}}
+  try{if(S.view==='admin')decorAdmin()}catch(e){warn('decorAdmin awal',e)}
 })();
 
 /* ======================================================================
@@ -4074,7 +4085,7 @@ cloudLoad();
   const slot=document.getElementById('expXlsSlot'),b=document.createElement('button');
   b.type='button';b.id='dlPng';b.className='btn ghost hpop-item';b.textContent='Unduh PNG';b.title='Gambar timeline 1 slide 16:9 (sama dengan PPT Timeline saja), resolusi tinggi';b.hidden=true;
   if(slot)slot.appendChild(b);b.onclick=runPng;
-  const o=render;render=function(){const r=o.apply(this,arguments);try{b.hidden=!(S.view==='timeline'&&!LOCKED());if(typeof syncHeaderSections==='function')syncHeaderSections()}catch(e){}return r};
+  const o=render;render=function(){const r=o.apply(this,arguments);try{b.hidden=!(S.view==='timeline'&&!LOCKED());if(typeof syncHeaderSections==='function')syncHeaderSections()}catch(e){warn('render header',e)}return r};
 })();
 
 /* ======================================================================
@@ -4139,7 +4150,7 @@ cloudLoad();
         detail: { iso: current, dmy: wibTodayDMY() }
       }));
       if (typeof window.render === 'function') {
-        try { window.render(); } catch (_) {}
+        try { window.render(); } catch (e) { warn('render rollover', e); }
       }
     }
   }
@@ -4751,8 +4762,7 @@ cloudLoad();
     if(e.key==="?"&&!typing&&!backdrop.classList.contains("is-open")){e.preventDefault();openHelp();}
   });
 })();
-</script>
-<script>
+;
 /* ======================================================================
    [10] Peran Viewer / Editor per proyek (disetujui Admin)
    - Semua orang membuka link yang sama dan otomatis jadi Viewer.
@@ -4801,12 +4811,11 @@ cloudLoad();
       R.loaded=true;R.legacy=false;R.err=null;
       try{localStorage.setItem(CK,JSON.stringify({uid:w.uid,admin:R.admin,canCreate:R.canCreate,map:R.map}))}catch(e){}
     }catch(e){
-      if(e&&e.message==='404'){R.legacy=true;R.loaded=true;R.err=null;noteSql()}
-      else{
+      {
         R.err=(e&&e.message)||'gagal';
         if(!R.loaded){   // offline: pakai peran terakhir yang diketahui; server tetap menolak kalau salah
           try{const c=JSON.parse(localStorage.getItem(CK)||'null');
-            if(c&&c.uid&&c.uid===AUTH.uid())Object.assign(R,{uid:c.uid,admin:!!c.admin&&!!AUTH.admin(),canCreate:!!c.canCreate,map:c.map||{},loaded:true})}catch(x){}
+            if(c&&c.uid&&c.uid===AUTH.uid())Object.assign(R,{uid:c.uid,admin:!!c.admin&&!!AUTH.admin(),canCreate:!!c.canCreate,map:c.map||{},loaded:true})}catch(x){warn('cache peran',x)}
         }
       }
     }finally{loading=false}
@@ -4931,8 +4940,18 @@ cloudLoad();
   function badge0(){const b=document.getElementById('goAdmin');const s=b&&b.querySelector('.edbadge');if(s)s.remove()}
   async function pend(){
     const before=R.pending;
-    try{const l=await rpc('admin_editor_list',{p_status:'pending'},true);R.pending=Array.isArray(l)?l.length:0}catch(e){R.pending=0}
-    try{const d=await rpc('admin_delete_list',{},true);R.pending+=Array.isArray(d)?d.length:0}catch(e){}
+    /* Panggil RPC admin hanya dengan token ADMIN yang masih aktif. Kalau sesi admin sudah
+       hilang (logout / login sedang berganti), jangan kirim apa pun -> tidak ada 403. */
+    let tok=null;
+    try{await AUTH.ensure()}catch(e){}
+    const a0=AUTH.admin();tok=a0&&a0.access_token;
+    if(!tok||!R.admin){R.pending=0;badge0();return}
+    const still=()=>{const a=AUTH.admin();return !!(a&&a.access_token===tok)};
+    const call=(fn,args)=>AUTH.rpcWith(tok,fn,args);
+    try{const l=await call('admin_editor_list',{p_status:'pending'});R.pending=Array.isArray(l)?l.length:0}catch(e){R.pending=0}
+    if(!still()){R.pending=0;badge0();return}
+    try{const d=await call('admin_delete_list',{});R.pending+=Array.isArray(d)?d.length:0}catch(e){warn('admin_delete_list',e)}
+    if(!still()){R.pending=0;badge0();return}
     const b=document.getElementById('goAdmin');
     if(b){
       let s=b.querySelector('.edbadge');
@@ -5002,7 +5021,7 @@ cloudLoad();
         S.tasks=S.tasks.filter(t=>t.pid!==id);S.projects=S.projects.filter(x=>x.id!==id);
         delete SYNCED[id];delete LK[id];try{delPW(id)}catch(x){}
         if(S.cur===id){S.cur=(S.projects[0]||{}).id;if(S.view!=='admin')S.view='home'}
-        try{save()}catch(x){}
+        try{save()}catch(x){warn('save setelah hapus',x)}
         toast('Proyek dihapus');render();
       }else toast('Permintaan hapus ditolak');
     }catch(err){alert(err.message||'Gagal memproses.')}
