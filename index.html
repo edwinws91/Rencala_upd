@@ -1382,6 +1382,21 @@ select:not(.sx):not([multiple]){padding-right:36px!important;text-overflow:ellip
 select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!important}
 #pYear{min-width:92px}
 </style>
+<style>
+/* ===== Admin Center: kelola proyek + log berhalaman ===== */
+.admin-actions{flex-wrap:wrap}
+.adm-phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-search,.lg-tools select,.lg-tools input{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+.adm-search{min-width:240px}
+.lg-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lg-tools input{flex:1;min-width:200px}
+.lg-day td{background:#F7F8F9;color:#626F86;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding-top:6px;padding-bottom:6px}
+.lg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.adm-act.edit{background:#FFF7D6;color:#7F5F01}
+.adm-act.delete{background:#FFECEB;color:#AE2A19}
+.adm-act.duplicate{background:#F3F0FF;color:#5E4DB2}
+#piKeyWrap[hidden]{display:none}
+</style>
 </head>
 <body>
 <aside id="side">
@@ -1587,6 +1602,16 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
     <label class="f"><span>Nama Anda</span><input id="edReqName" maxlength="40" autocomplete="name" placeholder="Nama yang dikenali admin"></label>
     <p class="err" id="edReqErr"></p>
     <div class="acts"><button class="btn" id="edReqGo">Kirim permintaan</button><button class="btn ghost" data-close>Batal</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovAdmDel">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="admDelT">
+    <h3 id="admDelT">Hapus proyek</h3>
+    <p class="hint" id="admDelInfo"></p>
+    <label class="f"><span>Ketik nama proyek untuk konfirmasi</span><input id="admDelName" autocomplete="off"></label>
+    <p class="err" id="admDelErr"></p>
+    <div class="acts"><button class="btn danger" id="admDelGo" type="button">Hapus permanen</button><button class="btn ghost" data-close>Batal</button></div>
   </div>
 </div>
 
@@ -3606,10 +3631,23 @@ async function adminRpc(fn,args){
   return d;
 }
 function adminLoginOpen(){const ov=document.getElementById('ovAdminLogin');ov.classList.add('on');setTimeout(()=>document.getElementById('adminEmail').focus(),30)}
+let ADMQ='';
+function admRows(){
+  const q=ADMQ.trim().toLowerCase();
+  const ps=(S.projects||[]).slice().sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'id'));
+  const list=q?ps.filter(p=>[p.name,p.key,p.projectId,p.crId,p.id].some(v=>String(v||'').toLowerCase().includes(q))):ps;
+  if(!list.length)return '<tr><td colspan="4"><div class="admin-empty">'+(q?'Tidak ada proyek yang cocok.':'Belum ada proyek yang dimuat.')+'</div></td></tr>';
+  return list.map(p=>{
+    const l=!!(LK[p.id]&&LK[p.id].locked);
+    const n=l?null:S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase').length;
+    const ids=[p.projectId?'Project ID '+p.projectId:'',p.crId?'CR '+p.crId:''].filter(Boolean).join(' · ');
+    const b=(a,t,c,dis,tip)=>`<button class="btn ${c||'ghost'}" data-pa="${a}" data-pid="${esc(p.id)}"${dis?' disabled':''}${tip?` title="${esc(tip)}"`:''}>${t}</button>`;
+    return `<tr><td><b>${esc(p.name||'Tanpa nama')}</b><div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></td><td>${esc(ids||'—')}<div class="mut">${n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span></td><td><div class="admin-actions">${b('open','Buka')}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:`<button class="btn ghost" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}${b('del','Hapus','ghost danger')}</div></td></tr>`;
+  }).join('');
+}
 function adminView(){
   const ps=S.projects||[],locked=ps.filter(p=>LK[p.id]&&LK[p.id].locked).length;
-  const rows=ps.map(p=>{const l=LK[p.id]&&LK[p.id].locked;return `<tr><td><b>${esc(p.name||'Tanpa nama')}</b><div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></td><td>${esc(p.key||'—')}</td><td><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span></td><td><div class="admin-actions">${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:'<span class="mut">—</span>'}</div></td></tr>`}).join('');
-  $('#view').innerHTML=`<div class="admin-wrap"><div class="admin-head"><div><h2>Admin Control Center</h2><div class="mut" style="font-size:12px;margin-top:4px">Pengelolaan akses proyek Rencala</div></div><span class="admin-user">${esc(ADMIN_EMAIL)}</span><button class="btn ghost" id="adminLogout">Keluar</button></div><div class="admin-kpis"><div class="admin-kpi"><small>Total proyek pada perangkat ini</small><strong>${ps.length}</strong></div><div class="admin-kpi"><small>Proyek terkunci</small><strong>${locked}</strong></div><div class="admin-kpi"><small>Role</small><strong style="font-size:18px">Super Admin</strong></div></div><section class="admin-panel"><h3>Akses proyek</h3><p class="admin-note">Daftar ini menampilkan proyek yang telah dimuat pada perangkat ini. Pembukaan kunci dilakukan di server dan hanya diizinkan untuk Super Admin.</p>${rows?`<div style="overflow:auto"><table class="admin-table"><thead><tr><th>Proyek</th><th>Project key</th><th>Akses</th><th style="text-align:right">Tindakan</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="admin-empty">Belum ada proyek yang dimuat.</div>'}</section></div>`;
+  $('#view').innerHTML=`<div class="admin-wrap"><div class="admin-head"><div><h2>Admin Control Center</h2><div class="mut" style="font-size:12px;margin-top:4px">Pengelolaan proyek dan akses Rencala</div></div><span class="admin-user">${esc(ADMIN_EMAIL)}</span><button class="btn ghost" id="adminLogout">Keluar</button></div><div class="admin-kpis"><div class="admin-kpi"><small>Total proyek pada perangkat ini</small><strong>${ps.length}</strong></div><div class="admin-kpi"><small>Proyek terkunci</small><strong>${locked}</strong></div><div class="admin-kpi"><small>Role</small><strong style="font-size:18px">Super Admin</strong></div></div><section class="admin-panel"><div class="adm-phead"><h3 style="margin:0;flex:1">Kelola proyek</h3><input id="admQ" type="search" class="adm-search" placeholder="Cari nama, key, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(ADMQ)}" autocomplete="off"></div><p class="admin-note">Buka proyek, ubah info umum (nama, ID, key, prioritas, deskripsi), duplikat, kunci, atau hapus permanen. Pembukaan kunci dan penghapusan dilakukan di server dan hanya diizinkan untuk Admin.</p><div style="overflow:auto"><table class="admin-table"><thead><tr><th>Proyek</th><th>Info</th><th>Akses</th><th style="text-align:right">Tindakan</th></tr></thead><tbody id="admRows">${admRows()}</tbody></table></div></section></div>`;
 }
 async function adminUnlock(id,button){
   const was=!!(LK[id]&&LK[id].locked);
@@ -3919,31 +3957,89 @@ cloudLoad();
     }catch(e){alert(e.message||'Gagal mengunci ulang.');btn.disabled=false;btn.textContent='Kunci ulang'}
   }
   const fmt=t=>{const d=new Date(t);return isNaN(d)?'':stamp(d.getTime())};
-  const AL={login:'Masuk Admin',unlock:'Buka kunci',relock:'Kunci ulang'};
-  async function loadLog(box){
-    box.innerHTML='<div class="mut" style="padding:8px 0">Memuat log…</div>';
+  const AL={login:'Masuk Admin',unlock:'Buka kunci',relock:'Kunci ulang',edit:'Ubah info',delete:'Hapus proyek',duplicate:'Duplikat'};
+  const LOGF=[['all','Semua aktivitas'],['changes','Perubahan data (tanpa masuk)'],['login','Masuk Admin'],['lock','Buka / kunci ulang'],['edit','Ubah info'],['delete','Hapus proyek']];
+  const LG={rows:[],more:false,before:null,filter:'all',q:'',loading:false,legacy:false,all:null};
+  const dkey=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+  const dlabel=t=>{const d=new Date(t);if(isNaN(d))return'';const k=dkey(t),n=new Date(),y=new Date(n.getTime()-864e5);
+    if(k===dkey(n))return'Hari ini';if(k===dkey(y))return'Kemarin';
+    return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+  const hm=t=>{const d=new Date(t);return isNaN(d)?'':String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+  const lgMatch=r=>{
+    const f=LG.filter,a=r.action;
+    if(f==='changes'&&a==='login')return false;
+    if(f==='login'&&a!=='login')return false;
+    if(f==='lock'&&a!=='unlock'&&a!=='relock')return false;
+    if(f==='edit'&&a!=='edit'&&a!=='duplicate')return false;
+    if(f==='delete'&&a!=='delete')return false;
+    const q=LG.q.trim().toLowerCase();
+    return !q||[r.admin_email,r.project_name,r.device].some(v=>String(v||'').toLowerCase().includes(q));
+  };
+  function lgDraw(box){
+    if(!LG.rows.length){box.innerHTML='<div class="admin-empty">'+(LG.filter==='all'&&!LG.q.trim()?'Belum ada aktivitas tercatat.':'Tidak ada aktivitas yang cocok.')+'</div>';return}
+    let last='',h='';
+    LG.rows.forEach(r=>{
+      const k=dkey(r.at);
+      if(k!==last){last=k;h+='<tr class="lg-day"><td colspan="5">'+esc(dlabel(r.at))+'</td></tr>'}
+      h+='<tr><td>'+esc(hm(r.at))+'</td><td>'+esc(r.admin_email||'')+'</td><td><span class="adm-act '+esc(r.action)+'">'+esc(AL[r.action]||r.action)+'</span></td><td>'+esc(r.project_name||'—')+'</td><td>'+esc(r.device||'')+(r.ip?'<div class="mut">IP '+esc(r.ip)+'</div>':'')+'</td></tr>';
+    });
+    box.innerHTML='<div style="overflow:auto"><table class="admin-table adm-log"><thead><tr><th>Jam</th><th>Admin</th><th>Aksi</th><th>Proyek</th><th>Perangkat</th></tr></thead><tbody>'+h+'</tbody></table></div>'
+      +'<div class="lg-foot"><span class="mut">Menampilkan '+LG.rows.length+' aktivitas'+(LG.more?'':' · sudah semuanya')+'</span>'+(LG.more?'<button class="btn ghost" id="lgMore" type="button">Tampilkan 20 lagi</button>':'')+'</div>';
+  }
+  async function logFetch(reset){
+    const box=document.getElementById('rcLogBox');if(!box||LG.loading)return;
+    LG.loading=true;
+    if(reset){LG.rows=[];LG.before=null;LG.more=false;box.innerHTML='<div class="mut" style="padding:8px 0">Memuat log…</div>'}
+    const more=document.getElementById('lgMore');if(more){more.disabled=true;more.textContent='Memuat…'}
     try{
-      const L=await adminRpc('admin_list_log',{p_limit:50});
-      box.innerHTML=Array.isArray(L)&&L.length?'<div style="overflow:auto"><table class="admin-table adm-log"><thead><tr><th>Waktu</th><th>Admin</th><th>Aksi</th><th>Proyek</th><th>Perangkat</th></tr></thead><tbody>'+L.map(r=>'<tr><td>'+esc(fmt(r.at))+'</td><td>'+esc(r.admin_email||'')+'</td><td><span class="adm-act '+esc(r.action)+'">'+esc(AL[r.action]||r.action)+'</span></td><td>'+esc(r.project_name||'—')+'</td><td>'+esc(r.device||'')+(r.ip?'<div class="mut">IP '+esc(r.ip)+'</div>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="admin-empty">Belum ada aktivitas tercatat.</div>';
-    }catch(e){box.innerHTML='<div class="admin-empty">Log belum aktif di server. Jalankan <b>supabase-admin-log.sql</b> di Supabase SQL Editor, lalu muat ulang.</div>'}
+      if(!LG.legacy){
+        try{
+          const r=await adminRpc('admin_log_page',{p_limit:reset?10:20,p_before:LG.before,p_filter:LG.filter,p_q:LG.q.trim()||null});
+          const rows=Array.isArray(r&&r.rows)?r.rows:[];
+          LG.rows=LG.rows.concat(rows);LG.more=!!(r&&r.more);
+          if(rows.length)LG.before=rows[rows.length-1].id;
+        }catch(e){
+          if(/could not find|schema cache|404/i.test(String(e.message)))LG.legacy=true;else throw e;
+        }
+      }
+      if(LG.legacy){   // fungsi admin_log_page belum ada: pakai log lama dan paging di browser
+        if(!LG.all){const L=await adminRpc('admin_list_log',{p_limit:300});LG.all=(Array.isArray(L)?L:[]).slice().sort((a,b)=>new Date(b.at)-new Date(a.at))}
+        const f=LG.all.filter(lgMatch),n=reset?10:LG.rows.length+20;
+        LG.rows=f.slice(0,n);LG.more=f.length>n;
+      }
+      lgDraw(box);
+    }catch(e){
+      box.innerHTML='<div class="admin-empty">Log belum aktif di server. Jalankan <b>supabase-admin-log.sql</b> dan <b>supabase-admin-center.sql</b> di Supabase SQL Editor, lalu muat ulang.</div>';
+    }finally{LG.loading=false}
   }
   function decorAdmin(){
     document.querySelectorAll('.admin-table:not(.adm-log) tbody tr').forEach(tr=>{
       const act=tr.querySelector('.admin-actions');if(!act||act.querySelector('[data-admin-unlock],[data-admin-relock]'))return;
       const id=((tr.querySelector('.mut')||{}).textContent||'').split(' · ').pop().trim();
       if(!id||!S.projects.some(p=>p.id===id))return;
-      act.innerHTML='<button class="btn ghost" data-admin-relock="'+esc(id)+'">Kunci ulang</button>';
+      act.insertAdjacentHTML('afterbegin','<button class="btn ghost" data-admin-relock="'+esc(id)+'">Kunci ulang</button>');
     });
     const wrap=document.querySelector('.admin-wrap');if(!wrap||wrap.querySelector('#rcLog'))return;
     const sec=document.createElement('section');sec.className='admin-panel';sec.id='rcLog';
-    sec.innerHTML='<div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Log aktivitas Admin</h3><button class="btn ghost" id="rcLogReload" type="button">Muat ulang</button></div><p class="admin-note">Mencatat siapa masuk, membuka kunci, atau mengunci ulang proyek, kapan, dan dari perangkat mana.</p><div id="rcLogBox"></div>';
-    wrap.appendChild(sec);loadLog(sec.querySelector('#rcLogBox'));
+    sec.innerHTML='<div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Log aktivitas Admin</h3><button class="btn ghost" id="rcLogReload" type="button">Muat ulang</button></div>'
+      +'<p class="admin-note">Mencatat siapa masuk, membuka kunci, mengubah, atau menghapus proyek, kapan, dan dari perangkat mana. Tampil 10 terbaru; sisanya dimuat bertahap.</p>'
+      +'<div class="lg-tools"><select id="lgFilter" aria-label="Filter aktivitas">'+LOGF.map(f=>'<option value="'+f[0]+'">'+f[1]+'</option>').join('')+'</select>'
+      +'<input id="lgQ" type="search" placeholder="Cari admin, proyek, perangkat…" aria-label="Cari log" autocomplete="off"></div><div id="rcLogBox"></div>';
+    wrap.appendChild(sec);
+    sec.querySelector('#lgFilter').value=LG.filter;sec.querySelector('#lgQ').value=LG.q;
+    logFetch(true);
   }
-  document.getElementById('view').addEventListener('click',e=>{
-    const b=e.target.closest('[data-admin-relock]');if(b)relock(b.dataset.adminRelock,b);
-    if(e.target.closest('#rcLogReload'))loadLog(document.getElementById('rcLogBox'));
-    if(e.target.closest('[data-admin-unlock]'))setTimeout(()=>{const bx=document.getElementById('rcLogBox');if(bx&&S.view==='admin')loadLog(bx)},2500);
-  });
+  {
+    const vw=document.getElementById('view');let lgT=null;
+    vw.addEventListener('click',e=>{
+      const b=e.target.closest('[data-admin-relock]');if(b)relock(b.dataset.adminRelock,b);
+      if(e.target.closest('#rcLogReload')){LG.all=null;logFetch(true)}
+      if(e.target.closest('#lgMore'))logFetch(false);
+      if(e.target.closest('[data-admin-unlock]'))setTimeout(()=>{if(S.view==='admin'){LG.all=null;logFetch(true)}},2500);
+    });
+    vw.addEventListener('change',e=>{if(e.target.id==='lgFilter'){LG.filter=e.target.value;logFetch(true)}});
+    vw.addEventListener('input',e=>{if(e.target.id==='lgQ'){clearTimeout(lgT);lgT=setTimeout(()=>{LG.q=e.target.value;logFetch(true)},300)}});
+  }
   {const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.view==='admin')decorAdmin()}catch(e){console.warn('decorAdmin gagal',e)}return r}}
   try{if(S.view==='admin')decorAdmin()}catch(e){warn('decorAdmin awal',e)}
 })();
@@ -5194,6 +5290,95 @@ cloudLoad();
   if(location.hash==='#admin')setTimeout(()=>{const b=document.getElementById('goAdmin');if(b)b.click()},700);
   paint();
   load();
+})();
+</script>
+<script>
+/* ======================================================================
+   [11] Admin Center: aksi proyek (buka, ubah info, duplikat, hapus)
+   ====================================================================== */
+(function(){
+  const logEv2=(action,pid,name)=>{
+    const a={p_action:action,p_project_id:pid||'',p_project_name:name||'',p_device:devInfo()};
+    return adminRpc('rc_log',a).catch(()=>adminRpc('admin_log_event',a)).catch(e=>console.warn('log admin gagal ('+action+')',e));
+  };
+  const reloadLog=()=>{if(S.view==='admin'){const b=document.getElementById('rcLogReload');if(b)b.click()}};
+
+  /* --- tombol di tabel Kelola proyek --- */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('[data-pa]');if(!b||b.disabled)return;
+    const id=b.dataset.pid,a=b.dataset.pa;
+    if(!S.projects.some(p=>p.id===id))return;
+    if(a==='open'){S.cur=id;RESET=1;S.view='dash';render();return}
+    if(a==='info'){S.cur=id;document.getElementById('infoProj').click();return}
+    if(a==='dup'){S.cur=id;document.getElementById('dupProj').click();return}
+    if(a==='del')delOpen(id);
+  });
+  document.addEventListener('input',e=>{
+    if(e.target&&e.target.id==='admQ'){ADMQ=e.target.value;const t=document.getElementById('admRows');if(t)t.innerHTML=admRows()}
+  });
+
+  /* --- ubah info: admin juga bisa mengganti Key proyek; perubahan dicatat di log --- */
+  {
+    const wrap=document.createElement('label');wrap.className='f';wrap.id='piKeyWrap';wrap.hidden=true;
+    wrap.innerHTML='<span>Key proyek (2–6 huruf/angka, dipakai di ID aktivitas)</span><input id="piKey" maxlength="6" autocomplete="off" placeholder="mis. ODL">';
+    const nm=document.getElementById('piName');if(nm&&nm.closest('label'))nm.closest('label').after(wrap);
+    const bi=document.getElementById('infoProj'),oi=bi.onclick;
+    bi.onclick=function(){
+      oi.apply(this,arguments);
+      const p=proj(),k=document.getElementById('piKey');
+      const adm=!!(window.ROLE&&ROLE.isAdm());
+      wrap.hidden=!adm;if(adm&&p&&k)k.value=p.key||'';
+    };
+    const sp=document.getElementById('savePi'),os=sp.onclick;
+    sp.onclick=function(){
+      const p=proj();if(!p)return;
+      const adm=!wrap.hidden,nk=adm?document.getElementById('piKey').value.trim().toUpperCase():null;
+      if(adm&&!/^[A-Z0-9]{2,6}$/.test(nk)){document.getElementById('piErr').textContent='Key proyek harus 2 sampai 6 huruf atau angka.';return}
+      const id=p.id,keyChanged=adm&&nk!==(p.key||'');
+      os.apply(this,arguments);
+      if(document.getElementById('ovProjInfo').classList.contains('on'))return;   // validasi bawaan menolak
+      if(keyChanged){p.key=nk;render()}
+      if(S.view==='admin'&&ADMIN_SESSION){logEv2('edit',id,p.name).then(reloadLog)}
+    };
+  }
+
+  /* --- hapus proyek (konfirmasi dengan mengetik nama) --- */
+  let delId=null;
+  function delOpen(id){
+    const p=S.projects.find(x=>x.id===id);if(!p)return;
+    delId=id;
+    const l=!!(LK[id]&&LK[id].locked);
+    document.getElementById('admDelInfo').textContent='Proyek "'+(p.name||'Tanpa nama')+'" beserta semua aktivitas, risiko, dan versi akan dihapus dari server dan tidak bisa dikembalikan.'+(l?' Proyek ini terkunci password; Admin tetap bisa menghapusnya.':'');
+    document.getElementById('admDelName').value='';
+    document.getElementById('admDelErr').textContent='';
+    document.getElementById('ovAdmDel').classList.add('on');
+    setTimeout(()=>document.getElementById('admDelName').focus(),30);
+  }
+  async function delGo(){
+    const id=delId,p=S.projects.find(x=>x.id===id),err=document.getElementById('admDelErr'),btn=document.getElementById('admDelGo');
+    if(!p)return;
+    if(document.getElementById('admDelName').value.trim().toLowerCase()!==String(p.name||'').trim().toLowerCase()){err.textContent='Nama yang diketik belum sama dengan nama proyek.';return}
+    btn.disabled=true;err.textContent='';
+    try{
+      if(LK[id]||SYNCED[id]!==undefined){
+        const r=await adminRpc('admin_delete_project',{p_project:id});
+        if(!r||r.ok!==true)throw new Error('Server menolak penghapusan.');
+        await logEv2('delete',id,p.name);
+        adminRpc('rc_after_project_delete',{p_project:id}).catch(()=>{});
+        rpc('proj_cleanup').catch(()=>{});
+      }
+      S.tasks=S.tasks.filter(t=>t.pid!==id);
+      S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id));
+      S.projects=S.projects.filter(x=>x.id!==id);
+      delete SYNCED[id];delete LK[id];delPW(id);
+      if(S.cur===id)S.cur=(S.projects[0]||{}).id;
+      closeAll();render();toast('Proyek dihapus');
+      setTimeout(reloadLog,400);
+    }catch(e){err.textContent=e.message||'Gagal menghapus proyek.'}
+    finally{btn.disabled=false}
+  }
+  document.getElementById('admDelGo').addEventListener('click',delGo);
+  document.getElementById('admDelName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();delGo()}});
 })();
 </script>
 </body>
