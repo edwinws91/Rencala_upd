@@ -1612,7 +1612,7 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
           <article class="rc-card rc-searchable">
             <span class="rc-step-num">3</span>
             <h3>Susun Jadwal &amp; Pantau</h3>
-            <p>Buka proyek untuk mengatur fase dan task di papan Kanban atau timeline Gantt, lalu perbarui status harian di menu <strong>Overview</strong>.</p>
+            <p>Buka proyek untuk mengatur fase dan aktivitas di papan Kanban atau timeline Gantt, lalu perbarui status harian di menu <strong>Overview</strong>.</p>
           </article>
         </div>
         <div class="rc-callout rc-searchable">
@@ -1792,55 +1792,115 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
         </div>
       </section>
 
-      <section class="rc-help-panel rc-manual-section" data-panel="proyek"><h2 class="rc-manual-heading">Proyek &amp; CR</h2>
+            <section class="rc-help-panel rc-manual-section" data-panel="proyek"><h2 class="rc-manual-heading">Beranda &amp; Proyek</h2>
         <article class="rc-card rc-searchable">
-          <h3>Aturan Format Identitas Proyek</h3>
+          <h3>Memantau dari Beranda</h3>
           <ul>
-            <li><strong>Project ID:</strong> awalan huruf <code class="rc-code">P</code> diikuti 5 karakter sesuai format <code class="rc-code">PXXXXX</code>.</li>
-            <li><strong>Project ID:</strong> boleh dipakai bersama oleh beberapa CR (satu Project ID bisa punya banyak CR).</li>
-            <li><strong>CR ID:</strong> wajib angka saja dengan format 6 digit <code class="rc-code">xxxxxx</code> dan <strong>harus unik</strong>. Rencala menolak CR ID yang sudah dipakai proyek lain. Saat proyek diduplikat, CR ID salinan dikosongkan agar diisi ulang.</li>
-            <li><strong>Prioritas &amp; Description:</strong> tentukan tingkat prioritas dan deskripsi singkat ruang lingkup pekerjaan.</li>
+            <li>Pilih tampilan <strong>Daftar</strong> atau <strong>Kartu</strong>. Kartu ringkasan di bagian atas bisa diklik untuk memfilter, misalnya <em>Terlambat</em>, <em>Produksi ≤ 30 hari</em>, <em>Jatuh tempo 7 hari</em>, <em>Ada risiko</em>, <em>Data belum lengkap</em>, atau <em>Terkunci</em>.</li>
+            <li>Daftar diurutkan menurut tanggal produksi terdekat. Pencarian mencakup nama proyek, ID, dan aktivitas yang sedang berjalan.</li>
+            <li>Klik ikon pin untuk <strong>menyematkan</strong> proyek. Proyek yang disematkan tampil paling atas dan punya kelompok sendiri di panel kiri. Kolom pencarian proyek di panel kiri muncul saat proyek sudah banyak.</li>
           </ul>
         </article>
         <article class="rc-card rc-searchable">
-          <h3>Info Proyek vs. Monitoring</h3>
-          <p>Di dalam halaman detail proyek, panel <strong>Info Proyek</strong> menyimpan metadata inti tanpa kolom status terbaru. Status terbaru dipantau terpusat pada tampilan monitoring agar pembaruan harian tetap konsisten.</p>
-        </article>
-        <article class="rc-card rc-searchable">
-          <h3>Kolom &ldquo;Sedang dikerjakan&rdquo; di Beranda</h3>
-          <p>Kolom <strong>Sedang dikerjakan</strong> pada daftar Beranda terisi otomatis dari Timeline. Isinya fase dan aktivitas yang berjalan hari ini (berstatus On Progress atau tanggalnya mencakup hari ini), maksimal tiga aktivitas beserta tanggal selesainya.</p>
-          <p>Jika belum ada yang berjalan, kolom menampilkan aktivitas yang akan mulai berikutnya. Jika semua aktivitas sudah Done, kolom menampilkan &ldquo;Semua aktivitas selesai&rdquo;. Tidak ada yang perlu diisi manual; cukup perbarui status dan tanggal di Timeline.</p>
-          <div class="rc-callout"><strong>Catatan:</strong> Kolom <strong>Kondisi jadwal</strong> menunjukkan apakah proyek sesuai jadwal atau terlambat, sedangkan <strong>Sedang dikerjakan</strong> menunjukkan pekerjaan yang aktif saat ini.</div>
-        </article>
-
-      </section>
-
-      <section class="rc-help-panel rc-manual-section" data-panel="timeline"><h2 class="rc-manual-heading">Timeline &amp; Status</h2>
-        <article class="rc-card rc-searchable">
-          <h3>Cara Kerja Latest Status Otomatis</h3>
-          <p>Kolom <strong>Latest Status</strong> mengambil task bertanggal hari ini (<code class="rc-code">today()</code>) yang berstatus <strong>On Progress</strong> (bukan <em>Open</em>), disandingkan dengan tanggal rencana deploy produksi. Nilainya tetap bisa diedit manual bila ada catatan tambahan.</p>
-        </article>
-        <article class="rc-card rc-searchable">
-          <h3>Menjaga Predecessor &amp; Fase Tetap Rapi</h3>
+          <h3>Aturan Identitas Proyek</h3>
           <ul>
-            <li>Hindari menghubungkan task A ke B lalu kembali ke A (predecessor melingkar) agar tanggal jadwal tidak melompat jauh.</li>
-            <li>Periksa relasi sebelum menghapus task induk atau fase supaya rantai predecessor dan sub-task di bawahnya tidak terputus.</li>
+            <li><strong>Project ID:</strong> huruf <code class="rc-code">P</code> diikuti 5 karakter (format <code class="rc-code">PXXXXX</code>). Satu Project ID boleh dipakai beberapa CR.</li>
+            <li><strong>CR ID:</strong> angka 6 digit dan <strong>harus unik</strong>. CR ID yang sudah dipakai proyek lain ditolak. Pada proyek hasil duplikat, CR ID dikosongkan agar diisi ulang.</li>
+            <li>Proyek dengan Project ID atau CR ID kosong ditandai <em>Data belum lengkap</em> di Beranda.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Sedang Dikerjakan &amp; Kondisi Jadwal</h3>
+          <p>Kolom <strong>Sedang dikerjakan</strong> terisi otomatis dari Timeline: aktivitas yang berstatus On Progress atau tanggalnya mencakup hari ini (maksimal tiga). Bila belum ada, tampil aktivitas yang mulai berikutnya; bila semua Done, tampil &ldquo;Semua aktivitas selesai&rdquo;. Tidak ada yang diisi manual.</p>
+          <div class="rc-callout"><strong>Catatan:</strong> <strong>Kondisi jadwal</strong> menunjukkan sesuai jadwal atau terlambat, sedangkan <strong>Sedang dikerjakan</strong> menunjukkan pekerjaan yang aktif saat ini.</strong></div>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Duplikat &amp; Hapus Proyek</h3>
+          <ul>
+            <li><strong>Duplikat proyek</strong> (Aksi → Proyek) menyalin proyek sebagai dasar CR baru. CR ID, sematan, dan baseline tidak ikut disalin.</li>
+            <li><strong>Hapus proyek</strong> (Aksi, bagian bawah) memakai dua klik untuk konfirmasi. Setelah proyek dihapus, Rencala langsung kembali ke <strong>Beranda</strong>.</li>
+            <li>Bila Anda bukan admin, tombolnya menjadi <strong>Ajukan penghapusan</strong>. Proyek baru terhapus dari server setelah admin menyetujui.</li>
           </ul>
         </article>
       </section>
 
-      <section class="rc-help-panel rc-manual-section" data-panel="tips"><h2 class="rc-manual-heading">Pintasan &amp; Keamanan</h2>
+      <section class="rc-help-panel rc-manual-section" data-panel="timeline"><h2 class="rc-manual-heading">Jadwal: Timeline, Status &amp; Baseline</h2>
         <article class="rc-card rc-searchable">
-          <h3>Pintasan Cepat</h3>
+          <h3>Status vs. Persentase</h3>
           <ul>
-            <li><code class="rc-code">Ctrl + Z</code> — membatalkan perubahan terakhir pada proyek yang sedang aktif.</li>
-            <li><code class="rc-code">Esc</code> — menutup jendela panduan ini dengan cepat.</li>
-            <li><code class="rc-code">?</code> — membuka panduan kapan saja saat tidak sedang mengetik di kolom input.</li>
+            <li>Status aktivitas: <strong>Open</strong>, <strong>On Progress</strong>, <strong>Pending</strong>, <strong>Done</strong>. Persentase selesai diisi terpisah agar mencerminkan progres aktual.</li>
+            <li>Overview, Beranda, dan ekspor PPT membaca status dan tanggal ini, jadi perbarui di Timeline atau Papan Kanban.</li>
           </ul>
         </article>
         <article class="rc-card rc-searchable">
-          <h3>Ekspor &amp; Akses Admin</h3>
-          <p>Gunakan fitur ekspor Excel bila tersedia di proyek untuk laporan aktivitas dan risiko. Untuk proyek yang dikunci, buka akses perubahan menggunakan tombol unlock Admin sesuai izin akun Anda.</p>
+          <h3>Predecessor, Template &amp; Geser Jadwal</h3>
+          <ul>
+            <li>Predecessor mendukung FS, SS, FF, SF dengan jeda, misalnya <code class="rc-code">3SS+1</code>. Hindari relasi melingkar dan periksa ulang sebelum menghapus fase atau aktivitas induk.</li>
+            <li>Saat membuat proyek, pilih template <em>CR</em>, <em>SDLC</em>, <em>Peluncuran aplikasi</em>, atau <em>Event activation</em> bila sesuai. Periksa lagi durasi dan urutannya.</li>
+            <li><strong>Geser jadwal massal</strong> bekerja dalam hari kerja menurut Kalender proyek. Angka negatif memajukan jadwal dan aktivitas yang bergantung ikut bergeser.</li>
+            <li>Tombol <strong>Duplikat</strong> di form aktivitas menyalin aktivitas (fase ikut menyalin isinya).</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Baseline &amp; Versi Proyek</h3>
+          <ul>
+            <li>Di <strong>Aksi → Versi proyek</strong> Anda bisa menyimpan banyak baseline bertanggal dan berjam, memilihnya untuk dibandingkan di Timeline, dan mengembalikan jadwal ke baseline tertentu.</li>
+            <li>Versi proyek yang disimpan bisa dimuat kembali kapan saja dari menu yang sama.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Risiko &amp; Isu</h3>
+          <p>Tab <strong>Risiko &amp; isu</strong> mencatat jenis, uraian, dampak, tindak lanjut, PIC, target, status, dan aktivitas terkait. Jumlah yang masih terbuka tampil di Overview dan Beranda.</p>
+        </article>
+      </section>
+
+      <section class="rc-help-panel rc-manual-section" data-panel="keamanan"><h2 class="rc-manual-heading">Kolaborasi, Password &amp; Akses</h2>
+        <article class="rc-card rc-searchable">
+          <h3>Password Proyek</h3>
+          <ul>
+            <li>Buka <strong>Aksi → Keamanan → Beri password</strong>. Password minimal <strong>8 karakter</strong> dan diperiksa di server. Isi proyek tidak dimuat di perangkat sampai dibuka.</li>
+            <li>Pada layar kunci, centang <em>Ingat di perangkat ini</em> hanya di perangkat pribadi. Tombol <strong>Kunci sekarang</strong> mengunci ulang proyek di perangkat Anda.</li>
+            <li>Salah password <strong>8 kali</strong> membuat akun Anda dikunci <strong>15 menit</strong>. Layar menampilkan sisa menitnya.</li>
+            <li>Lupa password? Admin dapat <strong>membuka kunci</strong> atau <strong>mengunci ulang</strong> proyek dari menu Admin, dan semua tindakannya tercatat di log aktivitas Admin.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Akses Edit</h3>
+          <ul>
+            <li>Perangkat tanpa izin berada pada mode <strong>Hanya lihat</strong>. Tekan <strong>Minta akses edit</strong>, lalu tunggu admin menyetujui.</li>
+            <li>Admin menyetujui, menolak, atau mencabut akses per proyek di menu <strong>Admin</strong>. Permintaan yang ditolak bisa diajukan lagi.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Bentrok &amp; Dua Pengguna</h3>
+          <ul>
+            <li>Bila proyek sudah diubah dari perangkat lain, muncul bilah peringatan. Pilih <strong>Muat ulang</strong> (perubahan lokal dibuang) atau <strong>Timpa dengan versi saya</strong>.</li>
+            <li>Rencala memberi peringatan bila aktivitas yang sama sedang dibuka di perangkat lain, agar tidak saling menimpa.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="rc-help-panel rc-manual-section" data-panel="versi"><h2 class="rc-manual-heading">Cadangan, Riwayat &amp; Ekspor</h2>
+        <article class="rc-card rc-searchable">
+          <h3>Riwayat &amp; Cadangan</h3>
+          <ul>
+            <li><strong>Riwayat server</strong> (Aksi → Versi &amp; riwayat) mencatat 30 simpanan terakhir otomatis. Klik <strong>Pulihkan</strong> dua kali untuk memulihkan; hasilnya menjadi versi terbaru sehingga masih bisa dibatalkan.</li>
+            <li><strong>Pengaturan → Cadangkan data</strong> mengunduh semua proyek sebagai file JSON, dan <strong>Pulihkan data</strong> memuatnya kembali.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Ekspor PPT</h3>
+          <p>Di <strong>Aksi → Unduh PPT</strong> pilih <em>Timeline saja</em> atau <em>Progress keseluruhan</em>. Periksa tanggal dan progres sebelum membagikan.</p>
+        </article>
+      </section>
+
+      <section class="rc-help-panel rc-manual-section" data-panel="tips"><h2 class="rc-manual-heading">Pintasan Cepat</h2>
+        <article class="rc-card rc-searchable">
+          <h3>Papan Ketik</h3>
+          <ul>
+            <li><code class="rc-code">Ctrl + Z</code> membatalkan perubahan terakhir dan <code class="rc-code">Ctrl + Y</code> mengulanginya pada proyek yang sedang aktif.</li>
+            <li><code class="rc-code">?</code> membuka panduan ini saat tidak sedang mengetik, dan <code class="rc-code">Esc</code> menutupnya.</li>
+          </ul>
         </article>
       </section>
     </div>
@@ -1974,6 +2034,7 @@ const rpc=(fn,args,keep)=>{
 /* Pesan saat server mengunci percobaan password (respons membawa locked:true) */
 const lockMsg=r=>{let n=null;const u=r&&(r.locked_until||r.lockedUntil||r.until);
   if(u){const t=new Date(u).getTime();if(!isNaN(t))n=Math.ceil((t-Date.now())/60000)}
+  if(n==null&&r&&r.retry_sec!=null&&!isNaN(+r.retry_sec))n=Math.ceil(+r.retry_sec/60);
   if(n==null&&r){const s=r.retry_after_sec!=null?r.retry_after_sec:(r.retry_after!=null?r.retry_after:(r.wait_sec!=null?r.wait_sec:r.seconds));if(s!=null&&!isNaN(+s))n=Math.ceil(+s/60);else if(r.minutes!=null&&!isNaN(+r.minutes))n=Math.ceil(+r.minutes)}
   return "Terlalu banyak percobaan, coba lagi dalam "+(n!=null&&n>0?n+" menit":"beberapa menit")};
 let LK={};            // id proyek -> {locked:true/false, ok:true kalau isinya sudah terbuka}
@@ -2934,6 +2995,7 @@ function confirmDel(p){
   if(delRq()&&SYNCED[p.id]!==undefined){ROLE.requestDelete(p);return false}   // sudah ada di server: kirim permintaan ke admin
   S.tasks=S.tasks.filter(t=>t.pid!==p.id);S.projects=S.projects.filter(x=>x.id!==p.id);
   if(!delRq())cloudDelete(p.id);          // proyek yang belum pernah tersimpan di server cukup dihapus lokal
+  S.view='home';                          // setelah hapus, langsung ke Beranda (bukan proyek pertama)
   render();return true;
 }
 function closeAll(){document.querySelectorAll(".ov").forEach(o=>o.classList.remove("on"));if(window.rcHideImpact)window.rcHideImpact(true)}
@@ -4929,7 +4991,7 @@ cloudLoad();
       if(st==='approved'){
         S.tasks=S.tasks.filter(t=>t.pid!==id);S.projects=S.projects.filter(x=>x.id!==id);
         delete SYNCED[id];delete LK[id];try{delPW(id)}catch(x){}
-        if(S.cur===id)S.cur=(S.projects[0]||{}).id;
+        if(S.cur===id){S.cur=(S.projects[0]||{}).id;if(S.view!=='admin')S.view='home'}
         try{save()}catch(x){}
         toast('Proyek dihapus');render();
       }else toast('Permintaan hapus ditolak');
