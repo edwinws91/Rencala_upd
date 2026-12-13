@@ -1293,11 +1293,15 @@ code.rc-code{
 .rochip.warn{background:#FFEDEB;color:#AE2E24;border-color:#FFD5D2}
 .rochip button{font:inherit;font-weight:700;color:#0C66E4;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .edbadge{margin-left:auto;min-width:18px;padding:1px 6px;border-radius:999px;background:#C9372C;color:#fff;font-size:11px;font-weight:700;text-align:center}
-body.ro #addTask,body.ro #hSecProj,body.ro #hSecVer,body.ro #hSecSec,body.ro #hSecDanger,
+body.ro #addTask,
 body.ro #qaPlus,body.ro #shiftBtn,body.ro #blBtn,body.ro #rkAdd,body.ro .addrow{display:none!important}
 body.ro .gr{pointer-events:none;opacity:.35}
 body.ro .bar,body.ro .ms,body.ro .sum{cursor:pointer}
 body.ro #rcMe{display:none!important}
+body.ro #hMore .hsec:not(#expXlsSlot) .btn:disabled{opacity:.45;cursor:not-allowed}
+#hMore .ro-note{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin:0 0 8px;border-radius:8px;background:#F1F2F4;color:#44546F;font-size:12px;line-height:1.45}
+#hMore .ro-note[hidden]{display:none}
+#hMore .ro-note button{align-self:flex-start;font:inherit;font-weight:700;color:#0C66E4;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 body.nocreate #addProj,body.nocreate #addProjHome,body.nocreate #rcEmptyNew,body.nocreate #rst{display:none!important}
 #ovTask.ro-ov .acts button:not([data-close]),#ovRisk.ro-ov .acts button:not([data-close]),
 #ovTask.ro-ov #ckBox button,#ovTask.ro-ov #cmBox button{display:none!important}
@@ -1955,7 +1959,7 @@ async function cloudPush(keep){
       }catch(e){ok=false}
     }
     const sj=JSON.stringify({par:S.par});
-    if(SYNCED.__s!==sj&&(typeof ROLE==='undefined'||ROLE.anyEdit())){
+    if(SYNCED.__s!==sj&&(typeof ROLE==='undefined'||ROLE.isAdm())){
       try{const r=await rpc("proj_save",{p_id:"__settings",p_pw:null,p_name:"",p_meta:{par:S.par},p_tasks:[],p_snaps:[]},keep);if(r.ok)SYNCED.__s=sj;else ok=false}catch(e){ok=false}
     }
   }finally{pushing=false}
@@ -3562,7 +3566,7 @@ cloudLoad();
     o.querySelector('#meName').value=myName();o.classList.add('on');setTimeout(()=>o.querySelector('#meName').focus(),30);
   }
   meLabel();
-  {let tries=0;const w=setInterval(()=>{tries++;if(myName()||tries>40){clearInterval(w);return}if(typeof gateEl==='undefined'||!gateEl){clearInterval(w);setTimeout(()=>{if(!myName()&&window.ROLE&&ROLE.anyEdit())nameUI()},800)   /* Viewer tidak ditanya nama; nama diisi saat minta akses edit */}},500)}
+  {let tries=0;const w=setInterval(()=>{tries++;if(myName()||tries>40){clearInterval(w);return}if(typeof gateEl==='undefined'||!gateEl){clearInterval(w);setTimeout(()=>{if(!myName()&&window.ROLE&&ROLE.isEditor())nameUI()},800)   /* Viewer tidak ditanya nama; nama diisi saat minta akses edit */}},500)}
 
   /* --- 2. terakhir diubah oleh --- */
   const stable=o=>Array.isArray(o)?'['+o.map(stable).join(',')+']':(o&&typeof o==='object')?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}':JSON.stringify(o);
@@ -4641,9 +4645,11 @@ cloudLoad();
     const e=R.map[id];if(e&&e.status==='approved')return true;
     return !!id&&typeof SYNCED!=='undefined'&&SYNCED[id]===undefined&&R.canCreate;   // proyek baru milik pembuatnya
   }
-  const anyEdit=()=>R.legacy||(R.loaded&&(R.admin||R.canCreate));
+  const anyEdit=()=>R.legacy||(R.loaded&&(R.admin||R.canCreate));           // boleh membuat proyek baru
+  const isAdm=()=>R.legacy||(R.loaded&&R.admin);                            // kalender/parameter: admin saja
+  const isEditor=()=>R.legacy||(R.loaded&&(R.admin||Object.values(R.map).some(e=>e&&e.status==='approved')));
   const ctxId=()=>(S.view==='home'||S.view==='admin')?null:(S.view==='params'?'*':(S.cur||null));
-  const isRO=()=>{const c=ctxId();if(c===null)return false;if(c==='*')return !anyEdit();return !canEdit(c)};
+  const isRO=()=>{const c=ctxId();if(c===null)return false;if(c==='*')return !isAdm();return !canEdit(c)};
   const deny=()=>toast('Mode lihat saja. Minta akses edit ke admin dulu.');
 
   /* ---------- muat peran dari server ---------- */
@@ -4690,6 +4696,21 @@ cloudLoad();
     const ro=isRO();
     document.body.classList.toggle('ro',ro);
     document.body.classList.toggle('nocreate',!anyEdit());
+    {const hm=document.getElementById('hMore');
+     if(hm){
+       hm.querySelectorAll('#hSecProj .btn,#hSecVer .btn,#hSecSec .btn,#hSecDanger .btn').forEach(b=>{
+         b.disabled=ro;
+         if(ro){if(b.dataset.t0===undefined)b.dataset.t0=b.title||'';b.title='Hanya editor proyek yang bisa memakai ini'}
+         else if(b.dataset.t0!==undefined){b.title=b.dataset.t0;delete b.dataset.t0}
+       });
+       let n=document.getElementById('roMenuNote');
+       if(ro&&R.loaded&&!R.legacy&&S.view!=='params'){
+         if(!n){n=document.createElement('div');n.id='roMenuNote';n.className='ro-note';hm.prepend(n);n.addEventListener('click',e=>{if(e.target.closest('button'))openReq()})}
+         const st=stOf(S.cur);
+         n.hidden=false;
+         n.innerHTML='<span>👁 Mode lihat saja. Menu ini hanya aktif untuk editor proyek.</span>'+(st==='pending'?'<span>⏳ Permintaan Anda menunggu persetujuan admin.</span>':'<button type="button">'+(st==='rejected'||st==='revoked'?'Ajukan akses edit lagi':'Minta akses edit')+'</button>');
+       }else if(n)n.hidden=true;
+     }}
     const v=document.getElementById('view');
     if(v){
       if(ro){
@@ -4714,8 +4735,8 @@ cloudLoad();
     if(R.legacy||id===null){c.hidden=true;return}
     let cls='',txt='',btn='',tip='';
     if(id==='*'){
-      if(!R.loaded||anyEdit()){c.hidden=true;return}
-      txt='👁 Hanya lihat · kalender dikelola editor';
+      if(!R.loaded||isAdm()){c.hidden=true;return}
+      txt='👁 Hanya lihat · kalender hanya bisa diubah admin';
     }else if(!R.loaded){
       if(!R.err){c.hidden=true;return}
       txt='⚠ Izin belum termuat';cls='warn';tip=R.err;
@@ -4856,7 +4877,7 @@ cloudLoad();
   /* popup: detail aktivitas/risiko boleh dibuka tapi dikunci; popup pengubah data ditutup */
   function guardOverlay(o){
     const id=o.id;
-    if(id==='ovProj'){if(!anyEdit()){closeAll();deny()}return}
+    if(id==='ovProj'){if(!anyEdit()){closeAll();toast(R.loaded?'Batas pembuatan proyek tercapai. Hubungi admin untuk menambah.':'Belum terhubung ke server. Coba lagi sebentar.')}return}
     const ro=!canEdit(S.cur);
     o.classList.toggle('ro-ov',ro);
     if(!ro)return;
@@ -4888,7 +4909,7 @@ cloudLoad();
     };
   }
 
-  window.ROLE={load,reset,canEdit,anyEdit,state:R};
+  window.ROLE={load,reset,canEdit,anyEdit,isAdm,isEditor,state:R};
   AUTH.onChange(()=>{if(R.loaded||R.err)load()});
   setInterval(()=>{if(!document.hidden&&typeof SB_ON!=='undefined'&&SB_ON)load()},20000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SB_ON)load()});
