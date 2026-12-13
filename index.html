@@ -92,7 +92,9 @@
 .rc-manual-intro strong{font-size:13px;color:var(--rc-text)}
 .rc-manual-intro span{font-size:12px;line-height:1.45;color:var(--rc-muted)}
 .rc-help-body{gap:22px}
-.rc-help-panel,.rc-help-panel.is-active{display:flex!important;gap:12px}
+.rc-help-panel{display:none!important}.rc-help-panel.is-active{display:flex!important;gap:12px}
+.rc-help-tabbar{padding:10px 22px 0;border-bottom:1px solid var(--rc-border);background:#FAFBFD}
+.rc-help-tabbar .rc-help-tabs{padding-bottom:10px}
 .rc-manual-heading{font-size:16px;margin:4px 0 2px;color:var(--rc-text);padding-bottom:8px;border-bottom:1px solid var(--rc-border)}
 
 /* Variasi visual untuk setiap ilustrasi langkah user manual */
@@ -1593,11 +1595,13 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
 
     <div class="rc-manual-intro">
       <strong>Panduan penggunaan</strong>
-      <span>Ikuti urutan tahapan di bawah. Ilustrasi mini merupakan petunjuk visual, bukan screenshot aktual aplikasi.</span>
+      <span>Pilih topik pada tab di bawah ini. Pemakai baru sebaiknya mulai dari Mulai Cepat, lalu Alur 10 Tahap. Ilustrasi mini merupakan petunjuk visual, bukan screenshot aktual aplikasi.</span>
     </div>
 
+    <div class="rc-help-tabbar"><div class="rc-help-tabs" id="rcHelpTabs" role="tablist" aria-label="Topik panduan"><button type="button" class="rc-help-tab is-active" role="tab" data-tab="mulai" aria-selected="true">Mulai Cepat</button><button type="button" class="rc-help-tab" role="tab" data-tab="alur" aria-selected="false">Alur 10 Tahap</button><button type="button" class="rc-help-tab" role="tab" data-tab="proyek" aria-selected="false">Beranda &amp; Proyek</button><button type="button" class="rc-help-tab" role="tab" data-tab="timeline" aria-selected="false">Jadwal</button><button type="button" class="rc-help-tab" role="tab" data-tab="keamanan" aria-selected="false">Keamanan &amp; Akses</button><button type="button" class="rc-help-tab" role="tab" data-tab="versi" aria-selected="false">Cadangan &amp; Pintasan</button></div></div>
+
     <div class="rc-help-body" id="rcHelpBody">
-      <section class="rc-help-panel rc-manual-section" data-panel="mulai"><h2 class="rc-manual-heading">Mulai Cepat</h2>
+      <section class="rc-help-panel rc-manual-section is-active" data-panel="mulai"><h2 class="rc-manual-heading">Mulai Cepat</h2>
         <div class="rc-step-grid">
           <article class="rc-card rc-searchable">
             <span class="rc-step-num">1</span>
@@ -1880,7 +1884,7 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
         </article>
       </section>
 
-      <section class="rc-help-panel rc-manual-section" data-panel="versi"><h2 class="rc-manual-heading">Cadangan, Riwayat &amp; Ekspor</h2>
+      <section class="rc-help-panel rc-manual-section" data-panel="versi"><h2 class="rc-manual-heading">Cadangan, Ekspor &amp; Pintasan</h2>
         <article class="rc-card rc-searchable">
           <h3>Riwayat &amp; Cadangan</h3>
           <ul>
@@ -1892,9 +1896,6 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
           <h3>Ekspor PPT</h3>
           <p>Di <strong>Aksi → Unduh PPT</strong> pilih <em>Timeline saja</em> atau <em>Progress keseluruhan</em>. Periksa tanggal dan progres sebelum membagikan.</p>
         </article>
-      </section>
-
-      <section class="rc-help-panel rc-manual-section" data-panel="tips"><h2 class="rc-manual-heading">Pintasan Cepat</h2>
         <article class="rc-card rc-searchable">
           <h3>Papan Ketik</h3>
           <ul>
@@ -4719,7 +4720,16 @@ cloudLoad();
   const closeBtn=document.getElementById("btnCloseRencalaHelp");
   const doneBtn=document.getElementById("btnDoneRencalaHelp");
   if(!trigger||!backdrop)return;
+  const tabsEl=document.getElementById("rcHelpTabs"),bodyEl=document.getElementById("rcHelpBody");
+  function showTab(k){
+    if(!tabsEl||!bodyEl)return;
+    tabsEl.querySelectorAll(".rc-help-tab").forEach(b=>{const on=b.dataset.tab===k;b.classList.toggle("is-active",on);b.setAttribute("aria-selected",on?"true":"false")});
+    bodyEl.querySelectorAll(".rc-help-panel").forEach(x=>x.classList.toggle("is-active",x.dataset.panel===k));
+    bodyEl.scrollTop=0;
+  }
+  if(tabsEl)tabsEl.addEventListener("click",e=>{const b=e.target.closest(".rc-help-tab");if(b)showTab(b.dataset.tab)});
   function openHelp(){
+    showTab("mulai");
     const side=document.getElementById("side");
     if(side&&side.classList.contains("open")){
       side.classList.remove("open");
