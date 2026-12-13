@@ -1253,7 +1253,37 @@ code.rc-code{
   .hpop,.hmore.hpop{width:min(272px,calc(100vw - 24px));border-radius:14px}
   .hpop .btn{min-height:42px;font-size:14px}
 }
+
+/* ======================================================================
+   [footer-sticky] Tombol aksi di bawah popup selalu terlihat (Simpan, Batal, dst.)
+   Popup dibatasi setinggi layar dan isinya bisa di-scroll; baris .acts menempel di bawah.
+   ====================================================================== */
+.modal{--mx:20px;--my:20px}
+#ovTask .modal{--mx:22px;--my:22px}
+@media(max-width:760px){.modal{--mx:16px;--my:16px}#ovTask .modal{--mx:16px;--my:18px}}
+.ov .modal{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overscroll-behavior:contain;padding-bottom:0!important}
+@media(max-width:760px){.ov .modal{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
+.ov .modal.rc-flex{display:flex;flex-direction:column;overflow:hidden!important;padding:0!important}
+.ov .modal.rc-flex>.rc-mbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--my) var(--mx) 4px}
+.ov .modal.rc-flex>.acts{flex:none;position:static;margin:0;padding:12px var(--mx) var(--my)}
+.ov .modal>.acts{position:sticky;bottom:0;z-index:3;margin:12px calc(var(--mx) * -1) 0;padding:12px var(--mx) var(--my);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 12px -10px #091E4240}
 </style>
+<script>
+/* popup: isi bisa di-scroll, baris tombol (Simpan/Batal/...) selalu menempel di bawah layar */
+(function(){
+  function fix(m){
+    if(!m||m.classList.contains('rc-flex')||!m.matches('.ov .modal'))return;
+    const a=[...m.children].find(c=>c.classList.contains('acts'));if(!a)return;
+    const b=document.createElement('div');b.className='rc-mbody';
+    [...m.childNodes].forEach(n=>{if(n!==a)b.appendChild(n)});
+    m.insertBefore(b,a);m.classList.add('rc-flex');
+  }
+  const all=()=>document.querySelectorAll('.ov .modal').forEach(fix);
+  document.addEventListener('DOMContentLoaded',()=>{all();
+    new MutationObserver(ms=>{ms.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('.ov .modal'))fix(n);n.querySelectorAll&&n.querySelectorAll('.ov .modal').forEach(fix)}))}).observe(document.body,{childList:true,subtree:true});
+  });
+})();
+</script>
 </head>
 <body>
 <aside id="side">
@@ -2097,13 +2127,30 @@ $('#view').addEventListener('focusout',e=>{
   const v=el.value.trim();if(v===el.dataset.v)return;
   const row=el.closest('[data-id]'),t=row&&S.tasks.find(x=>x.id===row.dataset.id),f=el.dataset.f;if(!t)return;
   const bad=()=>{el.value=el.dataset.v;el.style.borderColor='#C9372C'};
-  if(f==='title'){if(!v)return bad();t.title=v}
-  else if(f==='dur'){const n=parseInt(v);if(!(n>=1))return bad();t.dur=n}
-  else if(f==='start'){const d=pDMY(v);if(d==null)return bad();t.start=fd(d);if(t.type==='milestone')t.end=t.start}
-  else if(f==='end'){const d=pDMY(v),s=pd(t.start);if(d==null||d<s)return bad();t.dur=Math.max(1,workdays(s,d))}
-  else if(f==='prog'){const n=parseInt(v);if(isNaN(n))return bad();t.prog=Math.max(0,Math.min(100,n));t.status=t.prog>=100?'done':t.prog>0?'doing':'todo'}
-  else if(f==='pred')t.pred=v.replace(/[^0-9,+\-FSfs ]/g,'');
-  NEXT=nxt;DID=1;CM=1;render();CM=0;
+  const apply=()=>{
+    if(f==='title'){if(!v)return bad();t.title=v}
+    else if(f==='dur'){const n=parseInt(v);if(!(n>=1))return bad();t.dur=n}
+    else if(f==='start'){const d=pDMY(v);if(d==null)return bad();t.start=fd(d);if(t.type==='milestone')t.end=t.start}
+    else if(f==='end'){const d=pDMY(v),s=pd(t.start);if(d==null||d<s)return bad();t.dur=Math.max(1,workdays(s,d))}
+    else if(f==='prog'){const n=parseInt(v);if(isNaN(n))return bad();t.prog=Math.max(0,Math.min(100,n));t.status=t.prog>=100?'done':t.prog>0?'doing':'todo'}
+    else if(f==='pred')t.pred=v.replace(/[^0-9,+\-FSfs ]/g,'');
+    NEXT=nxt;DID=1;CM=1;render();CM=0;
+  };
+  /* sama seperti di popup detail: kalau tanggal berubah dan ada aktivitas turunan, minta konfirmasi dulu */
+  if((f==='start'||f==='end'||f==='dur')&&window.rcSuccs&&window.rcAskImpact){
+    let ns=pd(t.start),dur=t.dur!=null?t.dur:Math.max(1,workdays(pd(t.start),pd(t.end))),ok=true;
+    if(f==='start'){const d=pDMY(v);if(d==null)ok=false;else ns=nextWork(d)}
+    else if(f==='end'){const d=pDMY(v);if(d==null||d<pd(t.start))ok=false;else dur=Math.max(1,workdays(pd(t.start),d))}
+    else{const n=parseInt(v);if(!(n>=1))ok=false;else dur=n}
+    if(ok){
+      const ne=t.type==='milestone'?ns:stepWork(ns,dur-1);
+      if(fd(ns)!==t.start||fd(ne)!==t.end){
+        const L=window.rcSuccs(t);
+        if(L.length){window.rcAskImpact(L,apply,()=>{el.value=el.dataset.v});return}
+      }
+    }
+  }
+  apply();
 });
 $('#view').addEventListener('keydown',e=>{
   const el=e.target;if(!el.classList||!el.classList.contains('ce')||el.dataset.f===undefined)return;
@@ -2728,7 +2775,7 @@ function confirmDel(p){
   armed=null;b.textContent="Hapus proyek";b.classList.remove("danger");
   S.tasks=S.tasks.filter(t=>t.pid!==p.id);S.projects=S.projects.filter(x=>x.id!==p.id);cloudDelete(p.id);render();return true;
 }
-function closeAll(){document.querySelectorAll(".ov").forEach(o=>o.classList.remove("on"))}
+function closeAll(){document.querySelectorAll(".ov").forEach(o=>o.classList.remove("on"));if(window.rcHideImpact)window.rcHideImpact(true)}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
 document.querySelectorAll(".ov").forEach(o=>o.addEventListener("mousedown",e=>{if(e.target===o)closeAll()}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.closest&&e.target.closest("#ovTask")&&e.target.tagName==="INPUT")$("#saveTask").click();if(e.key==="Enter"&&e.target.id==="pName")$("#savePj").click();if(e.key==="Enter"&&e.target.classList.contains("card"))openTask(e.target.dataset.id)});
@@ -3521,12 +3568,13 @@ cloudLoad();
     if(!dlg){dlg=document.createElement('div');dlg.className='rcdlg';
       dlg.innerHTML='<div class="rcdlg-box" role="alertdialog" aria-modal="true" aria-labelledby="rcdt"><h3 id="rcdt">Buang perubahan?</h3><p>Isian yang belum disimpan akan hilang.</p><div class="acts"><button class="btn" id="rcdKeep" type="button">Lanjut mengedit</button><button class="btn ghost danger" id="rcdDrop" type="button">Buang</button></div></div>';
       document.body.appendChild(dlg);
-      dlg.querySelector('#rcdKeep').onclick=dlgHide;dlg.querySelector('#rcdDrop').onclick=()=>{dlgHide();closeAll()};
+      dlg.querySelector('#rcdKeep').onclick=dlgHide;dlg.querySelector('#rcdDrop').onclick=()=>{dlgHide();window.rcHideImpact&&window.rcHideImpact(true);closeAll()};
       dlg.addEventListener('mousedown',e=>{if(e.target===dlg)dlgHide()})}
+    window.rcHideImpact&&window.rcHideImpact(true);
     dlg.classList.add('on');setTimeout(()=>dlg.querySelector('#rcdKeep').focus(),20);
   }
   document.addEventListener('mousedown',e=>{const t=e.target;if(!dlgOn()&&t.classList&&t.classList.contains('ov')&&t.classList.contains('on')&&dirty()){e.stopImmediatePropagation();e.preventDefault();askDiscard()}},true);
-  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(dlgOn()){e.stopImmediatePropagation();dlgHide();return}if(dirty()){e.stopImmediatePropagation();askDiscard()}},true);
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(dlgOn()){e.stopImmediatePropagation();e.preventDefault();dlgHide();return}{const im=document.getElementById('rcImpact');if(im&&im.classList.contains('on')){e.stopImmediatePropagation();e.preventDefault();window.rcHideImpact&&window.rcHideImpact();return}}if(dirty()){e.stopImmediatePropagation();e.preventDefault();askDiscard()}},true);
 
   /* setelah setiap render */
   {const orig=render;render=function(){const r=orig.apply(this,arguments);try{meLabel();decorTasks();header();if(S.cur!==PCUR){PCUR=S.cur;PRES={};setTimeout(listNow,400)}decorate()}catch(e){}return r}}
@@ -3643,16 +3691,31 @@ cloudLoad();
   /* --- dampak perubahan tanggal ke aktivitas turunan --- */
   const succs=t=>{const out=[],seen=new Set([t.id]),q=[t];while(q.length){const c=q.shift();S.tasks.forEach(u=>{if(u.pid===t.pid&&!seen.has(u.id)&&preds(u).some(p=>p[0]===c.num)){seen.add(u.id);out.push(u);q.push(u)}})}return out};
   const iso=v=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);return m?m[3]+'-'+m[2]+'-'+m[1]:v};
-  let skip=false,dlg=null;
+  let skip=false,dlg=null,curNo=null;
+  window.rcSuccs=succs;
+  /* dialog konfirmasi dampak: dipakai popup detail dan edit langsung di tabel timeline */
+  function hideImpact(silent){if(!dlg||!dlg.classList.contains('on'))return;dlg.classList.remove('on');const f=curNo;curNo=null;if(!silent&&f)f()}
+  window.rcHideImpact=hideImpact;
+  window.rcAskImpact=(L,onGo,onNo)=>{
+    if(!dlg){dlg=document.createElement('div');dlg.className='rcdlg';dlg.id='rcImpact';document.body.appendChild(dlg);
+      dlg.addEventListener('mousedown',e=>{if(e.target===dlg)hideImpact()})}
+    dlg.innerHTML='<div class="rcdlg-box" role="alertdialog" aria-modal="true"><h3>Perubahan tanggal berdampak</h3><p>Aktivitas ini punya '+L.length+' aktivitas turunan. Jadwalnya akan ikut bergeser otomatis:</p><ul>'+L.slice(0,6).map(u=>'<li><b>'+esc(keyOf(u))+'</b> '+esc(u.title)+'</li>').join('')+(L.length>6?'<li>dan '+(L.length-6)+' lainnya</li>':'')+'</ul><div class="acts"><button class="btn" id="impGo" type="button">Lanjut simpan</button><button class="btn ghost" id="impNo" type="button">Batal</button></div></div>';
+    curNo=onNo||null;dlg.classList.add('on');
+    dlg.querySelector('#impNo').onclick=()=>hideImpact();
+    dlg.querySelector('#impGo').onclick=()=>{curNo=null;dlg.classList.remove('on');onGo()};
+    setTimeout(()=>{const g=dlg.querySelector('#impGo');if(g)g.focus()},20);
+  };
   document.addEventListener('click',e=>{
     if(skip||!e.target.closest||!e.target.closest('#saveTask')||!editing)return;
-    if(iso($('#fStart').value.trim())===editing.start&&iso($('#fEnd').value.trim())===editing.end)return;
+    {const a=pDMY($('#fStart').value),b=$('#fType').value==='milestone'?a:pDMY($('#fEnd').value);
+     /* input belum valid: biarkan validasi simpan yang menolak, jangan tampilkan dampak */
+     if(a==null||b==null)return;
+     /* bandingkan hasil akhirnya (tanggal sudah dinormalisasi ke hari kerja), bukan teks yang diketik */
+     if(fd(a)===editing.start&&fd(b)===editing.end)return;
+     if(fd(nextWork(a))===editing.start&&fd(b)===editing.end)return}
     const L=succs(editing);if(!L.length)return;
     e.stopImmediatePropagation();e.preventDefault();
-    if(!dlg){dlg=document.createElement('div');dlg.className='rcdlg';document.body.appendChild(dlg)}
-    dlg.innerHTML='<div class="rcdlg-box" role="alertdialog" aria-modal="true"><h3>Perubahan tanggal berdampak</h3><p>Aktivitas ini punya '+L.length+' aktivitas turunan. Jadwalnya akan ikut bergeser otomatis:</p><ul>'+L.slice(0,6).map(u=>'<li><b>'+esc(keyOf(u))+'</b> '+esc(u.title)+'</li>').join('')+(L.length>6?'<li>dan '+(L.length-6)+' lainnya</li>':'')+'</ul><div class="acts"><button class="btn" id="impGo" type="button">Lanjut simpan</button><button class="btn ghost" id="impNo" type="button">Batal</button></div></div>';
-    dlg.classList.add('on');dlg.querySelector('#impNo').onclick=()=>dlg.classList.remove('on');
-    dlg.querySelector('#impGo').onclick=()=>{dlg.classList.remove('on');skip=true;try{document.getElementById('saveTask').click()}finally{skip=false}};
+    window.rcAskImpact(L,()=>{skip=true;try{document.getElementById('saveTask').click()}finally{skip=false}});
   },true);
 
   /* --- Beranda: ringkasan monitoring + empty state --- */
