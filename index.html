@@ -1308,6 +1308,58 @@ body.nocreate #addProj,body.nocreate #addProjHome,body.nocreate #rcEmptyNew,body
 body.ro #view input:disabled.ce,body.ro #view select.sx:disabled{opacity:1;background:transparent;color:inherit;-webkit-text-fill-color:currentColor;cursor:default}
 #ovTask.ro-ov input:disabled,#ovTask.ro-ov select:disabled,#ovTask.ro-ov textarea:disabled,
 #ovRisk.ro-ov input:disabled,#ovRisk.ro-ov select:disabled,#ovRisk.ro-ov textarea:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+
+/* ======================================================================
+   [11] Tampilan modern: dropdown, halaman admin, daftar proyek di sidebar
+   ====================================================================== */
+select:not(.sx){-webkit-appearance:none;appearance:none;background-color:#fff;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5l5 5 5-5' stroke='%2344546F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>")!important;
+  background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:11px 7px!important;
+  border:1px solid #D7DDE8;border-radius:10px;padding:7px 34px 7px 12px;font-weight:500;line-height:1.35;color:#172B4D;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,background-color .15s}
+select:not(.sx):hover{border-color:#B3C0D6;background-color:#FAFBFD}
+select:not(.sx):focus{outline:0;border-color:#4C8DF6;box-shadow:0 0 0 3px #4C8DF633}
+select:not(.sx):disabled{opacity:.6;cursor:not-allowed;background-color:#F4F6F9}
+select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
+.f select{border-width:1px}
+
+.admin-wrap{max-width:1080px;padding:4px 0 44px}
+.admin-head{align-items:center;gap:14px;margin-bottom:20px}
+.admin-head h2{font-size:26px;font-weight:750;letter-spacing:-.02em;color:#172B4D}
+.admin-user{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #E1E6EF;border-radius:999px;padding:7px 14px 7px 11px;color:#44546F;font-size:12.5px;font-weight:500}
+.admin-user::before{content:'';width:8px;height:8px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 3px #22A06B26}
+.admin-kpis{gap:14px;margin:18px 0 22px}
+.admin-kpi{position:relative;overflow:hidden;padding:18px 20px 18px 22px;border-radius:16px;border:1px solid #E6EAF1;background:linear-gradient(180deg,#fff,#FAFBFD);box-shadow:0 1px 2px #091E4210,0 8px 20px -12px #091E4235}
+.admin-kpi::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:#2F6FEB}
+.admin-kpi:nth-child(2)::before{background:#E8A33D}.admin-kpi:nth-child(3)::before{background:#7C5CFA}
+.admin-kpi small{font-size:12px;font-weight:600;color:#6B778C}
+.admin-kpi strong{font-size:30px;font-weight:750;letter-spacing:-.02em;color:#172B4D}
+.admin-panel{margin-top:16px;padding:20px 22px;border-radius:16px;border:1px solid #E6EAF1;background:#fff;box-shadow:0 1px 2px #091E4210,0 8px 20px -14px #091E4230}
+.admin-panel h3{font-size:16px;font-weight:700;letter-spacing:-.01em;color:#172B4D}
+.admin-ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.admin-ph h3{margin:0;flex:1}
+.admin-note{margin:6px 0 14px;font-size:12.5px;color:#6B778C;line-height:1.55}
+.admin-table{border-collapse:separate;border-spacing:0}
+.admin-table th{padding:10px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7A869A;border-bottom:1px solid #E6EAF1}
+.admin-table td{padding:14px 12px;border-bottom:1px solid #EEF1F6;vertical-align:middle}
+.admin-table tbody tr:last-child td{border-bottom:0}
+.admin-table tbody tr{transition:background .12s}.admin-table tbody tr:hover td{background:#F8FAFD}
+.admin-table td b{font-weight:650;color:#172B4D}.admin-table .mut{font-size:12px;margin-top:2px}
+.admin-status{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:#EEF1F6;color:#505F79;font-size:11.5px;font-weight:700}
+.admin-status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.admin-status.open{background:#E3F8EE;color:#1B7A4B}.admin-status.locked{background:#FFF0E0;color:#B04E0C}
+.admin-actions .btn{border-radius:9px;font-weight:600;font-size:12.5px;padding:6px 13px}
+.admin-actions .btn.danger-solid{background:#C9372C;border-color:#C9372C;color:#fff}.admin-actions .btn.danger-solid:hover{background:#AE2E24}
+.admin-empty{margin-top:6px;padding:30px 16px;text-align:center;color:#6B778C;font-size:13.5px;background:#F8FAFD;border:1px dashed #DCE2EE;border-radius:12px}
+
+#projects{display:contents}
+#projCount{opacity:.65;font-weight:600;margin-left:2px}
+.side-sub{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#8FA6CC;margin:12px 10px 4px}
+@media(min-width:761px){
+  #projects{display:block;flex:1 1 0;min-height:120px;overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 6px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;
+    -webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
+  #projects::-webkit-scrollbar{width:6px}#projects::-webkit-scrollbar-thumb{background:#ffffff40;border-radius:6px}
+  #projects .proj{margin-bottom:1px}
+}
 </style>
 </head>
 <body>
@@ -1315,9 +1367,9 @@ body.ro #view input:disabled.ce,body.ro #view select.sx:disabled{opacity:1;backg
   <div class="brand"><img id="logo" alt="Rencala: Plan clearly. Move forward." width="190" height="53"></div>
   <button class="proj" id="goHome" style="margin-bottom:6px"><span class="pic" style="background:#3B6FC4">⌂</span>Beranda</button>
   <button type="button" class="proj" id="btnRencalaHelp" aria-haspopup="dialog" aria-controls="rencalaHelpBackdrop"><span class="pic" style="background:#0C66E4">?</span><span>Help</span><span class="rc-help-badge">Panduan</span></button>
-  <div class="side-label">Proyek</div>
+  <div class="side-label">Proyek <span id="projCount"></span></div>
   <input id="psq" class="side-search" type="search" placeholder="Cari proyek…" aria-label="Cari proyek" autocomplete="off" hidden>
-  <div id="projects" style="display:contents"></div>
+  <div id="projects"></div>
   <button class="add-proj" id="addProj">+ Proyek baru</button>
   <details class="grp" id="grpSet">
     <summary>Pengaturan</summary>
@@ -1968,7 +2020,7 @@ async function cloudPush(keep){
 }
 function cloudDelete(id){
   if(!SB_ON||!cloudReady)return;
-  rpc("proj_delete",{p_id:id,p_pw:PW[id]||null}).then(r=>{
+  ((window.ROLE&&ROLE.state.legacy)?rpc("proj_delete",{p_id:id,p_pw:PW[id]||null}):adminRpc("admin_delete_project",{p_project:id})).then(r=>{
     if(r.ok){delete SYNCED[id];delete LK[id];delPW(id);rpc("proj_cleanup").catch(()=>{});badge("☁ proyek dihapus",true)}
     else badge("☁ gagal hapus di server (password salah?)",false)
   }).catch(()=>badge("☁ gagal hapus di server",false));
@@ -2104,12 +2156,12 @@ const keyOf=t=>proj().key+"-"+t.num;
 function render(){
   if(!S.projects.length){S.projects.push({id:uid(),name:"Proyek pertama",key:"PRJ",color:COLORS[0],n:0})}
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
-  $("#projects").innerHTML=sideHTML();
+  $("#projects").innerHTML=sideHTML();{const pc=$('#projCount');if(pc)pc.textContent=S.projects.length?'· '+S.projects.length:''}
   HM=holMap();schedule();document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   $("#ptitle").textContent=S.view==='home'?'Beranda':S.view==='admin'?'Admin':S.view==='params'?'Kalender proyek':proj().name;
   $('#goPar').classList.toggle('on',S.view==='params');$('#goAdmin').classList.toggle('on',S.view==='admin');$('#goAdmin').hidden=false;if(S.view==='params'||S.view==='admin')$('#grpSet').open=true;
   {const LKD=LOCKED();$('#addTask').hidden=$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;$('#dlPpt').hidden=S.view!=='timeline'||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;{const pb=$('#pwBtn'),l=LK[proj().id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.textContent=l&&l.locked?'🔒 Password':'🔓 Beri password';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.textContent=l&&l.ok?'🔒 Dikunci · terbuka di perangkat ini':'🔒 Dikunci'}}
-  {const H=S.view==='home'||S.view==='admin';document.querySelector('.tabs').hidden=H;$('#addProjHome').hidden=!H;document.querySelector('.crumb').textContent=S.view==='home'?'Halaman utama':(S.view==='admin'||S.view==='params')?'Pengaturan':'Proyek';$('#goHome').classList.toggle('on',H);
+  {const H=S.view==='home'||S.view==='admin';document.querySelector('.tabs').hidden=H;$('#addProjHome').hidden=S.view!=='home';document.querySelector('.crumb').textContent=S.view==='home'?'Halaman utama':(S.view==='admin'||S.view==='params')?'Pengaturan':'Proyek';$('#goHome').classList.toggle('on',H);
     if(H)['addTask','infoProj','dupProj','delProj','verBtn','dlPpt','pwBtn','lockNowBtn','lkChip','q','fs'].forEach(i=>$('#'+i).hidden=true);else bnWas=false;
     if(['dash','board','timeline','risk'].includes(S.view))S.pview=S.view;
     if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur)S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}
@@ -2378,13 +2430,12 @@ function sideItem(p){return `<button class="proj ${p.id===S.cur&&S.view!=='home'
 function sideHTML(){
   const P=S.projects,q=PSQ.trim().toLowerCase();
   if(q){const m=P.filter(p=>[p.name,p.key,p.projectId,p.crId].filter(Boolean).join(' ').toLowerCase().includes(q));
-    return m.length?m.slice(0,40).map(sideItem).join(''):'<div class="side-empty">Tidak ada proyek yang cocok.</div>'}
-  const pin=P.filter(p=>p.pin),rest=P.filter(p=>!p.pin),MAX=8;let L;
-  if(P.length<=MAX)L=pin.concat(rest);
-  else{const rk=id=>{const i=(S.recent||[]).indexOf(id);return i<0?999:i};rest.sort((a,b)=>rk(a.id)-rk(b.id));L=pin.concat(rest).slice(0,MAX);
-    const c=P.find(p=>p.id===S.cur);if(c&&S.view!=='home'&&!L.includes(c))L=L.slice(0,MAX-1).concat(c)}
-  return L.map(sideItem).join("")
-    +(P.length>L.length?`<button class="proj more" data-home="1">Lihat semua ${P.length} proyek →</button>`:"");
+    return m.length?m.map(sideItem).join(''):'<div class="side-empty">Tidak ada proyek yang cocok.</div>'}
+  const pin=P.filter(p=>p.pin),rest=P.filter(p=>!p.pin);
+  if(P.length>8){const rk=id=>{const i=(S.recent||[]).indexOf(id);return i<0?999:i};rest.sort((a,b)=>rk(a.id)-rk(b.id))}   // yang baru dibuka naik ke atas
+  let h='';
+  if(pin.length){h+='<div class="side-sub">Disematkan</div>'+pin.map(sideItem).join('');if(rest.length)h+='<div class="side-sub">Semua proyek</div>'}
+  return h+rest.map(sideItem).join('');
 }
 function bnPin(p){return `<button class="pin${p.pin?' on':''}" data-bnpin="${p.id}" aria-pressed="${!!p.pin}" aria-label="${p.pin?'Lepas sematan':'Sematkan'}: ${esc(p.name)}" title="${p.pin?'Lepas sematan':'Sematkan di atas'}">${p.pin?'★':'☆'}</button>`}
 function bnCard({p,s}){
@@ -2866,11 +2917,16 @@ $("#delProj").onclick=()=>{
   const p=proj(); if(!confirmDel(p))return;
 };
 let armed=null;
+const delRq=()=>!!(window.ROLE&&!ROLE.isAdm()&&!ROLE.state.legacy);   // bukan admin: hanya boleh mengajukan
+const delLabel=()=>delRq()?"Ajukan penghapusan":"Hapus proyek";
 function confirmDel(p){
   const b=$("#delProj");
-  if(armed!==p.id){armed=p.id;b.textContent="Klik lagi untuk hapus";b.classList.add("danger");setTimeout(()=>{armed=null;b.textContent="Hapus proyek";b.classList.remove("danger")},3000);return false}
-  armed=null;b.textContent="Hapus proyek";b.classList.remove("danger");
-  S.tasks=S.tasks.filter(t=>t.pid!==p.id);S.projects=S.projects.filter(x=>x.id!==p.id);cloudDelete(p.id);render();return true;
+  if(armed!==p.id){armed=p.id;b.textContent=delRq()?"Klik lagi untuk ajukan":"Klik lagi untuk hapus";b.classList.add("danger");setTimeout(()=>{armed=null;b.textContent=delLabel();b.classList.remove("danger")},3000);return false}
+  armed=null;b.textContent=delLabel();b.classList.remove("danger");
+  if(delRq()&&SYNCED[p.id]!==undefined){ROLE.requestDelete(p);return false}   // sudah ada di server: kirim permintaan ke admin
+  S.tasks=S.tasks.filter(t=>t.pid!==p.id);S.projects=S.projects.filter(x=>x.id!==p.id);
+  if(!delRq())cloudDelete(p.id);          // proyek yang belum pernah tersimpan di server cukup dihapus lokal
+  render();return true;
 }
 function closeAll(){document.querySelectorAll(".ov").forEach(o=>o.classList.remove("on"));if(window.rcHideImpact)window.rcHideImpact(true)}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
@@ -3553,19 +3609,19 @@ cloudLoad();
     c.className='rc-me';c.title='Anda mengedit sebagai '+n+'. Klik untuk mengganti nama.';
     c.innerHTML='<span class="rc-av" style="background:hsl('+hue+' 55% 42%)">'+esc(ini)+'</span><span class="rc-tx"><b>'+esc(n)+'</b><small><i></i>Sedang mengedit</small></span>';
   }
-  function nameUI(){
+  function nameUI(after){after=typeof after==='function'?after:null;
     let o=document.getElementById('ovName');
     if(!o){
       o=document.createElement('div');o.className='ov';o.id='ovName';
       o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mnm"><h3 id="mnm">Siapa nama Anda?</h3><p class="hint">Dipakai untuk penanda "terakhir diubah oleh" dan nama di komentar. Disimpan di perangkat ini.</p><label class="f"><span>Nama</span><input id="meName" maxlength="30" autocomplete="name" placeholder="Nama Anda"></label><div class="acts"><button class="btn" id="meSave">Simpan</button><button class="btn ghost" data-close>Batal</button></div></div>';
       document.body.appendChild(o);
-      const save=()=>{const v=o.querySelector('#meName').value.trim();if(!v)return;try{localStorage.setItem(ME,v)}catch(e){}o.classList.remove('on');meLabel();if(typeof toast==='function')toast('Nama disimpan: '+v)};
+      const save=()=>{const v=o.querySelector('#meName').value.trim();if(!v)return;try{localStorage.setItem(ME,v)}catch(e){}o.classList.remove('on');meLabel();if(typeof toast==='function')toast('Nama disimpan: '+v);const f=o._after;o._after=null;if(f)setTimeout(f,60)};
       o.querySelector('#meSave').onclick=save;
       o.querySelector('#meName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save()}});
     }
-    o.querySelector('#meName').value=myName();o.classList.add('on');setTimeout(()=>o.querySelector('#meName').focus(),30);
+    o._after=after;o.querySelector('#meName').value=myName();o.classList.add('on');setTimeout(()=>o.querySelector('#meName').focus(),30);
   }
-  meLabel();
+  meLabel();window.rcAskName=nameUI;
   {let tries=0;const w=setInterval(()=>{tries++;if(myName()||tries>40){clearInterval(w);return}if(typeof gateEl==='undefined'||!gateEl){clearInterval(w);setTimeout(()=>{if(!myName()&&window.ROLE&&ROLE.isEditor())nameUI()},800)   /* Viewer tidak ditanya nama; nama diisi saat minta akses edit */}},500)}
 
   /* --- 2. terakhir diubah oleh --- */
@@ -4625,7 +4681,7 @@ cloudLoad();
      menyesuaikan tampilan supaya Viewer tidak melihat tombol yang tidak bisa dipakai.
    ====================================================================== */
 (function(){
-  const R={loaded:false,legacy:false,uid:null,admin:false,canCreate:false,map:{},err:null,pending:0};
+  const R={loaded:false,legacy:false,uid:null,admin:false,canCreate:false,map:{},del:{},err:null,pending:0};
   const CK='rencala.role.cache',NAME='rencala.me';
   const ST={pending:'Menunggu',approved:'Disetujui',rejected:'Ditolak',revoked:'Dicabut'};
   const KEEP=new Set(['bnq','bnsort','rkAll','blSel','pYear','unlockPw','unlockRem']);
@@ -4656,12 +4712,12 @@ cloudLoad();
   async function load(){
     if(loading){again=true;return}
     loading=true;
-    const was=R.loaded,prevMap=R.map,prevKey=JSON.stringify([R.admin,R.map,R.canCreate,R.legacy]);
+    const was=R.loaded,prevMap=R.map,prevKey=JSON.stringify([R.admin,R.map,R.canCreate,R.legacy,R.del]);
     try{
       await AUTH.ensure();
       let w=await rpc('editor_whoami',{},true);
       if(AUTH.admin()&&!w.is_admin){AUTH.setAdmin(null);w=await rpc('editor_whoami',{},true)}   // sesi admin tersimpan sudah tidak berlaku
-      R.uid=w.uid;R.admin=!!w.is_admin;R.canCreate=!!w.can_create;R.map=w.projects||{};
+      R.uid=w.uid;R.admin=!!w.is_admin;R.canCreate=!!w.can_create;R.map=w.projects||{};R.del=w.del_requests||{};
       R.loaded=true;R.legacy=false;R.err=null;
       try{localStorage.setItem(CK,JSON.stringify({uid:w.uid,admin:R.admin,canCreate:R.canCreate,map:R.map}))}catch(e){}
     }catch(e){
@@ -4674,7 +4730,7 @@ cloudLoad();
         }
       }
     }finally{loading=false}
-    const key=JSON.stringify([R.admin,R.map,R.canCreate,R.legacy]);
+    const key=JSON.stringify([R.admin,R.map,R.canCreate,R.legacy,R.del]);
     const id=S.cur,b=prevMap[id]&&prevMap[id].status,a=R.map[id]&&R.map[id].status;
     if(was&&id&&b!==a){
       if(a==='approved')toast('✎ Akses edit proyek ini disetujui');
@@ -4689,7 +4745,7 @@ cloudLoad();
     }
     if(again){again=false;load()}
   }
-  function reset(){Object.assign(R,{loaded:false,legacy:false,uid:null,admin:false,canCreate:false,map:{},pending:0});badge0()}
+  function reset(){Object.assign(R,{loaded:false,legacy:false,uid:null,admin:false,canCreate:false,map:{},del:{},pending:0});badge0()}
 
   /* ---------- tampilan ---------- */
   function paint(){
@@ -4703,6 +4759,13 @@ cloudLoad();
          if(ro){if(b.dataset.t0===undefined)b.dataset.t0=b.title||'';b.title='Hanya editor proyek yang bisa memakai ini'}
          else if(b.dataset.t0!==undefined){b.title=b.dataset.t0;delete b.dataset.t0}
        });
+       const db=document.getElementById('delProj');
+       if(db&&!db.classList.contains('danger')){
+         if(!R.legacy&&!R.admin){
+           if(!ro&&R.del[S.cur]==='pending'){db.disabled=true;db.textContent='⏳ Penghapusan menunggu admin'}
+           else if(!ro)db.textContent='Ajukan penghapusan';
+         }else if(db.textContent!=='Hapus proyek')db.textContent='Hapus proyek';
+       }
        let n=document.getElementById('roMenuNote');
        if(ro&&R.loaded&&!R.legacy&&S.view!=='params'){
          if(!n){n=document.createElement('div');n.id='roMenuNote';n.className='ro-note';hm.prepend(n);n.addEventListener('click',e=>{if(e.target.closest('button'))openReq()})}
@@ -4789,10 +4852,11 @@ cloudLoad();
   async function pend(){
     const before=R.pending;
     try{const l=await rpc('admin_editor_list',{p_status:'pending'},true);R.pending=Array.isArray(l)?l.length:0}catch(e){R.pending=0}
+    try{const d=await rpc('admin_delete_list',{},true);R.pending+=Array.isArray(d)?d.length:0}catch(e){}
     const b=document.getElementById('goAdmin');
     if(b){
       let s=b.querySelector('.edbadge');
-      if(R.pending>0){if(!s){s=document.createElement('span');s.className='edbadge';b.appendChild(s)}s.textContent=R.pending;s.title=R.pending+' permintaan akses edit menunggu'}
+      if(R.pending>0){if(!s){s=document.createElement('span');s.className='edbadge';b.appendChild(s)}s.textContent=R.pending;s.title=R.pending+' permintaan menunggu (akses edit / hapus proyek)'}
       else if(s)s.remove();
     }
     if(R.pending!==before&&S.view==='admin'&&document.getElementById('rcEd'))adminList();
@@ -4811,6 +4875,7 @@ cloudLoad();
     f.addEventListener('change',()=>{EDF=f.value;adminList()});
     sec.querySelector('#edReload').addEventListener('click',()=>{adminList();pend()});
     adminList();
+    decorDel();
   }
   const pname=id=>{const p=S.projects.find(x=>x.id===id);return p?p.name:id+' (tidak ada di perangkat ini)'};
   const when=s=>{try{return new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s||''}};
@@ -4820,6 +4885,49 @@ cloudLoad();
     if(r.status==='approved')return a('revoked','Cabut','ghost');
     return a('approved','Setujui','ghost');
   }
+  function decorDel(){
+    const wrap=document.querySelector('.admin-wrap');
+    if(!wrap||wrap.querySelector('#rcDel'))return;
+    const sec=document.createElement('section');sec.className='admin-panel';sec.id='rcDel';
+    sec.innerHTML='<div class="admin-ph"><h3>Permintaan hapus proyek</h3><button class="btn ghost" id="delReload" type="button">Muat ulang</button></div>'
+      +'<p class="admin-note">Editor tidak bisa menghapus proyek sendiri. Permintaannya muncul di sini. Setujui untuk menghapus permanen dari server, atau tolak.</p><div id="delBox"></div>';
+    const ed=wrap.querySelector('#rcEd');ed?ed.after(sec):wrap.appendChild(sec);
+    sec.querySelector('#delReload').addEventListener('click',()=>{delList();pend()});
+    delList();
+  }
+  async function delList(){
+    const box=document.getElementById('delBox');if(!box)return;
+    box.innerHTML='<div class="admin-empty">Memuat…</div>';
+    try{
+      const L=await adminRpc('admin_delete_list',{});
+      if(!Array.isArray(L)||!L.length){box.innerHTML='<div class="admin-empty">Tidak ada permintaan hapus yang menunggu.</div>';return}
+      box.innerHTML='<div style="overflow:auto"><table class="admin-table adm-log"><thead><tr><th>Proyek &amp; peminta</th><th>Diminta</th><th style="text-align:right">Aksi</th></tr></thead><tbody>'
+        +L.map(r=>'<tr><td><b>'+esc(r.project_name||pname(r.project_id))+'</b><div class="mut">'+esc(r.name||'Tanpa nama')+' · perangkat '+esc(String(r.user_id).slice(0,8))+'</div></td>'
+          +'<td>'+esc(when(r.requested_at))+'</td>'
+          +'<td><div class="admin-actions"><button class="btn danger-solid" data-dl="approved" data-dp="'+esc(r.project_id)+'" data-du="'+esc(r.user_id)+'">Hapus proyek</button><button class="btn ghost" data-dl="rejected" data-dp="'+esc(r.project_id)+'" data-du="'+esc(r.user_id)+'">Tolak</button></div></td></tr>').join('')
+        +'</tbody></table></div>';
+    }catch(e){
+      box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(e.message||'error')+'. Pastikan rencala-delete-approval.sql sudah dijalankan.</div>';
+    }
+  }
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest&&e.target.closest('[data-dl]');if(!b)return;
+    const st=b.dataset.dl,id=b.dataset.dp;
+    if(st==='approved'&&!confirm('Hapus proyek ini PERMANEN dari server? Tindakan ini tidak bisa dibatalkan.'))return;
+    b.disabled=true;
+    try{
+      const r=await adminRpc('admin_delete_decide',{p_project:id,p_user:b.dataset.du,p_status:st});
+      if(!r||r.ok!==true)throw new Error('Server menolak perubahan.');
+      if(st==='approved'){
+        S.tasks=S.tasks.filter(t=>t.pid!==id);S.projects=S.projects.filter(x=>x.id!==id);
+        delete SYNCED[id];delete LK[id];try{delPW(id)}catch(x){}
+        if(S.cur===id)S.cur=(S.projects[0]||{}).id;
+        try{save()}catch(x){}
+        toast('Proyek dihapus');render();
+      }else toast('Permintaan hapus ditolak');
+    }catch(err){alert(err.message||'Gagal memproses.')}
+    delList();pend();
+  });
   async function adminList(){
     const box=document.getElementById('edBox');if(!box)return;
     box.innerHTML='<div class="admin-empty">Memuat…</div>';
@@ -4874,6 +4982,26 @@ cloudLoad();
     if(inView(t)&&t.closest&&t.closest('.gr')&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.stopImmediatePropagation();e.preventDefault()}
   },true);
 
+  /* wajib isi nama dulu sebelum membuat proyek baru */
+  let nameBypass=false;
+  document.addEventListener('click',e=>{
+    if(nameBypass)return;
+    const t=e.target&&e.target.closest&&e.target.closest('#addProj,#addProjHome,#rcEmptyNew');
+    if(!t||myName())return;
+    e.stopImmediatePropagation();e.preventDefault();
+    toast('Isi nama Anda dulu sebelum membuat proyek');
+    if(typeof window.rcAskName==='function')window.rcAskName(()=>{nameBypass=true;try{t.click()}finally{nameBypass=false}});
+  },true);
+
+  /* editor mengajukan penghapusan proyek; admin yang menyetujui */
+  async function requestDelete(p){
+    try{
+      const r=await rpc('delete_request',{p_project:p.id,p_reason:'',p_name:myName()});
+      if(r&&r.ok){R.del[p.id]='pending';toast('Permintaan hapus terkirim. Menunggu persetujuan admin.');paint()}
+      else toast(r&&r.err==='notfound'?'Proyek belum tersimpan di server. Tunggu badge "tersimpan".':r&&r.err==='forbidden'?'Hanya editor proyek ini yang bisa mengajukan penghapusan.':'Permintaan gagal dikirim.');
+    }catch(e){toast('Tidak dapat menghubungi server ('+((e&&e.message)||'error')+').')}
+  }
+
   /* popup: detail aktivitas/risiko boleh dibuka tapi dikunci; popup pengubah data ditutup */
   function guardOverlay(o){
     const id=o.id;
@@ -4909,7 +5037,7 @@ cloudLoad();
     };
   }
 
-  window.ROLE={load,reset,canEdit,anyEdit,isAdm,isEditor,state:R};
+  window.ROLE={load,reset,canEdit,anyEdit,isAdm,isEditor,requestDelete,state:R};
   AUTH.onChange(()=>{if(R.loaded||R.err)load()});
   setInterval(()=>{if(!document.hidden&&typeof SB_ON!=='undefined'&&SB_ON)load()},20000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SB_ON)load()});
