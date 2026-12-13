@@ -1971,6 +1971,11 @@ const rpc=(fn,args,keep)=>{
     .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
   return AUTH.fresh()?go():AUTH.ensure().catch(()=>null).then(go);
 };
+/* Pesan saat server mengunci percobaan password (respons membawa locked:true) */
+const lockMsg=r=>{let n=null;const u=r&&(r.locked_until||r.lockedUntil||r.until);
+  if(u){const t=new Date(u).getTime();if(!isNaN(t))n=Math.ceil((t-Date.now())/60000)}
+  if(n==null&&r){const s=r.retry_after_sec!=null?r.retry_after_sec:(r.retry_after!=null?r.retry_after:(r.wait_sec!=null?r.wait_sec:r.seconds));if(s!=null&&!isNaN(+s))n=Math.ceil(+s/60);else if(r.minutes!=null&&!isNaN(+r.minutes))n=Math.ceil(+r.minutes)}
+  return "Terlalu banyak percobaan, coba lagi dalam "+(n!=null&&n>0?n+" menit":"beberapa menit")};
 let LK={};            // id proyek -> {locked:true/false, ok:true kalau isinya sudah terbuka}
 let SYNCED={};        // id proyek -> JSON terakhir yang sama dengan server
 let cloudReady=false,cloudTimer=null,pushing=false,pushAgain=false;
@@ -2007,12 +2012,15 @@ async function cloudPush(keep){
       try{
         const r=await saveP(p.id,d,keep);
         if(r.ok){if(r.rev!=null)REV[p.id]=r.rev;delete CONF[p.id];delete REMX[p.id];delete FORCE[p.id];SYNCED[p.id]=js;if(!LK[p.id])LK[p.id]={locked:false,ok:true}}
-        else{ok=false;if(r.err==="conflict")onConflict(p.id);else if(r.err==="badpw"){LK[p.id]={locked:true,ok:false};delPW(p.id);render()}}
+        else{ok=false;if(r.err==="conflict")onConflict(p.id);else if(r.err==="badpw"||r.locked){if(r.locked&&typeof toast==="function")toast(lockMsg(r));LK[p.id]={locked:true,ok:false};delPW(p.id);render()}}
       }catch(e){ok=false}
     }
     const sj=JSON.stringify({par:S.par});
     if(SYNCED.__s!==sj&&(typeof ROLE==='undefined'||ROLE.isAdm())){
-      try{const r=await rpc("proj_save",{p_id:"__settings",p_pw:null,p_name:"",p_meta:{par:S.par},p_tasks:[],p_snaps:[]},keep);if(r.ok)SYNCED.__s=sj;else ok=false}catch(e){ok=false}
+      try{const a={p_id:"__settings",p_pw:null,p_name:"",p_meta:{par:S.par},p_tasks:[],p_snaps:[]};let r;
+        if(!NOS2)try{r=await rpc("proj_save2",Object.assign(a,{p_base:0,p_force:true}),keep)}catch(e){if(e.message!=="404")throw e;NOS2=1}
+        if(!r)r=await rpc("proj_save",a,keep);
+        if(r.ok)SYNCED.__s=sj;else ok=false}catch(e){ok=false}
     }
   }finally{pushing=false}
   badge(ok?"☁ tersimpan":"☁ sebagian gagal simpan (data aman di browser)",ok);
@@ -2104,7 +2112,7 @@ async function unlock(){
   const pw=inp.value;btn.disabled=true;err.textContent="Memeriksa…";
   try{
     const g=await rpc("proj_get",{p_id:p.id,p_pw:pw});
-    if(!g.ok){err.textContent=g.err==="badpw"?"Password salah.":"Proyek tidak ditemukan di server.";btn.disabled=false;return}
+    if(!g.ok){err.textContent=g.locked?lockMsg(g):(g.err==="badpw"?"Password salah.":"Proyek tidak ditemukan di server.");btn.disabled=false;return}
     setPW(p.id,pw,$("#unlockRem").checked);
     Object.assign(p,g.meta,{id:p.id});
     S.tasks=S.tasks.filter(t=>t.pid!==p.id).concat(g.tasks);
@@ -2126,14 +2134,14 @@ async function pwSave(remove){
   if(!SB_ON||!cloudReady){err.textContent="Belum terhubung ke Supabase. Tunggu badge hijau lalu coba lagi.";return}
   if(l.locked&&!old){err.textContent="Isi password saat ini.";return}
   if(!remove){
-    if(nw.length<4){err.textContent="Password baru minimal 4 karakter.";return}
+    if(nw.length<8){err.textContent="Password baru minimal 8 karakter.";return}
     if(nw!==$("#pwNew2").value){err.textContent="Ulangi password tidak sama.";return}
   }
   err.textContent="Menyimpan…";
   try{
     await cloudPush();                                   // pastikan proyek sudah ada di server
     const r=await rpc("proj_set_pw",{p_id:p.id,p_old:old,p_new:nw});
-    if(!r.ok){err.textContent=r.err==="badpw"?"Password saat ini salah.":"Proyek belum tersimpan di server, coba lagi.";return}
+    if(!r.ok){err.textContent=r.locked?lockMsg(r):(r.err==="badpw"?"Password saat ini salah.":"Proyek belum tersimpan di server, coba lagi.");return}
     if(remove){delPW(p.id);LK[p.id]={locked:false,ok:true}}
     else{setPW(p.id,nw,false);LK[p.id]={locked:true,ok:true}}
     closeAll();render();badge(remove?"☁ password dihapus":"☁ password dipasang",true);
@@ -3772,7 +3780,7 @@ cloudLoad();
     d.innerHTML='<div class="rcdlg-box" role="dialog" aria-modal="true"><h3>Kunci ulang proyek</h3><p>Buat password baru. Proyek akan terkunci di server dan di perangkat ini.</p><label class="f"><span>Password baru</span><input id="rlP1" type="password" autocomplete="new-password"></label><label class="f"><span>Ulangi password</span><input id="rlP2" type="password" autocomplete="new-password"></label><p class="err" id="rlE" style="margin:0 0 10px"></p><div class="acts"><button class="btn" id="rlOk" type="button">Kunci</button><button class="btn ghost" id="rlNo" type="button">Batal</button></div></div>';
     document.body.appendChild(d);const q=i=>d.querySelector(i),end=v=>{d.remove();res(v)};
     q('#rlP1').focus();q('#rlNo').onclick=()=>end(null);
-    const ok=()=>{const a=q('#rlP1').value;if(a.length<4)return q('#rlE').textContent='Password minimal 4 karakter.';if(a!==q('#rlP2').value)return q('#rlE').textContent='Ulangi password tidak sama.';end(a)};
+    const ok=()=>{const a=q('#rlP1').value;if(a.length<8)return q('#rlE').textContent='Password minimal 8 karakter.';if(a!==q('#rlP2').value)return q('#rlE').textContent='Ulangi password tidak sama.';end(a)};
     q('#rlOk').onclick=ok;d.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}if(e.key==='Escape'){e.stopPropagation();end(null)}});
   });
   async function relock(id,btn){
@@ -3780,7 +3788,7 @@ cloudLoad();
     btn.disabled=true;btn.textContent='Memproses…';
     try{
       await cloudPush();while(pushing)await new Promise(r=>setTimeout(r,100));
-      const r=await rpc('proj_set_pw',{p_id:id,p_old:'',p_new:pw});if(!r||!r.ok)throw new Error('Server menolak pemasangan password.');
+      const r=await rpc('proj_set_pw',{p_id:id,p_old:'',p_new:pw});if(!r||!r.ok)throw new Error(r&&r.locked?lockMsg(r):'Server menolak pemasangan password.');
       S.tasks=S.tasks.filter(t=>t.pid!==id);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id));delPW(id);LK[id]={locked:true,ok:false};
       logEv('relock',id);render();badge('Proyek dikunci ulang',true);
     }catch(e){alert(e.message||'Gagal mengunci ulang.');btn.disabled=false;btn.textContent='Kunci ulang'}
