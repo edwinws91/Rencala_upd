@@ -1397,6 +1397,7 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
 .adm-act.duplicate{background:#F3F0FF;color:#5E4DB2}
 #piKeyWrap[hidden]{display:none}
 </style>
+<style id="sumcss">body.sumv .tab:not([data-v="dash"]){opacity:.45}</style>
 </head>
 <body>
 <aside id="side">
@@ -2161,6 +2162,22 @@ function cloudDelete(id){
     else badge("☁ gagal hapus di server (password salah?)",false)
   }).catch(()=>badge("☁ gagal hapus di server",false));
 }
+/* ===== mode ringkasan: viewer hanya menerima agregat dari server (proj_get mode:'summary') ===== */
+var SUMD={};
+function sumStats(m){const n=m.n|0;if(!n)return{st:'empty',n:0,prog:0,od:0,soon:0,done:0,prodDate:null};
+  const c=m.cnt||{},s0=pd(m.s0),e0=pd(m.e0),open=n-(c.done|0);
+  const st=!open?'done':m.od?'late':(s0>today&&!(c.prog|0)&&!(c.pend|0)&&!(c.done|0)&&!m.prog)?'plan':'ok';
+  return{st,n,prog:m.prog,od:m.od,odL:[],soon:m.soon,soonL:[],s0,e0,cnt:c,done:c.done|0,nx:null,prodDate:m.prod?pd(m.prod):null}}
+function hiddenView(){$('#view').innerHTML='<div class="lockwrap"><div class="lockfront"><div class="lockcard"><div class="lkic">👁</div><h3>Detail aktivitas disembunyikan</h3><p>Anda dalam mode lihat saja. Rincian aktivitas, jadwal, dan risiko hanya tersedia untuk editor proyek. Ringkasannya ada di tab Overview.</p><p class="mut">Pakai tombol <b>Minta akses edit</b> di bagian atas bila perlu.</p></div></div></div>'}
+function dashSum(){
+  const p=proj(),m=SUMD[p.id],st=pstats(p),n=m.n|0,c=m.cnt||{};
+  const ids=[p.projectId&&'ID: '+p.projectId,p.crId&&'CR: '+p.crId,p.prio&&'Prioritas: '+p.prio,p.key&&'Key: '+p.key].filter(Boolean);
+  const per=n?dmy(st.s0)+' – '+dmy(st.e0):'–',prod=n&&st.prodDate?dmy(st.prodDate):'–';
+  const strip=`<section class='ov-strip'><div class='ov-strip-h'><h3>Ringkasan proyek</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${projectStatusBadge(p)}<span class='mut' style='font-size:11px'>Jadwal: ${bnBdg(st)}</span></div></div><div class='ov-grid'><div class='ov-item'><small>Periode proyek</small><b>${per}</b></div><div class='ov-item'><small>Production plan</small><b>${prod}</b></div><div class='ov-item'><small>Status proyek</small><b>${projectStatusBadge(p)}</b></div><div class='ov-item'><small>Risiko &amp; isu terbuka</small><b>${m.rk|0} terbuka</b></div></div><div class='ov-desc'>👁 Mode lihat saja: rincian aktivitas, risiko, dan catatan disembunyikan.</div></section>`;
+  if(!n){$('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'>Belum ada aktivitas.</div></div>`;return}
+  const ph=(m.phases||[]).length?`<section><h3>Progres per fase <small class='mut'>(selesai/total)</small></h3>${m.phases.map(f=>`<div class='wl'><span title='${esc(f.title)}'>${esc(f.title)}</span><div><i style='width:100%'><b style='width:${f.pct}%'></b></i></div><em>${f.done}/${f.n}</em></div>`).join('')}</section>`:'';
+  $('#view').innerHTML=`<div class='dash'>${strip}<div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${m.prog}%</strong><div class='calbar'><i style='width:${m.prog}%'></i></div></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${m.od?' bad':''}'><small>Terlambat</small><strong>${m.od}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${m.soon}</strong></div></div>
+  <div class='grid2'><section><h3>Sebaran status</h3><div class='stack'>${Object.keys(ST).map(k=>c[k]?`<i style='flex:${c[k]};background:${SC[k]}'>${c[k]}</i>`:'').join('')}</div><div class='lg'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}</div></section>${ph}</div></div>`}
 async function cloudLoad(){
   if(!SB_ON)return;
   try{
@@ -2179,7 +2196,7 @@ async function cloudLoad(){
     const dirty=dirtyGet(),keepLocal={};   // perubahan lokal yang belum pernah dikonfirmasi server: JANGAN ditimpa
     for(const id of Object.keys(dirty)){const d=pay(id);if(d&&d.tasks)keepLocal[id]=d}
     for(const x of got){
-      LK[x.id]=x.l;
+      LK[x.id]=x.l;if(x.g&&x.g.mode==='summary')SUMD[x.id]=x.g.sum;else delete SUMD[x.id];
       const kl=x.g&&keepLocal[x.id];
       if(kl){projects.push(Object.assign({},kl.meta,{id:x.id}));tasks.push(...kl.tasks);snaps.push(...kl.snaps);REV[x.id]=dirty[x.id];continue}
       const meta=Object.assign({},x.g?x.g.meta:x.it.meta,{id:x.id});
@@ -2295,6 +2312,7 @@ const tasks=()=>S.tasks.filter(t=>t.pid===proj().id);
 const keyOf=t=>proj().key+"-"+t.num;
 
 function render(){
+  document.body.classList.toggle('sumv',!!SUMD[S.cur]&&!['home','admin','params'].includes(S.view));
   if(!S.projects.length){S.projects.push({id:uid(),name:"Proyek pertama",key:"PRJ",color:COLORS[0],n:0})}
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
   $("#projects").innerHTML=sideHTML();{const pc=$('#projCount');if(pc)pc.textContent=S.projects.length?'· '+S.projects.length:''}
@@ -2307,7 +2325,7 @@ function render(){
     if(['dash','board','timeline','risk'].includes(S.view))S.pview=S.view;
     if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur)S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}
   document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.view);b.setAttribute("aria-selected",b.dataset.v===S.view)});
-  S.view==='admin'?adminView():S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='risk'?riskView():S.view==='params'?params():timeline();
+  S.view==='admin'?adminView():S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():SUMD[S.cur]&&['board','timeline','risk'].includes(S.view)?hiddenView():S.view==="board"?board():S.view==='dash'?dash():S.view==='risk'?riskView():S.view==='params'?params():timeline();
   if(NEXT){const n=NEXT;NEXT=null;const el=document.querySelector(`[data-id='${n.id}'] [data-f='${n.f}']`);if(el){el.focus();el.select&&el.select()}}
   riskBadge();syncBar();syncChrome();if(!NOSAVE)save();
 }
@@ -2565,6 +2583,7 @@ function getProdPlanDate(T){
 }
 function pstats(p){
   const l=LK[p.id];if(l&&l.locked&&!l.ok)return{st:'locked',locked:1,n:0,prog:0,od:0,soon:0,prodDate:null};
+  if(SUMD[p.id])return sumStats(SUMD[p.id]);
   const T=S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase'),n=T.length;
   if(!n)return{st:'empty',n:0,prog:0,od:0,soon:0,done:0,prodDate:null};
   const L=t=>(pd(t.end)-pd(t.start))/DAY+1,w=T.reduce((a,t)=>a+L(t),0)||1,prog=Math.round(T.reduce((a,t)=>a+pg(t)*L(t),0)/w);
@@ -2730,6 +2749,7 @@ function home(){
 }
 function bnOpen(id,tid){S.cur=id;RESET=1;S.view='dash';render();if(tid)openTask(tid)}
 function dash(){
+  if(SUMD[S.cur])return dashSum();
   const p=proj(),st=pstats(p),allT=tasks().sort(byOrd),T=allT.filter(t=>t.type!=='phase'),n=T.length,cnt=k=>T.filter(t=>t.stat===k).length;
   const od=T.filter(t=>t.stat!=='done'&&pd(t.end)<today),soon=T.filter(t=>t.stat!=='done'&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY),pp=projProg();
   const li=a=>a.length?a.slice(0,6).map(t=>`<li data-id='${t.id}'><b>${esc(keyOf(t))}</b> ${esc(t.title)}<span>${dmy(pd(t.end))}</span></li>`).join(''):`<li class='mut'>Tidak ada</li>`;
@@ -3329,7 +3349,7 @@ async function loadRevs(){try{const r=await rpc('proj_revs');if(r&&typeof r==='o
 async function saveP(id,d,keep){const a={p_id:id,p_pw:PW[id]||null,p_name:d.name,p_meta:d.meta,p_tasks:d.tasks,p_snaps:d.snaps};
   return rpc('proj_save2',Object.assign(a,{p_base:REV[id]||0,p_force:!!FORCE[id]}),keep)}
 function onConflict(id){CONF[id]=1;syncBar()}
-function putP(id,g){const m=Object.assign({},g.meta,{id});S.projects=S.projects.map(x=>x.id===id?m:x);S.tasks=S.tasks.filter(t=>t.pid!==id).concat(g.tasks||[]);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id)).concat(g.snaps||[])}
+function putP(id,g){if(g.mode==='summary')SUMD[id]=g.sum;else delete SUMD[id];const m=Object.assign({},g.meta,{id});S.projects=S.projects.map(x=>x.id===id?m:x);S.tasks=S.tasks.filter(t=>t.pid!==id).concat(g.tasks||[]);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id)).concat(g.snaps||[])}
 async function reloadP(id){try{const g=await rpc('proj_get',{p_id:id,p_pw:PW[id]||null});if(!g.ok)return toast('Gagal memuat ulang');await loadRevs();putP(id,g);delete CONF[id];delete REMX[id];SYNCED[id]=JSON.stringify(pay(id));HX=1;try{render()}finally{HX=0}toast('Proyek dimuat ulang dari server')}catch(e){toast('Gagal memuat ulang')}}
 function syncBar(){let b=$('#syncBar');if(!b){b=document.createElement('div');b.id='syncBar';b.hidden=true;b.innerHTML='<span id="sbT"></span><button class="btn" id="sbR">Muat ulang</button><button class="btn ghost" id="sbF">Timpa dengan versi saya</button>';document.body.appendChild(b);
     $('#sbR').onclick=()=>reloadP(proj().id);$('#sbF').onclick=()=>{const id=proj().id;FORCE[id]=1;delete CONF[id];b.hidden=true;cloudPush()}}
@@ -3445,7 +3465,7 @@ $('#dpName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#dpGo').click(
 
 /* -- risiko dan isu -- */
 const RK_I={tinggi:['Tinggi','#AE2E24','#FFECEB'],sedang:['Sedang','#A54800','#FFF4E5'],rendah:['Rendah','#1F845A','#DCFFF1']},RK_S={open:'Terbuka',act:'Ditangani',done:'Selesai'},RK_T={risk:'Risiko',issue:'Isu'};
-const rkOpen=p=>((p&&p.risks)||[]).filter(r=>r.s!=='done');
+const rkOpen=p=>{const m=p&&SUMD[p.id];if(m){const k=m.rk|0,h=m.rkHi|0;return Array.from({length:k},(_,i)=>({i:i<h?'tinggi':'sedang',t:'Detail disembunyikan',s:'open'}))}return((p&&p.risks)||[]).filter(r=>r.s!=='done')};
 function riskBadge(){
   const tb=document.querySelector('.tab[data-v="risk"]'),p=S.projects.find(x=>x.id===S.cur),n=LOCKED()?0:rkOpen(p).length;
   if(tb)tb.textContent='Risiko & isu'+(n?' ('+n+')':'');
@@ -4932,6 +4952,7 @@ cloudLoad();
 
   function stOf(id){if(R.admin)return'admin';const e=R.map[id];return e?e.status:'none'}
   function canEdit(id){
+    if(typeof SUMD!=='undefined'&&SUMD[id])return false;   // masih data ringkasan: belum boleh edit sampai dimuat penuh
     if(R.legacy)return true;
     if(!R.loaded)return false;
     if(R.admin)return true;
@@ -4974,6 +4995,8 @@ cloudLoad();
       else if(a==='rejected')toast('Permintaan akses edit ditolak admin');
     }
     if(R.admin)await pend();else if(R.pending){R.pending=0;badge0()}
+    window.__rld=window.__rld||{};
+    if(R.loaded&&!R.legacy)S.projects.forEach(q=>{const e=R.map[q.id];if(SUMD[q.id]&&!window.__rld[q.id]&&(R.admin||(e&&e.status==='approved'))){window.__rld[q.id]=1;reloadP(q.id).finally(()=>{delete window.__rld[q.id]})}});   // baru jadi editor: muat data penuh
     if(key!==prevKey||first){
       first=false;
       try{renderLite()}catch(e){paint()}
