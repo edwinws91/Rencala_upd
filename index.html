@@ -1348,11 +1348,11 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
 }
 
 /* ===== Pembaruan: Admin Control Center di mobile + kalender proyek terkunci ===== */
-.pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:820px;padding:12px 14px;margin:0 0 14px;border:1px solid #E1E6EF;border-radius:12px;background:#F7F8FA;color:#44546F;font-size:13px;line-height:1.45}
-.pbar .grow{flex:1 1 220px;min-width:0}
-.pbar .btn{flex:none}
-.pbar.ed{position:sticky;top:0;z-index:6;background:#FFF8E6;border-color:#F5D7A5;color:#7A5300;box-shadow:0 6px 16px -10px #091E4250}
-.pbar.ed.dirty{background:#FFF1D6;border-color:#E8A33D}
+.calbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:820px;padding:12px 14px;margin:0 0 14px;border:1px solid #E1E6EF;border-radius:12px;background:#F7F8FA;color:#44546F;font-size:13px;line-height:1.45}
+.calbar .grow{flex:1 1 220px;min-width:0}
+.calbar .btn{flex:none}
+.calbar.ed{position:sticky;top:0;z-index:6;background:#FFF8E6;border-color:#F5D7A5;color:#7A5300;box-shadow:0 6px 16px -10px #091E4250}
+.calbar.ed.dirty{background:#FFF1D6;border-color:#E8A33D}
 .par.lk .addh,.par.lk #pReset,.par.lk .tg{display:none}
 .par.lk .wd label,.par.lk .sw,.par.lk .ht td:first-child{opacity:.75}
 @media(max-width:760px){
@@ -1373,9 +1373,14 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
   #rcLog>div:first-child,.admin-ph{flex-wrap:wrap}
   .admin-table th,.admin-table td{padding:10px 8px}
   .admin-actions{flex-wrap:wrap}
-  .pbar .btn{width:100%;justify-content:center}
-  .pbar.ed .btn{width:auto;flex:1}
+  .calbar .btn{width:100%;justify-content:center}
+  .calbar.ed .btn{width:auto;flex:1}
 }
+
+/* ===== Dropdown: ruang untuk panah di kanan supaya tulisan tidak tertutup (menang atas aturan padding spesifik lain) ===== */
+select:not(.sx):not([multiple]){padding-right:36px!important;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box;min-width:76px}
+select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!important}
+#pYear{min-width:92px}
 </style>
 </head>
 <body>
@@ -2314,9 +2319,9 @@ function params(){
   const TL={n:'Libur nasional',c:'Cuti bersama',x:'Libur tambahan'},live=h=>h.on&&(h.type!=='c'||P.cuti),yr=all.filter(h=>h.date.startsWith(y));
   const rows=yr.sort((p,q)=>p.date<q.date?-1:1).map(h=>`<tr class='${live(h)?'':'dim'}'><td>${h.b?`<input type='checkbox' data-hon='${h.id}' ${h.on?'checked':''} aria-label='Aktifkan'>`:`<button class='tg' data-hdel='${h.id}' title='Hapus' aria-label='Hapus'>✕</button>`}</td><td>${lbl(pd(h.date),{weekday:'long',day:'numeric',month:'long'})}</td><td>${esc(h.name)}</td><td>${TL[h.type]}</td></tr>`).join('');
   const dirty=parDirty(),admin=parCan();
-  const bar=ed?`<div class='pbar ed${dirty?' dirty':''}' role='status'><span class='grow'><b>✎ Mode ubah kalender.</b> ${dirty?'Ada perubahan yang belum disimpan. Jadwal baru berubah setelah Anda menekan Simpan.':'Belum ada perubahan.'}</span><button class='btn' id='parSave' ${dirty?'':'disabled'}>Simpan perubahan</button><button class='btn ghost' id='parCancel'>Batal</button></div>`
-    :admin?`<div class='pbar'><span class='grow'><b>🔒 Kalender terkunci.</b> Klik Ubah kalender bila ingin mengedit. Setiap perubahan harus disimpan dulu.</span><button class='btn' id='parEdit'>✎ Ubah kalender</button></div>`
-    :`<div class='pbar'><span class='grow'><b>🔒 Kalender terkunci.</b> Hanya admin yang dapat mengubah kalender proyek.</span></div>`;
+  const bar=ed?`<div class='calbar ed${dirty?' dirty':''}' role='status'><span class='grow'><b>✎ Mode ubah kalender.</b> ${dirty?'Ada perubahan yang belum disimpan. Jadwal baru berubah setelah Anda menekan Simpan.':'Belum ada perubahan.'}</span><button class='btn' id='parSave' ${dirty?'':'disabled'}>Simpan perubahan</button><button class='btn ghost' id='parCancel'>Batal</button></div>`
+    :admin?`<div class='calbar'><span class='grow'><b>🔒 Kalender terkunci.</b> Klik Ubah kalender bila ingin mengedit. Setiap perubahan harus disimpan dulu.</span><button class='btn' id='parEdit'>✎ Ubah kalender</button></div>`
+    :`<div class='calbar'><span class='grow'><b>🔒 Kalender terkunci.</b> Hanya admin yang dapat mengubah kalender proyek.</span></div>`;
   $('#view').innerHTML=`${bar}<div class='par${ed?'':' lk'}'>
 <section><h3>Hari kerja</h3><p class='hint'>Hari yang tidak dicentang dianggap libur mingguan. Dipakai untuk menghitung durasi aktivitas dan menandai kolom di timeline.</p><div class='wd'>${[[1,'Senin'],[2,'Selasa'],[3,'Rabu'],[4,'Kamis'],[5,'Jumat'],[6,'Sabtu'],[0,'Minggu']].map(([i,n])=>`<label><input type='checkbox' data-wd='${i}' ${P.work.includes(i)?'checked':''}>${n}</label>`).join('')}</div></section>
 <section><h3>Hari non-kerja</h3><p class='hint'>Daftar bawaan mengikuti SKB 3 Menteri untuk 2026 dan 2027. Hapus centang untuk menonaktifkan satu hari, atau tambahkan hari non-kerja sendiri, misalnya libur perusahaan.</p>
@@ -2714,7 +2719,7 @@ function dash(){
   const extraNotes=[p.desc&&esc(p.desc),p.notes&&`<b>Catatan:</b> ${esc(p.notes)}`].filter(Boolean).join('<br>');
   const strip=`<section class='ov-strip'><div class='ov-strip-h'><h3>Ringkasan proyek</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${projectStatusBadge(p)}<span class='mut' style='font-size:11px'>Jadwal: ${bnBdg(st)}</span></div></div><div class='ov-grid'><div class='ov-item'><small>Periode proyek</small><b>${per}</b></div><div class='ov-item'><small>Production plan</small><b>${prod}</b></div><div class='ov-item'><small>Status proyek</small><b>${projectStatusBadge(p)}</b></div><div class='ov-item'><small>Risiko &amp; isu terbuka</small><b>${rOpen} terbuka</b></div></div>${extraNotes?`<div class='ov-desc'>${extraNotes}</div>`:''}</section>`;
   if(!n){$('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'>Belum ada aktivitas. Buka tab <b>Timeline</b> lalu tambahkan aktivitas pertama dari baris paling bawah.</div></div>`;return}
-  $('#view').innerHTML=`<div class='dash'>${strip}<div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${pp}%</strong><div class='pbar'><i style='width:${pp}%'></i></div></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${od.length?' bad':''}'><small>Terlambat</small><strong>${od.length}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soon.length}</strong></div></div>
+  $('#view').innerHTML=`<div class='dash'>${strip}<div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${pp}%</strong><div class='calbar'><i style='width:${pp}%'></i></div></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${od.length?' bad':''}'><small>Terlambat</small><strong>${od.length}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soon.length}</strong></div></div>
   <div class='grid2'><section><h3>Sebaran status</h3><div class='stack'>${Object.keys(ST).map(k=>cnt(k)?`<i style='flex:${cnt(k)};background:${SC[k]}'>${cnt(k)}</i>`:'').join('')}</div><div class='lg'>${Object.keys(ST).map(k=>`<span><i style='background:${SC[k]}'></i>${ST[k]}</span>`).join('')}</div></section>
   ${phaseCard}
   <section><h3>Terlambat</h3><ul>${li(od)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan</h3><ul>${li(soon)}</ul></section></div></div>`}
