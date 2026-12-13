@@ -1284,6 +1284,27 @@ code.rc-code{
   });
 })();
 </script>
+<style>
+/* ===== Peran viewer / editor ===== */
+.rochip{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;line-height:1;padding:5px 10px;border-radius:999px;background:#F1F2F4;color:#44546F;border:1px solid #DCDFE4;white-space:nowrap}
+.rochip[hidden]{display:none}
+.rochip.ok{background:#DCFFF1;color:#216E4E;border-color:#BAF3DB}
+.rochip.wait{background:#FFF7D6;color:#7F5F01;border-color:#F8E6A0}
+.rochip.warn{background:#FFEDEB;color:#AE2E24;border-color:#FFD5D2}
+.rochip button{font:inherit;font-weight:700;color:#0C66E4;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.edbadge{margin-left:auto;min-width:18px;padding:1px 6px;border-radius:999px;background:#C9372C;color:#fff;font-size:11px;font-weight:700;text-align:center}
+body.ro #addTask,body.ro #hSecProj,body.ro #hSecVer,body.ro #hSecSec,body.ro #hSecDanger,
+body.ro #qaPlus,body.ro #shiftBtn,body.ro #blBtn,body.ro #rkAdd,body.ro .addrow{display:none!important}
+body.ro .gr{pointer-events:none;opacity:.35}
+body.ro .bar,body.ro .ms,body.ro .sum{cursor:pointer}
+body.ro #rcMe{display:none!important}
+body.nocreate #addProj,body.nocreate #addProjHome,body.nocreate #rcEmptyNew,body.nocreate #rst{display:none!important}
+#ovTask.ro-ov .acts button:not([data-close]),#ovRisk.ro-ov .acts button:not([data-close]),
+#ovTask.ro-ov #ckBox button,#ovTask.ro-ov #cmBox button{display:none!important}
+body.ro #view input:disabled.ce,body.ro #view select.sx:disabled{opacity:1;background:transparent;color:inherit;-webkit-text-fill-color:currentColor;cursor:default}
+#ovTask.ro-ov input:disabled,#ovTask.ro-ov select:disabled,#ovTask.ro-ov textarea:disabled,
+#ovRisk.ro-ov input:disabled,#ovRisk.ro-ov select:disabled,#ovRisk.ro-ov textarea:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+</style>
 </head>
 <body>
 <aside id="side">
@@ -1479,6 +1500,16 @@ code.rc-code{
     <label class="sw"><input type="checkbox" id="dpRisk"> Salin juga daftar risiko dan isu</label>
     <p class="err" id="dpErr"></p>
     <div class="acts"><button class="btn" id="dpGo">Buat salinan</button><button class="btn ghost" data-close>Batal</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovEdReq">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edReqT">
+    <h3 id="edReqT">Minta akses edit</h3>
+    <p class="hint" id="edReqInfo"></p>
+    <label class="f"><span>Nama Anda</span><input id="edReqName" maxlength="40" autocomplete="name" placeholder="Nama yang dikenali admin"></label>
+    <p class="err" id="edReqErr"></p>
+    <div class="acts"><button class="btn" id="edReqGo">Kirim permintaan</button><button class="btn ghost" data-close>Batal</button></div>
   </div>
 </div>
 
@@ -1821,8 +1852,69 @@ const SB_URL="https://xythtchplweeikfwzwof.supabase.co";
 const SB_KEY="sb_publishable_ewsZ_M9R4yCmsFQfsw1MbQ_lYsltkET";
 const SB_ON=!SB_URL.startsWith("ISI_")&&!SB_KEY.startsWith("ISI_");
 const SB_H=SB_KEY.startsWith("sb_")?{apikey:SB_KEY,"Content-Type":"application/json"}:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
-const rpc=(fn,args,keep)=>fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:!!keep,headers:SB_H,body:JSON.stringify(args||{})})
-  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+/* ===== AUTH: identitas tiap browser (anonymous sign-in) + sesi Admin yang tersimpan =====
+   Setiap browser otomatis punya auth.uid() yang menetap, tanpa daftar.
+   Sesi Admin (login email/password) disimpan dan diperpanjang otomatis dengan refresh token,
+   jadi Admin tidak perlu login ulang tiap membuka web, sampai dia menekan Keluar. */
+const AUTH=(()=>{
+  const KA='rencala.auth.anon',KM='rencala.auth.admin';
+  const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  const sv=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}};
+  let anon=ld(KA),adm=ld(KM),inflight=null,lastFail=null;const subs=[];
+  const now=()=>Math.floor(Date.now()/1000);
+  const norm=d=>({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||(now()+(d.expires_in||3600)),user_id:(d.user&&d.user.id)||null,email:(d.user&&d.user.email)||''});
+  const cur=()=>adm||anon;
+  const fresh=()=>{const s=cur();return !!(s&&s.access_token&&s.expires_at-now()>60)};
+  const fire=()=>subs.forEach(f=>{try{f()}catch(e){}});
+  const bad=e=>!!(e&&e.status&&e.status>=400&&e.status<500);
+  async function post(path,body){
+    const r=await fetch(SB_URL+path,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error(d.msg||d.message||d.error_description||('auth '+r.status));e.status=r.status;throw e}
+    return d;
+  }
+  const refresh=async s=>norm(await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.refresh_token}));
+  async function ensure(){
+    if(fresh())return cur();
+    if(inflight)return inflight;
+    if(lastFail&&Date.now()-lastFail.t<30000)throw lastFail.e;   // jangan membanjiri server kalau auth gagal
+    inflight=(async()=>{
+      try{
+        if(adm){
+          try{adm=Object.assign(await refresh(adm),{email:adm.email});sv(KM,adm);lastFail=null;return adm}
+          catch(e){if(!bad(e))throw e;adm=null;sv(KM,null);fire()}
+        }
+        if(anon){
+          try{anon=await refresh(anon);sv(KA,anon);lastFail=null;return anon}
+          catch(e){if(!bad(e))throw e;anon=null;sv(KA,null)}
+        }
+        anon=norm(await post('/auth/v1/signup',{data:{},gotrue_meta_security:{}}));
+        sv(KA,anon);lastFail=null;fire();return anon;
+      }catch(e){lastFail={t:Date.now(),e};throw e}
+      finally{inflight=null}
+    })();
+    return inflight;
+  }
+  return{
+    cur,fresh,ensure,
+    admin:()=>adm,
+    uid:()=>{const s=cur();return(s&&s.user_id)||null},
+    headers:()=>{const s=cur();return s&&s.access_token?{apikey:SB_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'}:SB_H},
+    onChange:f=>{subs.push(f)},
+    setAdmin:s=>{adm=s||null;sv(KM,adm);lastFail=null;fire()},
+    async passwordSignIn(email,password){return norm(await post('/auth/v1/token?grant_type=password',{email,password}))},
+    async rpcWith(token,fn,args){
+      const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+      if(!r.ok){const e=new Error(String(r.status));e.status=r.status;throw e}
+      return r.json();
+    }
+  };
+})();
+const rpc=(fn,args,keep)=>{
+  const go=()=>fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:!!keep,headers:AUTH.headers(),body:JSON.stringify(args||{})})
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+  return AUTH.fresh()?go():AUTH.ensure().catch(()=>null).then(go);
+};
 let LK={};            // id proyek -> {locked:true/false, ok:true kalau isinya sudah terbuka}
 let SYNCED={};        // id proyek -> JSON terakhir yang sama dengan server
 let cloudReady=false,cloudTimer=null,pushing=false,pushAgain=false;
@@ -1853,6 +1945,7 @@ async function cloudPush(keep){
   try{
     for(const p of S.projects.slice()){
       const l=LK[p.id];if(l&&l.locked&&!l.ok)continue;       // belum dibuka: jangan timpa apa pun
+      if(typeof ROLE!=='undefined'&&!ROLE.canEdit(p.id))continue;   // Viewer: tidak mengirim perubahan
       const d=pay(p.id);if(!d||CONF[p.id])continue;const js=JSON.stringify(d);
       if(SYNCED[p.id]===js)continue;
       try{
@@ -1862,7 +1955,7 @@ async function cloudPush(keep){
       }catch(e){ok=false}
     }
     const sj=JSON.stringify({par:S.par});
-    if(SYNCED.__s!==sj){
+    if(SYNCED.__s!==sj&&(typeof ROLE==='undefined'||ROLE.anyEdit())){
       try{const r=await rpc("proj_save",{p_id:"__settings",p_pw:null,p_name:"",p_meta:{par:S.par},p_tasks:[],p_snaps:[]},keep);if(r.ok)SYNCED.__s=sj;else ok=false}catch(e){ok=false}
     }
   }finally{pushing=false}
@@ -3282,23 +3375,38 @@ uxObserver.observe(document.body,{childList:true,subtree:true});
 
 // ===== RENCALA ADMIN AUTH (Supabase Auth + server-side role check) =====
 let ADMIN_SESSION=null,ADMIN_EMAIL='';
-const adminAuthHeaders=token=>({apikey:SB_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'});
+function syncAdminVars(){const a=AUTH.admin();ADMIN_SESSION=a||null;ADMIN_EMAIL=(a&&a.email)||''}
+AUTH.onChange(syncAdminVars);syncAdminVars();
 async function adminSignIn(email,password){
-  const res=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(data.msg||data.message||data.error_description||'Email atau password tidak valid.');
-  if(!data.access_token)throw new Error('Sesi login tidak diterima.');
-  const check=await fetch(SB_URL+'/rest/v1/rpc/is_super_admin',{method:'POST',headers:adminAuthHeaders(data.access_token),body:'{}'});
-  if(!check.ok)throw new Error('Tidak dapat memverifikasi hak Super Admin. Periksa fungsi is_super_admin dan izin RPC.');
-  const allowed=await check.json();
-  if(allowed!==true)throw new Error('Akun ini tidak memiliki akses Super Admin.');
-  ADMIN_SESSION=data;ADMIN_EMAIL=email;return true;
+  const s=await AUTH.passwordSignIn(email,password);
+  let ok;
+  try{ok=await AUTH.rpcWith(s.access_token,'rc_is_admin')}
+  catch(e){
+    if(e.status===404){
+      try{ok=await AUTH.rpcWith(s.access_token,'is_super_admin')}
+      catch(e2){throw new Error('Tidak dapat memverifikasi hak Admin. Jalankan supabase-editor-approval.sql di Supabase.')}
+    }else throw new Error('Tidak dapat memverifikasi hak Admin ('+e.message+').');
+  }
+  if(ok!==true)throw new Error('Akun ini tidak memiliki akses Admin.');
+  AUTH.setAdmin(Object.assign(s,{email}));      // tersimpan di browser, diperpanjang otomatis
+  if(window.ROLE)await ROLE.load();
+  return true;
 }
-function adminSignOut(){ADMIN_SESSION=null;ADMIN_EMAIL='';S.view='home';render()}
+function adminSignOut(){
+  AUTH.setAdmin(null);                          // kembali ke identitas biasa (viewer/editor)
+  if(window.ROLE)ROLE.reset();
+  S.view='home';render();
+  if(window.ROLE)ROLE.load();
+}
 async function adminRpc(fn,args){
-  if(!ADMIN_SESSION||!ADMIN_SESSION.access_token)throw new Error('Sesi Admin berakhir. Silakan masuk kembali.');
-  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:adminAuthHeaders(ADMIN_SESSION.access_token),body:JSON.stringify(args||{})});
-  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.details||('RPC gagal ('+r.status+')'));return d;
+  const expired='Sesi Admin berakhir. Silakan masuk kembali.';
+  if(!AUTH.admin())throw new Error(expired);
+  try{await AUTH.ensure()}catch(e){throw new Error(expired)}
+  if(!AUTH.admin())throw new Error(expired);
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:AUTH.headers(),body:JSON.stringify(args||{})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.message||d.details||('RPC gagal ('+r.status+')'));
+  return d;
 }
 function adminLoginOpen(){const ov=document.getElementById('ovAdminLogin');ov.classList.add('on');setTimeout(()=>document.getElementById('adminEmail').focus(),30)}
 function adminView(){
@@ -3454,7 +3562,7 @@ cloudLoad();
     o.querySelector('#meName').value=myName();o.classList.add('on');setTimeout(()=>o.querySelector('#meName').focus(),30);
   }
   meLabel();
-  {let tries=0;const w=setInterval(()=>{tries++;if(myName()||tries>40){clearInterval(w);return}if(typeof gateEl==='undefined'||!gateEl){clearInterval(w);setTimeout(()=>{if(!myName())nameUI()},800)}},500)}
+  {let tries=0;const w=setInterval(()=>{tries++;if(myName()||tries>40){clearInterval(w);return}if(typeof gateEl==='undefined'||!gateEl){clearInterval(w);setTimeout(()=>{if(!myName()&&window.ROLE&&ROLE.anyEdit())nameUI()},800)   /* Viewer tidak ditanya nama; nama diisi saat minta akses edit */}},500)}
 
   /* --- 2. terakhir diubah oleh --- */
   const stable=o=>Array.isArray(o)?'['+o.map(stable).join(',')+']':(o&&typeof o==='object')?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}':JSON.stringify(o);
@@ -4502,6 +4610,291 @@ cloudLoad();
     const typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||Boolean(el&&el.isContentEditable);
     if(e.key==="?"&&!typing&&!backdrop.classList.contains("is-open")){e.preventDefault();openHelp();}
   });
+})();
+</script>
+<script>
+/* ======================================================================
+   [10] Peran Viewer / Editor per proyek (disetujui Admin)
+   - Semua orang membuka link yang sama dan otomatis jadi Viewer.
+   - "Minta akses edit" mengirim permintaan per proyek; Admin menyetujui di menu Admin.
+   - Izin dicek di SERVER (fungsi rc_guard di Supabase). Bagian di bawah hanya
+     menyesuaikan tampilan supaya Viewer tidak melihat tombol yang tidak bisa dipakai.
+   ====================================================================== */
+(function(){
+  const R={loaded:false,legacy:false,uid:null,admin:false,canCreate:false,map:{},err:null,pending:0};
+  const CK='rencala.role.cache',NAME='rencala.me';
+  const ST={pending:'Menunggu',approved:'Disetujui',rejected:'Ditolak',revoked:'Dicabut'};
+  const KEEP=new Set(['bnq','bnsort','rkAll','blSel','pYear','unlockPw','unlockRem']);
+  const RO_VIEW=['ovTask','ovRisk'];
+  const RO_BLOCK=['ovShift','ovDup','ovProjInfo','ovPw','ovVer'];
+  let EDF='pending',loading=false,again=false,warned=false,first=true;
+
+  const myName=()=>{try{return(localStorage.getItem(NAME)||'').trim()}catch(e){return''}};
+  const setName=v=>{try{localStorage.setItem(NAME,v)}catch(e){}};
+  const noteSql=()=>{if(!warned){warned=true;toast('Fungsi approval belum ada di Supabase. Jalankan supabase-editor-approval.sql.')}};
+
+  function stOf(id){if(R.admin)return'admin';const e=R.map[id];return e?e.status:'none'}
+  function canEdit(id){
+    if(R.legacy)return true;
+    if(!R.loaded)return false;
+    if(R.admin)return true;
+    const e=R.map[id];if(e&&e.status==='approved')return true;
+    return !!id&&typeof SYNCED!=='undefined'&&SYNCED[id]===undefined&&R.canCreate;   // proyek baru milik pembuatnya
+  }
+  const anyEdit=()=>R.legacy||(R.loaded&&(R.admin||R.canCreate));
+  const ctxId=()=>(S.view==='home'||S.view==='admin')?null:(S.view==='params'?'*':(S.cur||null));
+  const isRO=()=>{const c=ctxId();if(c===null)return false;if(c==='*')return !anyEdit();return !canEdit(c)};
+  const deny=()=>toast('Mode lihat saja. Minta akses edit ke admin dulu.');
+
+  /* ---------- muat peran dari server ---------- */
+  async function load(){
+    if(loading){again=true;return}
+    loading=true;
+    const was=R.loaded,prevMap=R.map,prevKey=JSON.stringify([R.admin,R.map,R.canCreate,R.legacy]);
+    try{
+      await AUTH.ensure();
+      let w=await rpc('editor_whoami',{},true);
+      if(AUTH.admin()&&!w.is_admin){AUTH.setAdmin(null);w=await rpc('editor_whoami',{},true)}   // sesi admin tersimpan sudah tidak berlaku
+      R.uid=w.uid;R.admin=!!w.is_admin;R.canCreate=!!w.can_create;R.map=w.projects||{};
+      R.loaded=true;R.legacy=false;R.err=null;
+      try{localStorage.setItem(CK,JSON.stringify({uid:w.uid,admin:R.admin,canCreate:R.canCreate,map:R.map}))}catch(e){}
+    }catch(e){
+      if(e&&e.message==='404'){R.legacy=true;R.loaded=true;R.err=null;noteSql()}
+      else{
+        R.err=(e&&e.message)||'gagal';
+        if(!R.loaded){   // offline: pakai peran terakhir yang diketahui; server tetap menolak kalau salah
+          try{const c=JSON.parse(localStorage.getItem(CK)||'null');
+            if(c&&c.uid&&c.uid===AUTH.uid())Object.assign(R,{uid:c.uid,admin:!!c.admin&&!!AUTH.admin(),canCreate:!!c.canCreate,map:c.map||{},loaded:true})}catch(x){}
+        }
+      }
+    }finally{loading=false}
+    const key=JSON.stringify([R.admin,R.map,R.canCreate,R.legacy]);
+    const id=S.cur,b=prevMap[id]&&prevMap[id].status,a=R.map[id]&&R.map[id].status;
+    if(was&&id&&b!==a){
+      if(a==='approved')toast('✎ Akses edit proyek ini disetujui');
+      else if(a==='revoked')toast('Akses edit proyek ini dicabut admin');
+      else if(a==='rejected')toast('Permintaan akses edit ditolak admin');
+    }
+    if(R.admin)await pend();else if(R.pending){R.pending=0;badge0()}
+    if(key!==prevKey||first){
+      first=false;
+      try{renderLite()}catch(e){paint()}
+      if(typeof cloudPush==='function'&&typeof cloudReady!=='undefined'&&cloudReady)cloudPush();
+    }
+    if(again){again=false;load()}
+  }
+  function reset(){Object.assign(R,{loaded:false,legacy:false,uid:null,admin:false,canCreate:false,map:{},pending:0});badge0()}
+
+  /* ---------- tampilan ---------- */
+  function paint(){
+    const ro=isRO();
+    document.body.classList.toggle('ro',ro);
+    document.body.classList.toggle('nocreate',!anyEdit());
+    const v=document.getElementById('view');
+    if(v){
+      if(ro){
+        v.querySelectorAll('input,select,textarea').forEach(el=>{if(!KEEP.has(el.id))el.disabled=true});
+        v.querySelectorAll('[draggable="true"]').forEach(el=>{el.draggable=false});
+      }
+      if(S.view==='home'){
+        v.querySelectorAll('[data-crp]').forEach(tr=>{const ok=canEdit(tr.dataset.crp);tr.querySelectorAll('.cr-in').forEach(i=>{i.disabled=!ok})});
+      }
+    }
+    chip();
+    if(S.view==='admin')decorEd();
+  }
+  function chip(){
+    const lk=document.getElementById('lkChip');if(!lk)return;
+    let c=document.getElementById('roChip');
+    if(!c){
+      c=document.createElement('span');c.id='roChip';c.className='rochip';c.hidden=true;lk.after(c);
+      c.addEventListener('click',e=>{if(e.target.closest('button'))openReq()});
+    }
+    const id=ctxId();
+    if(R.legacy||id===null){c.hidden=true;return}
+    let cls='',txt='',btn='',tip='';
+    if(id==='*'){
+      if(!R.loaded||anyEdit()){c.hidden=true;return}
+      txt='👁 Hanya lihat · kalender dikelola editor';
+    }else if(!R.loaded){
+      if(!R.err){c.hidden=true;return}
+      txt='⚠ Izin belum termuat';cls='warn';tip=R.err;
+    }else{
+      const s=stOf(id);
+      if(s==='admin'){txt='✦ Admin';cls='ok'}
+      else if(canEdit(id)){txt='✎ Editor';cls='ok'}
+      else if(s==='pending'){txt='⏳ Menunggu persetujuan admin';cls='wait'}
+      else if(s==='rejected'){txt='Permintaan ditolak';btn='Ajukan lagi'}
+      else if(s==='revoked'){txt='Akses edit dicabut';btn='Ajukan lagi'}
+      else{txt='👁 Hanya lihat';btn='Minta akses edit'}
+    }
+    c.hidden=false;c.className='rochip'+(cls?' '+cls:'');c.title=tip;
+    c.innerHTML='<span>'+esc(txt)+'</span>'+(btn?'<button type="button">'+esc(btn)+'</button>':'');
+  }
+
+  /* ---------- minta akses edit ---------- */
+  function openReq(){
+    const p=proj();if(!p)return;
+    if(!R.loaded){toast('Belum terhubung ke server. Coba lagi sebentar.');return}
+    document.getElementById('edReqInfo').textContent='Proyek: '+p.name+'. Admin akan menerima permintaan ini dan menyetujuinya dari menu Admin.';
+    document.getElementById('edReqName').value=myName();
+    document.getElementById('edReqErr').textContent='';
+    document.getElementById('ovEdReq').classList.add('on');
+    setTimeout(()=>document.getElementById('edReqName').focus(),30);
+  }
+  async function submitReq(){
+    const p=proj(),inp=document.getElementById('edReqName'),err=document.getElementById('edReqErr'),btn=document.getElementById('edReqGo');
+    const nm=inp.value.trim();
+    if(nm.length<2){err.textContent='Isi nama Anda (minimal 2 huruf) agar admin mengenali Anda.';return}
+    btn.disabled=true;err.textContent='';
+    try{
+      const r=await rpc('editor_request',{p_project:p.id,p_name:nm});
+      if(!r||r.ok!==true){
+        err.textContent=r&&r.err==='notfound'?'Proyek ini belum tersimpan di server. Tunggu badge hijau "tersimpan", lalu coba lagi.'
+          :r&&r.err==='name'?'Nama harus 2 sampai 40 huruf.'
+          :r&&r.err==='auth'?'Perangkat belum punya identitas. Muat ulang halaman lalu coba lagi.':'Permintaan gagal dikirim.';
+        return;
+      }
+      if(!myName())setName(nm);
+      closeAll();
+      toast(r.status==='approved'?'Anda sudah menjadi editor proyek ini':'Permintaan terkirim. Tunggu persetujuan admin.');
+      await load();
+    }catch(e){err.textContent='Tidak dapat menghubungi server ('+((e&&e.message)||'error')+').'}
+    finally{btn.disabled=false}
+  }
+
+  /* ---------- panel persetujuan di menu Admin ---------- */
+  function badge0(){const b=document.getElementById('goAdmin');const s=b&&b.querySelector('.edbadge');if(s)s.remove()}
+  async function pend(){
+    const before=R.pending;
+    try{const l=await rpc('admin_editor_list',{p_status:'pending'},true);R.pending=Array.isArray(l)?l.length:0}catch(e){R.pending=0}
+    const b=document.getElementById('goAdmin');
+    if(b){
+      let s=b.querySelector('.edbadge');
+      if(R.pending>0){if(!s){s=document.createElement('span');s.className='edbadge';b.appendChild(s)}s.textContent=R.pending;s.title=R.pending+' permintaan akses edit menunggu'}
+      else if(s)s.remove();
+    }
+    if(R.pending!==before&&S.view==='admin'&&document.getElementById('rcEd'))adminList();
+  }
+  function decorEd(){
+    const wrap=document.querySelector('.admin-wrap');
+    if(!wrap||wrap.querySelector('#rcEd'))return;
+    const sec=document.createElement('section');sec.className='admin-panel';sec.id='rcEd';
+    sec.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0;flex:1">Persetujuan editor</h3>'
+      +'<select id="edFilter" aria-label="Filter status"><option value="pending">Menunggu</option><option value="approved">Disetujui</option><option value="">Semua</option></select>'
+      +'<button class="btn ghost" id="edReload" type="button">Muat ulang</button></div>'
+      +'<p class="admin-note">Setiap perangkat yang meminta akses edit muncul di sini per proyek. Setujui untuk memberi izin edit, atau cabut kapan saja. Perangkat dikenali dari identitas browser, bukan MAC address.</p>'
+      +'<div id="edBox"></div>';
+    const k=wrap.querySelector('.admin-kpis');k?k.after(sec):wrap.appendChild(sec);
+    const f=sec.querySelector('#edFilter');f.value=EDF;
+    f.addEventListener('change',()=>{EDF=f.value;adminList()});
+    sec.querySelector('#edReload').addEventListener('click',()=>{adminList();pend()});
+    adminList();
+  }
+  const pname=id=>{const p=S.projects.find(x=>x.id===id);return p?p.name:id+' (tidak ada di perangkat ini)'};
+  const when=s=>{try{return new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s||''}};
+  function acts(r){
+    const a=(st,l,c)=>'<button class="btn'+(c?' '+c:'')+'" data-ed="'+st+'" data-ep="'+esc(r.project_id)+'" data-eu="'+esc(r.user_id)+'">'+l+'</button>';
+    if(r.status==='pending')return a('approved','Setujui')+a('rejected','Tolak','ghost');
+    if(r.status==='approved')return a('revoked','Cabut','ghost');
+    return a('approved','Setujui','ghost');
+  }
+  async function adminList(){
+    const box=document.getElementById('edBox');if(!box)return;
+    box.innerHTML='<div class="admin-empty">Memuat…</div>';
+    try{
+      const L=await adminRpc('admin_editor_list',{p_status:EDF||null});
+      if(!Array.isArray(L)||!L.length){box.innerHTML='<div class="admin-empty">'+(EDF==='pending'?'Tidak ada permintaan yang menunggu.':'Belum ada data.')+'</div>';return}
+      box.innerHTML='<div style="overflow:auto"><table class="admin-table adm-log"><thead><tr><th>Proyek &amp; peminta</th><th>Diminta</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'
+        +L.map(r=>'<tr><td><b>'+esc(pname(r.project_id))+'</b><div class="mut">'+esc(r.name||'Tanpa nama')+' · perangkat '+esc(String(r.user_id).slice(0,8))+'</div></td>'
+          +'<td>'+esc(when(r.requested_at))+'</td>'
+          +'<td><span class="admin-status '+(r.status==='approved'?'open':(r.status==='pending'?'':'locked'))+'">'+esc(ST[r.status]||r.status)+'</span></td>'
+          +'<td><div class="admin-actions">'+acts(r)+'</div></td></tr>').join('')
+        +'</tbody></table></div>';
+    }catch(e){
+      box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(e.message||'error')+'. Pastikan supabase-editor-approval.sql sudah dijalankan.</div>';
+    }
+  }
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest&&e.target.closest('[data-ed]');if(!b)return;
+    const st=b.dataset.ed;
+    if(st==='revoked'&&!confirm('Cabut akses edit perangkat ini?'))return;
+    b.disabled=true;
+    try{
+      const r=await adminRpc('admin_editor_decide',{p_project:b.dataset.ep,p_user:b.dataset.eu,p_status:st});
+      if(!r||r.ok!==true)throw new Error('Server menolak perubahan.');
+      toast(st==='approved'?'Akses edit disetujui':st==='rejected'?'Permintaan ditolak':'Akses edit dicabut');
+    }catch(err){alert(err.message||'Gagal memproses.')}
+    adminList();pend();
+  });
+
+  /* ---------- pengaman interaksi untuk Viewer (lapis kedua; lapis utama ada di server) ---------- */
+  const inView=t=>{const v=document.getElementById('view');return !!(v&&t&&t.nodeType===1&&v.contains(t))};
+  const stop=(e,say)=>{e.stopImmediatePropagation();e.preventDefault();if(say!==false)deny()};
+  document.addEventListener('pointerdown',e=>{
+    if(!isRO()||!inView(e.target))return;
+    if(e.target.closest('.bar,.ms,.sum,.gr'))e.stopImmediatePropagation();   // tanpa preventDefault: klik tetap membuka detail
+  },true);
+  document.addEventListener('dragstart',e=>{if(isRO()&&inView(e.target))stop(e,false)},true);
+  ['dragover','drop'].forEach(n=>document.addEventListener(n,e=>{if(isRO()&&inView(e.target))e.stopImmediatePropagation()},true));
+  document.addEventListener('click',e=>{
+    const t=e.target;if(!t||!t.closest||!inView(t))return;
+    if(isRO()){
+      if(t.closest('#qaPlus,#shiftBtn,#blBtn,#rkAdd'))return stop(e);
+      if(S.view==='params'&&t.closest('#pReset,[data-hdel],#hAdd'))return stop(e);
+    }
+    const pin=t.closest('[data-bnpin]');
+    if(pin&&!canEdit(pin.dataset.bnpin))return stop(e);
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(!isRO())return;
+    const t=e.target;
+    if((e.ctrlKey||e.metaKey)&&/^[zy]$/i.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test((t&&t.tagName)||'')){e.stopImmediatePropagation();e.preventDefault();return}
+    if(inView(t)&&t.closest&&t.closest('.gr')&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.stopImmediatePropagation();e.preventDefault()}
+  },true);
+
+  /* popup: detail aktivitas/risiko boleh dibuka tapi dikunci; popup pengubah data ditutup */
+  function guardOverlay(o){
+    const id=o.id;
+    if(id==='ovProj'){if(!anyEdit()){closeAll();deny()}return}
+    const ro=!canEdit(S.cur);
+    o.classList.toggle('ro-ov',ro);
+    if(!ro)return;
+    if(RO_BLOCK.includes(id)){closeAll();deny();return}
+    if(RO_VIEW.includes(id)){
+      const lock=()=>o.querySelectorAll('input,select,textarea').forEach(el=>{el.disabled=true});
+      lock();setTimeout(lock,60);
+    }
+  }
+  const mo=new MutationObserver(ms=>ms.forEach(m=>{if(m.target.classList&&m.target.classList.contains('on'))guardOverlay(m.target)}));
+  document.querySelectorAll('.ov').forEach(o=>mo.observe(o,{attributes:true,attributeFilter:['class']}));
+
+  /* formulir permintaan */
+  document.getElementById('edReqGo').addEventListener('click',submitReq);
+  document.getElementById('edReqName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitReq()}});
+
+  /* render ulang: terapkan peran setelah tiap render */
+  {const o=render;render=function(){const r=o.apply(this,arguments);try{paint()}catch(e){console.error(e)}return r}}
+
+  /* proyek baru yang berhasil disimpan: pembuatnya otomatis editor (dicatat server), langsung dianggap editor di sini */
+  if(typeof cloudPush==='function'){
+    const o=cloudPush;
+    cloudPush=async function(){
+      const before=new Set(Object.keys(SYNCED));
+      const r=await o.apply(this,arguments);
+      const made=Object.keys(SYNCED).filter(k=>k!=='__s'&&!before.has(k));
+      if(made.length){if(!R.admin&&R.canCreate)made.forEach(k=>{R.map[k]={status:'approved',name:'(pembuat project)'}});load()}
+      return r;
+    };
+  }
+
+  window.ROLE={load,reset,canEdit,anyEdit,state:R};
+  AUTH.onChange(()=>{if(R.loaded||R.err)load()});
+  setInterval(()=>{if(!document.hidden&&typeof SB_ON!=='undefined'&&SB_ON)load()},20000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SB_ON)load()});
+  if(location.hash==='#admin')setTimeout(()=>{const b=document.getElementById('goAdmin');if(b)b.click()},700);
+  paint();
+  load();
 })();
 </script>
 </body>
