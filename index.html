@@ -1402,6 +1402,7 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
 <aside id="side">
   <div class="brand"><img id="logo" alt="Rencala: Plan clearly. Move forward." width="190" height="53"></div>
   <button class="proj" id="goHome" style="margin-bottom:6px"><span class="pic" style="background:#3B6FC4">⌂</span>Beranda</button>
+  <button class="proj" id="goCode" style="margin-bottom:6px"><span class="pic" style="background:#0C66E4">🔑</span>Masukkan kode akses</button>
   <button type="button" class="proj" id="btnRencalaHelp" aria-haspopup="dialog" aria-controls="rencalaHelpBackdrop"><span class="pic" style="background:#0C66E4">?</span><span>Help</span><span class="rc-help-badge">Panduan</span></button>
   <div class="side-label">Proyek <span id="projCount"></span></div>
   <input id="psq" class="side-search" type="search" placeholder="Cari proyek…" aria-label="Cari proyek" autocomplete="off" hidden>
@@ -1911,6 +1912,7 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
             <li>Salah password <strong>8 kali</strong> membuat akun Anda dikunci <strong>15 menit</strong>. Layar menampilkan sisa menitnya.</li>
             <li>Lupa password? Admin dapat <strong>membuka kunci</strong> atau <strong>mengunci ulang</strong> proyek dari menu Admin, dan semua tindakannya tercatat di log aktivitas Admin.</li>
             <li>Sesi Admin hanya berlaku di tab yang dipakai login, maksimal 12 jam, dan berakhir otomatis setelah 30 menit tanpa aktivitas. Tombol <strong>Keluar</strong> mencabut sesi di server.</li>
+            <li>Setiap proyek bisa <strong>Publik</strong> (contoh yang bisa dilihat siapa pun yang tahu alamat web), memakai <strong>kode akses</strong> (12 karakter, dimasukkan lewat Beranda atau menu samping), atau <strong>Privat</strong> (hanya Editor dan Admin). Pemegang kode hanya bisa melihat. Admin dapat membuat ulang kode kapan saja, dan kode lama langsung tidak berlaku.</li>
           </ul>
         </article>
         <article class="rc-card rc-searchable">
@@ -2116,7 +2118,7 @@ const lockMsg=r=>{let n=null;const u=r&&(r.locked_until||r.lockedUntil||r.until)
   if(n==null&&r&&r.retry_sec!=null&&!isNaN(+r.retry_sec))n=Math.ceil(+r.retry_sec/60);
   if(n==null&&r){const s=r.retry_after_sec!=null?r.retry_after_sec:(r.retry_after!=null?r.retry_after:(r.wait_sec!=null?r.wait_sec:r.seconds));if(s!=null&&!isNaN(+s))n=Math.ceil(+s/60);else if(r.minutes!=null&&!isNaN(+r.minutes))n=Math.ceil(+r.minutes)}
   return "Terlalu banyak percobaan, coba lagi dalam "+(n!=null&&n>0?n+" menit":"beberapa menit")};
-let LK={};            // id proyek -> {locked:true/false, ok:true kalau isinya sudah terbuka}
+let LK={},VIS={};            // id proyek -> {locked:true/false, ok:true kalau isinya sudah terbuka}
 let SYNCED={};        // id proyek -> JSON terakhir yang sama dengan server
 let cloudReady=false,cloudTimer=null,pushing=false,pushAgain=false;
 let REM={};try{localStorage.removeItem("alurkerja.pw");localStorage.removeItem("alurkerja.pw2")}catch(e){}
@@ -2150,6 +2152,7 @@ async function cloudPush(keep){
   pushing=true;let ok=true;
   try{
     for(const p of S.projects.slice()){
+      if(p.ph)continue;
       const l=LK[p.id];if(l&&((l.locked&&!l.ok)||l.stale))continue;       // belum dibuka: jangan timpa apa pun
       if(typeof ROLE!=='undefined'&&!ROLE.canEdit(p.id))continue;   // Viewer: tidak mengirim perubahan
       const d=pay(p.id);if(!d||CONF[p.id])continue;const js=JSON.stringify(d);
@@ -2190,7 +2193,19 @@ async function cloudLoad(){
   try{
     await loadRevs();
     const [list,st]=await Promise.all([rpc("proj_list"),rpc("proj_get",{p_id:"__settings",p_pw:null}).catch(e=>{warn("muat pengaturan",e);return null})]);
-    if(!list.length){cloudReady=true;badge("☁ terhubung (data pertama dikirim)",true);cloudPush();return}
+    if(!list.length){
+      cloudReady=true;VIS={};
+      if(AUTH.admin()){badge("☁ terhubung (data pertama dikirim)",true);cloudPush();return}   // DB kosong + Admin: perilaku lama
+      /* bukan Admin: daftar kosong = tidak ada yang boleh dilihat. Jangan kirim apa pun, buang cache lama, kecuali pekerjaan lokal yang belum terkirim */
+      const dk=dirtyGet(),keep=new Set(Object.keys(dk));
+      S.projects=S.projects.filter(p=>keep.has(p.id)&&!p.ph);
+      S.tasks=S.tasks.filter(t=>keep.has(t.pid));S.snaps=(S.snaps||[]).filter(x=>x.p&&keep.has(x.p.id));
+      if(st&&st.ok&&st.meta&&st.meta.par)S.par=st.meta.par;
+      S.par=S.par||{work:[1,2,3,4,5],cuti:true,off:{},custom:[]};
+      SYNCED={};SYNCED.__s=JSON.stringify({par:S.par});
+      bootGate(false);badge("☁ terhubung",true);render();
+      if(S.projects.length)cloudPush();
+      return}
     const got=await Promise.all(list.map(async it=>{
       const id=it.id,l={locked:!!it.locked,ok:!it.locked};let g=null;
       if(!it.locked||PW[id]){
@@ -2200,7 +2215,7 @@ async function cloudLoad(){
       }
       return {id,it,l,g:g&&g.ok?g:null};
     }));
-    const projects=[],tasks=[],snaps=[];LK={};
+    const projects=[],tasks=[],snaps=[];LK={};VIS={};list.forEach(it=>{VIS[it.id]={vis:it.vis||'private',grant:!!it.grant,code:!!it.code}});
     const dirty=dirtyGet(),keepLocal={};   // perubahan lokal yang belum pernah dikonfirmasi server: JANGAN ditimpa
     for(const id of Object.keys(dirty)){const d=pay(id);if(d&&d.tasks)keepLocal[id]=d}
     for(const x of got){
@@ -2320,9 +2335,11 @@ const tasks=()=>S.tasks.filter(t=>t.pid===proj().id);
 const keyOf=t=>proj().key+"-"+t.num;
 
 function render(){
-  if(!S.projects.length){S.projects.push({id:uid(),name:"Proyek pertama",key:"PRJ",color:COLORS[0],n:0})}
+  if(!S.projects.length){S.projects.push({id:uid(),name:"Proyek pertama",key:"PRJ",color:COLORS[0],n:0,ph:!AUTH.admin()})}   // ph = penampung lokal pengunjung: tidak tampil, tidak dikirim
+  if(S.projects.some(p=>p.ph)&&S.projects.some(p=>!p.ph))S.projects=S.projects.filter(p=>!p.ph);
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
-  $("#projects").innerHTML=sideHTML();{const pc=$('#projCount');if(pc)pc.textContent=S.projects.length?'· '+S.projects.length:''}
+  if(S.projects.every(p=>p.ph)&&!["home","admin","params"].includes(S.view))S.view="home";
+  $("#projects").innerHTML=sideHTML();{const pc=$('#projCount'),np=S.projects.filter(p=>!p.ph).length;if(pc)pc.textContent=np?'· '+np:''}
   HM=holMap();schedule();document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   $("#ptitle").textContent=S.view==='home'?'Beranda':S.view==='admin'?'Admin':S.view==='params'?'Kalender proyek':proj().name;
   $('#goPar').classList.toggle('on',S.view==='params');$('#goAdmin').classList.toggle('on',S.view==='admin');$('#goAdmin').hidden=false;if(S.view==='params'||S.view==='admin')$('#grpSet').open=true;
@@ -2647,7 +2664,7 @@ const bnSort=(L,k)=>{
 var PSQ='';
 function sideItem(p){return `<button class="proj ${p.id===S.cur&&S.view!=='home'&&S.view!=='admin'&&S.view!=='params'?"on":""}" data-p="${p.id}"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span>${p.pin?'★ ':''}${esc(p.name)}${LK[p.id]&&LK[p.id].locked?" 🔒":""}</button>`}
 function sideHTML(){
-  const P=S.projects,q=PSQ.trim().toLowerCase();
+  const P=S.projects.filter(p=>!p.ph),q=PSQ.trim().toLowerCase();
   if(q){const m=P.filter(p=>[p.name,p.key,p.projectId,p.crId].filter(Boolean).join(' ').toLowerCase().includes(q));
     return m.length?m.map(sideItem).join(''):'<div class="side-empty">Tidak ada proyek yang cocok.</div>'}
   const pin=P.filter(p=>p.pin),rest=P.filter(p=>!p.pin);
@@ -2763,7 +2780,7 @@ function bnRes(){
 function home(){
   const hp=bnP(),had=document.activeElement&&document.activeElement.id==='bnq',ss=had?document.activeElement.selectionStart:0;
   S.projects.forEach(p=>{delete p.manualStatus;delete p.processStage});
-  BA=S.projects.map(p=>{const s=pstats(p);s.rk=s.locked?0:rkOpen(p).length;s.gap=!p.projectId||!p.crId||!!crOwner(p.crId,p.id);return{p,s}});
+  BA=S.projects.filter(p=>!p.ph).map(p=>{const s=pstats(p);s.rk=s.locked?0:rkOpen(p).length;s.gap=!p.projectId||!p.crId||!!crOwner(p.crId,p.id);return{p,s}});
   const n=k=>BA.filter(x=>bnIn(x.s,k)).length,od=BA.reduce((a,x)=>a+(x.s.od||0),0),soon=BA.reduce((a,x)=>a+(x.s.soon||0),0),sp=BA.filter(x=>x.s.soon).length,lk=n('locked');
   const lateL=[],soonL=[];BA.forEach(x=>{(x.s.odL||[]).forEach(t=>lateL.push([x.p,t]));(x.s.soonL||[]).forEach(t=>soonL.push([x.p,t]))});
   const byEnd=(a,b)=>pd(a[1].end)-pd(b[1].end);lateL.sort(byEnd);soonL.sort(byEnd);
@@ -2777,7 +2794,7 @@ function home(){
   const chips=bnF.filter(([k])=>k==='all'||k===hp.f||n(k)).map(([k,l])=>`<button class="bn-chip${hp.f===k?' on':''}" data-bnf="${k}" aria-pressed="${hp.f===k}">${l}<b>${n(k)}</b></button>`).join('');
   const sortO=[['prod','Production plan terdekat'],['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Tenggat terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
   $('#view').innerHTML=`<div class="bn"><div class="bn-print">Rencala · Daftar proyek <small>dicetak ${dmy(today)}</small></div>
-  <div class="kpis"><div class="kpi click${hp.f==='all'?' on':''}" data-bnf="all" data-kpi="1" role="button" tabindex="0" title="Tampilkan semua proyek"><small>Total proyek</small><strong>${S.projects.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
+  ${codeBar()}<div class="kpis"><div class="kpi click${hp.f==='all'?' on':''}" data-bnf="all" data-kpi="1" role="button" tabindex="0" title="Tampilkan semua proyek"><small>Total proyek</small><strong>${BA.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
   <div class="kpi click${hp.f==='ok'?' on':''}" data-bnf="ok" data-kpi="1" role="button" tabindex="0" title="Filter: sesuai jadwal"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
   <div class="kpi click${nLate?' bad':''}${hp.f==='late'?' on':''}" data-bnf="late" data-kpi="1" role="button" tabindex="0" title="Filter: proyek terlambat"><small>Proyek terlambat</small><strong>${nLate}</strong>${od?`<span class="bn-sub">${od} aktivitas terlambat</span>`:''}</div>
   <div class="kpi click${hp.f==='soon'?' on':''}" data-bnf="soon" data-kpi="1" role="button" tabindex="0" title="Filter: ada aktivitas jatuh tempo 7 hari"><small>Jatuh tempo 7 hari</small><strong>${soon}</strong>${sp?`<span class="bn-sub">di ${sp} proyek</span>`:''}</div>
@@ -3692,6 +3709,77 @@ async function adminSignOut(reason){
   setInterval(chk,15000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 })();
+/* ===== Kode akses proyek (pengunjung) & kontrol visibilitas (Admin) ===== */
+function codeBar(){return `<div class="codebar"><div><b>🔑 Punya kode akses proyek?</b><span>Masukkan kode untuk membuka timeline proyek (hanya lihat).</span></div><button class="btn" id="openCode" type="button">Masukkan kode</button></div>`}
+function visLbl(id){const v=VIS[id]||{},a=[v.vis==='public'?'🌐 Publik':'🔒 Privat'];if(v.code)a.push('🔑 kode aktif');return a.join(' · ')}
+(function(){const st=document.createElement('style');st.textContent='.codebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border:1px solid #B8D8FF;background:#E9F2FF;border-radius:10px}.codebar b{color:#17345F;font-size:13.5px}.codebar span{display:block;font-size:12px;color:#44546F;margin-top:2px}#acCode{letter-spacing:.12em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px}';document.head.appendChild(st)})();
+function openCodeModal(){
+  let o=document.getElementById('ovCode');
+  if(!o){
+    o=document.createElement('div');o.className='ov';o.id='ovCode';
+    o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="acTitle"><h3 id="acTitle">Masukkan kode akses</h3><p class="hint">Kode dari pemilik proyek: 12 huruf/angka, contoh ABCD-EFGH-JKLM. Setelah benar, proyek terbuka dalam mode lihat saja di perangkat ini.</p><label class="f"><span>Kode akses</span><input id="acCode" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"></label><p class="err" id="acErr" role="alert"></p><div class="acts"><button class="btn" id="acGo" type="button">Buka proyek</button><button class="btn ghost" data-close type="button">Batal</button></div></div>';
+    document.body.appendChild(o);
+    const inp=o.querySelector('#acCode');
+    inp.addEventListener('input',()=>{const raw=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);inp.value=raw.replace(/(.{4})(?=.)/g,'$1-')});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')redeemCode()});
+    o.querySelector('#acGo').onclick=redeemCode;
+  }
+  closeAll();document.getElementById('acErr').textContent='';o.classList.add('on');
+  setTimeout(()=>{const i=document.getElementById('acCode');if(i)i.focus()},50);
+}
+async function redeemCode(){
+  const inp=document.getElementById('acCode'),err=document.getElementById('acErr'),btn=document.getElementById('acGo');
+  if(!inp||btn.disabled)return;
+  if(inp.value.replace(/[^A-Za-z0-9]/g,'').length!==12){err.textContent='Kode terdiri dari 12 huruf/angka, contoh: ABCD-EFGH-JKLM.';return}
+  btn.disabled=true;err.textContent='Memeriksa…';
+  try{
+    const r=await rpc('access_redeem',{p_code:inp.value});
+    if(r&&r.ok){
+      inp.value='';closeAll();await cloudLoad();
+      if(S.projects.some(p=>p.id===r.project)){S.cur=r.project;RESET=1;S.view='dash';render()}
+      toast('Akses lihat dibuka: '+(r.name||'proyek'));
+    }else if(r&&r.locked)err.textContent=lockMsg(r);
+    else if(r&&r.err==='format')err.textContent='Format kode tidak sesuai.';
+    else if(r&&r.err==='auth')err.textContent='Sesi belum siap. Muat ulang halaman lalu coba lagi.';
+    else err.textContent='Kode tidak dikenali atau sudah diganti. Minta kode terbaru ke pemilik proyek.';
+  }catch(e){err.textContent='Tidak dapat menghubungi server ('+((e&&e.message)||'error')+').'}
+  finally{btn.disabled=false}
+}
+async function releaseAccess(){
+  const p=proj();if(!p||!(VIS[p.id]&&VIS[p.id].grant))return;
+  if(!confirm('Lepas akses lihat ke "'+p.name+'" di perangkat ini? Anda perlu memasukkan kodenya lagi untuk membukanya.'))return;
+  try{await rpc('access_release',{p_project:p.id});await cloudLoad();S.view='home';render();toast('Akses dilepas')}
+  catch(e){toast('Gagal melepas akses')}
+}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#openCode,#goCode'))openCodeModal()});
+async function adminVis(id){
+  const p=S.projects.find(x=>x.id===id),cur=(VIS[id]&&VIS[id].vis)||'private',nx=cur==='public'?'private':'public';
+  if(nx==='public'&&!confirm('Jadikan "'+(p?p.name:id)+'" PUBLIK?\n\nSiapa pun yang tahu alamat web bisa melihat seluruh isinya (aktivitas, jadwal, risiko) dan menyalinnya. Pastikan ini proyek contoh berisi data karangan, bukan proyek asli.'))return;
+  if(nx==='private'&&!confirm('Kembalikan "'+(p?p.name:id)+'" ke PRIVAT? Pengunjung tidak lagi melihat proyek ini.'))return;
+  try{
+    const r=await adminRpc('admin_set_visibility',{p_project:id,p_visibility:nx});
+    if(!r||r.ok!==true)throw new Error('Server menolak perubahan.');
+    VIS[id]=Object.assign(VIS[id]||{},{vis:nx});render();toast(nx==='public'?'Proyek kini publik':'Proyek kini privat');
+  }catch(e){alert((e&&e.message)||'Gagal mengubah visibilitas.')}
+}
+async function adminCode(id){
+  const p=S.projects.find(x=>x.id===id),has=!!(VIS[id]&&VIS[id].code);
+  if(has){
+    const c=prompt('Proyek ini sudah punya kode akses.\n\nKetik BARU untuk membuat kode baru (kode lama dan semua akses yang dibuka dengannya langsung tidak berlaku)\nKetik HAPUS untuk menghapus kode.','');
+    const k=(c||'').trim().toUpperCase();
+    if(k==='HAPUS'){
+      try{await adminRpc('admin_clear_access_code',{p_project:id});VIS[id]=Object.assign(VIS[id]||{},{code:false});render();toast('Kode akses dihapus')}catch(e){alert((e&&e.message)||'Gagal menghapus kode.')}
+      return;
+    }
+    if(k!=='BARU')return;
+  }
+  try{
+    const r=await adminRpc('admin_new_access_code',{p_project:id});
+    if(!r||!r.ok||!r.code)throw new Error('Server menolak pembuatan kode.');
+    VIS[id]=Object.assign(VIS[id]||{},{code:true});render();
+    prompt('Kode akses untuk "'+(p?p.name:id)+'".\nSalin SEKARANG: kode ini tidak akan ditampilkan lagi.',r.code);
+  }catch(e){alert((e&&e.message)||'Gagal membuat kode akses.')}
+}
 async function adminRpc(fn,args){
   const expired='Sesi Admin berakhir. Silakan masuk kembali.';
   if(!AUTH.admin())throw new Error(expired);
@@ -3716,7 +3804,7 @@ function admRows(){
     const n=l?null:S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase').length;
     const ids=[p.projectId?'Project ID '+p.projectId:'',p.crId?'CR '+p.crId:''].filter(Boolean).join(' · ');
     const b=(a,t,c,dis,tip)=>`<button class="btn ${c||'ghost'}" data-pa="${a}" data-pid="${esc(p.id)}"${dis?' disabled':''}${tip?` title="${esc(tip)}"`:''}>${t}</button>`;
-    return `<tr><td><b>${esc(p.name||'Tanpa nama')}</b><div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></td><td>${esc(ids||'—')}<div class="mut">${n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span></td><td><div class="admin-actions">${b('open','Buka')}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:`<button class="btn ghost" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}${b('del','Hapus','ghost danger')}</div></td></tr>`;
+    return `<tr><td><b>${esc(p.name||'Tanpa nama')}</b><div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></td><td>${esc(ids||'—')}<div class="mut">${n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><div class="mut">${visLbl(p.id)}</div></td><td><div class="admin-actions">${b('open','Buka')}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${b('vis',(VIS[p.id]&&VIS[p.id].vis==='public')?'Jadikan privat':'Jadikan publik','ghost',false,'Proyek publik bisa dilihat siapa pun yang tahu alamat web')}${b('code',(VIS[p.id]&&VIS[p.id].code)?'Kelola kode':'Buat kode','ghost',false,'Kode akses untuk melihat proyek ini (hanya baca)')}${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:`<button class="btn ghost" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}${b('del','Hapus','ghost danger')}</div></td></tr>`;
   }).join('');
 }
 function adminView(){
@@ -4194,8 +4282,9 @@ cloudLoad();
     document.querySelectorAll('#rcKpiAvg,.rc-empty').forEach(x=>x.remove());
     const V=document.getElementById('view');
     if(S.projects.length<=1&&!S.tasks.length&&(S.projects[0]||{}).name==='Proyek pertama'){
-      V.innerHTML='<div class="rc-empty"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="14" y="22" width="92" height="76" rx="10" fill="#E9F2FF"/><rect x="26" y="40" width="40" height="8" rx="4" fill="#0C66E4"/><rect x="40" y="56" width="52" height="8" rx="4" fill="#579DFF"/><rect x="30" y="72" width="30" height="8" rx="4" fill="#B3D4FF"/><circle cx="92" cy="30" r="14" fill="#0C66E4"/><path d="M92 24v12M86 30h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>Belum ada proyek</h3><p>Buat proyek pertama untuk mulai menyusun aktivitas, timeline, dan memantau progresnya di sini.</p><button class="btn" id="rcEmptyNew" type="button">+ Proyek baru</button></div>';
-      document.getElementById('rcEmptyNew').onclick=()=>document.getElementById('addProj').click();return}
+      const RR=window.ROLE&&ROLE.state,canNew=!!(RR&&(RR.legacy||RR.admin||RR.canCreate));
+      V.innerHTML=codeBar()+'<div class="rc-empty"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="14" y="22" width="92" height="76" rx="10" fill="#E9F2FF"/><rect x="26" y="40" width="40" height="8" rx="4" fill="#0C66E4"/><rect x="40" y="56" width="52" height="8" rx="4" fill="#579DFF"/><rect x="30" y="72" width="30" height="8" rx="4" fill="#B3D4FF"/><circle cx="92" cy="30" r="14" fill="#0C66E4"/><path d="M92 24v12M86 30h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'+(canNew?'<h3>Belum ada proyek</h3><p>Buat proyek pertama untuk mulai menyusun aktivitas, timeline, dan memantau progresnya di sini.</p><button class="btn" id="rcEmptyNew" type="button">+ Proyek baru</button>':'<h3>Belum ada proyek yang bisa Anda lihat</h3><p>Masukkan kode akses dari pemilik proyek di atas untuk membuka timeline-nya (hanya lihat).</p>')+'</div>';
+      {const nb=document.getElementById('rcEmptyNew');if(nb)nb.onclick=()=>document.getElementById('addProj').click()}return}
     const grid=document.querySelector('#view .kpis');if(!grid)return;
     const T=S.tasks.filter(t=>t.type!=='phase'&&open(t)),dn=T.filter(t=>t.stat==='done').length;
     const avg=T.length?Math.round(T.reduce((a,t)=>a+(t.stat==='done'?100:(t.prog||0)),0)/T.length):0;
@@ -5104,11 +5193,11 @@ cloudLoad();
     let c=document.getElementById('roChip');
     if(!c){
       c=document.createElement('span');c.id='roChip';c.className='rochip';c.hidden=true;lk.after(c);
-      c.addEventListener('click',e=>{if(e.target.closest('button'))openReq()});
+      c.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;if(bt.dataset.act==='release')releaseAccess();else openReq()});
     }
     const id=ctxId();
     if(R.legacy||id===null){c.hidden=true;return}
-    let cls='',txt='',btn='',tip='';
+    let cls='',txt='',btn='',tip='',rel='';
     if(id==='*'){
       if(!R.loaded||isAdm()){c.hidden=true;return}
       txt='👁 Hanya lihat · kalender hanya bisa diubah admin';
@@ -5122,10 +5211,10 @@ cloudLoad();
       else if(s==='pending'){txt='⏳ Menunggu persetujuan admin';cls='wait'}
       else if(s==='rejected'){txt='Permintaan ditolak';btn='Ajukan lagi'}
       else if(s==='revoked'){txt='Akses edit dicabut';btn='Ajukan lagi'}
-      else{txt='👁 Hanya lihat';btn='Minta akses edit'}
+      else{const vi=VIS[id]||{};txt=vi.vis==='public'?'🌐 Contoh publik · hanya lihat':vi.grant?'🔑 Akses lihat · hanya baca':'👁 Hanya lihat';btn='Minta akses edit';if(vi.grant)rel='<button type="button" data-act="release">Lepas akses</button>'}
     }
     c.hidden=false;c.className='rochip'+(cls?' '+cls:'');c.title=tip;
-    c.innerHTML='<span>'+esc(txt)+'</span>'+(btn?'<button type="button">'+esc(btn)+'</button>':'');
+    c.innerHTML='<span>'+esc(txt)+'</span>'+(btn?'<button type="button">'+esc(btn)+'</button>':'')+rel;
   }
 
   /* ---------- minta akses edit ---------- */
@@ -5387,7 +5476,7 @@ cloudLoad();
     if(a==='open'){S.cur=id;RESET=1;S.view='dash';render();return}
     if(a==='info'){S.cur=id;document.getElementById('infoProj').click();return}
     if(a==='dup'){S.cur=id;document.getElementById('dupProj').click();return}
-    if(a==='del')delOpen(id);
+    if(a==='vis')adminVis(id);if(a==='code')adminCode(id);if(a==='del')delOpen(id);
   });
   document.addEventListener('input',e=>{
     if(e.target&&e.target.id==='admQ'){ADMQ=e.target.value;const t=document.getElementById('admRows');if(t)t.innerHTML=admRows()}
