@@ -1668,9 +1668,14 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
             <h3>Susun Jadwal &amp; Pantau</h3>
             <p>Buka proyek untuk mengatur fase dan aktivitas di papan Kanban atau timeline Gantt, lalu perbarui status harian di menu <strong>Overview</strong>.</p>
           </article>
+          <article class="rc-card rc-searchable">
+            <span class="rc-step-num">4</span>
+            <h3>Punya Kode Akses?</h3>
+            <p>Tekan <strong>Masukkan kode akses</strong> di panel kiri atau di Beranda, lalu isi kode <strong>5–6 huruf/angka</strong> dari pemilik proyek, misalnya <code class="rc-code">A7K2P</code>. Proyek terbuka dalam mode <strong>hanya lihat</strong>.</p>
+          </article>
         </div>
         <div class="rc-callout rc-searchable">
-          <strong>Tips pengguna baru:</strong> Semua kolom tanggal mendukung dua cara input sekaligus—ketik manual langsung atau pilih lewat ikon kalender.
+          <strong>Tips pengguna baru:</strong> Semua kolom tanggal mendukung dua cara input sekaligus: ketik manual dengan format <code class="rc-code">dd/mm/yyyy</code> atau pilih lewat kalender (<code class="rc-code">Alt + ↓</code> membuka kalender dari papan ketik). Tanggal &ldquo;hari ini&rdquo; mengikuti waktu WIB.
         </div>
       </section>
 
@@ -1818,6 +1823,7 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
             <li>Buka menu <strong>Aksi → Unduh PPT</strong> pada proyek.</li>
             <li>Pilih <strong>Timeline saja</strong> untuk slide timeline tanpa status dan persentase.</li>
             <li>Pilih <strong>Progress keseluruhan</strong> untuk ringkasan proyek, status, persentase, dan timeline.</li>
+            <li>Untuk gambar saja, buka tab <strong>Timeline</strong> lalu pilih <strong>Aksi → Unduh PNG</strong>. Isinya sama dengan slide Timeline saja, dalam resolusi tinggi.</li>
             <li>Periksa kembali tanggal, nama aktivitas, dan progres sebelum membagikan hasil ekspor.</li>
           </ol>
         </article>
@@ -1866,7 +1872,7 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
         <article class="rc-card rc-searchable">
           <h3>Sedang Dikerjakan &amp; Kondisi Jadwal</h3>
           <p>Kolom <strong>Sedang dikerjakan</strong> terisi otomatis dari Timeline: aktivitas yang berstatus On Progress atau tanggalnya mencakup hari ini (maksimal tiga). Bila belum ada, tampil aktivitas yang mulai berikutnya; bila semua Done, tampil &ldquo;Semua aktivitas selesai&rdquo;. Tidak ada yang diisi manual.</p>
-          <div class="rc-callout"><strong>Catatan:</strong> <strong>Kondisi jadwal</strong> menunjukkan sesuai jadwal atau terlambat, sedangkan <strong>Sedang dikerjakan</strong> menunjukkan pekerjaan yang aktif saat ini.</strong></div>
+          <div class="rc-callout"><strong>Catatan:</strong> <strong>Kondisi jadwal</strong> menunjukkan sesuai jadwal atau terlambat, sedangkan <strong>Sedang dikerjakan</strong> menunjukkan pekerjaan yang aktif saat ini.</div>
         </article>
         <article class="rc-card rc-searchable">
           <h3>Duplikat &amp; Hapus Proyek</h3>
@@ -1891,6 +1897,7 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
           <ul>
             <li>Predecessor mendukung FS, SS, FF, SF dengan jeda, misalnya <code class="rc-code">3SS+1</code>. Hindari relasi melingkar dan periksa ulang sebelum menghapus fase atau aktivitas induk.</li>
             <li>Saat membuat proyek, pilih template <em>CR</em>, <em>SDLC</em>, <em>Peluncuran aplikasi</em>, atau <em>Event activation</em> bila sesuai. Periksa lagi durasi dan urutannya.</li>
+            <li>Proyek yang sudah rapi bisa dijadikan template lewat <strong>Aksi → Proyek → Simpan jadi template</strong>. Template tampil sebagai <em>Template saya</em> di daftar template saat <strong>+ Proyek baru</strong>. Template tersimpan di browser ini saja, jadi tidak ikut terbawa ke perangkat lain.</li>
             <li><strong>Geser jadwal massal</strong> bekerja dalam hari kerja menurut Kalender proyek. Angka negatif memajukan jadwal dan aktivitas yang bergantung ikut bergeser.</li>
             <li>Tombol <strong>Duplikat</strong> di form aktivitas menyalin aktivitas (fase ikut menyalin isinya).</li>
           </ul>
@@ -1898,9 +1905,23 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
         <article class="rc-card rc-searchable">
           <h3>Baseline &amp; Versi Proyek</h3>
           <ul>
-            <li>Di <strong>Aksi → Versi proyek</strong> Anda bisa menyimpan banyak baseline bertanggal dan berjam, memilihnya untuk dibandingkan di Timeline, dan mengembalikan jadwal ke baseline tertentu.</li>
-            <li>Versi proyek yang disimpan bisa dimuat kembali kapan saja dari menu yang sama.</li>
+            <li><strong>Baseline</strong> dikelola dari tombol <strong>Baseline</strong> di tab Timeline. Anda bisa menyimpan banyak baseline (bernama dan bertanggal), memilih <strong>Tampilkan</strong> untuk membandingkannya, atau <strong>Kembalikan jadwal</strong> ke baseline tertentu. Baseline tampil sebagai garis di bawah bar, berwarna oranye bila jadwal sekarang mundur dari rencana awal.</li>
+            <li><strong>Versi proyek</strong> (Aksi → Versi proyek) menyimpan seluruh proyek sebagai salinan bernama. Salinan itu bisa dimuat kembali kapan saja dari menu yang sama.</li>
+            <li>Tombol <strong>Kembalikan jadwal</strong>, <strong>Muat</strong>, dan <strong>Hapus</strong> meminta klik kedua untuk konfirmasi.</li>
           </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Mengatur Timeline</h3>
+          <ul>
+            <li>Pilih skala <strong>Hari</strong>, <strong>Pekan</strong>, atau <strong>Bulan</strong> di atas grafik. Gunakan <strong>Ciutkan tabel</strong> bila ingin ruang grafik lebih lebar, atau seret batas tabel.</li>
+            <li>Seret bar untuk memindah jadwal, dan tarik tepi kanannya untuk mengubah durasi. Urutan aktivitas diubah dengan menyeret ikon titik di kiri ID, atau fokus ke ikon itu lalu tekan <code class="rc-code">↑</code> / <code class="rc-code">↓</code>.</li>
+            <li>Baris <strong>Tambah aktivitas</strong> di bagian bawah membuat aktivitas cepat: isi nama dan tekan <code class="rc-code">Enter</code>.</li>
+            <li>Bila perubahan tanggal memengaruhi aktivitas turunan, Rencala menampilkan dialog <em>Perubahan tanggal berdampak</em> berisi daftar aktivitas yang ikut bergeser. Pilih <strong>Lanjut simpan</strong> atau <strong>Batal</strong>.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Checklist Dokumen &amp; Komentar</h3>
+          <p>Di form aktivitas Anda bisa menambah <strong>Checklist dokumen</strong> (nama dokumen, PIC, dan tautan opsional, lalu dicentang bila sudah tersedia) serta <strong>Komentar</strong> yang tercatat dengan nama dan waktu. Nama Anda diminta sekali dan disimpan di perangkat ini.</p>
         </article>
         <article class="rc-card rc-searchable">
           <h3>Risiko &amp; Isu</h3>
@@ -1908,7 +1929,7 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
         </article>
       </section>
 
-      <section class="rc-help-panel rc-manual-section" data-panel="keamanan"><h2 class="rc-manual-heading">Kolaborasi, Password &amp; Akses</h2>
+      <section class="rc-help-panel rc-manual-section" data-panel="keamanan"><h2 class="rc-manual-heading">Keamanan: Password, Kode Akses &amp; Kolaborasi</h2>
         <article class="rc-card rc-searchable">
           <h3>Password Proyek</h3>
           <ul>
@@ -1917,7 +1938,26 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
             <li>Salah password <strong>8 kali</strong> membuat akun Anda dikunci <strong>15 menit</strong>. Layar menampilkan sisa menitnya.</li>
             <li>Lupa password? Admin dapat <strong>membuka kunci</strong> atau <strong>mengunci ulang</strong> proyek dari menu Admin, dan semua tindakannya tercatat di log aktivitas Admin.</li>
             <li>Sesi Admin hanya berlaku di tab yang dipakai login, maksimal 12 jam, dan berakhir otomatis setelah 30 menit tanpa aktivitas. Tombol <strong>Keluar</strong> mencabut sesi di server.</li>
-            <li>Setiap proyek bisa <strong>Publik</strong> (contoh yang bisa dilihat siapa pun yang tahu alamat web), memakai <strong>kode akses</strong> (12 karakter, dimasukkan lewat Beranda atau menu samping), atau <strong>Privat</strong> (hanya Editor dan Admin). Pemegang kode hanya bisa melihat. Admin dapat membuat ulang kode kapan saja, dan kode lama langsung tidak berlaku.</li>
+            <li>Untuk membagikan proyek tanpa memberi hak ubah, lihat kartu <strong>Kode Akses &amp; Visibilitas</strong> di bawah.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Kode Akses &amp; Visibilitas</h3>
+          <ul>
+            <li>Setiap proyek punya visibilitas <strong>Publik</strong> (bisa dilihat siapa pun yang tahu alamat web), <strong>Kode akses</strong>, atau <strong>Privat</strong> (hanya Editor dan Admin).</li>
+            <li><strong>Memasukkan kode:</strong> tekan <strong>Masukkan kode akses</strong> di panel kiri atau di Beranda. Kode terdiri dari <strong>5–6 huruf/angka</strong> (huruf besar atau kecil sama saja), tanpa tanda strip, misalnya <code class="rc-code">A7K2P</code>. Setelah benar, proyek terbuka dalam mode <strong>hanya lihat</strong> di perangkat itu.</li>
+            <li>Pemegang kode tidak bisa mengubah apa pun. Untuk mengakhiri akses, tekan <strong>Lepas akses</strong> di proyek tersebut. Kode perlu dimasukkan lagi untuk membukanya.</li>
+            <li>Salah memasukkan kode <strong>8 kali</strong> dalam 10 menit membuat akun Anda dikunci sementara, dan layar menampilkan sisa waktunya.</li>
+            <li><strong>Untuk Admin:</strong> di menu Admin tekan <strong>Buat kode</strong> (atau <strong>Kelola kode</strong> bila sudah ada). Kode 6 karakter ditampilkan <strong>sekali saja</strong>, jadi salin saat itu juga. Untuk membuat ulang ketik <code class="rc-code">BARU</code>, dan untuk menghapus ketik <code class="rc-code">HAPUS</code>. Kode lama langsung tidak berlaku dan akses yang dibuka dengannya ikut berakhir.</li>
+          </ul>
+          <div class="rc-callout"><strong>Catatan:</strong> kode pendek mudah dibagikan tetapi juga lebih mudah ditebak. Bagikan hanya ke orang yang perlu, dan buat ulang kode bila sudah tersebar.</div>
+        </article>
+        <article class="rc-card rc-searchable">
+          <h3>Menu Admin</h3>
+          <ul>
+            <li>Admin masuk lewat <strong>Pengaturan → Admin</strong>. Tabel <strong>Kelola proyek</strong> menyediakan Buka, Info, Duplikat, Jadikan publik/privat, Jadikan contoh, Kelola kode, Buka kunci/Kunci ulang, dan Hapus.</li>
+            <li><strong>Persetujuan editor</strong> menampilkan permintaan akses edit yang bisa disetujui, ditolak, atau dicabut. <strong>Permintaan hapus proyek</strong> menampilkan pengajuan dari non-admin.</li>
+            <li><strong>Log aktivitas Admin</strong> mencatat siapa masuk, membuka kunci, mengubah, atau menghapus proyek, kapan, dan dari perangkat mana. Log bisa difilter dan dicari.</li>
           </ul>
         </article>
         <article class="rc-card rc-searchable">
@@ -1932,6 +1972,7 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
           <ul>
             <li>Bila proyek sudah diubah dari perangkat lain, muncul bilah peringatan. Pilih <strong>Muat ulang</strong> (perubahan lokal dibuang) atau <strong>Timpa dengan versi saya</strong>.</li>
             <li>Rencala memberi peringatan bila aktivitas yang sama sedang dibuka di perangkat lain, agar tidak saling menimpa.</li>
+            <li>Nama yang Anda isi (disimpan di perangkat ini) dipakai untuk penanda <em>terakhir diubah oleh</em> dan nama pada komentar.</li>
           </ul>
         </article>
       </section>
@@ -1940,19 +1981,21 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
         <article class="rc-card rc-searchable">
           <h3>Riwayat &amp; Cadangan</h3>
           <ul>
-            <li><strong>Riwayat server</strong> (Aksi → Versi &amp; riwayat) mencatat 30 simpanan terakhir otomatis. Klik <strong>Pulihkan</strong> dua kali untuk memulihkan; hasilnya menjadi versi terbaru sehingga masih bisa dibatalkan.</li>
+            <li><strong>Riwayat server</strong> (Aksi → Versi &amp; riwayat → <strong>⏱ Riwayat server</strong>) mencatat 30 simpanan terakhir otomatis. Klik <strong>Pulihkan</strong> dua kali untuk memulihkan; hasilnya menjadi versi terbaru sehingga masih bisa dibatalkan.</li>
             <li><strong>Pengaturan → Cadangkan data</strong> mengunduh semua proyek sebagai file JSON, dan <strong>Pulihkan data</strong> memuatnya kembali.</li>
           </ul>
         </article>
         <article class="rc-card rc-searchable">
           <h3>Ekspor PPT</h3>
-          <p>Di <strong>Aksi → Unduh PPT</strong> pilih <em>Timeline saja</em> atau <em>Progress keseluruhan</em>. Periksa tanggal dan progres sebelum membagikan.</p>
+          <p>Di <strong>Aksi → Unduh PPT</strong> pilih <em>Timeline saja</em> atau <em>Progress keseluruhan</em>. Tombol <strong>Unduh PNG</strong> (hanya muncul di tab Timeline) menghasilkan gambar timeline yang sama dengan slide <em>Timeline saja</em>. Periksa tanggal dan progres sebelum membagikan.</p>
         </article>
         <article class="rc-card rc-searchable">
           <h3>Papan Ketik</h3>
           <ul>
             <li><code class="rc-code">Ctrl + Z</code> membatalkan perubahan terakhir dan <code class="rc-code">Ctrl + Y</code> mengulanginya pada proyek yang sedang aktif.</li>
             <li><code class="rc-code">?</code> membuka panduan ini saat tidak sedang mengetik, dan <code class="rc-code">Esc</code> menutupnya.</li>
+            <li><code class="rc-code">Alt + ↓</code> pada kolom tanggal membuka kalender, dan <code class="rc-code">↑</code> / <code class="rc-code">↓</code> pada ikon titik di Timeline memindahkan urutan aktivitas.</li>
+            <li>Pada proyek mode <strong>hanya lihat</strong> (termasuk akses lewat kode), <code class="rc-code">Ctrl + Z</code> dan <code class="rc-code">Ctrl + Y</code> tidak aktif.</li>
           </ul>
         </article>
       </section>
@@ -2340,6 +2383,7 @@ const tasks=()=>S.tasks.filter(t=>t.pid===proj().id);
 const keyOf=t=>proj().key+"-"+t.num;
 
 function render(){
+  try{autoNorm()}catch(e){console.warn('status otomatis',e)}
   if(!S.projects.length){S.projects.push({id:uid(),name:"Proyek pertama",key:"PRJ",color:COLORS[0],n:0,ph:!AUTH.admin()})}   // ph = penampung lokal pengunjung: tidak tampil, tidak dikirim
   if(S.projects.some(p=>p.ph)&&S.projects.some(p=>!p.ph))S.projects=S.projects.filter(p=>!p.ph);
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
@@ -2406,7 +2450,7 @@ function params(){
 const parGuard=()=>{if(!PD)return false;if(!parCan()){PD=null;render();return false}return true};
 $('#view').addEventListener('change',e=>{const t=e.target,P=PD;
   if(t.id==='blSel'){proj().bsel=t.value;return render()}
-  if(t.dataset.sf){const x=S.tasks.find(y=>y.id===t.dataset.sf);if(x){x.stat=t.value;render()}return}
+  if(t.dataset.sf){const x=S.tasks.find(y=>y.id===t.dataset.sf);if(x){x.stat=t.value;x.sm=true;delete x.sa;render()}return}
   if(t.dataset.wd!=null){if(!parGuard())return;const d=+t.dataset.wd;P.work=P.work.filter(x=>x!==d);if(t.checked)P.work.push(d);return render()}
   if(t.id==='pCuti'){if(!parGuard())return;P.cuti=t.checked;return render()}
   if(t.id==='pYear'){S.hy=t.value;return render()}
@@ -2522,7 +2566,7 @@ $('#view').addEventListener('focusout',e=>{
     else if(f==='dur'){const n=parseInt(v);if(!(n>=1))return bad();t.dur=n}
     else if(f==='start'){const d=pDMY(v);if(d==null)return bad();t.start=fd(d);if(t.type==='milestone')t.end=t.start}
     else if(f==='end'){const d=pDMY(v),s=pd(t.start);if(d==null||d<s)return bad();t.dur=Math.max(1,workdays(s,d))}
-    else if(f==='prog'){const n=parseInt(v);if(isNaN(n))return bad();t.prog=Math.max(0,Math.min(100,n));t.status=t.prog>=100?'done':t.prog>0?'doing':'todo'}
+    else if(f==='prog'){const n=parseInt(v);if(isNaN(n))return bad();t.prog=Math.max(0,Math.min(100,n));t.status=t.prog>=100?'done':t.prog>0?'doing':'todo';delete t.sm;applyAuto(t,true)}
     else if(f==='pred')t.pred=v.replace(/[^0-9,+\-FSfs ]/g,'');
     NEXT=nxt;DID=1;CM=1;render();CM=0;
   };
@@ -2559,6 +2603,7 @@ function quickAdd(){
   if(par)S.collapsed[par]=false;
   p.n=(p.n||0)+1;
   S.tasks.push({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1,type,title:name,status:'todo',stat:($('#qaStat')||{}).value||'open',prio:'sedang',start:fd(s),end:fd(dur>0?stepWork(s,dur-1):s),dur,who:'',prog:0,pred:g('qaPred').replace(/[^0-9,+\-FSfs ]/g,''),parent:par});
+  {const nt=S.tasks[S.tasks.length-1];if(nt&&nt.stat!=='open')nt.sm=true}
   BOT=1;render();$('#qaName').focus();
 }
 const tr=s=>s;
@@ -2578,6 +2623,33 @@ $('#view').addEventListener('pointerdown',e=>{
 });
 let TX=0,HM={},DRAG=0,RESET=0,BOT=0;
 function pg(t){return t.prog!=null?t.prog:({done:100,doing:50,todo:0}[t.status]||0)}
+/* STATUS OTOMATIS: 100% = Done, 1-99% = On Progress, 0% dan mulai SETELAH hari ini = Pending.
+   t.sm = status diubah manual (otomatis berhenti), t.sa='pend' = pending hasil otomatis (kembali Open saat tanggal mulai tiba).
+   full=true dipakai saat persentase diubah: otomatis menimpa status lama. full=false (default) hanya menyentuh Open/Pending agar status manual lama tidak terhapus. */
+function autoStat(t,full){
+  if(!t||t.type==='phase')return null;
+  const p=pg(t);
+  if(p>=100)return['done'];
+  if(p>0)return(full||t.stat==='open'||t.stat==='pend')?['prog']:[t.stat];
+  const fut=!!t.start&&pd(t.start)>today;
+  if(fut&&(full||t.stat==='open'||t.stat==='pend'))return['pend','pend'];
+  if(t.stat==='pend'&&t.sa==='pend'&&!fut)return['open'];
+  if(full&&(t.stat==='done'||t.stat==='prog'||t.stat==='pend'))return['open'];
+  return[t.stat];
+}
+function applyAuto(t,full){const r=autoStat(t,full);if(!r)return;t.stat=r[0];if(r[1])t.sa=r[1];else delete t.sa}
+function autoNorm(){
+  const clean={};
+  for(const t of S.tasks){
+    if(t.type==='phase'||t.sm)continue;
+    const r=autoStat(t,false);if(!r)continue;
+    const ns=r[0],nsa=r[1]||null;
+    if(t.stat===ns&&(t.sa||null)===nsa)continue;
+    if(!(t.pid in clean)){const sn=SYNCED[t.pid];clean[t.pid]=sn!=null&&sn===JSON.stringify(pay(t.pid))}   // proyek ini belum punya perubahan lokal?
+    t.stat=ns;if(nsa)t.sa=nsa;else delete t.sa;
+  }
+  for(const pid in clean)if(clean[pid])SYNCED[pid]=JSON.stringify(pay(pid));   // penyesuaian otomatis tidak dianggap perubahan yang harus dikirim
+}
 function eff(t){
   if(t.type==='phase'){const k=S.tasks.filter(x=>x.parent===t.id);if(k.length){const L=x=>(pd(x.end)-pd(x.start))/DAY+1,w=k.reduce((s,x)=>s+L(x),0);
     return{s:Math.min(...k.map(x=>pd(x.start))),e:Math.max(...k.map(x=>pd(x.end))),p:Math.round(k.reduce((s,x)=>s+pg(x)*L(x),0)/w)}}}
@@ -3117,8 +3189,14 @@ $("#saveTask").onclick=()=>{
   if(type==='phase'){v.pred='';v.prog=0}
   v.status=v.prog>=100?'done':v.prog>0?'doing':'todo';
   v.dur=type==='milestone'?0:Math.max(1,workdays(pd(s),pd(e)));
-  if(editing)Object.assign(editing,v);
-  else{const p=proj();p.n=(p.n||0)+1;S.tasks.push(Object.assign({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1},v))}
+  const manual=editing?(v.stat!==editing.stat):(v.stat!=='open'),progChg=editing?(v.prog!==pg(editing)):false;
+  let tk;
+  if(editing){Object.assign(editing,v);tk=editing}
+  else{const p=proj();p.n=(p.n||0)+1;tk=Object.assign({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1},v);S.tasks.push(tk)}
+  if(type!=='phase'){
+    if(manual){tk.sm=true;delete tk.sa}                       // status dipilih sendiri: dihormati
+    else if(progChg){delete tk.sm;applyAuto(tk,true)}         // persentase diubah: status mengikuti persentase
+  }
   closeAll(); render();
 };
 $("#delTask").onclick=()=>{if(editing){S.tasks.forEach(t=>{if(t.parent===editing.id)t.parent=''});S.tasks=S.tasks.filter(t=>t!==editing);closeAll();render()}};
@@ -3328,7 +3406,7 @@ $("#view").addEventListener("dragend",e=>{dragId=null;document.querySelectorAll(
 $("#view").addEventListener("dragover",e=>{const c=e.target.closest(".col");if(c&&dragId){e.preventDefault();document.querySelectorAll(".over").forEach(x=>x!==c&&x.classList.remove("over"));c.classList.add("over")}});
 $("#view").addEventListener("drop",e=>{
   const c=e.target.closest(".col"); if(!c||!dragId)return; e.preventDefault();
-  const t=S.tasks.find(x=>x.id===dragId); if(t&&t.stat!==c.dataset.s){t.stat=c.dataset.s;render()}
+  const t=S.tasks.find(x=>x.id===dragId); if(t&&t.stat!==c.dataset.s){t.stat=c.dataset.s;t.sm=true;delete t.sa;render()}
 });
 /* --- Beranda: klik, ketik, pilih --- */
 $('#goHome').onclick=()=>{S.view='home';render()};
@@ -3726,10 +3804,10 @@ function openCodeModal(){
   let o=document.getElementById('ovCode');
   if(!o){
     o=document.createElement('div');o.className='ov';o.id='ovCode';
-    o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="acTitle"><h3 id="acTitle">Masukkan kode akses</h3><p class="hint">Kode dari pemilik proyek: 12 huruf/angka, contoh ABCD-EFGH-JKLM. Setelah benar, proyek terbuka dalam mode lihat saja di perangkat ini.</p><label class="f"><span>Kode akses</span><input id="acCode" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"></label><p class="err" id="acErr" role="alert"></p><div class="acts"><button class="btn" id="acGo" type="button">Buka proyek</button><button class="btn ghost" data-close type="button">Batal</button></div></div>';
+    o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="acTitle"><h3 id="acTitle">Masukkan kode akses</h3><p class="hint">Kode dari pemilik proyek: 5–6 huruf/angka, contoh A7K2P. Setelah benar, proyek terbuka dalam mode lihat saja di perangkat ini.</p><label class="f"><span>Kode akses</span><input id="acCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXX"></label><p class="err" id="acErr" role="alert"></p><div class="acts"><button class="btn" id="acGo" type="button">Buka proyek</button><button class="btn ghost" data-close type="button">Batal</button></div></div>';
     document.body.appendChild(o);
     const inp=o.querySelector('#acCode');
-    inp.addEventListener('input',()=>{const raw=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);inp.value=raw.replace(/(.{4})(?=.)/g,'$1-')});
+    inp.addEventListener('input',()=>{const raw=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);inp.value=raw});
     inp.addEventListener('keydown',e=>{if(e.key==='Enter')redeemCode()});
     o.querySelector('#acGo').onclick=redeemCode;
   }
@@ -3739,7 +3817,7 @@ function openCodeModal(){
 async function redeemCode(){
   const inp=document.getElementById('acCode'),err=document.getElementById('acErr'),btn=document.getElementById('acGo');
   if(!inp||btn.disabled)return;
-  if(inp.value.replace(/[^A-Za-z0-9]/g,'').length!==12){err.textContent='Kode terdiri dari 12 huruf/angka, contoh: ABCD-EFGH-JKLM.';return}
+  {const n=inp.value.replace(/[^A-Za-z0-9]/g,'').length;if(n<5||n>6){err.textContent='Kode terdiri dari 5–6 huruf/angka, contoh: A7K2P.';return}}
   btn.disabled=true;err.textContent='Memeriksa…';
   try{
     const r=await rpc('access_redeem',{p_code:inp.value});
