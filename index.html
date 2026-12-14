@@ -2660,7 +2660,7 @@ function pstats(p){
   const prodDate=getProdPlanDate(T);
   return{st,n,prog,od:odL.length,odL,soon:soonL.length,soonL,s0,e0,cnt,done:cnt.done,nx,prodDate};
 }
-const isSmp=p=>{try{return !!(p&&VIS&&VIS[p.id]&&VIS[p.id].vis==='public')}catch(e){return false}};   // proyek contoh = proyek berstatus PUBLIK (dibuat Admin)
+const isSmp=p=>{try{return !!(p&&p.smp===true&&VIS&&VIS[p.id]&&VIS[p.id].vis==='public')}catch(e){return false}};   // proyek contoh = ditandai Admin (p.smp) DAN berstatus publik
 const bnSort=(L,k)=>{
   const rk=id=>{const i=(S.recent||[]).indexOf(id);return i<0?999:i},due=x=>isFinite(x.s.e0)&&x.s.st!=='done'?x.s.e0:9e15;
   const pdv=x=>x.s.prodDate&&x.s.st!=='done'?x.s.prodDate:9e15;
@@ -3761,6 +3761,12 @@ async function releaseAccess(){
   catch(e){toast('Gagal melepas akses')}
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#openCode,#goCode'))openCodeModal()});
+function adminSmp(id){
+  const p=S.projects.find(x=>x.id===id);if(!p)return;
+  if(!p.smp&&!(VIS[id]&&VIS[id].vis==='public'))return toast('Jadikan publik dulu');
+  if(p.smp)delete p.smp;else p.smp=true;
+  render();toast(p.smp?'Ditandai sebagai proyek contoh':'Tidak lagi proyek contoh');
+}
 async function adminVis(id){
   const p=S.projects.find(x=>x.id===id),cur=(VIS[id]&&VIS[id].vis)||'private',nx=cur==='public'?'private':'public';
   if(nx==='public'&&!confirm('Jadikan "'+(p?p.name:id)+'" PUBLIK?\n\nSiapa pun yang tahu alamat web bisa melihat seluruh isinya (aktivitas, jadwal, risiko) dan menyalinnya. Pastikan ini proyek contoh berisi data karangan, bukan proyek asli.'))return;
@@ -3813,7 +3819,7 @@ function admRows(){
     const n=l?null:S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase').length;
     const ids=[p.projectId?'Project ID '+p.projectId:'',p.crId?'CR '+p.crId:''].filter(Boolean).join(' · ');
     const b=(a,t,c,dis,tip)=>`<button class="btn ${c||'ghost'}" data-pa="${a}" data-pid="${esc(p.id)}"${dis?' disabled':''}${tip?` title="${esc(tip)}"`:''}>${t}</button>`;
-    return `<tr><td><b>${esc(p.name||'Tanpa nama')}</b><div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></td><td>${esc(ids||'—')}<div class="mut">${n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><div class="mut">${visLbl(p.id)}</div></td><td><div class="admin-actions">${b('open','Buka')}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${b('vis',(VIS[p.id]&&VIS[p.id].vis==='public')?'Jadikan privat':'Jadikan publik','ghost',false,'Proyek publik bisa dilihat siapa pun yang tahu alamat web')}${b('code',(VIS[p.id]&&VIS[p.id].code)?'Kelola kode':'Buat kode','ghost',false,'Kode akses untuk melihat proyek ini (hanya baca)')}${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:`<button class="btn ghost" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}${b('del','Hapus','ghost danger')}</div></td></tr>`;
+    return `<tr><td><b>${esc(p.name||'Tanpa nama')}</b><div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></td><td>${esc(ids||'—')}<div class="mut">${n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><div class="mut">${visLbl(p.id)}</div></td><td><div class="admin-actions">${b('open','Buka')}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${b('vis',(VIS[p.id]&&VIS[p.id].vis==='public')?'Jadikan privat':'Jadikan publik','ghost',false,'Proyek publik bisa dilihat siapa pun yang tahu alamat web')}${b('smp',p.smp?'Bukan contoh':'Jadikan contoh','ghost',l||!(VIS[p.id]&&VIS[p.id].vis==='public'),l?'Buka kunci dulu':(VIS[p.id]&&VIS[p.id].vis==='public')?'Proyek contoh tampil di paling atas daftar untuk semua orang':'Jadikan publik dulu agar bisa menjadi contoh')}${b('code',(VIS[p.id]&&VIS[p.id].code)?'Kelola kode':'Buat kode','ghost',false,'Kode akses untuk melihat proyek ini (hanya baca)')}${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:`<button class="btn ghost" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}${b('del','Hapus','ghost danger')}</div></td></tr>`;
   }).join('');
 }
 function adminView(){
@@ -5485,7 +5491,7 @@ cloudLoad();
     if(a==='open'){S.cur=id;RESET=1;S.view='dash';render();return}
     if(a==='info'){S.cur=id;document.getElementById('infoProj').click();return}
     if(a==='dup'){S.cur=id;document.getElementById('dupProj').click();return}
-    if(a==='vis')adminVis(id);if(a==='code')adminCode(id);if(a==='del')delOpen(id);
+    if(a==='vis')adminVis(id);if(a==='smp')adminSmp(id);if(a==='code')adminCode(id);if(a==='del')delOpen(id);
   });
   document.addEventListener('input',e=>{
     if(e.target&&e.target.id==='admQ'){ADMQ=e.target.value;const t=document.getElementById('admRows');if(t)t.innerHTML=admRows()}
