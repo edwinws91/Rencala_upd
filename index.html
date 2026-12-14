@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://xythtchplweeikfwzwof.supabase.co wss://xythtchplweeikfwzwof.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>Rencala · Plan clearly. Move forward.</title>
 <meta name="claude:search" content="Aplikasi manajemen proyek ringan dengan papan kanban dan timeline (mirip Gantt). Bisa banyak proyek, tambah dan ubah aktivitas, seret kartu antar kolom. Tampilan terang bergaya Jira. Bar timeline bisa diseret, dan aktivitas baru bisa ditambah cepat dari baris di bawah tabel. Kolom tabel bisa diedit langsung (tanggal dd/mm/yyyy, durasi, predecessor) dengan jadwal otomatis. Seluruh tampilan berbahasa Indonesia. Ada tab Overview, pencarian dan filter status, baseline, cadangan data JSON. Status aktivitas Open, On Progress, Pending, Done (terpisah dari persentase selesai), jalur kritis. Zoom pekan dan bulan menyesuaikan lebar layar. Tombol Unduh PPT punya dua pilihan: timeline saja (tanpa status dan persentase) atau progress keseluruhan, dengan tanggal dd/mm/yyyy. Ada menu parameter untuk hari kerja dan hari libur nasional serta cuti bersama Indonesia. Data disimpan di browser. Ada template siklus CR/pengembangan (FSD, TSD, Development, SIT, UAT, PTR, Deployment) dengan predecessor dan durasi standar, geser jadwal massal (semua aktivitas atau mulai dari satu aktivitas ke bawah), tab Risiko dan isu per proyek, serta duplikat proyek dan aktivitas.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1987,7 +1988,7 @@ const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPsAAABGCAYAAAAKJuINAA
 const DAY=864e5, DW=30, COLORS=["#0C66E4","#22A06B","#E56910","#8270DB","#C9372C","#1D9AAA"];
 const ST={open:"Open",prog:"On Progress",pend:"Pending",done:"Done"},SC={open:"#8590A2",prog:"#1D7AFC",pend:"#E56910",done:"#22A06B"};
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>Date.parse(s+"T00:00:00Z"), fd=n=>new Date(n).toISOString().slice(0,10);
 const lbl=(n,o)=>new Date(n).toLocaleDateString('id-ID',Object.assign({timeZone:"UTC"},o));
 const wibTodayMs=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value;return Date.UTC(g('year'),g('month')-1,g('day'))};
