@@ -3775,7 +3775,7 @@ async function adminCode(id){
   }
   try{
     const r=await adminRpc('admin_new_access_code',{p_project:id});
-    if(!r||!r.ok||!r.code)throw new Error('Server menolak pembuatan kode.');
+    if(!r||!r.ok||!r.code){console.warn('admin_new_access_code respons:',r);throw new Error('Server menolak pembuatan kode.'+(r&&(r.err||r.error||r.message)?' (alasan: '+(r.err||r.error||r.message)+')':' (respons: '+JSON.stringify(r)+')'));}
     VIS[id]=Object.assign(VIS[id]||{},{code:true});render();
     prompt('Kode akses untuk "'+(p?p.name:id)+'".\nSalin SEKARANG: kode ini tidak akan ditampilkan lagi.',r.code);
   }catch(e){alert((e&&e.message)||'Gagal membuat kode akses.')}
