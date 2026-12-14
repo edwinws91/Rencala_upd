@@ -406,6 +406,10 @@ header{box-shadow:0 1px 3px #091E4210}
 .bn-seg button{border:0;background:none;padding:6px 11px;font-size:13px;color:var(--muted);font-weight:600;cursor:pointer}
 .bn-seg button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent)}
 .bn-count{font-size:12px;color:var(--muted);margin:0 2px 8px}
+.bn-sep{display:flex;align-items:baseline;gap:10px;margin:14px 2px 8px;padding-bottom:6px;border-bottom:2px solid #CFE1FD;color:#0C66E4}
+.bn-sep b{font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.bn-sep span{font-size:12px;color:var(--muted)}
+.side-sep{height:1px;background:#ffffff26;margin:10px 10px 2px}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px #091E4210;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0}
 .pc:hover{border-color:#8FB8F6;box-shadow:0 4px 14px #091E4218}
@@ -2656,11 +2660,12 @@ function pstats(p){
   const prodDate=getProdPlanDate(T);
   return{st,n,prog,od:odL.length,odL,soon:soonL.length,soonL,s0,e0,cnt,done:cnt.done,nx,prodDate};
 }
+const isSmp=p=>{try{return !!(p&&VIS&&VIS[p.id]&&VIS[p.id].vis==='public')}catch(e){return false}};   // proyek contoh = proyek berstatus PUBLIK (dibuat Admin)
 const bnSort=(L,k)=>{
   const rk=id=>{const i=(S.recent||[]).indexOf(id);return i<0?999:i},due=x=>isFinite(x.s.e0)&&x.s.st!=='done'?x.s.e0:9e15;
   const pdv=x=>x.s.prodDate&&x.s.st!=='done'?x.s.prodDate:9e15;
   const cmp={prod:(a,b)=>pdv(a)-pdv(b),recent:(a,b)=>rk(a.p.id)-rk(b.p.id),name:(a,b)=>a.p.name.localeCompare(b.p.name,'id'),late:(a,b)=>(b.s.od||0)-(a.s.od||0),due:(a,b)=>due(a)-due(b)}[k]||(()=>0);
-  return L.map((x,i)=>[x,i]).sort((a,b)=>((b[0].p.pin?1:0)-(a[0].p.pin?1:0))||cmp(a[0],b[0])||a[1]-b[1]).map(x=>x[0]);
+  return L.map((x,i)=>[x,i]).sort((a,b)=>((isSmp(b[0].p)?1:0)-(isSmp(a[0].p)?1:0))||((b[0].p.pin?1:0)-(a[0].p.pin?1:0))||cmp(a[0],b[0])||a[1]-b[1]).map(x=>x[0]);
 };
 var PSQ='';
 function sideItem(p){return `<button class="proj ${p.id===S.cur&&S.view!=='home'&&S.view!=='admin'&&S.view!=='params'?"on":""}" data-p="${p.id}"><span class="pic" style="background:${p.color}">${esc(p.key.slice(0,2))}</span>${p.pin?'★ ':''}${esc(p.name)}${LK[p.id]&&LK[p.id].locked?" 🔒":""}</button>`}
@@ -2668,9 +2673,10 @@ function sideHTML(){
   const P=S.projects.filter(p=>!p.ph),q=PSQ.trim().toLowerCase();
   if(q){const m=P.filter(p=>[p.name,p.key,p.projectId,p.crId].filter(Boolean).join(' ').toLowerCase().includes(q));
     return m.length?m.map(sideItem).join(''):'<div class="side-empty">Tidak ada proyek yang cocok.</div>'}
-  const pin=P.filter(p=>p.pin),rest=P.filter(p=>!p.pin);
+  const smp=P.filter(isSmp),pin=P.filter(p=>p.pin&&!isSmp(p)),rest=P.filter(p=>!p.pin&&!isSmp(p));
   if(P.length>8){const rk=id=>{const i=(S.recent||[]).indexOf(id);return i<0?999:i};rest.sort((a,b)=>rk(a.id)-rk(b.id))}   // yang baru dibuka naik ke atas
   let h='';
+  if(smp.length){h+='<div class="side-sub">Contoh</div>'+smp.map(sideItem).join('');if(pin.length||rest.length)h+='<div class="side-sep"></div>'+(pin.length?'':'<div class="side-sub">Proyek</div>')}
   if(pin.length){h+='<div class="side-sub">Disematkan</div>'+pin.map(sideItem).join('');if(rest.length)h+='<div class="side-sub">Semua proyek</div>'}
   return h+rest.map(sideItem).join('');
 }
@@ -2765,8 +2771,10 @@ function bnCrTable(L){
         ${bnBdg(s)}<div class="bn-det">${det}</div>${tags?`<div class="bn-tgs">${tags}</div>`:''}
       </div>
     </article>`;
-  }).join('');
-  return `<div class="bn-rows"><div class="bn-hd"><span>Proyek</span><span>Sedang dikerjakan</span><span>Progres</span><span>Production plan</span><span>Kondisi jadwal</span></div>${rows}</div>`;
+  });
+  const sepH=(a,b)=>`<div class="bn-sep"><b>${a}</b>${b?`<span>${b}</span>`:''}</div>`;
+  let rowsH='';L.forEach((x,i)=>{const sm=isSmp(x.p),pv=i>0&&isSmp(L[i-1].p);if(sm&&i===0)rowsH+=sepH('Proyek contoh','Bisa dilihat semua orang, selalu di paling atas');if(!sm&&pv)rowsH+=sepH('Proyek lainnya','');rowsH+=rows[i]});
+  return `<div class="bn-rows"><div class="bn-hd"><span>Proyek</span><span>Sedang dikerjakan</span><span>Progres</span><span>Production plan</span><span>Kondisi jadwal</span></div>${rowsH}</div>`;
 }
 function bnHay(x){
   const a=x.s.locked?null:bnActive(x.p);
