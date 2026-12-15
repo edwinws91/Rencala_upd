@@ -2374,6 +2374,11 @@ aside#side #goAdmin{
             <h3>Punya Kode Akses?</h3>
             <p>Tekan <strong>Masukkan kode akses</strong> di panel kiri atau di Beranda, lalu isi kode <strong>5–6 huruf/angka</strong> dari pemilik proyek, misalnya <code class="rc-code">A7K2P</code>. Proyek terbuka dalam mode <strong>hanya lihat</strong>.</p>
           </article>
+          <article class="rc-card rc-searchable">
+            <span class="rc-step-num">5</span>
+            <h3>Banyak CR dalam Satu Program?</h3>
+            <p>Gunakan <strong>Parent &amp; Child Project</strong>: satu Parent memantau progres, jadwal, dan risiko seluruh Child (<code class="rc-code">PXXXXX-01</code>, <code class="rc-code">-02</code>, dst.). Lihat tab <em>Beranda &amp; Proyek</em>.</p>
+          </article>
         </div>
         <div class="rc-callout rc-searchable">
           <strong>Tips pengguna baru:</strong> Semua kolom tanggal mendukung dua cara input sekaligus: ketik manual dengan format <code class="rc-code">dd/mm/yyyy</code> atau pilih lewat kalender (<code class="rc-code">Alt + ↓</code> membuka kalender dari papan ketik). Tanggal &ldquo;hari ini&rdquo; mengikuti waktu WIB.
@@ -2576,6 +2581,17 @@ aside#side #goAdmin{
           <div class="rc-callout"><strong>Catatan:</strong> <strong>Kondisi jadwal</strong> menunjukkan sesuai jadwal atau terlambat, sedangkan <strong>Sedang dikerjakan</strong> menunjukkan pekerjaan yang aktif saat ini.</div>
         </article>
         <article class="rc-card rc-searchable">
+          <h3>Parent &amp; Child Project</h3>
+          <ul>
+            <li><strong>Membuat Child:</strong> tekan tombol <strong>+ Child Project</strong> di kartu/daftar proyek, atau isi <strong>Tambah Child Project ID</strong> di form proyek (urut <code class="rc-code">PXXXXX-01</code>, <code class="rc-code">-02</code>, …). Menambah Child ke proyek mandiri otomatis menjadikannya <strong>Parent</strong>. Child tidak bisa punya Child lagi.</li>
+            <li><strong>Dashboard Parent</strong> menggabungkan seluruh Child: progres, sebaran status, periode, milestone, dan tabel <strong>Daftar Child Project</strong> yang bisa dicari dan difilter (Terlambat, Open, On Progress, Pending, Done, Terkunci). Tiap baris punya tombol <strong>Buka</strong> dan <strong>Gantt</strong>.</li>
+            <li><strong>Bobot di Parent</strong> (opsional, isi di form Child, angka ≥ 0): kosong berarti semua Child sama rata. Bila sebagian diisi, Dashboard menampilkan <em>Progres berbobot</em> atau <em>Bobot campuran</em>. Child yang terkunci tidak ikut dihitung.</li>
+            <li><strong>Ritme &amp; Kesiapan Jadwal</strong> di Dashboard Parent merangkum jumlah aktivitas yang melewati tenggat, tenggat ≤ 3 hari, belum tertaut predecessor, dan yang sudah tuntas.</li>
+            <li><strong>Menghapus Parent</strong> memberi dua pilihan: hapus beserta seluruh Child, atau hanya Parent sehingga Child menjadi Proyek Mandiri.</li>
+            <li><strong>Ekspor</strong> pada hierarki ini bisa berupa Parent saja, satu Child, atau Parent + semua Child (konsolidasi). Di panel kiri, klik panah pada Parent untuk melipat atau membuka Child-nya.</li>
+          </ul>
+        </article>
+        <article class="rc-card rc-searchable">
           <h3>Duplikat &amp; Hapus Proyek</h3>
           <ul>
             <li><strong>Duplikat proyek</strong> (Aksi → Proyek) menyalin proyek sebagai dasar CR baru. CR ID, sematan, dan baseline tidak ikut disalin.</li>
@@ -2664,6 +2680,15 @@ aside#side #goAdmin{
             <li>Bila proyek sudah diubah dari perangkat lain, muncul bilah peringatan. Pilih <strong>Muat ulang</strong> (perubahan lokal dibuang) atau <strong>Timpa dengan versi saya</strong>.</li>
             <li>Rencala memberi peringatan bila aktivitas yang sama sedang dibuka di perangkat lain, agar tidak saling menimpa.</li>
             <li>Nama yang Anda isi (disimpan di perangkat ini) dipakai untuk penanda <em>terakhir diubah oleh</em> dan nama pada komentar.</li>
+          </ul>
+        </article>
+              <article class="rc-card rc-searchable">
+          <h3>Admin Center (khusus Admin)</h3>
+          <ul>
+            <li>Masuk lewat <strong>Pengaturan → Admin</strong>. Setelah berhasil, Rencala langsung memuat ulang semua proyek yang boleh dilihat Admin, termasuk yang privat atau terkunci, tanpa perlu hapus cookies atau hard refresh. Saat keluar, daftar kembali ke tampilan pengguna biasa.</li>
+            <li>Sesi hanya berlaku di tab itu, maksimal 12 jam, dan berakhir otomatis setelah 30 menit tanpa aktivitas.</li>
+            <li>Tabel <strong>Kelola proyek</strong> mengelompokkan Parent dan Child. Klik nama proyek untuk membukanya; <strong>Info</strong> dan <strong>Duplikat</strong> ada di baris, sedangkan menu <strong>⋯</strong> berisi <strong>Buka kunci</strong> (untuk proyek terkunci), Jadikan publik/privat, Jadikan contoh, Kunci ulang, dan Hapus permanen.</li>
+            <li>Kode akses dikelola di kolom <strong>Akses</strong> (Salin, ↻ / + Buat, × hapus). Persetujuan editor, permintaan hapus proyek, dan Log aktivitas ada di halaman yang sama.</li>
           </ul>
         </article>
       </section>
@@ -5442,6 +5467,7 @@ async function adminSignOut(reason){
   await AUTH.logoutAdmin();                     // cabut sesi di server + hapus dari browser
   try{localStorage.removeItem('rencala.role.cache')}catch(e){}
   S.view='home';render();
+  try{if(typeof cloudLoad==='function'&&cloudReady)await cloudLoad()}catch(e){warn('muat ulang setelah keluar',e)}   // buang proyek khusus Admin dari tampilan tanpa perlu hard refresh
   if(window.ROLE)ROLE.load();
   if(reason==='expired'&&typeof toast==='function')toast('Sesi Admin berakhir. Silakan masuk kembali.');
 }
@@ -5633,7 +5659,7 @@ function admRowHTML(p,isChildRow,parProj,kidCount,collapsed,isLastChild){
       ?`<span class="adm-tree" aria-hidden="true">${isLastChild?'└':'├'}</span>`
       :'';
   const rowCls=par?'adm-row-parent':isChildRow?'adm-row-child':'';
-  return `<tr${rowCls?` class="${rowCls}"`:''}><td><div class="adm-pcell">${prefix}<div class="adm-proj adm-open" role="button" tabindex="0" data-pa="open" data-pid="${esc(p.id)}" title="Klik untuk membuka proyek"><span class="adm-av${isChildRow?' sm':''}" style="background:${esc(p.color||'#6B778C')}">${esc(String(p.key||'?').slice(0,2).toUpperCase())}</span><div class="adm-pt"><b>${esc(p.name||'Tanpa nama')}</b> ${kindTxt}<div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></div></div></div></td><td>${esc(ids||'—')}<div class="mut">${par?kidCount+' Child Project':n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><div class="adm-acc"><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><span class="adm-vis">${visLbl(p.id)}</span>${codeRow}</div></td><td><div class="admin-actions adm3">${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:''}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${par?'':b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?'':`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button></div></td></tr>`;
+  return `<tr${rowCls?` class="${rowCls}"`:''}><td><div class="adm-pcell">${prefix}<div class="adm-proj adm-open" role="button" tabindex="0" data-pa="open" data-pid="${esc(p.id)}" title="Klik untuk membuka proyek"><span class="adm-av${isChildRow?' sm':''}" style="background:${esc(p.color||'#6B778C')}">${esc(String(p.key||'?').slice(0,2).toUpperCase())}</span><div class="adm-pt"><b>${esc(p.name||'Tanpa nama')}</b> ${kindTxt}<div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></div></div></div></td><td>${esc(ids||'—')}<div class="mut">${par?kidCount+' Child Project':n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><div class="adm-acc"><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><span class="adm-vis">${visLbl(p.id)}</span>${codeRow}</div></td><td><div class="admin-actions adm3">${l?`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:''}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${par?'':b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?'':`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button></div></td></tr>`;
 }
 function admRows(){
   const q=ADMQ.trim().toLowerCase();
@@ -5668,22 +5694,23 @@ function adminView(){
   const parents=ps.filter(isParent).length,children=ps.filter(isChild).length,solo=Math.max(0,ps.length-parents-children);
   $('#view').innerHTML=`<div class="admin-wrap"><div class="admin-head"><div><h2>Admin Control Center</h2><div class="mut" style="font-size:12px;margin-top:4px">Pengelolaan proyek dan akses Rencala</div></div><span class="admin-user">${esc(ADMIN_EMAIL)}</span><button class="btn ghost" id="adminLogout">Keluar</button></div><details class="admin-panel adm-guide"><summary>📘 Panduan Admin <small>Khusus Admin Center</small></summary><div class="adm-gd">
 <div class="adm-gc"><h4>Masuk &amp; sesi</h4><ul><li>Masuk lewat <strong>Pengaturan → Admin</strong>.</li><li>Sesi hanya berlaku di tab yang dipakai login, maksimal 12 jam, dan berakhir otomatis setelah 30 menit tanpa aktivitas.</li><li>Tombol <strong>Keluar</strong> mencabut sesi di server.</li></ul></div>
-<div class="adm-gc"><h4>Kelola proyek</h4><ul><li>Parent &amp; Child Project dikelompokkan dalam satu kesatuan. Klik <strong>▾/▸</strong> di samping Parent untuk melipat atau membuka Child Project.</li><li>Klik <strong>nama proyek</strong> untuk membukanya. <strong>Info</strong> dan <strong>Duplikat</strong> ada di baris.</li><li>Menu <strong>⋯</strong> berisi Jadikan publik/privat, Jadikan contoh, Kunci ulang, dan Hapus permanen.</li><li><strong>Jadikan contoh</strong> hanya untuk proyek publik dan tidak terkunci.</li></ul></div>
-<div class="adm-gc"><h4>Password &amp; kunci</h4><ul><li><strong>Buka kunci</strong> menghapus password proyek di server. <strong>Kunci ulang</strong> membuat password baru.</li><li>Pengguna yang salah password 8 kali dikunci 15 menit.</li><li>Setiap buka kunci, kunci ulang, ubah, dan hapus tercatat di Log aktivitas.</li></ul></div>
+<div class="adm-gc"><h4>Kelola proyek</h4><ul><li>Parent &amp; Child Project dikelompokkan dalam satu kesatuan. Klik <strong>▾/▸</strong> di samping Parent untuk melipat atau membuka Child Project.</li><li>Klik <strong>nama proyek</strong> untuk membukanya. <strong>Info</strong> dan <strong>Duplikat</strong> ada di baris.</li><li>Menu <strong>⋯</strong> berisi <strong>Buka kunci</strong> (hanya muncul pada proyek terkunci), Jadikan publik/privat, Jadikan contoh, Kunci ulang, dan Hapus permanen.</li><li>Setelah masuk sebagai Admin, daftar proyek dimuat otomatis, tidak perlu hapus cookies atau hard refresh.</li><li><strong>Jadikan contoh</strong> hanya untuk proyek publik dan tidak terkunci.</li></ul></div>
+<div class="adm-gc"><h4>Password &amp; kunci</h4><ul><li><strong>Buka kunci</strong> (menu <strong>⋯</strong>) menghapus password proyek di server. <strong>Kunci ulang</strong> membuat password baru. Selama proyek terkunci, <strong>Info</strong> dan <strong>Duplikat</strong> nonaktif.</li><li>Pengguna yang salah password 8 kali dikunci 15 menit.</li><li>Setiap buka kunci, kunci ulang, ubah, dan hapus tercatat di Log aktivitas.</li></ul></div>
 <div class="adm-gc"><h4>Kode akses</h4><ul><li>Kode akses proyek dikelola langsung di kolom <strong>Akses</strong> dalam field non-editable (hanya baca) lengkap dengan tombol <strong>Salin</strong>, <strong>↻ (refresh)</strong> / <strong>+ Buat</strong>, dan <strong>× (hapus)</strong>.</li><li>Jika kode dibuat sebelum sesi ini dan belum tersimpan di browser ini, klik <strong>↻</strong> untuk membuat kode baru agar tampil.</li><li>Membuat ulang kode langsung menonaktifkan kode lama dan semua akses yang dibuka dengannya.</li></ul></div>
 <div class="adm-gc"><h4>Persetujuan</h4><ul><li><strong>Persetujuan editor:</strong> setujui, tolak, atau cabut akses edit per proyek.</li><li><strong>Permintaan hapus proyek:</strong> pengajuan dari non-admin, bisa dihapus atau ditolak.</li></ul></div>
 <div class="adm-gc"><h4>Log aktivitas</h4><ul><li>Mencatat siapa masuk, membuka kunci, mengubah, atau menghapus proyek, kapan, dan dari perangkat mana.</li><li>Log bisa difilter dan dicari.</li></ul></div>
-</div></details><div class="admin-kpis"><div class="admin-kpi"><small>Total proyek pada perangkat ini</small><strong>${ps.length}</strong><div class="mut" style="font-size:11.5px;margin-top:3px">${parents} Parent · ${children} Child · ${solo} Mandiri</div></div><div class="admin-kpi"><small>Proyek terkunci</small><strong>${locked}</strong></div><div class="admin-kpi"><small>Role</small><strong style="font-size:18px">Super Admin</strong></div></div><section class="admin-panel"><div class="adm-phead"><h3 style="margin:0;flex:1">Kelola proyek</h3><input id="admQ" type="search" class="adm-search" placeholder="Cari nama, key, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(ADMQ)}" autocomplete="off"></div><p class="admin-note">Parent &amp; Child Project tampil dalam satu kelompok. Klik nama proyek untuk membukanya; kode akses dikelola langsung di kolom Akses, sedangkan menu ⋯ berisi visibilitas, kunci ulang, dan hapus permanen.</p><div style="overflow:auto"><table class="admin-table adm-projs"><thead><tr><th>Proyek</th><th>Info</th><th>Akses</th><th style="text-align:right">Tindakan</th></tr></thead><tbody id="admRows">${admRows()}</tbody></table></div></section></div>`;
+</div></details><div class="admin-kpis"><div class="admin-kpi"><small>Total proyek pada perangkat ini</small><strong>${ps.length}</strong><div class="mut" style="font-size:11.5px;margin-top:3px">${parents} Parent · ${children} Child · ${solo} Mandiri</div></div><div class="admin-kpi"><small>Proyek terkunci</small><strong>${locked}</strong></div><div class="admin-kpi"><small>Role</small><strong style="font-size:18px">Super Admin</strong></div></div><section class="admin-panel"><div class="adm-phead"><h3 style="margin:0;flex:1">Kelola proyek</h3><input id="admQ" type="search" class="adm-search" placeholder="Cari nama, key, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(ADMQ)}" autocomplete="off"></div><p class="admin-note">Parent &amp; Child Project tampil dalam satu kelompok. Klik nama proyek untuk membukanya; kode akses dikelola langsung di kolom Akses, sedangkan menu ⋯ berisi buka kunci, visibilitas, kunci ulang, dan hapus permanen.</p><div style="overflow:auto"><table class="admin-table adm-projs"><thead><tr><th>Proyek</th><th>Info</th><th>Akses</th><th style="text-align:right">Tindakan</th></tr></thead><tbody id="admRows">${admRows()}</tbody></table></div></section></div>`;
 }
 async function adminUnlock(id,button){
   const was=!!(LK[id]&&LK[id].locked);
   if(!(await rcConfirm('Buka kunci proyek?','Password proyek akan dihapus dari server dan semua aktivitas dapat dibuka tanpa password.','Buka kunci',false)))return;
-  button.disabled=true;button.textContent='Memproses…';
+  button.disabled=true;button.textContent='Memproses…';badge('🔓 membuka kunci proyek…',true);
   try{const result=await adminRpc('admin_unlock_project',{p_id:id});if(!result||result.ok!==true)throw new Error(result&&result.err==='notfound'?'Proyek tidak ditemukan di server.':'Server menolak pembukaan kunci.');
     delete LK[id];delPW(id);
     // Muat ulang data proyek tanpa password setelah password server dihapus
     const g=await rpc('proj_get',{p_id:id,p_pw:''});
     if(g&&g.ok){const p=S.projects.find(x=>x.id===id);if(p&&g.meta)Object.assign(p,g.meta,{id});S.tasks=S.tasks.filter(t=>t.pid!==id).concat(g.tasks||[]);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id)).concat(g.snaps||[]);LK[id]={locked:false,ok:true};SYNCED[id]=JSON.stringify(pay(id));if(was)logEv('unlock',id);}
+    else{await cloudLoad()}   // server sudah terbuka tapi isi gagal dimuat: sinkronkan ulang agar status kunci tidak salah tampil
     render();badge('Proyek berhasil dibuka',true);
   }catch(e){toast(e.message||'Gagal membuka kunci proyek.');button.disabled=false;button.textContent='Buka kunci'}
 }
@@ -5692,7 +5719,7 @@ document.getElementById('goAdmin').addEventListener('click',()=>{if(!ADMIN_SESSI
 document.addEventListener('DOMContentLoaded',()=>{
   const submit=document.getElementById('adminLoginSubmit');
   const password=document.getElementById('adminPassword');
-  if(submit)submit.addEventListener('click',async()=>{const b=submit,err=document.getElementById('adminLoginErr');b.disabled=true;b.textContent='Memeriksa…';err.textContent='';try{await adminSignIn(document.getElementById('adminEmail').value.trim(),password.value);document.getElementById('ovAdminLogin').classList.remove('on');password.value='';S.view='admin';render()}catch(e){err.textContent=e.message||'Login gagal.'}finally{b.disabled=false;b.textContent='Masuk'}});
+  if(submit)submit.addEventListener('click',async()=>{const b=submit,err=document.getElementById('adminLoginErr');b.disabled=true;b.textContent='Memeriksa…';err.textContent='';try{await adminSignIn(document.getElementById('adminEmail').value.trim(),password.value);document.getElementById('ovAdminLogin').classList.remove('on');password.value='';S.view='admin';render();badge('☁ memuat proyek Admin…',true);await cloudLoad();if(S.view==='admin')render()}catch(e){err.textContent=e.message||'Login gagal.'}finally{b.disabled=false;b.textContent='Masuk'}});
   if(password)password.addEventListener('keydown',e=>{if(e.key==='Enter'&&submit)submit.click()});
 });
 document.getElementById('view').addEventListener('click',e=>{if(e.target.closest('#adminLogout')){adminSignOut();return}const b=e.target.closest('[data-admin-unlock]');if(b)adminUnlock(b.dataset.adminUnlock,b)});
@@ -7771,6 +7798,7 @@ cloudLoad();
   function items(p){
     const v=VIS[p.id]||{},l=!!(LK[p.id]&&LK[p.id].locked),pub=v.vis==='public';
     return [
+      l?{u:1,i:'🔓',t:'Buka kunci',d:'Hapus password proyek di server agar isinya bisa dibuka'}:null,
       {a:'vis',i:pub?'🔒':'🌐',t:pub?'Jadikan privat':'Jadikan publik',d:pub?'Proyek kembali privat':'Bisa dilihat siapa pun yang tahu alamat web'},
       {a:'smp',i:'⭐',t:p.smp?'Bukan contoh':'Jadikan contoh',d:l?'Buka kunci dulu':pub?'Tampil di paling atas daftar untuk semua orang':'Jadikan publik dulu agar bisa menjadi contoh',dis:l||!pub},
       l?null:{r:1,i:'🔄',t:'Kunci ulang',d:'Buat password baru dan kunci proyek di server'},
@@ -7794,7 +7822,7 @@ cloudLoad();
     const t=e.target.closest&&e.target.closest('[data-adm-more]');
     if(t){const same=trig===t;close();if(!same)openMenu(t);return}
     const go=e.target.closest&&e.target.closest('[data-adm-go]');
-    if(go){const h=document.querySelector('#view [data-admin-relock="'+CSS.escape(go.dataset.admGo)+'"]');close();if(h)h.click();return}
+    if(go){const gid=CSS.escape(go.dataset.admGo),h=document.querySelector('#view [data-admin-relock="'+gid+'"],#view [data-admin-unlock="'+gid+'"]');close();if(h)h.click();return}
     if(menu){if(e.target.closest('.adm-menu'))setTimeout(close,0);else close()}
   });
   document.addEventListener('keydown',e=>{
