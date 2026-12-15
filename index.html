@@ -314,7 +314,7 @@ header{background:var(--surface);border-bottom:1px solid var(--line);padding:14p
 .addl .qa-plus{margin:0 auto}
 #qaType{width:100%;padding:2px;font-size:11px}
 /* modal */
-.ov{position:fixed;inset:0;background:#091E4260;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov{position:fixed;inset:0;background:#091E4260;display:none;align-items:center;justify-content:center;z-index:95;padding:16px}
 .ov.on{display:flex}
 .modal.wide{max-width:640px}.vs{margin-bottom:16px}.vs h4{margin:0 0 8px;font-size:14px}.vs h4 small{font-weight:400;color:var(--muted)}.vadd{display:flex;gap:8px;margin-bottom:8px}.vadd input{flex:1;min-width:0;padding:7px 8px;border:2px solid var(--line);border-radius:8px;background:#FAFBFC}.vrow{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid #EBECF0}.vrow>div{flex:1;min-width:0}.vrow small{display:block;color:var(--muted)}.vrow .btn{padding:5px 10px;font-size:12px}#blSel{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:230px}
 .modal{background:var(--surface);border-radius:6px;width:100%;max-width:460px;padding:20px;box-shadow:0 8px 12px #091E4226;max-height:100%;overflow:auto}
@@ -357,9 +357,9 @@ header{box-shadow:0 1px 3px #091E4210}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid2 h3{margin:0 0 10px;font-size:14px}
 .stack{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px}.stack i{color:#fff;font-size:12px;font-weight:600;line-height:26px;text-align:center;font-style:normal}
 .lg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.wl{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}.wl div{background:#EBECF0;border-radius:4px;height:10px}.wl div i{display:block;height:100%;background:#B3D4FF;border-radius:4px}.wl b{display:block;height:100%;background:var(--done);border-radius:4px}.wl em{font-style:normal;color:var(--muted);text-align:right}
+.wl{display:grid;grid-template-columns:minmax(90px,125px) 1fr 42px;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}.wl div{background:#EBECF0;border-radius:4px;height:10px}.wl div i{display:block;height:100%;background:#B3D4FF;border-radius:4px}.wl b{display:block;height:100%;background:var(--done);border-radius:4px}.wl em{font-style:normal;color:var(--muted);text-align:right}
 .grid2 ul{list-style:none;margin:0;padding:0}.grid2 li{display:flex;gap:8px;padding:7px 4px;border-bottom:1px solid #EBECF0;cursor:pointer;font-size:13px}.grid2 li:hover{background:var(--bg)}.grid2 li span{margin-left:auto;color:var(--muted)}.mut{color:var(--muted);cursor:default!important}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172B4D;color:#fff;padding:10px 16px;border-radius:8px;z-index:30;font-weight:600;box-shadow:0 4px 12px #091E4240}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172B4D;color:#fff;padding:10px 16px;border-radius:8px;z-index:10090;font-weight:600;box-shadow:0 4px 12px #091E4240;max-width:calc(100vw - 24px);text-align:center}
 @media (max-width:960px){.ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.kpis,.grid2,.ov-grid{grid-template-columns:1fr}#q{width:120px}}
 .brand{background:#fff;border-radius:12px;padding:12px 14px;margin:2px 8px 10px;box-shadow:0 2px 8px #0003}.brand img{display:block;width:100%;height:auto}
@@ -519,7 +519,7 @@ header{box-shadow:0 1px 3px #091E4210}
    ====================================================================== */
 #goAdmin{margin-top:6px;border-top:1px solid #ffffff26;border-radius:0 0 4px 4px;padding-top:10px}#goAdmin .pic{color:#fff}
 .admin-wrap{max-width:1120px;margin:0 auto;padding:8px 0 28px}.admin-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.admin-head h2{margin:0;font-size:22px}.admin-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 22px}.admin-kpi,.admin-panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px}.admin-kpi small{display:block;color:var(--muted);font-size:12px}.admin-kpi strong{display:block;font-size:25px;margin-top:5px}.admin-panel h3{margin:0 0 12px;font-size:15px}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}.admin-table th{color:var(--muted);font-weight:650}.admin-status{display:inline-flex;padding:4px 8px;border-radius:99px;background:#f1f5f9;color:#475569;font-size:11px;font-weight:700}.admin-status.locked{background:#fff2e8;color:#a34b12}.admin-status.open{background:#eaf7ef;color:#187344}.admin-empty{padding:22px;text-align:center;color:var(--muted)}.admin-user{margin-left:auto;color:var(--muted);font-size:12px}.admin-actions{display:flex;gap:7px;justify-content:flex-end}.admin-actions .btn{font-size:12px;padding:6px 10px;min-height:30px}.admin-note{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 0}
-@media(max-width:700px){.admin-kpis{grid-template-columns:1fr 1fr}.admin-table th:nth-child(2),.admin-table td:nth-child(2){display:none}.admin-user{display:none}}
+@media(max-width:700px){.admin-kpis{grid-template-columns:1fr 1fr}.admin-table.adm-log th:nth-child(2),.admin-table.adm-log td:nth-child(2){display:none}.admin-user{display:none}}
 
 /* ======================================================================
    [6] rencala-help-style
@@ -788,7 +788,7 @@ code.rc-code{
 .rc-step-check:has(input:checked){color:#16803C;font-weight:600}
 .rc-card:has(.rc-step-check input:checked){border-color:#A6D8B5;background:#FBFEFC}
 .rc-card:has(.rc-step-check input:checked) .rc-step-num{background:#E6F6EA;color:#16803C}
-@media(max-width:600px){.rc-guide-progress-top{align-items:flex-start}.rc-guide-reset{font-size:11px}}
+@media(max-width:600px){.rc-guide-progress-top{align-items:flex-start}.rc-guide-reset{font-size:11px}.rc-help-backdrop{padding:8px}.rc-help-modal{max-height:92dvh;border-radius:14px}.rc-help-header{padding:14px 16px}.rc-help-header h2{font-size:17px}.rc-help-tabbar{padding:8px 14px 0}.rc-help-footer{padding:10px 15px;flex-wrap:wrap;gap:8px}}
 
 /* ======================================================================
    [7] rencala-beranda-list
@@ -949,7 +949,7 @@ code.rc-code{
 #ptitle{font-size:20px}
 .title-row{gap:6px}
 .title-row .btn{min-height:32px;padding:5px 9px;font-size:12px}
-#addTask{position:fixed;right:12px;bottom:56px;z-index:15;min-height:44px;padding:0 18px;border-radius:22px;font-size:14px;box-shadow:0 4px 12px #091E4240}
+#addTask{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;min-height:44px;padding:0 18px;border-radius:22px;font-size:14px;box-shadow:0 4px 14px #091E4240}
 .tabs{overflow:visible;flex-wrap:wrap;row-gap:6px}
 .tabs .spacer{display:none}
 #q{flex:1 1 55%;width:auto;min-width:0}
@@ -1257,11 +1257,14 @@ code.rc-code{
 .hsec-danger .btn:hover,.hsec-danger .btn:focus-visible{background:#FFECEB;color:#AE2A19}
 .hsec-danger .btn.danger{background:#FFECEB;color:#AE2A19;font-weight:700}
 @media (max-width:760px){
-  .title-row{gap:6px}
-  .hactions{gap:6px}
+  .title-row{flex-wrap:wrap;row-gap:6px;gap:6px}
+  .title-row h2{flex:1 1 120px;min-width:0;font-size:18px}
+  .title-row .lkchip,.title-row .rochip{order:5;margin-left:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .hactions{gap:5px;flex-wrap:wrap;justify-content:flex-end}
   .htrigger{height:36px;padding:0 10px;font-size:12.5px}
   .htrigger .more-lbl{display:none}
-  .hpop,.hmore.hpop{width:min(272px,calc(100vw - 24px));border-radius:14px}
+  .hcta{height:36px;padding:0 11px;font-size:12.5px}
+  .hpop,.hmore.hpop{width:min(282px,calc(100vw - 24px));max-height:calc(100dvh - 108px);overflow-y:auto;border-radius:14px}
   .hpop .btn{min-height:42px;font-size:14px}
 }
 
@@ -1345,7 +1348,7 @@ select:not(.sx) option{font-weight:500;color:#172B4D;background:#fff}
 .admin-status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .admin-status.open{background:#E3F8EE;color:#1B7A4B}.admin-status.locked{background:#FFF0E0;color:#B04E0C}
 .admin-actions .btn{border-radius:9px;font-weight:600;font-size:12.5px;padding:6px 13px}
-.admin-actions .btn.danger-solid{background:#C9372C;border-color:#C9372C;color:#fff}.admin-actions .btn.danger-solid:hover{background:#AE2E24}
+.btn.danger-solid{background:#C9372C;border-color:#C9372C;color:#fff}.btn.danger-solid:hover:not(:disabled){background:#AE2E24}
 .admin-empty{margin-top:6px;padding:30px 16px;text-align:center;color:#6B778C;font-size:13.5px;background:#F8FAFD;border:1px dashed #DCE2EE;border-radius:12px}
 
 #projects{display:contents}
@@ -1440,14 +1443,27 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
 </style>
 <style>
 /* ===== Kelola proyek v2: nama = buka, menu ⋯ ===== */
-.admin-table th:nth-child(1){width:30%}.admin-table th:nth-child(2){width:18%}.admin-table th:nth-child(3){width:24%}.admin-table th:nth-child(4){width:28%}
-.adm-open{cursor:pointer;margin:-6px -9px;padding:6px 9px;border-radius:12px;transition:background .12s}
+.admin-table th:nth-child(1){width:31%}.admin-table th:nth-child(2){width:18%}.admin-table th:nth-child(3){width:24%}.admin-table th:nth-child(4){width:27%}
+.adm-open{cursor:pointer;margin:-6px -9px;padding:6px 9px;border-radius:12px;transition:background .12s;flex:1;min-width:0}
 .adm-open:hover{background:#F1F5FB}.adm-open:hover b{color:#0C5AD6}
 .adm-open:focus-visible{outline:2px solid #4C9AFF;outline-offset:1px}
+.adm-pcell{display:flex;align-items:center;gap:6px;min-width:0}
+.adm-exp{width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:#5E6C84;font-size:12px;display:grid;place-items:center;flex:none;padding:0;transition:background .12s,color .12s}
+.adm-exp:hover{background:#E4ECF7;color:#0C5AD6}
+.adm-row-parent td{background:#F6F9FF}
+.adm-row-parent td:first-child{box-shadow:inset 3px 0 0 #0C66E4}
+.adm-row-parent:hover td{background:#ECF3FE!important}
+.adm-row-child td{background:#FAFBFD}
+.adm-row-child td:first-child{padding-left:26px}
+.adm-tree{color:#8590A2;font-size:13px;font-weight:700;flex:none;margin-right:2px}
+.adm-av.sm{width:28px;height:28px;border-radius:8px;font-size:10px}
+.adm-kind{font-weight:650;color:#0C5AD6}
+.adm-kind.child{color:#5E4DB2}
+.adm-kind.solo{color:#5E6C84}
 .admin-actions.adm3{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:6px}
 .adm-hid{display:none!important}
 .admin-actions .btn.adm-more{width:34px;padding:5px 0;font-size:17px;line-height:1;font-weight:700;letter-spacing:0;display:inline-grid;place-items:center}
-.adm-menu{position:fixed;z-index:9999;min-width:260px;max-width:min(320px,calc(100vw - 16px));background:#fff;border:1px solid #E3E8F0;border-radius:12px;padding:6px;box-shadow:0 14px 34px -8px #091E4259,0 2px 6px #091E4224}
+.adm-menu{position:fixed;z-index:9999;min-width:250px;max-width:min(320px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;background:#fff;border:1px solid #E3E8F0;border-radius:12px;padding:6px;box-shadow:0 14px 34px -8px #091E4259,0 2px 6px #091E4224}
 .adm-menu button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer;color:#172B4D}
 .adm-menu button:hover:not(:disabled),.adm-menu button:focus-visible{background:#F1F4F9;outline:none}
 .adm-menu button:disabled{opacity:.45;cursor:not-allowed}
@@ -1457,7 +1473,53 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
 .adm-menu hr{border:0;border-top:1px solid #EEF1F6;margin:5px 4px}
 .adm-menu .danger b{color:#C9372C}.adm-menu .danger:hover:not(:disabled){background:#FDECEA}
 @media(max-width:900px){.admin-table th,.admin-table td{width:auto!important}}
+@media(max-width:760px){
+  .adm-search{width:100%;min-width:0}
+  .lg-tools input{min-width:0;flex:1 1 100%}
+  .admin-table.adm-projs thead{display:none}
+  .admin-table.adm-projs,.admin-table.adm-projs tbody{display:block;width:100%}
+  .admin-table.adm-projs tr{display:block;border:1px solid #E6EAF1;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+  .admin-table.adm-projs tr.adm-row-parent{background:#F6F9FF;border-color:#C5D9FA}
+  .admin-table.adm-projs tr.adm-row-child{margin-left:14px;background:#FAFBFD;border-left:3px solid #8FB8F6}
+  .admin-table.adm-projs tr:last-child{margin-bottom:0}
+  .admin-table.adm-projs td{display:block;padding:0;border:0}
+  .admin-table.adm-projs td:nth-child(1){padding-bottom:8px}
+  .admin-table.adm-projs tr.adm-row-child td:first-child{padding-left:0}
+  .admin-table.adm-projs td:nth-child(2){display:block!important;padding:0 0 10px;font-size:12px;color:#5E6C84}
+  .admin-table.adm-projs td:nth-child(3){padding:8px 0;border-top:1px solid #EEF1F6}
+  .admin-table.adm-projs td:nth-child(4){padding-top:10px;border-top:1px solid #EEF1F6}
+  .admin-actions.adm3{flex-wrap:wrap;justify-content:flex-start}
+  .adm-code-inp{min-width:108px;font-size:12.5px}
+  .btn.adm-code-btn{min-height:32px;padding:5px 10px}
+}
 @media(max-width:700px){.admin-actions.adm3{flex-wrap:wrap;justify-content:flex-start}}
+
+/* ===== Modal Hapus Proyek & Parent/Child ===== */
+.modal.del-modal{max-width:520px}
+.del-summary{background:#F7F9FC;border:1px solid #DFE6F1;border-radius:10px;padding:10px 12px;margin:8px 0 12px}
+.del-summary-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:#172B4D;margin-bottom:6px}
+.del-kid-list{list-style:none;margin:0;padding:0;max-height:146px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.del-kid-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:7px;background:#fff;border:1px solid #E6EAF1;font-size:12.5px}
+.del-kid-name{font-weight:600;color:#172B4D;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.del-kid-meta{font-size:11.5px;color:#626F86;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.del-choices{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.del-choice{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1.5px solid #DFE1E6;border-radius:10px;background:#fff;cursor:pointer;transition:border-color .14s,background .14s}
+.del-choice:hover{border-color:#8FB8F6;background:#FAFCFF}
+.del-choice input{margin:3px 0 0;flex:none;accent-color:#0C66E4;width:16px;height:16px}
+.del-choice.is-selected{border-color:#0C66E4;background:#F2F7FF}
+.del-choice.danger input{accent-color:#C9372C}
+.del-choice.danger.is-selected{border-color:#C9372C;background:#FFF5F5}
+.del-choice b{display:block;font-size:13px;font-weight:650;color:#172B4D;line-height:1.35}
+.del-choice.danger.is-selected b{color:#AE2E24}
+.del-choice small{display:block;font-size:12px;color:#5E6C84;line-height:1.4;margin-top:2px}
+.del-warn{background:#FFF1F0;border:1px solid #F5C6BE;color:#AE2E24;border-radius:8px;padding:8px 11px;font-size:12px;line-height:1.45;margin-bottom:10px}
+.del-confirm-box{background:#F7F8FA;border:1px solid #E1E6EF;border-radius:10px;padding:10px 12px;margin:4px 0 8px}
+.del-target-name{font-size:12px;color:#44546F;margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.del-target-name code{background:#fff;border:1px solid #D5DCE8;border-radius:6px;padding:2px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:700;color:#172B4D;user-select:all}
+@media(max-width:560px){
+  .modal.del-modal .acts{display:flex;flex-direction:column-reverse;align-items:stretch;gap:8px}
+  .modal.del-modal .acts .btn{width:100%;min-height:42px;justify-content:center}
+}
 </style>
 <style>
 /* ===== Panduan Admin (di dalam Admin Center) ===== */
@@ -2129,12 +2191,36 @@ aside#side #goAdmin{
 </div>
 
 <div class="ov" id="ovAdmDel">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="admDelT">
+  <div class="modal del-modal" role="dialog" aria-modal="true" aria-labelledby="admDelT">
     <h3 id="admDelT">Hapus proyek</h3>
     <p class="hint" id="admDelInfo"></p>
-    <label class="f"><span>Ketik nama proyek untuk konfirmasi</span><input id="admDelName" autocomplete="off"></label>
+    <div class="del-summary" id="admDelKidsWrap" hidden>
+      <div class="del-summary-h"><span>Child Project di bawah Parent ini</span><span id="admDelKidsCount"></span></div>
+      <ul class="del-kid-list" id="admDelKidsList"></ul>
+    </div>
+    <div class="del-choices" id="admDelChoices" hidden>
+      <label class="del-choice is-selected">
+        <input type="radio" name="admDelMode" value="detach" checked>
+        <span>
+          <b>Lepas Child menjadi Proyek Mandiri</b>
+          <small>Hanya Parent Project yang dihapus. Seluruh Child Project tetap aman dan berubah menjadi Proyek Mandiri.</small>
+        </span>
+      </label>
+      <label class="del-choice danger">
+        <input type="radio" name="admDelMode" value="cascade">
+        <span>
+          <b>Hapus Parent beserta seluruh Child Project</b>
+          <small id="admDelCascadeDesc">Parent dan semua Child Project beserta aktivitas, risiko, dan versinya akan dihapus permanen.</small>
+        </span>
+      </label>
+    </div>
+    <div class="del-warn" id="admDelWarn" hidden></div>
+    <div class="del-confirm-box">
+      <div class="del-target-name">Ketik nama proyek ini untuk konfirmasi: <code id="admDelTarget"></code></div>
+      <label class="f" style="margin:0"><input id="admDelName" autocomplete="off" placeholder="Ketik persis nama proyek di atas"></label>
+    </div>
     <p class="err" id="admDelErr"></p>
-    <div class="acts"><button class="btn danger" id="admDelGo" type="button">Hapus permanen</button><button class="btn ghost" data-close>Batal</button></div>
+    <div class="acts"><button class="btn danger" id="admDelGo" type="button">Hapus permanen</button><button class="btn ghost" data-close type="button">Batal</button></div>
   </div>
 </div>
 
@@ -2215,13 +2301,32 @@ aside#side #goAdmin{
 </div>
 
 <div class="ov" id="ovParentDel">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mpd">
+  <div class="modal del-modal" role="dialog" aria-modal="true" aria-labelledby="mpd">
     <h3 id="mpd">Hapus Parent Project</h3>
-    <p class="hint" id="pdelInfo"></p>
-    <div class="acts" style="flex-wrap:wrap">
-      <button class="btn" id="pdelDetach" type="button">Lepas Child jadi Proyek Mandiri</button>
-      <button class="btn danger" id="pdelCascade" type="button">Hapus Parent &amp; semua Child</button>
-      <span class="spacer"></span>
+    <p class="hint" id="pdelLead"></p>
+    <div class="del-summary">
+      <div class="del-summary-h"><span>Child Project terkait</span><span id="pdelKidCount"></span></div>
+      <ul class="del-kid-list" id="pdelKidList"></ul>
+    </div>
+    <div class="del-choices" id="pdelChoices">
+      <label class="del-choice is-selected">
+        <input type="radio" name="pdelMode" value="detach" checked>
+        <span>
+          <b>Lepas Child menjadi Proyek Mandiri</b>
+          <small>Parent dihapus, sedangkan seluruh Child Project tetap aman dan berubah menjadi Proyek Mandiri.</small>
+        </span>
+      </label>
+      <label class="del-choice danger">
+        <input type="radio" name="pdelMode" value="cascade">
+        <span>
+          <b>Hapus Parent beserta seluruh Child Project</b>
+          <small id="pdelCascadeDesc">Semua Child Project, aktivitas, risiko, dan riwayat di dalamnya juga ikut terhapus permanen.</small>
+        </span>
+      </label>
+    </div>
+    <div class="del-warn" id="pdelWarn" hidden></div>
+    <div class="acts">
+      <button class="btn danger" id="pdelGo" type="button">Hapus Parent &amp; Lepas Child</button>
       <button class="btn ghost" data-close type="button">Batal</button>
     </div>
   </div>
@@ -4632,7 +4737,7 @@ function executeDeleteProject(p,cascadeChildren){
         S.tasks=S.tasks.filter(t=>t.pid!==c.id);
         S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===c.id));
         S.projects=S.projects.filter(x=>x.id!==c.id);
-        if(!delRq())cloudDelete(c.id);
+        if(!delRq()){cloudDelete(c.id);if(typeof setAdminCode==='function')setAdminCode(c.id,'');}
       });
     }else{
       kids.forEach(c=>{c.kind='standalone';c.parentId='';delete c.weight});
@@ -4640,16 +4745,49 @@ function executeDeleteProject(p,cascadeChildren){
   }
   S.tasks=S.tasks.filter(t=>t.pid!==p.id);S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===p.id));S.projects=S.projects.filter(x=>x.id!==p.id);
   if(oldParent)normalizeParentKind(oldParent);
-  if(!delRq())cloudDelete(p.id);
+  if(!delRq()){cloudDelete(p.id);if(typeof setAdminCode==='function')setAdminCode(p.id,'');}
   S.view='home';
   render();
+}
+function renderDelKidList(el,kids){
+  if(!el)return;
+  el.innerHTML=kids.map(k=>{
+    const lk=!!(LK[k.id]&&LK[k.id].locked);
+    const tc=lk?null:S.tasks.filter(t=>t.pid===k.id&&t.type!=='phase').length;
+    const meta=[k.key||'',lk?'Terkunci':(tc+' aktivitas')].filter(Boolean).join(' · ');
+    return `<li><span class="del-kid-name">${esc(k.name||'Tanpa nama')}</span><span class="del-kid-meta">${esc(meta)}</span></li>`;
+  }).join('');
+}
+function syncParentDelModal(){
+  const p=S.projects.find(x=>x.id===pendingParentDelId);
+  const kids=p?childrenOf(p.id):[];
+  const cascade=!!document.querySelector('#pdelChoices input[name="pdelMode"][value="cascade"]:checked');
+  document.querySelectorAll('#pdelChoices .del-choice').forEach(lbl=>{
+    const inp=lbl.querySelector('input');
+    lbl.classList.toggle('is-selected',!!(inp&&inp.checked));
+  });
+  const warn=$('#pdelWarn'),btn=$('#pdelGo');
+  if(warn){
+    warn.hidden=!cascade;
+    if(cascade)warn.textContent=`Perhatian: Parent "${p?p.name:''}" dan ${kids.length} Child Project di atas beserta seluruh aktivitas, risiko, dan versinya akan dihapus permanen.`;
+  }
+  if(btn){
+    btn.textContent=cascade?`Hapus Parent & ${kids.length} Child`:'Hapus Parent & Lepas Child';
+    btn.classList.toggle('danger-solid',cascade);
+  }
 }
 function confirmDel(p){
   if(!p)return false;
   if(isParent(p)&&childrenOf(p.id).length>0&&!(delRq()&&SYNCED[p.id]!==undefined)){
     const kids=childrenOf(p.id);
     pendingParentDelId=p.id;
-    if($('#pdelInfo'))$('#pdelInfo').textContent=`Parent Project "${p.name}" memiliki ${kids.length} Child Project (${kids.map(k=>k.name).join(', ')}). Pilih apakah Child Project dilepas menjadi Proyek Mandiri atau ikut dihapus.`;
+    if($('#pdelLead'))$('#pdelLead').textContent=`Parent Project "${p.name||'Tanpa nama'}" membawahi ${kids.length} Child Project. Tentukan nasib Child Project sebelum menghapus Parent.`;
+    if($('#pdelKidCount'))$('#pdelKidCount').textContent=`${kids.length} proyek`;
+    renderDelKidList($('#pdelKidList'),kids);
+    const def=document.querySelector('#pdelChoices input[name="pdelMode"][value="detach"]');
+    if(def)def.checked=true;
+    syncParentDelModal();
+    if(typeof closeMore==='function')closeMore();
     closeAll();
     if($('#ovParentDel'))$('#ovParentDel').classList.add('on');
     return false;
@@ -4661,13 +4799,15 @@ function confirmDel(p){
   executeDeleteProject(p,false);
   return true;
 }
-if($('#pdelDetach'))$('#pdelDetach').onclick=()=>{
-  const p=S.projects.find(x=>x.id===pendingParentDelId);pendingParentDelId=null;closeAll();
-  if(p){executeDeleteProject(p,false);toast('Parent Project dihapus. Child Project tetap aman sebagai Proyek Mandiri.')}
-};
-if($('#pdelCascade'))$('#pdelCascade').onclick=()=>{
-  const p=S.projects.find(x=>x.id===pendingParentDelId);pendingParentDelId=null;closeAll();
-  if(p){executeDeleteProject(p,true);toast('Parent Project & seluruh Child Project dihapus.')}
+if($('#pdelChoices'))$('#pdelChoices').addEventListener('change',syncParentDelModal);
+if($('#pdelGo'))$('#pdelGo').onclick=()=>{
+  const p=S.projects.find(x=>x.id===pendingParentDelId);pendingParentDelId=null;
+  const cascade=!!document.querySelector('#pdelChoices input[name="pdelMode"][value="cascade"]:checked');
+  closeAll();
+  if(p){
+    executeDeleteProject(p,cascade);
+    toast(cascade?'Parent Project & seluruh Child Project dihapus.':'Parent Project dihapus. Child Project tetap aman sebagai Proyek Mandiri.');
+  }
 };
 function closeAll(){document.querySelectorAll(".ov").forEach(o=>o.classList.remove("on"));if(window.rcHideImpact)window.rcHideImpact(true)}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
@@ -5222,9 +5362,10 @@ function rDateDraw(){
 }
 function rDatePosition(){
   const pop=document.getElementById('rDatePop');if(!pop||!rDateInput)return;
+  const vv=window.visualViewport,vw=vv?vv.width:innerWidth,vh=vv?vv.height:innerHeight,vTop=vv?vv.offsetTop:0,vLeft=vv?vv.offsetLeft:0;
   const a=rDateInput.getBoundingClientRect(),w=264,h=pop.offsetHeight||310;
-  let left=Math.max(10,Math.min(a.left,innerWidth-w-10));
-  let top=a.bottom+7;if(top+h>innerHeight-10)top=Math.max(10,a.top-h-7);
+  let left=Math.max(vLeft+10,Math.min(a.left,vLeft+vw-w-10));
+  let top=a.bottom+7;if(top+h>vTop+vh-10)top=Math.max(vTop+10,a.top-h-7);
   pop.style.left=left+'px';pop.style.top=top+'px';
 }
 function rDateOpen(input){
@@ -5475,35 +5616,64 @@ async function adminRpc(fn,args){
   return d;
 }
 function adminLoginOpen(){const ov=document.getElementById('ovAdminLogin');ov.classList.add('on');setTimeout(()=>document.getElementById('adminEmail').focus(),30)}
-let ADMQ='';
+let ADMQ='',ADM_COLLAPSED={};
+function admRowHTML(p,isChildRow,parProj,kidCount,collapsed,isLastChild){
+  const l=!!(LK[p.id]&&LK[p.id].locked);
+  const par=isParent(p);
+  const kindTxt=par?`<span class="adm-kind">Parent · ${kidCount} Child</span>`:isChildRow?`<span class="adm-kind child">Child · ${esc(parProj?parProj.name:'Parent')}</span>`:`<span class="adm-kind solo">Mandiri</span>`;
+  const n=l?null:S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase').length;
+  const ids=[p.projectId?'Project ID '+p.projectId:'',p.crId?'CR '+p.crId:'',p.pic?'PIC '+p.pic:''].filter(Boolean).join(' · ');
+  const b=(a,t,c,dis,tip)=>`<button class="btn ${c==null?'ghost':c}" data-pa="${a}" data-pid="${esc(p.id)}"${dis?' disabled':''}${tip?` title="${esc(tip)}"`:''}>${t}</button>`;
+  const hasCode=!!(VIS[p.id]&&VIS[p.id].code),knownCode=hasCode?getAdminCode(p.id):'';
+  const codePh=hasCode?'Kode aktif (↻ refresh)':'Belum ada kode';
+  const codeRow=`<div class="adm-code-row"><input type="text" class="adm-code-inp" readonly value="${esc(knownCode)}" placeholder="${esc(codePh)}" aria-label="Kode akses ${esc(p.name||p.id)}" title="${hasCode?(knownCode?'Kode akses (tidak bisa diedit langsung)':'Kode aktif di server. Klik ↻ untuk membuat kode baru agar tampil.'):'Belum ada kode akses. Klik Buat untuk membuat kode.'}">${knownCode?`<button type="button" class="btn ghost adm-code-btn" data-adm-copycode="${esc(p.id)}" title="Salin kode akses">Salin</button>`:''}<button type="button" class="btn ghost adm-code-btn" data-adm-refreshcode="${esc(p.id)}" title="${hasCode?'Buat ulang (refresh) kode akses baru':'Buat kode akses baru'}">${hasCode?'↻':'+ Buat'}</button>${hasCode?`<button type="button" class="btn ghost adm-code-btn danger" data-adm-clearcode="${esc(p.id)}" title="Hapus kode akses">×</button>`:''}</div>`;
+  const prefix=par&&kidCount>0
+    ?`<button type="button" class="adm-exp" data-adm-tog="${esc(p.id)}" aria-expanded="${collapsed?'false':'true'}" title="${collapsed?'Tampilkan':'Sembunyikan'} ${kidCount} Child Project">${collapsed?'▸':'▾'}</button>`
+    :isChildRow
+      ?`<span class="adm-tree" aria-hidden="true">${isLastChild?'└':'├'}</span>`
+      :'';
+  const rowCls=par?'adm-row-parent':isChildRow?'adm-row-child':'';
+  return `<tr${rowCls?` class="${rowCls}"`:''}><td><div class="adm-pcell">${prefix}<div class="adm-proj adm-open" role="button" tabindex="0" data-pa="open" data-pid="${esc(p.id)}" title="Klik untuk membuka proyek"><span class="adm-av${isChildRow?' sm':''}" style="background:${esc(p.color||'#6B778C')}">${esc(String(p.key||'?').slice(0,2).toUpperCase())}</span><div class="adm-pt"><b>${esc(p.name||'Tanpa nama')}</b> ${kindTxt}<div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></div></div></div></td><td>${esc(ids||'—')}<div class="mut">${par?kidCount+' Child Project':n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><div class="adm-acc"><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><span class="adm-vis">${visLbl(p.id)}</span>${codeRow}</div></td><td><div class="admin-actions adm3">${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:''}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${par?'':b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?'':`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button></div></td></tr>`;
+}
 function admRows(){
   const q=ADMQ.trim().toLowerCase();
-  const ps=(S.projects||[]).slice().sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'id'));
-  const list=q?ps.filter(p=>[p.name,p.key,p.projectId,p.crId,p.pic,p.id].some(v=>String(v||'').toLowerCase().includes(q))):ps;
-  if(!list.length)return '<tr><td colspan="4"><div class="admin-empty">'+(q?'Tidak ada proyek yang cocok.':'Belum ada proyek yang dimuat.')+'</div></td></tr>';
-  return list.map(p=>{
-    const l=!!(LK[p.id]&&LK[p.id].locked);
-    const par=isParent(p),ch=parentOf(p);
-    const kBadge=par?`<span class='badge' style='background:#E9F2FF;color:#0055CC'>Parent (${childrenOf(p.id).length} Child)</span>`:ch?`<span class='badge' style='background:#F3F0FF;color:#5E4DB2'>Child · ${esc(ch.name)}</span>`:`<span class='badge' style='background:#F1F2F4;color:#44546F'>Mandiri</span>`;
-    const n=l?null:S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase').length;
-    const ids=[p.projectId?'Project ID '+p.projectId:'',p.crId?'CR '+p.crId:'',p.pic?'PIC '+p.pic:''].filter(Boolean).join(' · ');
-    const b=(a,t,c,dis,tip)=>`<button class="btn ${c==null?'ghost':c}" data-pa="${a}" data-pid="${esc(p.id)}"${dis?' disabled':''}${tip?` title="${esc(tip)}"`:''}>${t}</button>`;
-    const hasCode=!!(VIS[p.id]&&VIS[p.id].code),knownCode=hasCode?getAdminCode(p.id):'';
-    const codePh=hasCode?'Kode aktif (↻ refresh)':'Belum ada kode';
-    const codeRow=`<div class="adm-code-row"><input type="text" class="adm-code-inp" readonly value="${esc(knownCode)}" placeholder="${esc(codePh)}" aria-label="Kode akses ${esc(p.name||p.id)}" title="${hasCode?(knownCode?'Kode akses (tidak bisa diedit langsung)':'Kode aktif di server. Klik ↻ untuk membuat kode baru agar tampil.'):'Belum ada kode akses. Klik Buat untuk membuat kode.'}">${knownCode?`<button type="button" class="btn ghost adm-code-btn" data-adm-copycode="${esc(p.id)}" title="Salin kode akses">Salin</button>`:''}<button type="button" class="btn ghost adm-code-btn" data-adm-refreshcode="${esc(p.id)}" title="${hasCode?'Buat ulang (refresh) kode akses baru':'Buat kode akses baru'}">${hasCode?'↻':'+ Buat'}</button>${hasCode?`<button type="button" class="btn ghost adm-code-btn danger" data-adm-clearcode="${esc(p.id)}" title="Hapus kode akses">×</button>`:''}</div>`;
-    return `<tr><td><div class="adm-proj adm-open" role="button" tabindex="0" data-pa="open" data-pid="${esc(p.id)}" title="Klik untuk membuka proyek"><span class="adm-av" style="background:${esc(p.color||'#6B778C')}">${esc(String(p.key||'?').slice(0,2).toUpperCase())}</span><div class="adm-pt"><b>${esc(p.name||'Tanpa nama')}</b> ${kBadge}<div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></div></div></td><td>${esc(ids||'—')}<div class="mut">${par?childrenOf(p.id).length+' Child Project':n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><div class="adm-acc"><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><span class="adm-vis">${visLbl(p.id)}</span>${codeRow}</div></td><td><div class="admin-actions adm3">${l?`<button class="btn" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:''}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${par?'':b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?'':`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button></div></td></tr>`;
-  }).join('');
+  const byName=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),'id');
+  const match=p=>[p.name,p.key,p.projectId,p.crId,p.pic,p.id].some(v=>String(v||'').toLowerCase().includes(q));
+  const ps=(S.projects||[]).filter(p=>!p.ph);
+  const roots=ps.filter(p=>!isChild(p)).sort((a,b)=>{
+    const pa=isParent(a)?0:1,pb=isParent(b)?0:1;
+    return pa!==pb?pa-pb:byName(a,b);
+  });
+  const html=[];
+  for(const p of roots){
+    const kids=isParent(p)?childrenOf(p.id).slice().sort(byName):[];
+    if(q){
+      const pMatch=match(p);
+      const kMatch=kids.filter(match);
+      if(!pMatch&&!kMatch.length)continue;
+      const shownKids=kMatch.length?kMatch:kids;
+      html.push(admRowHTML(p,false,null,kids.length,false,false));
+      shownKids.forEach((c,idx)=>html.push(admRowHTML(c,true,p,0,false,idx===shownKids.length-1)));
+    }else{
+      const collapsed=!!(isParent(p)&&kids.length&&ADM_COLLAPSED[p.id]);
+      html.push(admRowHTML(p,false,null,kids.length,collapsed,false));
+      if(!collapsed)kids.forEach((c,idx)=>html.push(admRowHTML(c,true,p,0,false,idx===kids.length-1)));
+    }
+  }
+  if(!html.length)return '<tr><td colspan="4"><div class="admin-empty">'+(q?'Tidak ada proyek yang cocok.':'Belum ada proyek yang dimuat.')+'</div></td></tr>';
+  return html.join('');
 }
 function adminView(){
-  const ps=S.projects||[],locked=ps.filter(p=>LK[p.id]&&LK[p.id].locked).length;
+  const ps=(S.projects||[]).filter(p=>!p.ph),locked=ps.filter(p=>LK[p.id]&&LK[p.id].locked).length;
+  const parents=ps.filter(isParent).length,children=ps.filter(isChild).length,solo=Math.max(0,ps.length-parents-children);
   $('#view').innerHTML=`<div class="admin-wrap"><div class="admin-head"><div><h2>Admin Control Center</h2><div class="mut" style="font-size:12px;margin-top:4px">Pengelolaan proyek dan akses Rencala</div></div><span class="admin-user">${esc(ADMIN_EMAIL)}</span><button class="btn ghost" id="adminLogout">Keluar</button></div><details class="admin-panel adm-guide"><summary>📘 Panduan Admin <small>Khusus Admin Center</small></summary><div class="adm-gd">
 <div class="adm-gc"><h4>Masuk &amp; sesi</h4><ul><li>Masuk lewat <strong>Pengaturan → Admin</strong>.</li><li>Sesi hanya berlaku di tab yang dipakai login, maksimal 12 jam, dan berakhir otomatis setelah 30 menit tanpa aktivitas.</li><li>Tombol <strong>Keluar</strong> mencabut sesi di server.</li></ul></div>
-<div class="adm-gc"><h4>Kelola proyek</h4><ul><li>Klik <strong>nama proyek</strong> untuk membukanya. <strong>Info</strong> dan <strong>Duplikat</strong> ada di baris.</li><li>Menu <strong>⋯</strong> berisi Jadikan publik/privat, Jadikan contoh, Buat/Kelola kode, Kunci ulang, dan Hapus permanen.</li><li><strong>Jadikan contoh</strong> hanya untuk proyek publik dan tidak terkunci.</li></ul></div>
+<div class="adm-gc"><h4>Kelola proyek</h4><ul><li>Parent &amp; Child Project dikelompokkan dalam satu kesatuan. Klik <strong>▾/▸</strong> di samping Parent untuk melipat atau membuka Child Project.</li><li>Klik <strong>nama proyek</strong> untuk membukanya. <strong>Info</strong> dan <strong>Duplikat</strong> ada di baris.</li><li>Menu <strong>⋯</strong> berisi Jadikan publik/privat, Jadikan contoh, Kunci ulang, dan Hapus permanen.</li><li><strong>Jadikan contoh</strong> hanya untuk proyek publik dan tidak terkunci.</li></ul></div>
 <div class="adm-gc"><h4>Password &amp; kunci</h4><ul><li><strong>Buka kunci</strong> menghapus password proyek di server. <strong>Kunci ulang</strong> membuat password baru.</li><li>Pengguna yang salah password 8 kali dikunci 15 menit.</li><li>Setiap buka kunci, kunci ulang, ubah, dan hapus tercatat di Log aktivitas.</li></ul></div>
-<div class="adm-gc"><h4>Kode akses</h4><ul><li>Kode akses proyek ditampilkan langsung di kolom <strong>Akses</strong> dalam field non-editable (hanya baca) lengkap dengan tombol <strong>Salin</strong>, <strong>↻ (refresh)</strong>, dan <strong>× (hapus)</strong>.</li><li>Jika kode dibuat sebelum sesi ini dan belum tersimpan di browser ini, klik <strong>↻</strong> untuk membuat kode baru agar tampil.</li><li>Membuat ulang kode langsung menonaktifkan kode lama dan semua akses yang dibuka dengannya.</li></ul></div>
+<div class="adm-gc"><h4>Kode akses</h4><ul><li>Kode akses proyek dikelola langsung di kolom <strong>Akses</strong> dalam field non-editable (hanya baca) lengkap dengan tombol <strong>Salin</strong>, <strong>↻ (refresh)</strong> / <strong>+ Buat</strong>, dan <strong>× (hapus)</strong>.</li><li>Jika kode dibuat sebelum sesi ini dan belum tersimpan di browser ini, klik <strong>↻</strong> untuk membuat kode baru agar tampil.</li><li>Membuat ulang kode langsung menonaktifkan kode lama dan semua akses yang dibuka dengannya.</li></ul></div>
 <div class="adm-gc"><h4>Persetujuan</h4><ul><li><strong>Persetujuan editor:</strong> setujui, tolak, atau cabut akses edit per proyek.</li><li><strong>Permintaan hapus proyek:</strong> pengajuan dari non-admin, bisa dihapus atau ditolak.</li></ul></div>
 <div class="adm-gc"><h4>Log aktivitas</h4><ul><li>Mencatat siapa masuk, membuka kunci, mengubah, atau menghapus proyek, kapan, dan dari perangkat mana.</li><li>Log bisa difilter dan dicari.</li></ul></div>
-</div></details><div class="admin-kpis"><div class="admin-kpi"><small>Total proyek pada perangkat ini</small><strong>${ps.length}</strong></div><div class="admin-kpi"><small>Proyek terkunci</small><strong>${locked}</strong></div><div class="admin-kpi"><small>Role</small><strong style="font-size:18px">Super Admin</strong></div></div><section class="admin-panel"><div class="adm-phead"><h3 style="margin:0;flex:1">Kelola proyek</h3><input id="admQ" type="search" class="adm-search" placeholder="Cari nama, key, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(ADMQ)}" autocomplete="off"></div><p class="admin-note">Klik nama proyek untuk membukanya. Info dan Duplikat ada di baris, pengaturan lain (akses, kode, kunci ulang, hapus) ada di menu ⋯. Pembukaan kunci dan penghapusan dilakukan di server dan hanya diizinkan untuk Admin.</p><div style="overflow:auto"><table class="admin-table"><thead><tr><th>Proyek</th><th>Info</th><th>Akses</th><th style="text-align:right">Tindakan</th></tr></thead><tbody id="admRows">${admRows()}</tbody></table></div></section></div>`;
+</div></details><div class="admin-kpis"><div class="admin-kpi"><small>Total proyek pada perangkat ini</small><strong>${ps.length}</strong><div class="mut" style="font-size:11.5px;margin-top:3px">${parents} Parent · ${children} Child · ${solo} Mandiri</div></div><div class="admin-kpi"><small>Proyek terkunci</small><strong>${locked}</strong></div><div class="admin-kpi"><small>Role</small><strong style="font-size:18px">Super Admin</strong></div></div><section class="admin-panel"><div class="adm-phead"><h3 style="margin:0;flex:1">Kelola proyek</h3><input id="admQ" type="search" class="adm-search" placeholder="Cari nama, key, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(ADMQ)}" autocomplete="off"></div><p class="admin-note">Parent &amp; Child Project tampil dalam satu kelompok. Klik nama proyek untuk membukanya; kode akses dikelola langsung di kolom Akses, sedangkan menu ⋯ berisi visibilitas, kunci ulang, dan hapus permanen.</p><div style="overflow:auto"><table class="admin-table adm-projs"><thead><tr><th>Proyek</th><th>Info</th><th>Akses</th><th style="text-align:right">Tindakan</th></tr></thead><tbody id="admRows">${admRows()}</tbody></table></div></section></div>`;
 }
 async function adminUnlock(id,button){
   const was=!!(LK[id]&&LK[id].locked);
@@ -5745,8 +5915,12 @@ function syncChrome(){
     e.stopPropagation();
     const h=$('#hMore'),o=!h.classList.contains('open');
     h.classList.toggle('open',o);
+    h.style.transform='';
     $('#moreBtn').setAttribute('aria-expanded',String(o));
     if(o){
+      const rect=h.getBoundingClientRect();
+      if(rect.left<8)h.style.transform=`translateX(${Math.ceil(8-rect.left)}px)`;
+      else if(rect.right>innerWidth-8)h.style.transform=`translateX(${Math.floor(innerWidth-8-rect.right)}px)`;
       const dl=$('#dlPpt'),dd=$('#ddPpt');
       if(dl&&dd&&!dl.hidden){dd.hidden=false;dl.setAttribute('aria-expanded','true');loadPptx().catch(()=>{});}
     }
@@ -5768,7 +5942,7 @@ function syncChrome(){
   addEventListener('resize',()=>{if(innerWidth>760)setDrawer(false)});
   $('#side').addEventListener('click',e=>{
     if(e.target.closest('[data-p]')&&PSQ){PSQ='';$('#psq').value='';$('#projects').innerHTML=sideHTML()}
-    if(innerWidth<=760&&e.target.closest('button')&&!e.target.closest('summary'))setTimeout(()=>setDrawer(false),0)});
+    if(innerWidth<=760&&e.target.closest('button')&&!e.target.closest('summary,[data-sidetog]'))setTimeout(()=>setDrawer(false),0)});
   $('#psq').addEventListener('input',e=>{PSQ=e.target.value;$('#projects').innerHTML=sideHTML();syncChrome()});
 }
 
@@ -7432,6 +7606,13 @@ cloudLoad();
 
   /* --- tombol di tabel Kelola proyek --- */
   document.addEventListener('click',async e=>{
+    const tg=e.target.closest&&e.target.closest('[data-adm-tog]');
+    if(tg){
+      const id=tg.dataset.admTog;
+      ADM_COLLAPSED[id]=!ADM_COLLAPSED[id];
+      const tb=document.getElementById('admRows');if(tb)tb.innerHTML=admRows();
+      return;
+    }
     const cp=e.target.closest&&e.target.closest('[data-adm-copycode]');
     if(cp){const id=cp.dataset.admCopycode;copyAdminCode(getAdminCode(id));return}
     const rf=e.target.closest&&e.target.closest('[data-adm-refreshcode]');
@@ -7452,7 +7633,7 @@ cloudLoad();
     if(a==='open'){S.cur=id;RESET=1;S.view='dash';render();return}
     if(a==='info'){S.cur=id;document.getElementById('infoProj').click();return}
     if(a==='dup'){S.cur=id;document.getElementById('dupProj').click();return}
-    if(a==='vis')adminVis(id);if(a==='smp')adminSmp(id);if(a==='code')adminCode(id);if(a==='del')delOpen(id);
+    if(a==='vis')adminVis(id);if(a==='smp')adminSmp(id);if(a==='del')delOpen(id);
   });
   document.addEventListener('input',e=>{
     if(e.target&&e.target.id==='admQ'){ADMQ=e.target.value;const t=document.getElementById('admRows');if(t)t.innerHTML=admRows()}
@@ -7483,13 +7664,46 @@ cloudLoad();
     };
   }
 
-  /* --- hapus proyek (konfirmasi dengan mengetik nama) --- */
+  /* --- hapus proyek (konfirmasi dengan mengetik nama + opsi Parent/Child) --- */
   let delId=null;
+  function syncAdmDelModal(){
+    const p=S.projects.find(x=>x.id===delId);
+    const kids=p&&isParent(p)?childrenOf(p.id):[];
+    const cascade=!!(kids.length&&document.querySelector('#admDelChoices input[name="admDelMode"][value="cascade"]:checked'));
+    document.querySelectorAll('#admDelChoices .del-choice').forEach(lbl=>{
+      const inp=lbl.querySelector('input');
+      lbl.classList.toggle('is-selected',!!(inp&&inp.checked));
+    });
+    const warn=document.getElementById('admDelWarn'),btn=document.getElementById('admDelGo');
+    if(warn){
+      warn.hidden=!cascade;
+      if(cascade)warn.textContent=`Perhatian: Parent "${p?p.name:''}" beserta ${kids.length} Child Project di atas akan dihapus permanen dari server dan tidak dapat dipulihkan.`;
+    }
+    if(btn){
+      btn.textContent=kids.length?(cascade?`Hapus Parent & ${kids.length} Child`:'Hapus Parent & Lepas Child'):'Hapus permanen';
+      btn.classList.toggle('danger-solid',!kids.length||cascade);
+    }
+  }
   function delOpen(id){
     const p=S.projects.find(x=>x.id===id);if(!p)return;
     delId=id;
-    const l=!!(LK[id]&&LK[id].locked);
-    document.getElementById('admDelInfo').textContent='Proyek "'+(p.name||'Tanpa nama')+'" beserta semua aktivitas, risiko, dan versi akan dihapus dari server dan tidak bisa dikembalikan.'+(l?' Proyek ini terkunci password; Admin tetap bisa menghapusnya.':'');
+    const l=!!(LK[id]&&LK[id].locked),kids=isParent(p)?childrenOf(p.id):[],par=parentOf(p);
+    document.getElementById('admDelT').textContent=kids.length?'Hapus Parent Project':'Hapus proyek';
+    document.getElementById('admDelInfo').textContent=kids.length
+      ?`Parent Project "${p.name||'Tanpa nama'}" membawahi ${kids.length} Child Project. Pilih cara penanganan Child Project sebelum menghapus dari server.`
+      :(par?`Child Project "${p.name||'Tanpa nama'}" (di bawah Parent "${par.name}") `:`Proyek "${p.name||'Tanpa nama'}" `)
+        +'beserta semua aktivitas, risiko, dan versinya akan dihapus permanen dari server.'+(l?' Proyek ini terkunci password; Admin tetap bisa menghapusnya.':'');
+    const wrap=document.getElementById('admDelKidsWrap'),choices=document.getElementById('admDelChoices');
+    if(wrap)wrap.hidden=!kids.length;
+    if(choices)choices.hidden=!kids.length;
+    if(kids.length){
+      const cnt=document.getElementById('admDelKidsCount');if(cnt)cnt.textContent=`${kids.length} proyek`;
+      renderDelKidList(document.getElementById('admDelKidsList'),kids);
+      const def=document.querySelector('#admDelChoices input[name="admDelMode"][value="detach"]');
+      if(def)def.checked=true;
+    }
+    syncAdmDelModal();
+    const tgt=document.getElementById('admDelTarget');if(tgt)tgt.textContent=p.name||'Tanpa nama';
     document.getElementById('admDelName').value='';
     document.getElementById('admDelErr').textContent='';
     document.getElementById('ovAdmDel').classList.add('on');
@@ -7499,28 +7713,53 @@ cloudLoad();
     const id=delId,p=S.projects.find(x=>x.id===id),err=document.getElementById('admDelErr'),btn=document.getElementById('admDelGo');
     if(!p)return;
     if(document.getElementById('admDelName').value.trim().toLowerCase()!==String(p.name||'').trim().toLowerCase()){err.textContent='Nama yang diketik belum sama dengan nama proyek.';return}
+    const kids=isParent(p)?childrenOf(p.id):[];
+    const cascade=!!(kids.length&&document.querySelector('#admDelChoices input[name="admDelMode"][value="cascade"]:checked'));
     btn.disabled=true;err.textContent='';
     try{
+      if(cascade){
+        for(const c of kids){
+          if(LK[c.id]||SYNCED[c.id]!==undefined){
+            const cr=await adminRpc('admin_delete_project',{p_project:c.id});
+            if(!cr||cr.ok!==true)throw new Error(`Server menolak penghapusan Child "${c.name||c.id}".`);
+            await logEv2('delete',c.id,c.name);
+            adminRpc('rc_after_project_delete',{p_project:c.id}).catch(()=>{});
+          }
+          S.tasks=S.tasks.filter(t=>t.pid!==c.id);
+          S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===c.id));
+          S.projects=S.projects.filter(x=>x.id!==c.id);
+          delete SYNCED[c.id];delete LK[c.id];delPW(c.id);
+          setAdminCode(c.id,'');
+        }
+      }
       if(LK[id]||SYNCED[id]!==undefined){
         const r=await adminRpc('admin_delete_project',{p_project:id});
         if(!r||r.ok!==true)throw new Error('Server menolak penghapusan.');
         await logEv2('delete',id,p.name);
         adminRpc('rc_after_project_delete',{p_project:id}).catch(()=>{});
         rpc('proj_cleanup').catch(()=>{});
+      }else if(cascade){
+        rpc('proj_cleanup').catch(()=>{});
       }
       const oldP=isChild(p)?p.parentId:'';
-      S.projects.forEach(c=>{if(c.kind==='child'&&c.parentId===id){c.kind='standalone';c.parentId='';delete c.weight}});
+      if(!cascade&&kids.length){
+        kids.forEach(c=>{c.kind='standalone';c.parentId='';delete c.weight});
+      }
       S.tasks=S.tasks.filter(t=>t.pid!==id);
       S.snaps=(S.snaps||[]).filter(x=>!(x.p&&x.p.id===id));
       S.projects=S.projects.filter(x=>x.id!==id);
       if(oldP&&typeof normalizeParentKind==='function')normalizeParentKind(oldP);
-      delete SYNCED[id];delete LK[id];delPW(id);
-      if(S.cur===id)S.cur=(S.projects[0]||{}).id;
-      closeAll();render();toast('Proyek dihapus');
+      delete SYNCED[id];delete LK[id];delPW(id);setAdminCode(id,'');
+      if(S.cur===id||(cascade&&kids.some(c=>c.id===S.cur)))S.cur=(S.projects[0]||{}).id;
+      closeAll();render();
+      if(!cascade&&kids.length&&typeof cloudPush==='function'&&SB_ON&&cloudReady)cloudPush();
+      toast(cascade?'Parent Project & seluruh Child Project dihapus':(kids.length?'Parent Project dihapus & Child menjadi Proyek Mandiri':'Proyek dihapus'));
       setTimeout(reloadLog,400);
     }catch(e){err.textContent=e.message||'Gagal menghapus proyek.'}
     finally{btn.disabled=false}
   }
+  const admDelChoices=document.getElementById('admDelChoices');
+  if(admDelChoices)admDelChoices.addEventListener('change',syncAdmDelModal);
   document.getElementById('admDelGo').addEventListener('click',delGo);
   document.getElementById('admDelName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();delGo()}});
 })();
@@ -7534,7 +7773,6 @@ cloudLoad();
     return [
       {a:'vis',i:pub?'🔒':'🌐',t:pub?'Jadikan privat':'Jadikan publik',d:pub?'Proyek kembali privat':'Bisa dilihat siapa pun yang tahu alamat web'},
       {a:'smp',i:'⭐',t:p.smp?'Bukan contoh':'Jadikan contoh',d:l?'Buka kunci dulu':pub?'Tampil di paling atas daftar untuk semua orang':'Jadikan publik dulu agar bisa menjadi contoh',dis:l||!pub},
-      {a:'code',i:'🔑',t:v.code?'Kelola kode':'Buat kode',d:'Kode akses untuk melihat proyek (hanya baca)'},
       l?null:{r:1,i:'🔄',t:'Kunci ulang',d:'Buat password baru dan kunci proyek di server'},
       'hr',
       {a:'del',i:'🗑',t:'Hapus permanen',d:'Menghapus proyek dari server',danger:1}
