@@ -2446,15 +2446,20 @@ header{padding:10px 12px 0}.view{padding:12px}
 
 }
 
-/* timeline: ringkasan jadwal langsung terlihat (tanpa klik) */
+/* timeline mobile: baris 2 tingkat (nama + chip jadwal) */
 .tl-left .mm{display:none}
 @media (max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px){
+.tl-row{height:46px}
+.bar{top:12px;height:22px;line-height:22px}.ms{top:16px}.sum{top:17px}.sum.pg-sum,.sum.cg-sum{top:16px}.ml{line-height:46px}
 .tl-in .tl-left{grid-template-columns:40px 1fr!important}
-.tl-left>.nm{align-items:flex-start;height:18px;margin-top:2px}
-.tl-left>.nm .ce{height:16px;line-height:16px;font-size:12px;font-weight:600}
-.tl-left>.idc{align-self:center}
-.tl-left .mm{display:block;position:absolute;left:42px;right:4px;bottom:2px;font-size:10px;line-height:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font-variant-numeric:tabular-nums}
-.tl-left .mm b{font-weight:700;color:var(--accent)}.tl-left .mm .pr{color:#8F5A00;font-weight:600}
+.tl-left .gr{display:none}
+.tl-left>.idc{justify-content:center;padding:0!important}
+.tl-left>.idc i{font-size:12px;min-width:22px;text-align:center}
+.tl-row:not(.addrow) .tl-left>.nm{position:absolute;left:40px;right:6px;top:6px;height:18px;padding:0;display:flex;align-items:center;gap:2px}
+.tl-left>.nm .ce{height:18px;line-height:18px;font-size:13px;font-weight:600;padding:0 2px;min-width:0;flex:1;text-overflow:ellipsis}
+.tl-left .mm{display:flex;position:absolute;left:40px;right:6px;bottom:5px;height:16px;gap:4px;align-items:center;overflow:hidden;pointer-events:none;white-space:nowrap}
+.mm>i{font-style:normal;font-size:10.5px;line-height:16px;height:16px;padding:0 6px;border-radius:8px;background:#F1F2F4;color:#44546F;font-weight:600;flex:none;font-variant-numeric:tabular-nums}
+.mm>i.p{background:#E9F2FF;color:#0C66E4}.mm>i.r{background:#FFF3D6;color:#8F5A00}.mm>i.d{background:#DFFCF0;color:#1F845A}
 .tl-corner.tl-left .mm{display:none}
 }
 @media (orientation:landscape) and (max-height:520px) and (max-width:1000px){
@@ -2469,6 +2474,32 @@ header{padding-top:4px}#ptitle{font-size:16px}
 .ov .modal{max-height:calc(100dvh - 8px);overflow:auto}
 }
 .tl{-webkit-overflow-scrolling:touch}
+
+/* badge sinkronisasi: pil ringkas, hilang otomatis saat sukses */
+#cloudBadge{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;display:inline-flex;align-items:center;gap:6px;max-width:min(78vw,320px);padding:5px 11px 5px 9px;border-radius:999px;font:600 11.5px/1.2 Inter,system-ui,sans-serif;color:#fff;background:#1F845A;box-shadow:0 2px 10px #091E4238;opacity:.96;pointer-events:none;transition:opacity .4s ease,transform .4s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cloudBadge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
+#cloudBadge.err{background:#C9372C}
+#cloudBadge.err::before{background:#FFE2DE}
+@media (max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px){
+#addTask{font-size:0!important;width:52px;height:52px;min-height:52px!important;padding:0!important;border-radius:50%!important;display:grid;place-items:center;right:calc(14px + env(safe-area-inset-right,0px))!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+#addTask::before{content:"+";font-size:30px;font-weight:400;line-height:1;margin-top:-2px}
+}
+
+/* badge sinkronisasi: melayang di tengah atas (tidak bentrok dengan menu/pengaturan di bawah) */
+#cloudBadge{left:50%!important;right:auto!important;bottom:auto!important;top:calc(10px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%);padding:6px 13px 6px 11px;font-size:12px;letter-spacing:.1px;box-shadow:0 6px 18px #091E4233;border:1px solid #ffffff40;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(31,132,90,.94)}
+#cloudBadge.err{background:rgba(201,55,44,.95)}
+#cloudBadge::before{box-shadow:0 0 0 3px #ffffff33}
+@media (prefers-reduced-motion:no-preference){#cloudBadge{animation:cbIn .28s ease-out}@keyframes cbIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:.96;transform:translate(-50%,0)}}}
+
+/* badge sinkronisasi: indikator kecil di baris judul; teks muncul sebentar lalu menciut jadi titik */
+.title-row>#cloudBadge{position:static!important;transform:none!important;animation:none!important;flex:none;margin:0 2px;padding:4px 10px 4px 8px;gap:6px;font-size:11.5px;box-shadow:none;border:1px solid #1F845A33;background:#E3FCEF!important;color:#1F845A;backdrop-filter:none;opacity:1!important;max-width:none}
+.title-row>#cloudBadge.err{background:#FFEDEB!important;color:#C9372C;border-color:#C9372C40}
+.title-row>#cloudBadge::before{display:none}
+#cloudBadge>i{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}
+#cloudBadge>span{display:inline-block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:220px;transition:max-width .35s ease,opacity .25s ease,margin .35s ease}
+#cloudBadge.mini{padding:4px 6px;gap:0}
+#cloudBadge.mini>span{max-width:0;opacity:0}
+@media (max-width:760px){.title-row>#cloudBadge:not(.mini)>span{max-width:110px}}
 </style>
 </head>
 <body>
@@ -2499,7 +2530,7 @@ header{padding-top:4px}#ptitle{font-size:16px}
 <div class="hsec hsec-danger" data-sec="danger" id="hSecDanger"><button type="button" class="btn ghost" id="delProj">Hapus proyek</button></div>
 </div>
 </div>
-<button type="button" class="btn hcta" id="addChildBtn" hidden="">+ Child project</button><button type="button" class="btn hcta" id="addTask">+ Buat aktivitas</button><button type="button" class="btn hcta" id="addProjHome" hidden="">+ Proyek baru</button></div>
+<button type="button" class="btn hcta" id="addChildBtn" hidden="">+ Child project</button><button type="button" class="btn hcta" id="addTask" aria-label="Buat aktivitas" title="Buat aktivitas">+ Buat aktivitas</button><button type="button" class="btn hcta" id="addProjHome" hidden="">+ Proyek baru</button></div>
 </div>
 <div class="tabs" role="tablist"><div class="tabrow" role="presentation"><button class="tab" data-v="dash" role="tab">Overview</button><button class="tab" data-v="board" role="tab">Papan Kanban</button><button class="tab" data-v="timeline" role="tab">Timeline</button><button class="tab" data-v="risk" role="tab">Risiko &amp; isu</button></div>
 <span class="spacer"></span><input id="q" type="search" placeholder="Cari aktivitas…" aria-label="Cari aktivitas"/><select id="fs" aria-label="Filter status"><option value="">Semua status</option><option value="open">Open</option><option value="prog">On Progress</option><option value="pend">Pending</option><option value="done">Done</option><option value="__late">Terlambat</option></select></div>
@@ -3048,7 +3079,10 @@ function bootGate(on){
   else if(!on&&gateEl){gateEl.remove();gateEl=null}
 }
 if(FIRST){bootGate(true);setTimeout(()=>bootGate(false),6000)}   // batas 6 detik kalau server tidak menjawab
-function badge(t,ok){let b=document.getElementById("cloudBadge");if(!b){b=document.createElement("div");b.id="cloudBadge";b.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9999;padding:4px 10px;border-radius:999px;font:12px system-ui;background:#111;color:#fff;opacity:.85;pointer-events:none";document.body.appendChild(b)}b.textContent=t;b.style.background=ok?"#15803d":"#b91c1c"}
+function badge(t,ok){let b=document.getElementById("cloudBadge");if(!b){b=document.createElement("div");b.id="cloudBadge";b.innerHTML="<i></i><span></span>"}
+const tr=document.querySelector(".title-row");if(tr&&b.parentNode!==tr){tr.insertBefore(b,document.getElementById("lkChip")||tr.querySelector(".spacer"))}else if(!b.parentNode)document.body.appendChild(b);
+const txt=String(t).replace(/^\s*☁\s*/,"");b.lastChild.textContent=txt;b.title=txt;b.className=(ok?"ok":"err")+(b.className.indexOf("sp")>-1?" sp":"");b.style.opacity="";clearTimeout(b._t);
+if(ok){b.classList.remove("mini");void b.offsetWidth;b._t=setTimeout(()=>b.classList.add("mini"),2400)}else b.classList.remove("mini")}
 const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:p,tasks:S.tasks.filter(t=>t.pid===id),snaps:(S.snaps||[]).filter(x=>x.p&&x.p.id===id)}:null};
 let retryT=0;const DK='alurkerja.dirty';
 const dirtyGet=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return{}}};
@@ -3993,7 +4027,7 @@ function critSet(all){const T=all.filter(t=>t.type!=='phase'),by={},C=new Set();
   T.filter(t=>pd(t.end)===fin).forEach(walk);return C}
 function parentTimeline(p){
   S.collapsed=S.collapsed||{};
-  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',RH=32,LW=curLW();
+  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',RH=ROWH(),LW=curLW();
   const st=parentStats(p),kids=st.children;
   if(!kids.length){
     $('#view').innerHTML=`<div class='empty'>Belum ada Child Project di <b>${esc(p.name)}</b>.<br>Tambahkan Child Project terlebih dahulu untuk melihat Consolidated Gantt Chart.<br><br><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div>`;
@@ -4106,7 +4140,7 @@ function parentTimeline(p){
 function timeline(){
   if(isParent(proj()))return parentTimeline(proj());
   S.collapsed=S.collapsed||{};
-  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',RH=32,LW=curLW();
+  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',RH=ROWH(),LW=curLW();
   const all=tasks().sort(byOrd);
   
   const ef={};all.forEach(t=>ef[t.id]=eff(t));const E=Object.values(ef);
@@ -5004,8 +5038,9 @@ let ROWS=[];
 const byOrd=(x,y)=>(x.ord!=null?x.ord:x.num)-(y.ord!=null?y.ord:y.num);
 const maxOrd=()=>tasks().reduce((m,t)=>Math.max(m,t.ord!=null?t.ord:t.num),0);
 const defLW=()=>{const b=(S.zoom||'day')==='day'?680:550;return innerWidth<=1100?Math.min(b,Math.max(300,Math.round(innerWidth*.4))):b};
+function ROWH(){return innerWidth<=760||(innerHeight<=520&&innerWidth<=1000&&innerWidth>innerHeight)?46:32}
 const isMobLS=()=>innerHeight<=520&&innerWidth<=1000&&innerWidth>innerHeight;
-const curLW=()=>isMobLS()?Math.round(Math.max(230,Math.min(300,innerWidth*.34))):innerWidth<=760?Math.round(Math.max(168,Math.min(210,innerWidth*.48))):Math.round(S.lw!=null?S.lw:defLW());
+const curLW=()=>isMobLS()?Math.round(Math.max(290,Math.min(340,innerWidth*.38))):innerWidth<=760?Math.round(Math.max(232,Math.min(260,innerWidth*.62))):Math.round(S.lw!=null?S.lw:defLW());
 const lvl=w=>w>=640?'l3':w>=500?'l2':w>=300?'l1':'l0';
 
 function hier(){
@@ -5039,7 +5074,7 @@ $('#view').addEventListener('pointerdown',e=>{
   const g=e.target.closest('.gr');if(!g||e.button)return;
   const t=S.tasks.find(x=>x.id===g.dataset.gr),box=$('#tl'),rowsEl=box&&box.querySelector('.rows');if(!t||!rowsEl)return;
   e.preventDefault();
-  const RH=32,isPh=t.type==='phase',rowEls=[...rowsEl.querySelectorAll(':scope > .tl-row:not(.addrow)')];
+  const RH=ROWH(),isPh=t.type==='phase',rowEls=[...rowsEl.querySelectorAll(':scope > .tl-row:not(.addrow)')];
   const mine=new Set([t.id]);if(isPh)ROWS.forEach(r=>{if(r.t.parent===t.id)mine.add(r.t.id)});
   const ghost=document.createElement('div');ghost.className='dragghost';document.body.appendChild(ghost);
   const line=document.createElement('div');line.className='dropline';rowsEl.appendChild(line);
@@ -8032,15 +8067,18 @@ cloudLoad();
   document.addEventListener('input',e=>{if(e.target&&e.target.id==='admQ')close()});
 })();
 
-/* ===== v-mobile: baris ringkasan (jadwal · % · predecessor) pada tiap aktivitas ===== */
+/* ===== v-mobile: chip ringkasan (jadwal · % · predecessor) pada tiap aktivitas ===== */
 (function(){
   const val=(r,c)=>{const i=r.querySelector('.'+c+' input');return i?i.value.trim():''};
+  const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const sd=v=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);return m?(+m[1])+' '+BL[+m[2]-1]:(v||'–')};
+  const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   function fill(){
     document.querySelectorAll('.tl-row:not(.addrow) > .tl-left').forEach(l=>{
       if(l.classList.contains('hd')||!l.querySelector('.c-st'))return;
-      const st=val(l,'c-st'),en=val(l,'c-en'),pc=val(l,'c-pc'),pr=val(l,'c-pr'),du=val(l,'c-dur');
+      const st=val(l,'c-st'),en=val(l,'c-en'),pc=val(l,'c-pc'),pr=val(l,'c-pr');
       let m=l.querySelector(':scope > .mm');if(!m){m=document.createElement('small');m.className='mm';l.appendChild(m)}
-      const h=(st||en?'<b>'+(st||'–')+'</b> → <b>'+(en||'–')+'</b>':'')+(pc?' · '+pc:'')+(pr?' · <span class="pr">Pred '+pr.replace(/</g,'&lt;')+'</span>':'');
+      const h=(st||en?'<i>'+sd(st)+' → '+sd(en)+'</i>':'')+(pc?'<i class="'+(pc==='100%'?'d':'p')+'">'+esc(pc)+'</i>':'')+(pr?'<i class="r">Pred '+esc(pr)+'</i>':'');
       if(m.__h!==h){m.innerHTML=h;m.__h=h}
     });
   }
