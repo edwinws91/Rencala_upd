@@ -2451,13 +2451,14 @@ header{padding:10px 12px 0}.view{padding:12px}
 @media (max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px){
 .tl-row{height:46px}
 .bar{top:12px;height:22px;line-height:22px}.ms{top:16px}.sum{top:17px}.sum.pg-sum,.sum.cg-sum{top:16px}.ml{line-height:46px}
-.tl-in .tl-left{grid-template-columns:40px 1fr!important}
+.tl-in .tl-left{grid-template-columns:38px 1fr!important}
 .tl-left .gr{display:none}
 .tl-left>.idc{justify-content:center;padding:0!important}
 .tl-left>.idc i{font-size:12px;min-width:22px;text-align:center}
-.tl-row:not(.addrow) .tl-left>.nm{position:absolute;left:40px;right:6px;top:6px;height:18px;padding:0;display:flex;align-items:center;gap:2px}
-.tl-left>.nm .ce{height:18px;line-height:18px;font-size:13px;font-weight:600;padding:0 2px;min-width:0;flex:1;text-overflow:ellipsis}
-.tl-left .mm{display:flex;position:absolute;left:40px;right:6px;bottom:5px;height:16px;gap:4px;align-items:center;overflow:hidden;pointer-events:none;white-space:nowrap}
+.tl-row:not(.addrow) .tl-left>.nm{position:absolute;left:38px;right:6px;top:5px;height:20px;padding:0;display:flex;align-items:center;gap:5px;overflow:visible}
+.tl-left>.nm .ce{height:20px;line-height:20px;font-size:13px;font-weight:600;border:0;padding:0;margin:0;min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tl-left>.nm .ce:focus{box-shadow:inset 0 0 0 1.5px var(--accent);border-radius:4px;padding:0 4px;background:#fff}
+.tl-left .mm{display:flex;position:absolute;left:38px;right:6px;bottom:4px;height:16px;gap:4px;align-items:center;overflow:hidden;pointer-events:none;white-space:nowrap}
 .mm>i{font-style:normal;font-size:10.5px;line-height:16px;height:16px;padding:0 6px;border-radius:8px;background:#F1F2F4;color:#44546F;font-weight:600;flex:none;font-variant-numeric:tabular-nums}
 .mm>i.p{background:#E9F2FF;color:#0C66E4}.mm>i.r{background:#FFF3D6;color:#8F5A00}.mm>i.d{background:#DFFCF0;color:#1F845A}
 .tl-corner.tl-left .mm{display:none}
@@ -2538,31 +2539,33 @@ body:has(#menuBtn[aria-expanded="true"]) #cloudBadge{visibility:hidden}
 #undoBar button{flex:none;min-height:34px;padding:0 14px;border:0;border-radius:9px;background:#ffffff1f;color:#85B8FF;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
 #undoBar button:active{background:#ffffff33}
 
-/* indikator simpan: ikon bulat tetap (tidak mengubah susunan header); teks tampil sebagai tooltip sesaat */
-.title-row>#cloudBadge{position:relative!important;width:30px;height:30px;min-width:30px;padding:0!important;gap:0!important;justify-content:center;border-radius:50%!important;overflow:visible!important;margin:0 4px;pointer-events:auto!important;cursor:pointer}
-.title-row>#cloudBadge>i{width:10px;height:10px}
-.title-row>#cloudBadge>span{position:absolute;top:calc(100% + 8px);right:-4px;max-width:230px!important;padding:6px 11px;border-radius:9px;background:#172B4D;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;z-index:5;box-shadow:0 6px 18px #091E4240}
-.title-row>#cloudBadge:not(.mini)>span{opacity:1;transform:none}
-.title-row>#cloudBadge.mini>span{max-width:230px!important}
-/* tombol buka/tutup fase: chevron jelas + area sentuh besar di HP */
-@media (max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px){
-.tl-left .tg{position:relative;flex:none;width:24px;height:24px;margin:-3px 4px -3px -2px;padding:0;border:0;border-radius:8px;background:#E9F2FF;font-size:0;line-height:0;color:#0C66E4;display:inline-grid;place-items:center;-webkit-tap-highlight-color:transparent;cursor:pointer}
-.tl-left .tg::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-left:-2px;transition:transform .18s ease}
-.tl-left .tg[data-x="1"]::before{transform:rotate(45deg);margin:-3px 0 0 0}
-.tl-left .tg::after{content:"";position:absolute;inset:-8px -6px}
-.tl-left .tg:active{background:#CCE0FF}
+/* indikator simpan: ikon bulat tetap di sebelah judul; teks tampil sebagai tooltip sesaat */
+html,body,main,header{overflow-x:clip;max-width:100%}
+.title-row>#cloudBadge{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:26px;height:26px;min-width:26px;padding:0!important;gap:0!important;justify-content:center;border-radius:50%!important;overflow:visible!important;margin:0 2px!important;flex:none;pointer-events:auto!important;cursor:pointer}
+.title-row>#cloudBadge>i{width:9px;height:9px}
+.title-row>#cloudBadge>span{position:absolute;top:calc(100% + 8px);left:50%;right:auto;max-width:min(220px,calc(100vw - 32px))!important;padding:6px 11px;border-radius:9px;background:#172B4D;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transform:translate(-50%,-4px);transition:opacity .25s ease,transform .25s ease;z-index:20;box-shadow:0 6px 18px #091E4240}
+.title-row>#cloudBadge:not(.mini)>span{opacity:1;transform:translate(-50%,0)}
+.title-row>#cloudBadge.mini>span{max-width:min(220px,calc(100vw - 32px))!important}
+@media (max-width:760px){
+.title-row>#cloudBadge>span{left:auto;right:-6px;transform:translateY(-4px)}
+.title-row>#cloudBadge:not(.mini)>span{transform:none}
 }
-
-/* perbaikan: indikator tidak melebar keluar layar; tombol fase berupa chip chevron yang jelas */
-main,header{overflow-x:clip}
-.title-row>#cloudBadge{flex:none;margin:0 2px 0 -2px}
-.title-row>#cloudBadge>span{right:auto;left:50%;transform:translate(-50%,-4px)}
-.title-row>#cloudBadge:not(.mini)>span{transform:translate(-50%,0)}
+/* tombol buka/tutup fase: tombol bulat lembut sejajar rata dengan tulisan + hierarki lurus fase-aktivitas */
+.tl-left .tg{position:relative;flex:none;width:20px;height:20px;margin:0 4px 0 -2px;padding:0;border:0!important;border-radius:50%;background:#EBECF0!important;box-shadow:none!important;font-size:0;line-height:0;color:#44546F;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;cursor:pointer;transition:background .15s ease,color .15s ease,transform .12s ease}
+.tl-left .tg[data-x="1"]{background:#E9F2FF!important;color:#0C66E4}
+.tl-left .tg:hover{background:#DFE1E6!important;color:#172B4D}
+.tl-left .tg[data-x="1"]:hover{background:#D6E6FF!important;color:#0C66E4}
+.tl-left .tg:active{transform:scale(.92)}
+.tl-left .tg svg{display:block;width:12px;height:12px;transform:rotate(-90deg);transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.tl-left .tg[data-x="1"] svg{transform:rotate(0deg)}
+.tl-left .tg::before{display:none!important;content:none!important}
 @media (max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px){
-.tl-left .tg{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");width:26px;height:26px;margin:-4px 7px -4px -3px;background:#fff!important;border:1px solid #BFD0EC!important;border-radius:9px;box-shadow:0 1px 2px #091E4218;color:#0C66E4}
-.tl-left .tg::before{width:14px;height:14px;margin:0!important;border:0!important;background:currentColor;-webkit-mask:var(--chev) center/14px 14px no-repeat;mask:var(--chev) center/14px 14px no-repeat;transform:rotate(-90deg)}
-.tl-left .tg[data-x="1"]::before{transform:none}
-.tl-left .tg:active{background:#E9F2FF!important}
+.tl-row.ph .tl-left{background:#F6F8FB}
+.tl-row.ph .tl-left .tg,.tl-row.pg .tl-left .tg,.tl-row.cg .tl-left .tg{width:20px;height:20px;margin:0}
+.tl-row.ph>.tl-left>.mm,.tl-row.pg>.tl-left>.mm{left:63px}
+.tl-row.ind:not(.cg)>.tl-left::before{content:"";position:absolute;left:47.25px;top:0;bottom:0;width:1.5px;background:#DFE5EF;pointer-events:none}
+.tl-row.ind:not(.cg)>.tl-left>.nm,.tl-row.ind:not(.cg)>.tl-left>.mm{left:63px}
+.tl-left .tg::after{content:"";position:absolute;inset:-10px -8px}
 }
 </style>
 </head>
@@ -4169,7 +4172,7 @@ function parentTimeline(p){
         const tip=q(p.name)+' (Parent · '+dd(parSt.s0)+' – '+dd(parSt.e0)+', '+parSt.prog+'%)';
         bar=`<div class='sum pg-sum${late?' late':''}' title='${tip}' style='left:${x}px;width:${w}px;background:${late?'#C9372C':'#0B2A5B'}'><i style='width:${parSt.prog}%'></i></div><span class='ml' style='left:${x+w+8}px;font-weight:700;color:${late?'#AE2E24':'#0B2A5B'}'>${esc(p.name)} (${parSt.prog}%)${late?' · Terlambat':''}</span>`;
       }
-      return `<div class='tl-row pg'><div class='tl-left'><span class='idc'><i style='background:#0C66E422;color:#0C66E4;font-weight:700;border-radius:4px;padding:1px 5px;font-style:normal'>${esc(p.key||'PRJ')}</i></span><span class='nm'><button type='button' class='tg' data-ptog='${p.id}' aria-label='Buka atau tutup Parent Project'>${row.isExp?'▾':'▸'}</button><span class='pg-title' title='${q(p.name)}'>${esc(p.name)}</span><span class='pg-badge'>Parent</span></span><span class='c-dur cg-pic' title='PIC: ${q(p.pic||'–')}'>${esc(p.pic||'–')}</span><span class='c-st'>${row.hasDates?dmy(parSt.s0):'–'}</span><span class='c-en${late?' rc-late':''}'>${row.hasDates?dmy(parSt.e0):'–'}</span><span class='c-pc'>${parSt.prog}%</span><span class='c-pr'>${row.childCount} Child</span><span class='c-sx'><b class='sx' style='background:${stCol}'>${stTxt}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
+      return `<div class='tl-row pg'><div class='tl-left'><span class='idc'><i style='background:#0C66E422;color:#0C66E4;font-weight:700;border-radius:4px;padding:1px 5px;font-style:normal'>${esc(p.key||'PRJ')}</i></span><span class='nm'><button type='button' class='tg' data-ptog='${p.id}' data-x='${row.isExp?'1':'0'}' aria-expanded='${row.isExp?'true':'false'}' aria-label='Buka atau tutup Parent Project'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button><span class='pg-title' title='${q(p.name)}'>${esc(p.name)}</span><span class='pg-badge'>Parent</span></span><span class='c-dur cg-pic' title='PIC: ${q(p.pic||'–')}'>${esc(p.pic||'–')}</span><span class='c-st'>${row.hasDates?dmy(parSt.s0):'–'}</span><span class='c-en${late?' rc-late':''}'>${row.hasDates?dmy(parSt.e0):'–'}</span><span class='c-pc'>${parSt.prog}%</span><span class='c-pr'>${row.childCount} Child</span><span class='c-sx'><b class='sx' style='background:${stCol}'>${stTxt}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
     }
     if(row.kind==='child'){
       const c=row.c,cs=row.cs,locked=!!cs.locked,late=cs.st==='late';
@@ -4180,7 +4183,7 @@ function parentTimeline(p){
         bar=`<button type='button' class='sum cg-sum${late?' late':''}' data-open-child='${c.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${late?'#C9372C':c.color}'><i style='width:${cs.prog}%'></i></button><span class='ml' style='left:${x+w+8}px;font-weight:600;color:${late?'#AE2E24':'var(--text)'}'>${esc(c.name)} (${cs.prog}%)${late?' · Terlambat':''}</span>`;
       }
       const stKey=row.pst,stCol=SC[stKey]||'#626F86',stTxt=ST[stKey]||'Terkunci';
-      return `<div class='tl-row cg ind'><div class='tl-left'><span class='idc'><i style='background:${c.color}22;color:${c.color};font-weight:700;border-radius:4px;padding:1px 5px;font-style:normal'>${esc(c.key)}</i></span><span class='nm'><button type='button' class='tg' data-ctog='${c.id}' aria-label='Buka atau tutup Child Project'>${row.isExp?'▾':'▸'}</button><button type='button' class='cg-link' data-open-child='${c.id}' title='Buka Child Project: ${q(c.name)}'>${esc(c.name)}${locked?' 🔒':''}</button></span><span class='c-dur cg-pic' title='PIC: ${q(c.pic||'–')}'>${esc(c.pic||'–')}</span><span class='c-st'>${row.hasDates?dmy(cs.s0):'–'}</span><span class='c-en${late?' rc-late':''}'>${row.hasDates?dmy(cs.e0):'–'}</span><span class='c-pc'>${locked?'–':cs.prog+'%'}</span><span class='c-pr'>${locked?'🔒':cs.done+'/'+cs.n}</span><span class='c-sx'><b class='sx' style='background:${stCol}'>${stTxt}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
+      return `<div class='tl-row cg ind'><div class='tl-left'><span class='idc'><i style='background:${c.color}22;color:${c.color};font-weight:700;border-radius:4px;padding:1px 5px;font-style:normal'>${esc(c.key)}</i></span><span class='nm'><button type='button' class='tg' data-ctog='${c.id}' data-x='${row.isExp?'1':'0'}' aria-expanded='${row.isExp?'true':'false'}' aria-label='Buka atau tutup Child Project'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button><button type='button' class='cg-link' data-open-child='${c.id}' title='Buka Child Project: ${q(c.name)}'>${esc(c.name)}${locked?' 🔒':''}</button></span><span class='c-dur cg-pic' title='PIC: ${q(c.pic||'–')}'>${esc(c.pic||'–')}</span><span class='c-st'>${row.hasDates?dmy(cs.s0):'–'}</span><span class='c-en${late?' rc-late':''}'>${row.hasDates?dmy(cs.e0):'–'}</span><span class='c-pc'>${locked?'–':cs.prog+'%'}</span><span class='c-pr'>${locked?'🔒':cs.done+'/'+cs.n}</span><span class='c-sx'><b class='sx' style='background:${stCol}'>${stTxt}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
     }
     const c=row.c,t=row.t,f=ef[t.id],ph=t.type==='phase',ms=t.type==='milestone';
     const x=(f.s-a)/DAY*dw,w=Math.max((f.e-f.s)/DAY*dw+dw,6),clr=ph?'#172B4D':SC[t.stat],cx=x+dw/2;
@@ -4193,7 +4196,7 @@ function parentTimeline(p){
     else if(ph)bar=`<button type='button' class='sum' data-cg-task='${t.id}' data-cg-pid='${c.id}' title='${tip}' style='left:${x}px;width:${w}px'><i style='width:${f.p}%'></i></button>`+lab(x+w+8);
     else bar=`<button type='button' class='bar${late?' late':''}' data-cg-task='${t.id}' data-cg-pid='${c.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${clr}'><i class='fill' style='width:${f.p}%'></i>${w>=120?'<b>'+esc(t.title)+'</b>':''}</button>`+(w<120?lab(x+w+6):'');
     const stKey=ph?pst(t):t.stat;
-    return `<div class='tl-row${ph?' ph':''} ${row.l===3?'ind3':'ind2'}'><div class='tl-left' data-cg-task='${t.id}' data-cg-pid='${c.id}' style='cursor:pointer' title='Klik untuk membuka aktivitas di Child Project ${q(c.name)}'><span class='idc'><i>${esc(c.key+'-'+t.num)}</i></span><span class='nm'>${ph?`<button type='button' class='tg' data-tog='${t.id}' aria-label='Buka atau tutup fase'>${S.collapsed[t.id]?'▸':'▾'}</button>`:ms?'◆ ':''}<span style='overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>${esc(tr(t.title))}</span></span><span class='c-dur cg-pic' title='${q(t.who||'–')}'>${esc(t.who||(ms?'0 hr':workdays(f.s,f.e)+' hr'))}</span><span class='c-st'>${dmy(f.s)}</span><span class='c-en${late?' rc-late':''}'>${dmy(f.e)}</span><span class='c-pc'>${f.p}%</span><span class='c-pr'>${esc(ph?'':t.pred||'')}</span><span class='c-sx'><b class='sx' style='background:${SC[stKey]}'>${ST[stKey]}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
+    return `<div class='tl-row${ph?' ph':''} ${row.l===3?'ind3':'ind2'}'><div class='tl-left' data-cg-task='${t.id}' data-cg-pid='${c.id}' style='cursor:pointer' title='Klik untuk membuka aktivitas di Child Project ${q(c.name)}'><span class='idc'><i>${esc(c.key+'-'+t.num)}</i></span><span class='nm'>${ph?`<button type='button' class='tg' data-tog='${t.id}' data-x='${S.collapsed[t.id]?'0':'1'}' aria-expanded='${S.collapsed[t.id]?'false':'true'}' aria-label='Buka atau tutup fase'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button>`:ms?'◆ ':''}<span style='overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>${esc(tr(t.title))}</span></span><span class='c-dur cg-pic' title='${q(t.who||'–')}'>${esc(t.who||(ms?'0 hr':workdays(f.s,f.e)+' hr'))}</span><span class='c-st'>${dmy(f.s)}</span><span class='c-en${late?' rc-late':''}'>${dmy(f.e)}</span><span class='c-pc'>${f.p}%</span><span class='c-pr'>${esc(ph?'':t.pred||'')}</span><span class='c-sx'><b class='sx' style='background:${SC[stKey]}'>${ST[stKey]}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
   }).join('');
   let arr='';
   cRows.forEach(row=>{
@@ -4255,7 +4258,7 @@ function timeline(){
     if(ms)bar=`<button class='ms' data-id='${t.id}' title='${tip}' style='left:${cx-7}px;background:${c}'></button>`+lab(cx+16);
     else if(ph)bar=`<button class='sum' data-id='${t.id}' title='${tip}' style='left:${x}px;width:${w}px'><i style='width:${f.p}%'></i></button>`+lab(x+w+8);
     else bar=`<button class='bar${t.stat!=='done'&&f.e<today?' late':''}' data-id='${t.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${c}'><i class='fill' style='width:${f.p}%'></i>${w>=120?'<b>'+esc(t.title)+'</b>':''}</button>`+(w<120?lab(x+w+6):'');
-    return `<div class='tl-row${ph?' ph':''}${l?' ind':''}'><div class='tl-left' data-id='${t.id}'><span class='idc'><button class='gr' data-gr='${t.id}' title='Seret untuk menyusun ulang (atau tekan ↑ ↓)' aria-label='Susun ulang: ${q(t.title)}'><svg width='10' height='14' viewBox='0 0 10 14' fill='currentColor' aria-hidden='true'><circle cx='2.5' cy='2.5' r='1.4'/><circle cx='7.5' cy='2.5' r='1.4'/><circle cx='2.5' cy='7' r='1.4'/><circle cx='7.5' cy='7' r='1.4'/><circle cx='2.5' cy='11.5' r='1.4'/><circle cx='7.5' cy='11.5' r='1.4'/></svg></button><i>${t.num}</i></span><span class='nm'>${ph?`<button class='tg' data-tog='${t.id}' aria-label='Buka atau tutup fase'>${S.collapsed[t.id]?'▸':'▾'}</button>`:ms?'◆ ':''}<input class='ce' data-f='title' data-v='${qa(tr(t.title))}' value='${qa(tr(t.title))}'></span>${ce('dur',durTxt(ms?0:workdays(f.s,f.e)),ph||ms,'c-dur')}${ce('start',dmy(f.s),ph||preds(t).length>0,'c-st')}${ce('end',dmy(f.e),ph||ms,'c-en')}${ce('prog',f.p+'%',ph||ms,'c-pc')}${ce('pred',ph?'':t.pred||'',ph,'c-pr')}${stc(t)}</div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}${BL(t)}</div></div>`}).join('');
+    return `<div class='tl-row${ph?' ph':''}${l?' ind':''}'><div class='tl-left' data-id='${t.id}'><span class='idc'><button class='gr' data-gr='${t.id}' title='Seret untuk menyusun ulang (atau tekan ↑ ↓)' aria-label='Susun ulang: ${q(t.title)}'><svg width='10' height='14' viewBox='0 0 10 14' fill='currentColor' aria-hidden='true'><circle cx='2.5' cy='2.5' r='1.4'/><circle cx='7.5' cy='2.5' r='1.4'/><circle cx='2.5' cy='7' r='1.4'/><circle cx='7.5' cy='7' r='1.4'/><circle cx='2.5' cy='11.5' r='1.4'/><circle cx='7.5' cy='11.5' r='1.4'/></svg></button><i>${t.num}</i></span><span class='nm'>${ph?`<button class='tg' data-tog='${t.id}' data-x='${S.collapsed[t.id]?'0':'1'}' aria-expanded='${S.collapsed[t.id]?'false':'true'}' aria-label='Buka atau tutup fase'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button>`:ms?'◆ ':''}<input class='ce' data-f='title' data-v='${qa(tr(t.title))}' value='${qa(tr(t.title))}'></span>${ce('dur',durTxt(ms?0:workdays(f.s,f.e)),ph||ms,'c-dur')}${ce('start',dmy(f.s),ph||preds(t).length>0,'c-st')}${ce('end',dmy(f.e),ph||ms,'c-en')}${ce('prog',f.p+'%',ph||ms,'c-pc')}${ce('pred',ph?'':t.pred||'',ph,'c-pr')}${stc(t)}</div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}${BL(t)}</div></div>`}).join('');
   let arr='';
   rows.forEach(({t})=>String(t.pred||'').split(',').map(x=>x.trim().replace(/^(\d+).*$/,'$1')).forEach(s=>{
     const p=all.find(x=>String(x.num)===s.trim()),A=p&&p!==t&&pos[p.id],B=pos[t.id];if(!A)return;
@@ -8162,7 +8165,7 @@ cloudLoad();
   const sd=v=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);return m?(+m[1])+' '+BL[+m[2]-1]:(v||'–')};
   const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   function fill(){
-    document.querySelectorAll('.tl-left .tg').forEach(b=>{const x=b.textContent.trim()==='▾'?'1':'0';if(b.dataset.x!==x){b.dataset.x=x;b.setAttribute('aria-expanded',x==='1'?'true':'false')}});
+    document.querySelectorAll('.tl-left .tg').forEach(b=>{if(b.dataset.x==='0'||b.dataset.x==='1')return;const x=b.textContent.trim()==='▾'?'1':'0';b.dataset.x=x;b.setAttribute('aria-expanded',x==='1'?'true':'false')});
     document.querySelectorAll('.tl-row:not(.addrow) > .tl-left').forEach(l=>{
       if(l.classList.contains('hd')||!l.querySelector('.c-st'))return;
       const st=val(l,'c-st'),en=val(l,'c-en'),pc=val(l,'c-pc'),pr=val(l,'c-pr');
