@@ -3911,7 +3911,7 @@ function home(){
   const rli=rkL.length?rkL.slice(0,5).map(([p,r])=>{const c=RK_I[r.i]||RK_I.sedang;return `<li data-bnr="${p.id}" title="${esc(p.name)}"><b>${esc(p.key)}</b><em class="bn-tt">${esc(r.t)}</em><span class="rkc" style="color:${c[1]};background:${c[2]}">${c[0]}</span></li>`}).join('')+(rkL.length>5?`<li class="mut">+${rkL.length-5} lainnya, buka tab Risiko &amp; isu di proyeknya</li>`:''):`<li class="mut">Tidak ada</li>`;
   const chips=bnF.filter(([k])=>k==='all'||k===hp.f||n(k)).map(([k,l])=>`<button class="bn-chip${hp.f===k?' on':''}" data-bnf="${k}" aria-pressed="${hp.f===k}">${l}<b>${n(k)}</b></button>`).join('');
   const sortO=[['prod','Production plan terdekat'],['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Tenggat terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
-  $('#view').innerHTML=`<div class="bn"><div class="bn-print">Rencala · Daftar proyek <small>dicetak ${dmy(today)}</small></div>
+  $('#view').innerHTML=`<div class="bn"><div class="bn-print">Daftar proyek <small>dicetak ${dmy(today)}</small></div>
   ${codeBar()}<div class="kpis"><div class="kpi click${hp.f==='all'?' on':''}" data-bnf="all" data-kpi="1" role="button" tabindex="0" title="Tampilkan semua proyek"><small>Total proyek</small><strong>${BA.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
   <div class="kpi click${hp.f==='ok'?' on':''}" data-bnf="ok" data-kpi="1" role="button" tabindex="0" title="Filter: sesuai jadwal"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
   <div class="kpi click${nLate?' bad':''}${hp.f==='late'?' on':''}" data-bnf="late" data-kpi="1" role="button" tabindex="0" title="Filter: proyek terlambat"><small>Proyek terlambat</small><strong>${nLate}</strong>${od?`<span class="bn-sub">${od} aktivitas terlambat</span>`:''}</div>
@@ -4369,7 +4369,7 @@ function pptData(opts){
     const up=mm.filter(m=>m.date>=today).sort((x,y)=>x.date-y.date),ps=mm.filter(m=>m.date<today).sort((x,y)=>y.date-x.date);
     const a=min-((new Date(min).getUTCDay()+6)%7)*DAY,bb=Math.max(max+(6-(new Date(max).getUTCDay()+6)%7)*DAY,a+90*DAY);
     const sum={n:unlocked.length,late:unlocked.filter(x=>x.s.st==='late').length,soon:unlocked.filter(x=>x.pst!=='done'&&isFinite(x.s.e0)&&x.s.e0>=today&&x.s.e0<=today+7*DAY).length,cnt:Object.fromEntries(Object.keys(ST).map(k=>[k,unlocked.filter(x=>x.pst===k).length])),ms:[...up,...ps].slice(0,6)};
-    return {logo:LOGO,name:par.name,fileBase:safeFile(par.name)+' - Parent',kicker:'RINGKASAN PARENT PROJECT',coverKicker:'LAPORAN PROGRESS PARENT PROJECT',sumTitle:'Ringkasan Parent Project',totLabel:'Total Child Project',itemUnit:'Child Project',rows:Rw,a,b:bb,min,max,today,prog:st.prog,sum,nms:mm.length,crit:false,bl:null};
+    return {logo:null,name:par.name,fileBase:safeFile(par.name)+' - Parent',kicker:'RINGKASAN PARENT PROJECT',coverKicker:'LAPORAN PROGRESS PARENT PROJECT',sumTitle:'Ringkasan Parent Project',totLabel:'Total Child Project',itemUnit:'Child Project',rows:Rw,a,b:bb,min,max,today,prog:st.prog,sum,nms:mm.length,crit:false,bl:null};
   }
   if(par&&scope==='consolidated'){
     const st=parentStats(par),kids=st.children.filter(x=>!x.s.locked);
@@ -4391,7 +4391,7 @@ function pptData(opts){
       a=min-((new Date(min).getUTCDay()+6)%7)*DAY,bb=Math.max(max+(6-(new Date(max).getUTCDay()+6)%7)*DAY,a+90*DAY),
       mm=lvAll.filter(t=>t.type==='milestone'),up=mm.filter(t=>pd(t.end)>=today).sort((x,y)=>pd(x.end)-pd(y.end)),ps=mm.filter(t=>pd(t.end)<today).sort((x,y)=>pd(y.end)-pd(x.end)),
       sum={n:lvAll.length,late:lvAll.filter(t=>t.stat!=='done'&&pd(t.end)<today).length,soon:lvAll.filter(t=>t.stat!=='done'&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY).length,cnt:Object.fromEntries(Object.keys(ST).map(k=>[k,lvAll.filter(t=>t.stat===k).length])),ms:[...up,...ps].slice(0,6).map(t=>({title:tr(t.title),date:pd(t.end),stat:t.stat}))};
-    return {logo:LOGO,name:par.name,fileBase:safeFile(par.name)+' - Konsolidasi',kicker:'CONSOLIDATED TIMELINE',coverKicker:'LAPORAN PROGRESS KONSOLIDASI',sumTitle:'Ringkasan Proyek (Konsolidasi)',rows:Rw,a,b:bb,min,max,today,prog:st.prog,sum,nms:mm.length,crit:false,bl:null};
+    return {logo:null,name:par.name,fileBase:safeFile(par.name)+' - Konsolidasi',kicker:'CONSOLIDATED TIMELINE',coverKicker:'LAPORAN PROGRESS KONSOLIDASI',sumTitle:'Ringkasan Proyek (Konsolidasi)',rows:Rw,a,b:bb,min,max,today,prog:st.prog,sum,nms:mm.length,crit:false,bl:null};
   }
   const target=par?(childrenOf(par.id).find(c=>c.id===(opts&&opts.childId))||childrenOf(par.id)[0]):root;
   if(!target)return null;
@@ -4407,7 +4407,7 @@ function pptData(opts){
     prog=Math.round(lv.reduce((x,t)=>x+pg(t)*Ln(t),0)/wt),
     mm=lv.filter(t=>t.type==='milestone'),up=mm.filter(t=>pd(t.end)>=today).sort((x,y)=>pd(x.end)-pd(y.end)),ps=mm.filter(t=>pd(t.end)<today).sort((x,y)=>pd(y.end)-pd(x.end)),
     sum={n:lv.length,late:lv.filter(t=>t.stat!=='done'&&pd(t.end)<today).length,soon:lv.filter(t=>t.stat!=='done'&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY).length,cnt:Object.fromEntries(Object.keys(ST).map(k=>[k,lv.filter(t=>t.stat===k).length])),ms:[...up,...ps].slice(0,6).map(t=>({title:tr(t.title),date:pd(t.end),stat:t.stat}))};
-  return {logo:LOGO,name:target.name,fileBase:safeFile(target.name),kicker:isChild(target)?'TIMELINE CHILD PROJECT':'TIMELINE PROYEK',rows:Rw,a,b:bb,min,max,today,prog,sum,nms:mm.length,crit:!!S.crit,bl:BB&&BB.name};
+  return {logo:null,name:target.name,fileBase:safeFile(target.name),kicker:isChild(target)?'TIMELINE CHILD PROJECT':'TIMELINE PROYEK',rows:Rw,a,b:bb,min,max,today,prog,sum,nms:mm.length,crit:!!S.crit,bl:BB&&BB.name};
 }
 async function runPpt(mode,expOpts){
   const b=$('#dlPpt'),o='Unduh PPT ▾',P=pptData(expOpts);
