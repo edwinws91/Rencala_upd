@@ -2168,9 +2168,307 @@ aside#side #goAdmin{
   line-height:1.45;
 }
 .rc-adv .f{margin-bottom:4px}
-#admKeyInput,#pProjId,#piProjId,#pCrId,#piCrId,[data-crf="projectId"],[data-crf="crId"],[data-df="projectId"],[data-df="crId"]{
+#prjPrefixInput,#pProjId,#piProjId,#pCrId,#piCrId,[data-crf="projectId"],[data-crf="crId"],[data-df="projectId"],[data-df="crId"]{
   text-transform:uppercase;
 }
+
+/* ===== v-mobile: HP landscape memakai tata letak mobile + timeline 2 baris ===== */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1000px){
+#ovTask .modal{border-radius:14px 14px 0 0;padding:18px 16px}#ovTask .acts{gap:6px}#ovTask .acts .btn{min-height:34px;padding:7px 10px}
+#qaType{display:none}
+#lwBtn{display:none}
+
+body,#root{flex-direction:column}
+aside{width:100%;flex-direction:row;align-items:center;padding:6px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+aside h1,.side-label{display:none}
+.proj{width:auto;white-space:nowrap}
+.add-proj{margin:0 0 0 4px;white-space:nowrap}
+.board{grid-template-columns:repeat(4,260px)}
+header{padding:10px 12px 0}.view{padding:12px}
+.c-dur,.c-st,.c-en,.c-pc,.c-pr,.c-sx{display:none}
+.tl-left{grid-template-columns:48px 1fr}
+
+.kpis,.grid2,.ov-grid{grid-template-columns:1fr}#q{width:120px}
+
+  .bn-tool input[type=search]{width:100%}
+  .bn-att .grid2{grid-template-columns:1fr}
+  .pr{display:flex;flex-wrap:wrap;gap:8px 12px}
+  .pr.hd,.pr .c-per,.pr .c-act{display:none}
+  .pr .c-nm{flex:1 1 100%}
+  .pr .c-pr{flex:1;min-width:120px}
+  .bn .kpis{grid-template-columns:1fr 1fr}
+
+.bn .kpis{grid-template-columns:1fr 1fr}.bn .kpis>.kpi:last-child:nth-child(odd){grid-column:1/-1}
+.kpis.rk{grid-template-columns:1fr 1fr}
+.admin-kpis{grid-template-columns:1fr 1fr}.admin-table.adm-log th:nth-child(2),.admin-table.adm-log td:nth-child(2){display:none}.admin-user{display:none}
+
+  #btnRencalaHelp{margin-bottom:0}
+  #btnRencalaHelp .rc-help-badge{display:none}
+
+
+  .bn-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
+  .bn-chips::-webkit-scrollbar{display:none}.bn-chip{flex:none}
+  .bn .kpi strong{font-size:24px}
+
+.brand{display:none}aside{padding:4px 6px;gap:4px}
+.title-row{flex-wrap:wrap;gap:6px}
+.title-row .btn{padding:6px 8px;font-size:12px}
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tab{white-space:nowrap}
+.tb{overflow-x:auto;flex-wrap:nowrap}
+.tb .btn,.tb select,.tb .seg{flex:none}
+.two{grid-template-columns:1fr}
+.ov{padding:8px;align-items:flex-end}
+.modal{max-width:none;padding:16px}input,select,textarea{font-size:16px}
+.bn-tool{flex-wrap:wrap}
+#q,#fs{flex:1 1 120px;min-width:0}
+.pcs{grid-template-columns:1fr}
+.btn{min-height:36px}
+.crumb{display:none}
+#ptitle{font-size:20px}
+.title-row{gap:6px}
+.title-row .btn{min-height:32px;padding:5px 9px;font-size:12px}
+#addTask{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;min-height:44px;padding:0 18px;border-radius:22px;font-size:14px;box-shadow:0 4px 14px #091E4240}
+.tabs{overflow:visible;flex-wrap:wrap;row-gap:6px}
+.tabs .spacer{display:none}
+#q{flex:1 1 55%;width:auto;min-width:0}
+#fs{flex:1 1 38%;min-width:0}
+.tb{scrollbar-width:none}
+.tb::-webkit-scrollbar{display:none}
+.tl-left{grid-template-columns:40px 1fr}
+.tl-row.ind .nm{padding-left:4px}
+.tl .ce{font-size:13px}
+.rc-tx{display:none}.rc-me{padding:3px;margin-right:6px}
+.tabs #q{flex:1 1 0;min-width:0}.tabs #fs{max-width:46%}
+.rc-kpis{grid-template-columns:repeat(2,1fr)}
+
+  body,#root{flex-direction:column}
+  aside{position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);flex-direction:column;align-items:stretch;gap:2px;padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px));border-bottom:0;overflow-x:hidden;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;z-index:70}
+  body.drawer aside{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s;box-shadow:0 0 48px #091E4299}
+  .brand{display:block;max-width:210px;padding:8px 12px}.side-label{display:block}
+  .proj{width:100%;white-space:normal}.add-proj{margin:8px 0;white-space:normal}
+  #scrim{position:fixed;inset:0;background:#091E4280;z-index:65}
+  body.drawer #scrim{display:block}body.drawer{overflow:hidden}
+  .menu-btn,.more-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#EEF1F6;color:var(--text);font-size:20px;line-height:1}
+  .menu-btn[hidden],.more-btn[hidden]{display:none}
+  header{padding:calc(8px + env(safe-area-inset-top,0px)) 12px 0}
+  .title-row{position:relative;flex-wrap:nowrap;gap:8px;margin:0 0 6px}
+  .title-row h2{flex:1;min-width:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .title-row .spacer{display:none}
+  .hmore{display:none;position:absolute;right:0;top:calc(100% + 4px);z-index:50;flex-direction:column;gap:2px;min-width:230px;max-width:calc(100vw - 24px);padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #091E4244}
+  .hmore.open{display:flex}
+  .hmore .btn{width:100%;justify-content:flex-start;text-align:left;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;background:none;color:var(--text)}
+  .hmore .btn:hover,.hmore .btn:focus-visible{background:var(--bg)}
+  .hmore .dd{display:block;width:100%}
+  .hmore .ddm{position:static;min-width:0;border:0;box-shadow:none;padding:0 0 0 10px}
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .tabrow{flex:1 1 100%;overflow-x:auto;gap:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabrow::-webkit-scrollbar{display:none}
+  .tab{flex:none;white-space:nowrap;min-height:44px;padding:8px 14px}
+  #q{margin:6px 0 8px}#fs{margin:6px 0 8px 8px}
+  .view{padding-bottom:96px}
+
+
+  .title-row{flex-wrap:wrap;row-gap:6px;gap:6px}
+  .title-row h2{flex:1 1 120px;min-width:0;font-size:18px}
+  .title-row .lkchip,.title-row .rochip{order:5;margin-left:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .hactions{gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .htrigger{height:36px;padding:0 10px;font-size:12.5px}
+  .htrigger .more-lbl{display:none}
+  .hcta{height:36px;padding:0 11px;font-size:12.5px}
+  .hpop,.hmore.hpop{width:min(282px,calc(100vw - 24px));max-height:calc(100dvh - 108px);overflow-y:auto;border-radius:14px}
+  .hpop .btn{min-height:42px;font-size:14px}
+
+.modal{--mx:16px;--my:16px}#ovTask .modal{--mx:16px;--my:18px}
+.ov .modal{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+
+  .admin-wrap{padding:0 0 32px}
+  .admin-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-bottom:14px}
+  .admin-head>div:first-child{grid-column:1/-1;min-width:0}
+  .admin-head h2{font-size:21px;line-height:1.2}
+  .admin-user{display:flex;min-width:0;max-width:100%;margin-left:0;padding:7px 12px 7px 10px;font-size:12px;overflow-wrap:anywhere;line-height:1.3}
+  .admin-user::before{flex:none}
+  .admin-head>.btn{justify-self:end;white-space:nowrap}
+  .admin-kpis{grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 16px}
+  .admin-kpi{padding:14px 14px 14px 18px;border-radius:14px}
+  .admin-kpi:last-child{grid-column:1/-1}
+  .admin-kpi strong{font-size:24px}
+  .admin-kpi small{font-size:11.5px}
+  .admin-panel{padding:16px 14px;border-radius:14px}
+  .admin-panel h3{font-size:15px}
+  #rcLog>div:first-child,.admin-ph{flex-wrap:wrap}
+  .admin-table th,.admin-table td{padding:10px 8px}
+  .admin-actions{flex-wrap:wrap}
+  .calbar .btn{width:100%;justify-content:center}
+  .calbar.ed .btn{width:auto;flex:1}
+
+.adm-av{width:30px;height:30px;font-size:10.5px}.admin-actions.adm2{align-items:flex-start}.adm-main,.adm-sub{justify-content:flex-start}
+
+  .adm-search{width:100%;min-width:0}
+  .lg-tools input{min-width:0;flex:1 1 100%}
+  .admin-table.adm-projs thead{display:none}
+  .admin-table.adm-projs,.admin-table.adm-projs tbody{display:block;width:100%}
+  .admin-table.adm-projs tr{display:block;border:1px solid #E6EAF1;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+  .admin-table.adm-projs tr.adm-row-parent{background:#F6F9FF;border-color:#C5D9FA}
+  .admin-table.adm-projs tr.adm-row-child{margin-left:14px;background:#FAFBFD;border-left:3px solid #8FB8F6}
+  .admin-table.adm-projs tr:last-child{margin-bottom:0}
+  .admin-table.adm-projs td{display:block;padding:0;border:0}
+  .admin-table.adm-projs td:nth-child(1){padding-bottom:8px}
+  .admin-table.adm-projs tr.adm-row-child td:first-child{padding-left:0}
+  .admin-table.adm-projs td:nth-child(2){display:block!important;padding:0 0 10px;font-size:12px;color:#5E6C84}
+  .admin-table.adm-projs td:nth-child(3){padding:8px 0;border-top:1px solid #EEF1F6}
+  .admin-table.adm-projs td:nth-child(4){padding-top:10px;border-top:1px solid #EEF1F6}
+  .admin-actions.adm3{flex-wrap:wrap;justify-content:flex-start}
+  .adm-code-inp{min-width:108px;font-size:12.5px}
+  .btn.adm-code-btn{min-height:32px;padding:5px 10px}
+
+.admin-actions.adm3{flex-wrap:wrap;justify-content:flex-start}
+.admin-panel.adm-guide{padding:0}.adm-gd{grid-template-columns:1fr;padding:2px 14px 14px}.adm-guide>summary{padding:13px 14px}
+.pr-opts{grid-template-columns:1fr}
+.exp-fmts{grid-template-columns:1fr}
+
+  aside#side{
+    width:min(86vw,310px);
+    padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(18px + env(safe-area-inset-bottom,0px));
+    -webkit-overflow-scrolling:touch;
+  }
+  aside#side .brand{max-width:none;margin:0 0 12px}
+  aside#side .side-add{width:30px;height:34px;opacity:.92;background:rgba(255,255,255,0.08)}
+  aside#side .proj.is-child{min-height:36px}
+  .ov{
+    padding:calc(8px + var(--vvt,0px)) 8px calc(8px + var(--kb,0px));
+    align-items:flex-end;
+    overflow-y:auto;
+  }
+  .ov .modal{
+    max-height:calc(var(--vvh,100dvh) - 16px);
+    border-radius:20px 20px 14px 14px;
+  }
+  .ov .modal.rc-flex>.rc-mbody{
+    padding:var(--my) var(--mx) 20px;
+    scroll-padding-bottom:28px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .ov .modal.rc-flex>.acts{
+    padding:10px var(--mx) calc(12px + env(safe-area-inset-bottom,0px));
+  }
+  .view{
+    padding-bottom:calc(96px + var(--kb,0px));
+    scroll-padding-bottom:28px;
+  }
+
+
+  .ov .modal{
+    --mx:16px;
+    --my:16px;
+    position:relative;
+    border-radius:20px 20px 14px 14px;
+    transition:border-radius .15s ease;
+  }
+  .ov .modal::before{
+    content:'';
+    display:block;
+    width:38px;
+    height:4px;
+    border-radius:999px;
+    background:#D2DAE6;
+    margin:9px auto 0;
+    flex:none;
+  }
+  .ov .modal.rc-flex>.rc-mbody{
+    padding:12px var(--mx) 20px;
+  }
+  .ov .modal .f input:not([type="checkbox"]):not([type="radio"]),
+  .ov .modal .f select,
+  .ov .modal .f textarea{
+    font-size:16px;
+    min-height:44px;
+    padding:10px 12px;
+    border-radius:11px;
+  }
+  .ov .modal .f textarea{
+    min-height:84px;
+  }
+  .ov .modal .two{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .ov .modal .acts{
+    gap:8px;
+  }
+  .ov .modal .acts .btn{
+    min-height:42px;
+    padding:9px 15px;
+    font-size:13.5px;
+    border-radius:10px;
+  }
+  .rc-help-backdrop{
+    padding:calc(8px + var(--vvt,0px)) 8px calc(8px + var(--kb,0px));
+  }
+  .rc-help-modal{
+    max-height:calc(var(--vvh,100dvh) - 16px);
+  }
+  body.kb-open .ov{
+    padding:calc(6px + var(--vvt,0px)) 6px calc(6px + var(--kb,0px));
+  }
+  body.kb-open .ov .modal{
+    max-height:calc(var(--vvh,100dvh) - 12px);
+    border-radius:16px;
+  }
+  body.kb-open .ov .modal::before{
+    display:none;
+  }
+  body.kb-open .ov .modal h3{
+    font-size:16.5px;
+    margin-bottom:10px;
+  }
+  body.kb-open .ov .modal.rc-flex>.rc-mbody{
+    padding:13px 15px 16px;
+    scroll-padding-bottom:24px;
+  }
+  body.kb-open .ov .modal.rc-flex>.acts{
+    padding:8px 15px 10px;
+  }
+  body.kb-open .ov .modal .acts .btn{
+    min-height:38px;
+    padding:7px 13px;
+    font-size:13px;
+  }
+  body.kb-open .rc-help-header{
+    padding:10px 14px;
+  }
+  body.kb-open .rc-help-header p{
+    display:none;
+  }
+  body.kb-open #addTask{
+    display:none!important;
+  }
+
+}
+
+/* timeline: ringkasan jadwal langsung terlihat (tanpa klik) */
+.tl-left .mm{display:none}
+@media (max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px){
+.tl-in .tl-left{grid-template-columns:40px 1fr!important}
+.tl-left>.nm{align-items:flex-start;height:18px;margin-top:2px}
+.tl-left>.nm .ce{height:16px;line-height:16px;font-size:12px;font-weight:600}
+.tl-left>.idc{align-self:center}
+.tl-left .mm{display:block;position:absolute;left:42px;right:4px;bottom:2px;font-size:10px;line-height:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font-variant-numeric:tabular-nums}
+.tl-left .mm b{font-weight:700;color:var(--accent)}.tl-left .mm .pr{color:#8F5A00;font-weight:600}
+.tl-corner.tl-left .mm{display:none}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:1000px){
+html,body{height:100%}
+body{padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)}
+aside{padding-top:2px;padding-bottom:2px}
+header{padding-top:4px}#ptitle{font-size:16px}
+.view{padding:6px 10px}
+.tl{max-height:calc(100dvh - 92px);overscroll-behavior:contain}
+.tl-head{top:0}
+#addTask{bottom:calc(8px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));min-height:38px}
+.ov .modal{max-height:calc(100dvh - 8px);overflow:auto}
+}
+.tl{-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -2296,10 +2594,10 @@ aside#side #goAdmin{
 <div class="acts"><button class="btn" id="adminLoginSubmit">Masuk</button><button class="btn ghost" data-close="true">Batal</button></div>
 </div>
 </div>
-<div class="ov" id="ovAdmKey"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="admKeyTitle"><h3 id="admKeyTitle">Ubah Key proyek</h3>
-<p class="hint" id="admKeyInfo"></p>
-<label class="f"><span>Key proyek<small class="rc-field-note">Kode 2–6 huruf/angka untuk prefix ID aktivitas (mis. ODL-1) &amp; inisial ikon proyek.</small></span><input id="admKeyInput" maxLength="6" autoComplete="off" placeholder="mis. ODL"/></label><p class="err" id="admKeyErr"></p>
-<div class="acts"><button class="btn" id="admKeySave" type="button">Simpan</button><button class="btn ghost" data-close="true" type="button">Batal</button></div>
+<div class="ov" id="ovPrjPrefix"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="prjPrefixTitle"><h3 id="prjPrefixTitle">Ubah Key proyek</h3>
+<p class="hint" id="prjPrefixInfo"></p>
+<label class="f"><span>Key proyek<small class="rc-field-note">Kode 2–6 huruf/angka untuk prefix ID aktivitas (mis. ODL-1) &amp; inisial ikon proyek.</small></span><input id="prjPrefixInput" maxLength="6" autoComplete="off" placeholder="mis. ODL"/></label><p class="err" id="prjPrefixErr"></p>
+<div class="acts"><button class="btn" id="prjPrefixSave" type="button">Simpan</button><button class="btn ghost" data-close="true" type="button">Batal</button></div>
 </div>
 </div>
 <div class="ov" id="ovAdmCode"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="admCodeTitle"><h3 id="admCodeTitle">Kode Akses Proyek</h3>
@@ -2343,16 +2641,16 @@ aside#side #goAdmin{
 <div id="rcPrintSheet" aria-hidden="true"></div>
 <div id="rcBar" role="progressbar" aria-label="Memproses" aria-hidden="true"></div>
 <div class="rc-help-backdrop" id="rencalaHelpBackdrop" role="dialog" aria-modal="true" aria-labelledby="rencalaHelpTitle"><div class="rc-help-modal"><div class="rc-help-header"><div><h2 id="rencalaHelpTitle">Panduan Penggunaan Rencala</h2>
-<p>Dikelompokkan berdasarkan alur kerja: mulai cepat, 10 tahap proyek, hierarki &amp; Info proyek, jadwal &amp; ekspor, hingga akses &amp; Admin Center.</p>
+<p>Dikelompokkan berdasarkan alur kerja: mulai cepat, 10 tahap proyek, hierarki &amp; Info proyek, jadwal &amp; ekspor, hingga cadangan data.</p>
 </div>
 <button type="button" class="rc-help-close" id="btnCloseRencalaHelp" aria-label="Tutup panduan">×</button></div>
 <div class="rc-manual-intro"><strong>Pilih topik panduan di bawah ini</strong><span>Setiap topik disertai gambar penunjuk cara bernomor langkah (① ② ③) agar fitur lebih cepat dipahami dan langsung bisa dipraktikkan.</span></div>
-<div class="rc-help-tabbar"><div class="rc-help-tabs" id="rcHelpTabs" role="tablist" aria-label="Topik panduan"><button type="button" class="rc-help-tab is-active" role="tab" data-tab="mulai" aria-selected="true">Mulai Cepat</button><button type="button" class="rc-help-tab" role="tab" data-tab="alur" aria-selected="false">Alur 10 Tahap</button><button type="button" class="rc-help-tab" role="tab" data-tab="proyek" aria-selected="false">Proyek &amp; Hierarki</button><button type="button" class="rc-help-tab" role="tab" data-tab="timeline" aria-selected="false">Jadwal &amp; Laporan</button><button type="button" class="rc-help-tab" role="tab" data-tab="keamanan" aria-selected="false">Akses &amp; Admin</button><button type="button" class="rc-help-tab" role="tab" data-tab="versi" aria-selected="false">Cadangan &amp; Pintasan</button></div>
+<div class="rc-help-tabbar"><div class="rc-help-tabs" id="rcHelpTabs" role="tablist" aria-label="Topik panduan"><button type="button" class="rc-help-tab is-active" role="tab" data-tab="mulai" aria-selected="true">Mulai Cepat</button><button type="button" class="rc-help-tab" role="tab" data-tab="alur" aria-selected="false">Alur 10 Tahap</button><button type="button" class="rc-help-tab" role="tab" data-tab="proyek" aria-selected="false">Proyek &amp; Hierarki</button><button type="button" class="rc-help-tab" role="tab" data-tab="timeline" aria-selected="false">Jadwal &amp; Laporan</button><button type="button" class="rc-help-tab" role="tab" data-tab="versi" aria-selected="false">Cadangan &amp; Pintasan</button></div>
 </div>
 <div class="rc-help-body" id="rcHelpBody"><section class="rc-help-panel rc-manual-section is-active" data-panel="mulai"><h2 class="rc-manual-heading">Mulai Cepat</h2>
 <div class="rc-mini-shot wide" aria-label="Peta navigasi utama Rencala"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Peta Navigasi Cepat Rencala</b></div>
-<svg viewBox="0 0 540 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="8" y="8" width="128" height="148" rx="10" fill="#0B2A5B"></rect><rect x="16" y="16" width="112" height="24" rx="6" fill="#FFFFFF"></rect><text x="72" y="32" font-size="10" fill="#0B2A5B" font-weight="700" text-anchor="middle">Rencala</text><circle cx="24" cy="54" r="7" fill="#0C66E4"></circle><text x="24" y="57.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">1</text><rect x="35" y="45" width="93" height="18" rx="5" fill="rgba(255,255,255,0.16)"></rect><text x="42" y="57" font-size="8.5" fill="#fff" font-weight="600">Beranda</text><rect x="16" y="67" width="112" height="17" rx="5" fill="rgba(255,255,255,0.08)"></rect><text x="24" y="78.5" font-size="8" fill="#DCE8FF">🔑 Kode akses</text><rect x="16" y="87" width="112" height="17" rx="5" fill="rgba(255,255,255,0.08)"></rect><text x="24" y="98.5" font-size="8" fill="#DCE8FF">❓ Bantuan · Panduan</text><rect x="16" y="110" width="112" height="18" rx="5" fill="none" stroke="rgba(255,255,255,0.35)" stroke-dasharray="3 2"></rect><text x="72" y="122" font-size="8" fill="#fff" font-weight="600" text-anchor="middle">+ Proyek baru</text><text x="18" y="144" font-size="7.5" fill="#9BB6E0">▸ Pengaturan · Admin</text><rect x="146" y="8" width="386" height="44" rx="9" fill="#F8FAFD" stroke="#DCE3ED"></rect><text x="158" y="24" font-size="9.5" fill="#172B4D" font-weight="700">Area Beranda &amp; Ringkasan Status</text><circle cx="322" cy="30" r="7" fill="#0C66E4"></circle><text x="322" y="33.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">2</text><rect x="334" y="18" width="102" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"></rect><text x="385" y="32" font-size="8" fill="#344563" font-weight="600" text-anchor="middle">👤 Isi nama Anda</text><rect x="442" y="18" width="80" height="22" rx="6" fill="#0C66E4"></rect><text x="482" y="32" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">+ Proyek baru</text><text x="158" y="40" font-size="8" fill="#626F86">Filter Daftar / Kartu · Cari ID bebas 10 karakter · Pin proyek penting</text><rect x="146" y="60" width="386" height="96" rx="9" fill="#FFFFFF" stroke="#DCE3ED"></rect><circle cx="161" cy="76" r="7" fill="#22A06B"></circle><text x="161" y="79.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">3</text><text x="174" y="79" font-size="9.5" fill="#172B4D" font-weight="700">Ruang Kerja Proyek (Overview · Kanban · Timeline · Risiko)</text><rect x="158" y="90" width="82" height="24" rx="6" fill="#E9F2FF" stroke="#B8D8FF"></rect><text x="199" y="105" font-size="8.5" fill="#0055CC" font-weight="700" text-anchor="middle">Overview</text><rect x="246" y="90" width="84" height="24" rx="6" fill="#F3EFFF" stroke="#D7C9FF"></rect><text x="288" y="105" font-size="8.5" fill="#5E4DB2" font-weight="700" text-anchor="middle">Kanban</text><rect x="336" y="90" width="88" height="24" rx="6" fill="#DFF5F8" stroke="#A9DDE5"></rect><text x="380" y="105" font-size="8.5" fill="#164E5A" font-weight="700" text-anchor="middle">Timeline Gantt</text><rect x="430" y="90" width="90" height="24" rx="6" fill="#FFF3DB" stroke="#F5D7A5"></rect><text x="475" y="105" font-size="8.5" fill="#974F0C" font-weight="700" text-anchor="middle">Aksi ▾ · Info</text><rect x="158" y="122" width="362" height="24" rx="6" fill="#E6F6EA" stroke="#A6D8B5"></rect><text x="339" y="137" font-size="8" fill="#1B7A4B" font-weight="650" text-anchor="middle">✓ Sinkron otomatis: ubah nama, kode akses, atau izin edit langsung refresh tanpa hard refresh</text></svg>
-<div class="rc-shot-cap"><strong>① Panel Kiri</strong> untuk pindah Beranda, Kode Akses, Bantuan, atau Pengaturan · <strong>② Header Beranda</strong> untuk identitas nama &amp; buat proyek · <strong>③ Ruang Proyek</strong> untuk mengelola jadwal &amp; laporan.</div>
+<svg viewBox="0 0 540 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="8" y="8" width="128" height="148" rx="10" fill="#0B2A5B"></rect><rect x="16" y="16" width="112" height="24" rx="6" fill="#FFFFFF"></rect><text x="72" y="32" font-size="10" fill="#0B2A5B" font-weight="700" text-anchor="middle">Rencala</text><circle cx="24" cy="54" r="7" fill="#0C66E4"></circle><text x="24" y="57.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">1</text><rect x="35" y="45" width="93" height="18" rx="5" fill="rgba(255,255,255,0.16)"></rect><text x="42" y="57" font-size="8.5" fill="#fff" font-weight="600">Beranda</text><rect x="16" y="67" width="112" height="17" rx="5" fill="rgba(255,255,255,0.08)"></rect><text x="24" y="78.5" font-size="8" fill="#DCE8FF">❓ Bantuan · Panduan</text><rect x="16" y="90" width="112" height="18" rx="5" fill="none" stroke="rgba(255,255,255,0.35)" stroke-dasharray="3 2"></rect><text x="72" y="102" font-size="8" fill="#fff" font-weight="600" text-anchor="middle">+ Proyek baru</text><text x="18" y="144" font-size="7.5" fill="#9BB6E0">▸ Pengaturan · Kalender</text><rect x="146" y="8" width="386" height="44" rx="9" fill="#F8FAFD" stroke="#DCE3ED"></rect><text x="158" y="24" font-size="9.5" fill="#172B4D" font-weight="700">Area Beranda &amp; Ringkasan Status</text><circle cx="322" cy="30" r="7" fill="#0C66E4"></circle><text x="322" y="33.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">2</text><rect x="334" y="18" width="102" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"></rect><text x="385" y="32" font-size="8" fill="#344563" font-weight="600" text-anchor="middle">👤 Isi nama Anda</text><rect x="442" y="18" width="80" height="22" rx="6" fill="#0C66E4"></rect><text x="482" y="32" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">+ Proyek baru</text><text x="158" y="40" font-size="8" fill="#626F86">Filter Daftar / Kartu · Cari ID bebas 10 karakter · Pin proyek penting</text><rect x="146" y="60" width="386" height="96" rx="9" fill="#FFFFFF" stroke="#DCE3ED"></rect><circle cx="161" cy="76" r="7" fill="#22A06B"></circle><text x="161" y="79.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">3</text><text x="174" y="79" font-size="9.5" fill="#172B4D" font-weight="700">Ruang Kerja Proyek (Overview · Kanban · Timeline · Risiko)</text><rect x="158" y="90" width="82" height="24" rx="6" fill="#E9F2FF" stroke="#B8D8FF"></rect><text x="199" y="105" font-size="8.5" fill="#0055CC" font-weight="700" text-anchor="middle">Overview</text><rect x="246" y="90" width="84" height="24" rx="6" fill="#F3EFFF" stroke="#D7C9FF"></rect><text x="288" y="105" font-size="8.5" fill="#5E4DB2" font-weight="700" text-anchor="middle">Kanban</text><rect x="336" y="90" width="88" height="24" rx="6" fill="#DFF5F8" stroke="#A9DDE5"></rect><text x="380" y="105" font-size="8.5" fill="#164E5A" font-weight="700" text-anchor="middle">Timeline Gantt</text><rect x="430" y="90" width="90" height="24" rx="6" fill="#FFF3DB" stroke="#F5D7A5"></rect><text x="475" y="105" font-size="8.5" fill="#974F0C" font-weight="700" text-anchor="middle">Aksi ▾ · Info</text><rect x="158" y="122" width="362" height="24" rx="6" fill="#E6F6EA" stroke="#A6D8B5"></rect><text x="339" y="137" font-size="8" fill="#1B7A4B" font-weight="650" text-anchor="middle">✓ Sinkron otomatis: perubahan nama &amp; pembaruan data langsung refresh otomatis</text></svg>
+<div class="rc-shot-cap"><strong>① Panel Kiri</strong> untuk pindah Beranda, Bantuan, atau Pengaturan · <strong>② Header Beranda</strong> untuk identitas nama &amp; buat proyek · <strong>③ Ruang Proyek</strong> untuk mengelola jadwal &amp; laporan.</div>
 </div>
 <div class="rc-step-grid"><article class="rc-card rc-searchable"><span class="rc-step-num">1</span><h3>Atur Nama &amp; Tampilan Beranda</h3>
 <p>Klik <strong>Isi nama Anda</strong> di kanan atas agar perubahan dan komentar tercatat. Pilih tampilan <strong>Daftar</strong> atau <strong>Kartu</strong> di Beranda.</p>
@@ -2363,8 +2661,8 @@ aside#side #goAdmin{
 <article class="rc-card rc-searchable"><span class="rc-step-num">3</span><h3>Susun Jadwal &amp; Info Proyek</h3>
 <p>Atur aktivitas di <strong>Kanban</strong> / <strong>Timeline</strong>, lalu cek detailnya di <strong>Aksi → Info proyek</strong>. Proyek tanpa Parent/Child berstatus <strong>Proyek Tunggal</strong>.</p>
 </article>
-<article class="rc-card rc-searchable"><span class="rc-step-num">4</span><h3>Kode Akses &amp; Auto-Refresh <span class="rc-enh-tag">Diperbarui</span></h3>
-<p>Tekan <strong>Masukkan kode akses</strong> dan isi kode 5–6 karakter. Perubahan kode, nama, atau hak kepemilikan otomatis me-refresh tampilan tanpa hard refresh.</p>
+<article class="rc-card rc-searchable"><span class="rc-step-num">4</span><h3>Kalender Kerja &amp; Sinkronisasi</h3>
+<p>Atur hari kerja serta libur nasional di <strong>Pengaturan → Kalender proyek</strong>. Pembaruan nama dan status kerja otomatis me-refresh tampilan tanpa hard refresh.</p>
 </article>
 <article class="rc-card rc-searchable"><span class="rc-step-num">5</span><h3>Kelola Program (Parent &amp; Child)</h3>
 <p>Satukan beberapa CR di bawah satu <strong>Parent Project</strong> (<code class="rc-code">IDPROYEK-01</code>, <code class="rc-code">-02</code>) untuk melihat progres gabungan &amp; bobot.</p>
@@ -2392,12 +2690,12 @@ aside#side #goAdmin{
 </div>
 <ol><li>Buka <strong>Pengaturan → Kalender proyek</strong>.</li>
 <li>Atur hari kerja, akhir pekan, hari libur nasional, dan cuti bersama sesuai kalender yang digunakan tim.</li>
-<li>Hanya Admin yang dapat menekan <strong>Ubah kalender</strong> dan <strong>Simpan perubahan</strong>.</li>
+<li>Tekan <strong>Ubah kalender</strong> lalu <strong>Simpan perubahan</strong> agar perhitungan durasi di Timeline selalu sesuai.</li>
 </ol>
 </article>
 <article class="rc-card rc-searchable rc-flow-step rc-step-3"><span class="rc-step-num">3</span><h3>Lengkapi Info proyek &amp; relasi Parent / Child <span class="rc-enh-tag">Diperbarui</span></h3>
 <div class="rc-mini-shot rc-ill" aria-label="Ilustrasi modal Info proyek"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Aksi → Info proyek</b></div>
-<svg viewBox="0 0 420 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="8" width="396" height="140" rx="10" fill="#fff" stroke="#F5D7A5"></rect><text x="24" y="25" font-size="10" fill="#3B2A0A" font-weight="700">Info proyek</text><rect x="24" y="31" width="372" height="18" rx="5" fill="#FFF8EC" stroke="#F5D7A5"></rect><text x="31" y="43" font-size="7.8" fill="#7A5300">Proyek Tunggal · Atau Child dari Parent Project</text><text x="24" y="61" font-size="7.5" fill="#9A6A1F" font-weight="700">PROJECT ID (MAKS. 10)</text><rect x="24" y="65" width="116" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"></rect><text x="31" y="78" font-size="8.5" fill="#3B2A0A" font-weight="600">CR2026-001</text><text x="148" y="61" font-size="7.5" fill="#9A6A1F" font-weight="700">CR ID (UNIK, 10)</text><rect x="148" y="65" width="116" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"></rect><text x="155" y="78" font-size="8.5" fill="#3B2A0A" font-weight="600">P90123ABCD</text><text x="272" y="61" font-size="7.5" fill="#9A6A1F" font-weight="700">BOBOT DI PARENT</text><rect x="272" y="65" width="124" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"></rect><text x="279" y="78" font-size="8.5" fill="#7A5300">Kosong = sama rata</text><rect x="24" y="93" width="262" height="20" rx="6" fill="#FAFBFD" stroke="#DCE3ED"></rect><text x="33" y="106" font-size="8" fill="#44546F" font-weight="650">▸ Ubah relasi Parent / Child (opsional)</text><rect x="298" y="114" width="98" height="24" rx="7" fill="#E56910"></rect><text x="347" y="129.5" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">Simpan</text><text x="24" y="131" font-size="7.5" fill="#9A6A1F">* Key proyek kini diubah dari Admin Center → ⋯</text></svg>
+<svg viewBox="0 0 420 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="8" width="396" height="140" rx="10" fill="#fff" stroke="#F5D7A5"></rect><text x="24" y="25" font-size="10" fill="#3B2A0A" font-weight="700">Info proyek</text><rect x="24" y="31" width="372" height="18" rx="5" fill="#FFF8EC" stroke="#F5D7A5"></rect><text x="31" y="43" font-size="7.8" fill="#7A5300">Proyek Tunggal · Atau Child dari Parent Project</text><text x="24" y="61" font-size="7.5" fill="#9A6A1F" font-weight="700">PROJECT ID (MAKS. 10)</text><rect x="24" y="65" width="116" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"></rect><text x="31" y="78" font-size="8.5" fill="#3B2A0A" font-weight="600">CR2026-001</text><text x="148" y="61" font-size="7.5" fill="#9A6A1F" font-weight="700">CR ID (UNIK, 10)</text><rect x="148" y="65" width="116" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"></rect><text x="155" y="78" font-size="8.5" fill="#3B2A0A" font-weight="600">P90123ABCD</text><text x="272" y="61" font-size="7.5" fill="#9A6A1F" font-weight="700">BOBOT DI PARENT</text><rect x="272" y="65" width="124" height="19" rx="5" fill="#FFFBF2" stroke="#EBCB93"></rect><text x="279" y="78" font-size="8.5" fill="#7A5300">Kosong = sama rata</text><rect x="24" y="93" width="262" height="20" rx="6" fill="#FAFBFD" stroke="#DCE3ED"></rect><text x="33" y="106" font-size="8" fill="#44546F" font-weight="650">▸ Ubah relasi Parent / Child (opsional)</text><rect x="298" y="114" width="98" height="24" rx="7" fill="#E56910"></rect><text x="347" y="129.5" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">Simpan</text><text x="24" y="131" font-size="7.5" fill="#9A6A1F">* Child dapat langsung mengisi Bobot di Parent</text></svg>
 </div>
 <ol><li>Di halaman proyek, buka <strong>Aksi → Info proyek</strong>.</li>
 <li>Periksa <strong>Nama proyek</strong>, <strong>Project ID</strong> &amp; <strong>CR ID</strong> (bebas huruf/angka maks. 10 karakter), <strong>PIC</strong>, <strong>Prioritas</strong>, dan deskripsi.</li>
@@ -2467,12 +2765,12 @@ aside#side #goAdmin{
 </section>
 <section class="rc-help-panel rc-manual-section" data-panel="proyek"><h2 class="rc-manual-heading">Proyek, Identitas &amp; Hierarki</h2>
 <div class="rc-group-hd">Beranda &amp; Identitas Proyek (10 Karakter)</div>
-<div class="rc-mini-shot wide" aria-label="Ilustrasi aturan Project ID, CR ID, dan Key proyek"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Identitas Proyek &amp; CR</b></div>
-<svg viewBox="0 0 540 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="12" width="164" height="108" rx="8" fill="#F8FAFD" stroke="#B8D8FF"></rect><circle cx="27" cy="27" r="7" fill="#0C66E4"></circle><text x="27" y="30.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">1</text><text x="39" y="30" font-size="9.5" fill="#172B4D" font-weight="700">Project ID (≤ 10)</text><rect x="22" y="40" width="144" height="22" rx="5" fill="#fff" stroke="#85B8FF"></rect><text x="30" y="54.5" font-size="9.5" fill="#0C66E4" font-weight="700">CR2026-01</text><text x="22" y="77" font-size="8" fill="#44546F">• Bebas huruf/angka (CR, P, dll.)</text><text x="22" y="90" font-size="8" fill="#44546F">• Child otomatis: IDPROYEK-01</text><text x="22" y="103" font-size="8" fill="#44546F">• Boleh sama antar beberapa CR</text><rect x="188" y="12" width="164" height="108" rx="8" fill="#F8FAFD" stroke="#A8DCCB"></rect><circle cx="203" cy="27" r="7" fill="#22A06B"></circle><text x="203" y="30.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">2</text><text x="215" y="30" font-size="9.5" fill="#172B4D" font-weight="700">CR ID (Unik, ≤ 10)</text><rect x="198" y="40" width="144" height="22" rx="5" fill="#fff" stroke="#68C89E"></rect><text x="206" y="54.5" font-size="9.5" fill="#1F845A" font-weight="700">P90123ABCD</text><text x="198" y="77" font-size="8" fill="#44546F">• Bebas awalan CR, P, atau angka</text><text x="198" y="90" font-size="8" fill="#44546F">• Wajib unik di seluruh proyek</text><text x="198" y="103" font-size="8" fill="#44546F">• Dikosongkan saat duplikat proyek</text><rect x="364" y="12" width="164" height="108" rx="8" fill="#FAF5FF" stroke="#D7C9FF"></rect><circle cx="379" cy="27" r="7" fill="#6E5DC6"></circle><text x="379" y="30.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">3</text><text x="391" y="30" font-size="9.5" fill="#172B4D" font-weight="700">Key Proyek (Admin)</text><rect x="374" y="40" width="76" height="22" rx="5" fill="#fff" stroke="#C0B6F2"></rect><text x="412" y="54.5" font-size="9.5" fill="#5E4DB2" font-weight="700" text-anchor="middle">ODL → ODL-1</text><text x="374" y="77" font-size="8" fill="#44546F">• Dibuat otomatis (2–6 karakter)</text><text x="374" y="90" font-size="8" fill="#44546F">• Untuk prefix ID &amp; ikon proyek</text><text x="374" y="103" font-size="8" fill="#5E4DB2" font-weight="650">• Ubah via Admin Center → ⋯</text></svg>
-<div class="rc-shot-cap"><strong>① Project ID</strong> &amp; <strong>② CR ID</strong> kini fleksibel hingga 10 karakter (tidak dikunci awalan <code class="rc-code">P</code>). <strong>③ Key proyek</strong> diatur oleh Admin dari Admin Center.</div>
+<div class="rc-mini-shot wide" aria-label="Ilustrasi aturan Project ID dan CR ID"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Identitas Proyek &amp; CR</b></div>
+<svg viewBox="0 0 540 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="12" width="250" height="104" rx="8" fill="#F8FAFD" stroke="#B8D8FF"></rect><circle cx="27" cy="27" r="7" fill="#0C66E4"></circle><text x="27" y="30.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">1</text><text x="39" y="30" font-size="9.5" fill="#172B4D" font-weight="700">Project ID (Maks. 10 Karakter)</text><rect x="22" y="40" width="228" height="22" rx="5" fill="#fff" stroke="#85B8FF"></rect><text x="30" y="54.5" font-size="9.5" fill="#0C66E4" font-weight="700">CR2026-01</text><text x="22" y="77" font-size="8" fill="#44546F">• Bebas huruf/angka (awalan CR, P, atau lainnya)</text><text x="22" y="90" font-size="8" fill="#44546F">• Child otomatis memakai akhiran IDPROYEK-01</text><text x="22" y="103" font-size="8" fill="#44546F">• Boleh sama antar beberapa CR dalam 1 proyek</text><rect x="278" y="12" width="250" height="104" rx="8" fill="#F8FAFD" stroke="#A8DCCB"></rect><circle cx="293" cy="27" r="7" fill="#22A06B"></circle><text x="293" y="30.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">2</text><text x="305" y="30" font-size="9.5" fill="#172B4D" font-weight="700">CR ID (Unik, Maks. 10 Karakter)</text><rect x="288" y="40" width="228" height="22" rx="5" fill="#fff" stroke="#68C89E"></rect><text x="296" y="54.5" font-size="9.5" fill="#1F845A" font-weight="700">P90123ABCD</text><text x="288" y="77" font-size="8" fill="#44546F">• Bebas awalan CR, P, atau kombinasi angka</text><text x="288" y="90" font-size="8" fill="#44546F">• Wajib unik di seluruh daftar proyek</text><text x="288" y="103" font-size="8" fill="#44546F">• Otomatis dikosongkan saat duplikat proyek</text></svg>
+<div class="rc-shot-cap"><strong>① Project ID</strong> &amp; <strong>② CR ID</strong> kini fleksibel hingga 10 karakter (tidak dikunci awalan <code class="rc-code">P</code>).</div>
 </div>
 <article class="rc-card rc-searchable"><h3>Memantau dari Beranda</h3>
-<ul><li>Pilih tampilan <strong>Daftar</strong> atau <strong>Kartu</strong>, lalu klik kartu ringkasan atas untuk memfilter cepat (<em>Terlambat</em>, <em>Produksi ≤ 30 hari</em>, <em>Jatuh tempo 7 hari</em>, <em>Ada risiko</em>, <em>Data belum lengkap</em>, atau <em>Terkunci</em>).</li>
+<ul><li>Pilih tampilan <strong>Daftar</strong> atau <strong>Kartu</strong>, lalu klik kartu ringkasan atas untuk memfilter cepat (<em>Terlambat</em>, <em>Produksi ≤ 30 hari</em>, <em>Jatuh tempo 7 hari</em>, <em>Ada risiko</em>, atau <em>Data belum lengkap</em>).</li>
 <li>Klik ikon pin untuk <strong>menyematkan</strong> proyek di urutan teratas dan di kelompok tersendiri pada panel kiri.</li>
 <li>Kolom <strong>Sedang dikerjakan</strong> terisi otomatis dari aktivitas yang berstatus <em>On Progress</em> atau mencakup hari ini.</li>
 </ul>
@@ -2485,7 +2783,7 @@ aside#side #goAdmin{
 <article class="rc-card rc-searchable"><h3>Aturan Parent, Child, Proyek Tunggal &amp; Duplikat</h3>
 <ul><li><strong>Membuat Child:</strong> tekan <strong>+ Child Project</strong> di Beranda atau form proyek baru (penomoran otomatis <code class="rc-code">IDPROYEK-01</code>, <code class="rc-code">-02</code>). Child tidak dapat memiliki Child lagi.</li>
 <li><strong>Proyek Tunggal:</strong> proyek berdiri sendiri tanpa Parent maupun Child. Saat dihapus Parent-nya dengan opsi <em>Lepas Child</em>, seluruh Child tetap aman sebagai <strong>Proyek Tunggal</strong>.</li>
-<li><strong>Duplikat &amp; Hapus:</strong> <strong>Duplikat proyek</strong> menyalin struktur aktivitas untuk CR baru (CR ID dikosongkan). Non-admin menggunakan tombol <strong>Ajukan penghapusan</strong> untuk disetujui Admin.</li>
+<li><strong>Duplikat &amp; Hapus:</strong> <strong>Duplikat proyek</strong> menyalin struktur aktivitas untuk CR baru (CR ID dikosongkan).</li>
 </ul>
 </article>
 </section>
@@ -2508,30 +2806,6 @@ aside#side #goAdmin{
 <div class="rc-shot-cap">Ekspor dan Cetak tersedia di semua tab proyek melalui tombol <strong>Aksi</strong> di pojok kanan atas.</div>
 </div>
 </section>
-<section class="rc-help-panel rc-manual-section" data-panel="keamanan"><h2 class="rc-manual-heading">Akses, Sinkronisasi &amp; Admin Center</h2>
-<div class="rc-group-hd">Kode Akses, Password &amp; Auto-Refresh <span class="rc-enh-tag">Diperbarui</span></div>
-<div class="rc-mini-shot wide" aria-label="Ilustrasi alur Kode Akses dan Auto-Refresh"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Kode Akses &amp; Perubahan Hak Akses Otomatis</b></div>
-<svg viewBox="0 0 540 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="12" width="166" height="100" rx="8" fill="#F7FAFF" stroke="#B8D8FF"></rect><circle cx="27" cy="27" r="7" fill="#0C66E4"></circle><text x="27" y="30.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">1</text><text x="39" y="30" font-size="9" fill="#172B4D" font-weight="700">Buka Kode Akses</text><rect x="22" y="40" width="146" height="22" rx="5" fill="#0B2A5B"></rect><text x="32" y="54.5" font-size="8" fill="#fff" font-weight="600">🔑 Masukkan kode akses</text><text x="22" y="77" font-size="8" fill="#44546F">Isi 5–6 huruf/angka (mis. A7K2P)</text><text x="22" y="90" font-size="8" fill="#44546F">→ Terbuka mode Hanya Lihat</text><text x="22" y="103" font-size="7.5" fill="#0C66E4">Salah 8× / 10 menit terkunci sementara</text><rect x="188" y="12" width="166" height="100" rx="8" fill="#FFF8EC" stroke="#F5D7A5"></rect><circle cx="203" cy="27" r="7" fill="#E56910"></circle><text x="203" y="30.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">2</text><text x="215" y="30" font-size="9" fill="#172B4D" font-weight="700">Minta Akses Edit</text><rect x="198" y="40" width="146" height="22" rx="5" fill="#fff" stroke="#EBCB93"></rect><text x="206" y="54.5" font-size="8" fill="#7A5300" font-weight="650">Isi Nama Anda → Kirim</text><text x="198" y="77" font-size="8" fill="#44546F">Admin menyetujui / mencabut</text><text x="198" y="90" font-size="8" fill="#44546F">izin lewat Admin Center</text><text x="198" y="103" font-size="7.5" fill="#974F0C">Atau gunakan password ≥ 8 karakter</text><rect x="364" y="12" width="164" height="100" rx="8" fill="#EFFAF5" stroke="#A8DCCB"></rect><circle cx="379" cy="27" r="7" fill="#22A06B"></circle><text x="379" y="30.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">3</text><text x="391" y="30" font-size="9" fill="#14463A" font-weight="700">Auto-Refresh Instan</text><rect x="374" y="40" width="144" height="22" rx="5" fill="#22A06B"></rect><text x="446" y="54.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">↻ Tampilan Segar Otomatis</text><text x="374" y="77" font-size="8" fill="#14463A">Saat nama, kode, atau hak</text><text x="374" y="90" font-size="8" fill="#14463A">edit berubah, layar langsung</text><text x="374" y="103" font-size="8" fill="#1F845A" font-weight="700">update tanpa hard refresh</text></svg>
-<div class="rc-shot-cap"><strong>Auto-Refresh:</strong> mengubah nama pengguna, menebus/melepas kode akses, login Admin, atau perubahan persetujuan dari Admin langsung memperbarui tampilan dan izin di seluruh tab.</div>
-</div>
-<article class="rc-card rc-searchable"><h3>Password, Visibilitas &amp; Penanganan Bentrok</h3>
-<ul><li><strong>Password Proyek:</strong> atur di <strong>Aksi → Keamanan → Beri password</strong> (minimal 8 karakter, diverifikasi server). Salah 8 kali membuat akses terkunci 15 menit.</li>
-<li><strong>Visibilitas:</strong> tiap proyek dapat diatur <strong>Publik</strong>, <strong>Kode akses</strong>, atau <strong>Privat</strong> (hanya Editor &amp; Admin). Pemegang kode berada pada mode <em>Hanya lihat</em> hingga menekan <strong>Lepas akses</strong>.</li>
-<li><strong>Bentrok Dua Pengguna:</strong> jika proyek baru saja disimpan dari perangkat lain, Rencala menampilkan pilihan <strong>Muat ulang</strong> atau <strong>Timpa dengan versi saya</strong>.</li>
-</ul>
-</article>
-<div class="rc-group-hd">Admin Center &amp; Ubah Key Proyek <span class="rc-enh-tag">Diperbarui</span></div>
-<div class="rc-mini-shot wide" aria-label="Ilustrasi Admin Center dan menu Ubah Key proyek"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Admin Center → Kelola Proyek → ⋯</b></div>
-<svg viewBox="0 0 540 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="10" y="10" width="330" height="124" rx="8" fill="#F8FAFD" stroke="#DCE3ED"></rect><rect x="18" y="18" width="314" height="20" rx="4" fill="#EEF2F7"></rect><text x="26" y="31" font-size="7.5" fill="#626F86" font-weight="700">PROYEK</text><text x="150" y="31" font-size="7.5" fill="#626F86" font-weight="700">AKSES</text><text x="284" y="31" font-size="7.5" fill="#626F86" font-weight="700">TINDAKAN</text><rect x="18" y="42" width="314" height="36" rx="5" fill="#fff" stroke="#E2E8F0"></rect><circle cx="30" cy="60" r="8" fill="#0C66E4"></circle><text x="30" y="63" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">OD</text><text x="44" y="57" font-size="8.5" fill="#172B4D" font-weight="700">Digital Loan</text><text x="44" y="69" font-size="7" fill="#626F86">ODL · Tunggal</text><rect x="148" y="49" width="66" height="20" rx="4" fill="#F1F4F9" stroke="#DCE3ED"></rect><text x="154" y="62" font-size="7.5" fill="#172B4D" font-weight="650">A7K2P · Salin</text><rect x="220" y="49" width="22" height="20" rx="4" fill="#F1F4F9"></rect><text x="231" y="62" font-size="8.5" fill="#44546F" text-anchor="middle">↻</text><rect x="256" y="49" width="42" height="20" rx="4" fill="#F8FAFD" stroke="#DCE3ED"></rect><text x="277" y="62" font-size="7.5" fill="#44546F" text-anchor="middle">Info</text><rect x="302" y="49" width="24" height="20" rx="4" fill="#E9F2FF" stroke="#0C66E4"></rect><text x="314" y="62" font-size="9.5" fill="#0C66E4" font-weight="700" text-anchor="middle">⋯</text><text x="20" y="96" font-size="8" fill="#44546F">① Kolom Akses: lihat/salin kode, ↻ buat baru, atau × hapus</text><text x="20" y="110" font-size="8" fill="#44546F">② Persetujuan editor, ajuan hapus, &amp; Log aktivitas di bawah tabel</text><text x="20" y="124" font-size="8" fill="#0C66E4" font-weight="650">③ Daftar proyek terkunci/privat dimuat otomatis setelah login</text><path d="M328 59 H348" stroke="#0C66E4" stroke-width="1.8"></path><path d="M346 55l6 4-6 4z" fill="#0C66E4"></path><rect x="352" y="10" width="178" height="124" rx="8" fill="#FFFFFF" stroke="#85B8FF"></rect><text x="362" y="27" font-size="8.5" fill="#172B4D" font-weight="700">Menu Tindakan (⋯)</text><rect x="360" y="34" width="162" height="22" rx="5" fill="#E9F2FF" stroke="#B8D8FF"></rect><text x="368" y="48.5" font-size="8.5" fill="#0055CC" font-weight="700">🏷 Ubah Key proyek</text><text x="368" y="69" font-size="8" fill="#344563">🔓 Buka kunci (jika terkunci)</text><text x="368" y="84" font-size="8" fill="#344563">🌐 Jadikan publik / privat</text><text x="368" y="99" font-size="8" fill="#344563">⭐ Jadikan contoh</text><text x="368" y="114" font-size="8" fill="#344563">🔒 Kunci ulang</text><text x="368" y="128" font-size="8" fill="#C9372C" font-weight="650">🗑 Hapus permanen</text></svg>
-<div class="rc-shot-cap">Di <strong>Admin Center</strong> (Pengaturan → Admin), klik ikon <strong>⋯</strong> pada baris proyek untuk membuka menu <strong>Ubah Key proyek</strong> (2–6 huruf/angka) maupun pengaturan kunci &amp; visibilitas.</div>
-</div>
-<article class="rc-card rc-searchable"><h3>Ringkasan Tugas Admin</h3>
-<ul><li><strong>Kelola Proyek &amp; Key:</strong> kelompok Parent &amp; Child bisa dilipat/dibuka (<code class="rc-code">▾/▸</code>). Ubah <strong>Key proyek</strong> (prefix aktivitas seperti <code class="rc-code">ODL-1</code> dan inisial avatar) kini dilakukan khusus oleh Admin lewat <strong>⋯ → Ubah Key proyek</strong>.</li>
-<li><strong>Persetujuan &amp; Permintaan Hapus:</strong> setujui, tolak, atau cabut akses editor per proyek, serta tindak lanjuti pengajuan hapus dari non-admin.</li>
-<li><strong>Keamanan Sesi:</strong> sesi Admin aktif hanya di tab login (maks. 12 jam, timeout 30 menit idle) dan langsung sinkron ke seluruh tampilan saat masuk atau keluar.</li>
-</ul>
-</article>
-</section>
 <section class="rc-help-panel rc-manual-section" data-panel="versi"><h2 class="rc-manual-heading">Cadangan, Riwayat &amp; Pintasan</h2>
 <div class="rc-mini-shot wide" aria-label="Ilustrasi Riwayat Server, Cadangkan JSON, dan Pintasan Keyboard"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Pengamanan Data &amp; Tombol Cepat</b></div>
 <svg viewBox="0 0 540 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="12" width="166" height="88" rx="8" fill="#F8FAFD" stroke="#DCE3ED"></rect><text x="22" y="29" font-size="9" fill="#172B4D" font-weight="700">⏱ Riwayat Server</text><text x="22" y="45" font-size="8" fill="#44546F">Aksi → Versi &amp; riwayat</text><text x="22" y="60" font-size="8" fill="#44546F">• Simpan 30 versi otomatis</text><text x="22" y="74" font-size="8" fill="#44546F">• Klik Pulihkan 2× untuk balik</text><text x="22" y="88" font-size="7.5" fill="#0C66E4">Tetap bisa di-Undo (Ctrl+Z)</text><rect x="188" y="12" width="166" height="88" rx="8" fill="#EFFAF5" stroke="#A8DCCB"></rect><text x="198" y="29" font-size="9" fill="#14463A" font-weight="700">💾 Cadangkan JSON</text><text x="198" y="45" font-size="8" fill="#44546F">Pengaturan → Cadangkan data</text><text x="198" y="60" font-size="8" fill="#44546F">• Unduh semua proyek ke file</text><text x="198" y="74" font-size="8" fill="#44546F">• Pulihkan data untuk muat ulang</text><text x="198" y="88" font-size="7.5" fill="#1F845A">Disarankan sebelum ubah massal</text><rect x="364" y="12" width="164" height="88" rx="8" fill="#F7FAFF" stroke="#B8D8FF"></rect><text x="374" y="29" font-size="9" fill="#0055CC" font-weight="700">⌨ Pintasan Utama</text><text x="374" y="46" font-size="8" fill="#172B4D" font-weight="650">?        Buka / tutup Bantuan</text><text x="374" y="60" font-size="8" fill="#172B4D" font-weight="650">Ctrl+Z   Batalkan perubahan</text><text x="374" y="74" font-size="8" fill="#172B4D" font-weight="650">Ctrl+Y   Ulangi perubahan</text><text x="374" y="88" font-size="8" fill="#172B4D" font-weight="650">Alt+↓    Buka pemilih tanggal</text></svg>
@@ -2545,7 +2819,7 @@ aside#side #goAdmin{
 <ul><li><code class="rc-code">Ctrl + Z</code> membatalkan perubahan terakhir dan <code class="rc-code">Ctrl + Y</code> mengulanginya pada proyek yang sedang aktif.</li>
 <li><code class="rc-code">?</code> membuka panduan <strong>Bantuan</strong> saat tidak sedang mengetik, dan <code class="rc-code">Esc</code> menutupnya.</li>
 <li><code class="rc-code">Alt + ↓</code> pada kolom tanggal membuka kalender, dan <code class="rc-code">↑</code> / <code class="rc-code">↓</code> pada ikon titik <code class="rc-code">⋮⋮</code> di Timeline memindahkan urutan aktivitas.</li>
-<li>Pada proyek mode <strong>hanya lihat</strong> (termasuk akses lewat kode), pintasan ubah data tidak aktif.</li>
+<li>Pada proyek mode <strong>hanya lihat</strong>, pintasan ubah data tidak aktif.</li>
 </ul>
 </article>
 </section>
@@ -4730,7 +5004,8 @@ let ROWS=[];
 const byOrd=(x,y)=>(x.ord!=null?x.ord:x.num)-(y.ord!=null?y.ord:y.num);
 const maxOrd=()=>tasks().reduce((m,t)=>Math.max(m,t.ord!=null?t.ord:t.num),0);
 const defLW=()=>{const b=(S.zoom||'day')==='day'?680:550;return innerWidth<=1100?Math.min(b,Math.max(300,Math.round(innerWidth*.4))):b};
-const curLW=()=>innerWidth<=760?Math.round(Math.max(112,Math.min(150,innerWidth*.34))):Math.round(S.lw!=null?S.lw:defLW());
+const isMobLS=()=>innerHeight<=520&&innerWidth<=1000&&innerWidth>innerHeight;
+const curLW=()=>isMobLS()?Math.round(Math.max(230,Math.min(300,innerWidth*.34))):innerWidth<=760?Math.round(Math.max(168,Math.min(210,innerWidth*.48))):Math.round(S.lw!=null?S.lw:defLW());
 const lvl=w=>w>=640?'l3':w>=500?'l2':w>=300?'l1':'l0';
 
 function hier(){
@@ -7542,7 +7817,7 @@ cloudLoad();
     if(a==='open'){S.cur=id;RESET=1;S.view='dash';render();return}
     if(a==='info'){S.cur=id;document.getElementById('infoProj').click();return}
     if(a==='dup'){S.cur=id;document.getElementById('dupProj').click();return}
-    if(a==='vis')adminVis(id);if(a==='smp')adminSmp(id);if(a==='key')keyOpen(id);if(a==='del')delOpen(id);
+    if(a==='vis')adminVis(id);if(a==='smp')adminSmp(id);if(a==='pfx')prefixOpen(id);if(a==='del')delOpen(id);
   });
   document.addEventListener('input',e=>{
     if(e.target&&e.target.id==='admQ'){ADMQ=e.target.value;const t=document.getElementById('admRows');if(t)t.innerHTML=admRows()}
@@ -7561,23 +7836,23 @@ cloudLoad();
   }
 
   /* --- ubah Key proyek di Admin Center --- */
-  let keyEditId=null;
-  function keyOpen(id){
+  let prefixEditId=null;
+  function prefixOpen(id){
     const p=S.projects.find(x=>x.id===id);if(!p)return;
-    keyEditId=id;
-    const info=document.getElementById('admKeyInfo');
+    prefixEditId=id;
+    const info=document.getElementById('prjPrefixInfo');
     if(info)info.textContent=`Proyek "${p.name||'Tanpa nama'}" · Key saat ini: ${p.key||'-'}`;
-    const inp=document.getElementById('admKeyInput');
+    const inp=document.getElementById('prjPrefixInput');
     if(inp)inp.value=p.key||'';
-    const err=document.getElementById('admKeyErr');
+    const err=document.getElementById('prjPrefixErr');
     if(err)err.textContent='';
-    const ov=document.getElementById('ovAdmKey');
+    const ov=document.getElementById('ovPrjPrefix');
     if(ov)ov.classList.add('on');
     setTimeout(()=>{if(inp){inp.focus();inp.select()}},30);
   }
-  function keySave(){
-    const p=S.projects.find(x=>x.id===keyEditId);if(!p)return;
-    const inp=document.getElementById('admKeyInput'),err=document.getElementById('admKeyErr');
+  function prefixSave(){
+    const p=S.projects.find(x=>x.id===prefixEditId);if(!p)return;
+    const inp=document.getElementById('prjPrefixInput'),err=document.getElementById('prjPrefixErr');
     const nk=(inp?inp.value:'').trim().toUpperCase();
     if(!/^[A-Z0-9]{2,6}$/.test(nk)){
       if(err)err.textContent='Key proyek harus 2 sampai 6 huruf atau angka.';
@@ -7593,10 +7868,10 @@ cloudLoad();
       toast('Key proyek diperbarui');
     }
   }
-  const admKeySave=document.getElementById('admKeySave');
-  if(admKeySave)admKeySave.addEventListener('click',keySave);
-  const admKeyInput=document.getElementById('admKeyInput');
-  if(admKeyInput)admKeyInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();keySave()}});
+  const prjPrefixSave=document.getElementById('prjPrefixSave');
+  if(prjPrefixSave)prjPrefixSave.addEventListener('click',prefixSave);
+  const prjPrefixInput=document.getElementById('prjPrefixInput');
+  if(prjPrefixInput)prjPrefixInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();prefixSave()}});
 
   /* --- hapus proyek (konfirmasi dengan mengetik nama + opsi Parent/Child) --- */
   let delId=null;
@@ -7704,7 +7979,7 @@ cloudLoad();
   const admIcon=(d,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${extra}</svg>`;
   const ICONS={
     unlock:admIcon('<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>'),
-    key:admIcon('<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>'),
+    tag:admIcon('<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>'),
     lock:admIcon('<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
     globe:admIcon('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'),
     star:admIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),
@@ -7715,7 +7990,7 @@ cloudLoad();
     const v=VIS[p.id]||{},l=!!(LK[p.id]&&LK[p.id].locked),pub=v.vis==='public';
     return [
       l?{u:1,i:ICONS.unlock,t:'Buka kunci',d:'Hapus password proyek di server agar isinya bisa dibuka'}:null,
-      {a:'key',i:ICONS.key,t:'Ubah Key proyek',d:l?'Buka kunci dulu untuk mengubah Key':'Prefix ID aktivitas (mis. ODL-1) & inisial ikon',dis:l},
+      {a:'pfx',i:ICONS.tag,t:'Ubah Key proyek',d:l?'Buka kunci dulu untuk mengubah Key':'Prefix ID aktivitas (mis. ODL-1) & inisial ikon',dis:l},
       {a:'vis',i:pub?ICONS.lock:ICONS.globe,t:pub?'Jadikan privat':'Jadikan publik',d:pub?'Proyek kembali privat':'Bisa dilihat siapa pun yang tahu alamat web'},
       {a:'smp',i:ICONS.star,t:p.smp?'Bukan contoh':'Jadikan contoh',d:l?'Buka kunci dulu':pub?'Tampil di paling atas daftar untuk semua orang':'Jadikan publik dulu agar bisa menjadi contoh',dis:l||!pub},
       l?null:{r:1,i:ICONS.refresh,t:'Kunci ulang',d:'Buat password baru dan kunci proyek di server'},
@@ -7755,6 +8030,24 @@ cloudLoad();
   });
   window.addEventListener('resize',close);window.addEventListener('scroll',close,true);
   document.addEventListener('input',e=>{if(e.target&&e.target.id==='admQ')close()});
+})();
+
+/* ===== v-mobile: baris ringkasan (jadwal · % · predecessor) pada tiap aktivitas ===== */
+(function(){
+  const val=(r,c)=>{const i=r.querySelector('.'+c+' input');return i?i.value.trim():''};
+  function fill(){
+    document.querySelectorAll('.tl-row:not(.addrow) > .tl-left').forEach(l=>{
+      if(l.classList.contains('hd')||!l.querySelector('.c-st'))return;
+      const st=val(l,'c-st'),en=val(l,'c-en'),pc=val(l,'c-pc'),pr=val(l,'c-pr'),du=val(l,'c-dur');
+      let m=l.querySelector(':scope > .mm');if(!m){m=document.createElement('small');m.className='mm';l.appendChild(m)}
+      const h=(st||en?'<b>'+(st||'–')+'</b> → <b>'+(en||'–')+'</b>':'')+(pc?' · '+pc:'')+(pr?' · <span class="pr">Pred '+pr.replace(/</g,'&lt;')+'</span>':'');
+      if(m.__h!==h){m.innerHTML=h;m.__h=h}
+    });
+  }
+  let q=0;const run=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(fill)};
+  new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+  addEventListener('orientationchange',()=>setTimeout(()=>dispatchEvent(new Event('resize')),250));
+  run();
 })();
 </script>
 </body>
