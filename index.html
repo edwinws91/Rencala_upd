@@ -2552,6 +2552,18 @@ body:has(#menuBtn[aria-expanded="true"]) #cloudBadge{visibility:hidden}
 .tl-left .tg::after{content:"";position:absolute;inset:-8px -6px}
 .tl-left .tg:active{background:#CCE0FF}
 }
+
+/* perbaikan: indikator tidak melebar keluar layar; tombol fase berupa chip chevron yang jelas */
+main,header{overflow-x:clip}
+.title-row>#cloudBadge{flex:none;margin:0 2px 0 -2px}
+.title-row>#cloudBadge>span{right:auto;left:50%;transform:translate(-50%,-4px)}
+.title-row>#cloudBadge:not(.mini)>span{transform:translate(-50%,0)}
+@media (max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px){
+.tl-left .tg{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");width:26px;height:26px;margin:-4px 7px -4px -3px;background:#fff!important;border:1px solid #BFD0EC!important;border-radius:9px;box-shadow:0 1px 2px #091E4218;color:#0C66E4}
+.tl-left .tg::before{width:14px;height:14px;margin:0!important;border:0!important;background:currentColor;-webkit-mask:var(--chev) center/14px 14px no-repeat;mask:var(--chev) center/14px 14px no-repeat;transform:rotate(-90deg)}
+.tl-left .tg[data-x="1"]::before{transform:none}
+.tl-left .tg:active{background:#E9F2FF!important}
+}
 </style>
 </head>
 <body>
@@ -3156,7 +3168,7 @@ function bootGate(on){
 }
 if(FIRST){bootGate(true);setTimeout(()=>bootGate(false),6000)}   // batas 6 detik kalau server tidak menjawab
 function badge(t,ok){let b=document.getElementById("cloudBadge");if(!b){b=document.createElement("div");b.id="cloudBadge";b.innerHTML="<i></i><span></span>"}
-const tr=document.querySelector(".title-row");if(tr&&b.parentNode!==tr){tr.insertBefore(b,document.getElementById("lkChip")||tr.querySelector(".spacer"))}else if(!b.parentNode)document.body.appendChild(b);
+const tr=document.querySelector(".title-row");if(tr&&b.parentNode!==tr){tr.insertBefore(b,(document.getElementById("ptitle")||{}).nextSibling||null)}else if(!b.parentNode)document.body.appendChild(b);
 const txt=String(t).replace(/^\s*☁\s*/,"");b.lastChild.textContent=txt;b.title=txt;b.className=ok==="warn"?"warn":ok?"ok":"err";b.style.opacity="";clearTimeout(b._t);
 if(ok===true){if(/simpan|sinkron/i.test(txt))window.__rcDirty=false;b.classList.remove("mini");void b.offsetWidth;b._t=setTimeout(()=>b.classList.add("mini"),2400)}else b.classList.remove("mini")}
 const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:p,tasks:S.tasks.filter(t=>t.pid===id),snaps:(S.snaps||[]).filter(x=>x.p&&x.p.id===id)}:null};
