@@ -8981,13 +8981,18 @@ cloudLoad();
     backdrop.classList.add("is-open");
     if(closeBtn)closeBtn.focus();
   }
-  function closeHelp(){backdrop.classList.remove("is-open");trigger.focus();}
+  function closeHelp(){
+    backdrop.classList.remove("is-open");
+    const wel=document.getElementById("rcWelcome");
+    if(wel&&!wel.hidden){const wh=document.getElementById("rcWelHelp");if(wh)wh.focus();return}
+    trigger.focus();
+  }
   trigger.addEventListener("click",openHelp);
   if(closeBtn)closeBtn.addEventListener("click",closeHelp);
   if(doneBtn)doneBtn.addEventListener("click",closeHelp);
   backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeHelp()});
   document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&backdrop.classList.contains("is-open"))closeHelp();
+    if(e.key==="Escape"&&backdrop.classList.contains("is-open")){e.preventDefault();closeHelp();return}
     const el=e.target,tag=(el&&el.tagName)||"";
     const typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||Boolean(el&&el.isContentEditable);
     if(e.key==="?"&&!typing&&!backdrop.classList.contains("is-open")){e.preventDefault();openHelp();}
@@ -10040,7 +10045,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     if(ch){const k=ch.dataset.wchild;st[k]=st[k]>=100?15:Math.min(100,st[k]+15);renderStage();return}
     if(e.target.closest('#rcWelSkip')){closeWelcome(false,{skipName:true});return}
     if(e.target.closest('#rcWelEnter')){closeWelcome(false);return}
-    if(e.target.closest('#rcWelHelp')){closeWelcome(true);return}
+    if(e.target.closest('#rcWelHelp')){const hb=document.getElementById('btnRencalaHelp');if(hb)hb.click();return}
   });
   el.addEventListener('input',e=>{
     if(e.target&&e.target.id==='rcWelSlider'){
@@ -10057,7 +10062,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     if(e.key==='Enter'&&e.target&&e.target.id==='rcWelName'){e.preventDefault();closeWelcome(false)}
   });
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!el.hidden){e.preventDefault();closeWelcome(false,{skipName:true})}
+    if(e.key==='Escape'&&!e.defaultPrevented&&!el.hidden){e.preventDefault();closeWelcome(false,{skipName:true})}
   });
 
   const replayBtn=document.getElementById('btnReplayWelcome');
