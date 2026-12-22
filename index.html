@@ -4166,52 +4166,159 @@ header{
 #ovSaveTpl .tpl-item .btn:hover{background:#FEF2F2;color:#991B1B}
 #ovSaveTpl .tpl-empty{font-size:12px;color:#64748B;text-align:center;padding:10px;border:1px dashed #CBD5E1;border-radius:8px;background:#FAFBFC}
 
-#rcCloudTaskBox{
-  margin:12px 0 6px;padding:12px;border:1px solid #E4E7EC;border-radius:10px;background:#F8FAFC;
-  display:flex;flex-direction:column;gap:12px;
+/* ======================================================================
+   [23] Timeline Zoom (Hari · Pekan · Bulan · Kuartal) & Fit Semua
+   ====================================================================== */
+.seg.tl-zoom{display:inline-flex;border:1px solid #CBD5E1;border-radius:8px;background:#FFFFFF;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.seg.tl-zoom button{
+  height:32px;padding:0 11px;font-size:12.5px;font-weight:600;color:#475569;
+  border:0;border-right:1px solid #E4E7EC;background:transparent;cursor:pointer;
+  transition:background .12s ease,color .12s ease;white-space:nowrap;
 }
-#rcCloudTaskBox[hidden]{display:none!important}
-.rc-ctb-sec{display:flex;flex-direction:column;gap:7px}
-.rc-ctb-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.rc-ctb-h>b{font-size:12px;font-weight:700;color:#334155}
-.rc-ctb-h>small{font-size:11px;color:#64748B}
-.rc-ctb-note{font-size:11.5px;color:#64748B;line-height:1.4;margin:0}
-.rc-ctb-err{font-size:11.5px;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;border-radius:7px;padding:6px 9px;margin:0}
-.rc-ctb-err:empty{display:none}
-.rc-att-list,.rc-ccmt-list{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto;padding-right:2px}
-.rc-att-row,.rc-ccmt-row{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:7px 9px;border:1px solid #E4E7EC;border-radius:8px;background:#FFFFFF;
+.seg.tl-zoom button:last-child{border-right:0}
+.seg.tl-zoom button:hover:not(.on){background:#F1F5F9;color:#0F172A}
+.seg.tl-zoom button.on{background:#0F172A!important;color:#FFFFFF!important}
+.tb-nav{display:inline-flex;align-items:center;gap:5px;flex:none}
+.tb-nav .btn{height:32px;min-height:32px;padding:0 10px;font-size:12.5px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#fitAll.on{background:#0F172A!important;border-color:#0F172A!important;color:#FFFFFF!important}
+#fitAll.on:hover{background:#1E293B!important}
+.dcell.qc{
+  font-size:11px;font-weight:650;color:#475569;letter-spacing:.01em;
+  border-right:1px solid #E4E7EC;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  padding:4px 2px;font-variant-numeric:tabular-nums;
 }
-.rc-ccmt-row{align-items:flex-start}
-.rc-att-info,.rc-ccmt-body{flex:1;min-width:0}
-.rc-att-name{
-  display:block;font-size:12.5px;font-weight:600;color:#0F172A;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+.dcell.qc.curq{background:#EFF6FF;color:#1D4ED8;font-weight:700}
+.dcell.wk.wc{border-right:1px solid #ECEFF4}
+.dcell.mc{border-right:1px solid #E4E7EC;font-weight:600;color:#475569;overflow:hidden;white-space:nowrap;padding:4px 2px}
+.dcell.mc.curm{background:#EFF6FF;color:#1D4ED8;font-weight:700}
+.off.ql{width:1px!important;background:rgba(15,23,42,.08);pointer-events:none}
+.off.ml{width:1px!important;background:rgba(15,23,42,.05);pointer-events:none}
+.tl.fit-all{overflow-x:hidden!important}
+.tl-in.fit-all .tl-days,.tl-in.fit-all .tl-track,.tl-in.fit-all .offs{overflow:hidden}
+.tl-in.fit-all .mcell,.tl-in.fit-all .dcell,.tl-head .mcell,.tl-head .dcell{flex:none;box-sizing:border-box}
+.tl-head .mcell:last-child,.tl-head .dcell:last-child{border-right:0!important}
+.ml{overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.ml.ml-l{text-align:right}
+.tl-in.fit-all .todayline{z-index:2}
+@media (max-width:760px){
+  .seg.tl-zoom{display:flex;width:100%;flex:1 1 100%!important}
+  .seg.tl-zoom button{flex:1 1 0;height:36px;padding:0 6px;font-size:12px;text-align:center}
+  .tb-nav{display:flex;flex:1 1 100%!important;gap:6px}
+  .tb-nav .btn{flex:1 1 0;height:36px;min-height:36px;justify-content:center}
 }
-.rc-att-meta,.rc-ccmt-meta{font-size:11px;color:#64748B;line-height:1.35}
-.rc-ccmt-txt{font-size:12.5px;color:#0F172A;line-height:1.45;white-space:pre-wrap;word-break:break-word;margin-top:2px}
-.rc-att-acts{display:flex;gap:5px;flex:none;align-items:center}
-.rc-att-acts .btn,.rc-ccmt-del{min-height:27px;padding:2px 8px;font-size:11.5px;border-radius:6px}
-.rc-ccmt-del{border:1px solid transparent;background:transparent;color:#94A3B8;cursor:pointer;flex:none}
-.rc-ccmt-del:hover{color:#B91C1C;background:#FEF2F2}
-.rc-att-up{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.rc-att-up input[type="file"]{display:none}
-.rc-att-up .btn{min-height:31px;padding:4px 10px;font-size:12px;border-radius:7px}
-.rc-ccmt-form{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:6px;align-items:center}
-.rc-ccmt-form input{
-  height:34px!important;min-height:34px!important;max-height:34px!important;
-  padding:0 9px!important;margin:0!important;font-size:12.5px!important;
-  border:1px solid #CBD5E1!important;border-radius:7px!important;background:#FFFFFF!important;
+/* ======================================================================
+   [24] Multi-Select Bulk Edit & Tautan Risiko/Isu ↔ Aktivitas
+   ====================================================================== */
+#bulkToggle.on{background:#0F172A!important;border-color:#0F172A!important;color:#FFFFFF!important}
+#bulkToggle.on:hover{background:#1E293B!important}
+body.ro #bulkToggle,body.ro #bulkBar,body.ro .bk-cb,body.ro .tk-rk-add{display:none!important}
+.tl.bulk-on .tl-left .gr{display:none!important}
+.tl.bulk-on .tl-left>.idc{gap:2px;padding-left:4px}
+.bk-cb{
+  width:15px;height:15px;margin:0;flex:none;cursor:pointer;accent-color:#0C66E4;
+  vertical-align:middle;border-radius:4px;
 }
-.rc-ccmt-form .btn{height:34px;min-height:34px;padding:0 12px;font-size:12px;border-radius:7px;white-space:nowrap}
-#ovTask.ro-ov #rcCloudTaskBox .rc-att-up,
-#ovTask.ro-ov #rcCloudTaskBox .rc-ccmt-form,
-#ovTask.ro-ov #rcCloudTaskBox .rc-ccmt-del,
-#ovTask.ro-ov #rcCloudTaskBox [data-att-del]{display:none!important}
-@media (max-width:600px){
-  .rc-ccmt-form{grid-template-columns:1fr auto}
-  .rc-ccmt-form #rcCmtBy{grid-column:1/-1}
+.tl-row.bk-sel>.tl-left,.tl-row.bk-sel>.tl-track{background:#EFF6FF!important}
+.tl-row.bk-sel>.tl-left{box-shadow:inset 3px 0 0 #0C66E4,0 1px 0 #DBEAFE!important}
+.tl-row.bk-sel:hover>.tl-left,.tl-row.bk-sel:hover>.tl-track{background:#E0EEFF!important}
+
+.bulk-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin:0 0 8px;padding:8px 12px;border-radius:10px;
+  background:#0F172A;color:#F8FAFC;
+  box-shadow:0 4px 14px rgba(15,23,42,.18);
+  font-size:12.5px;
+}
+.bulk-bar[hidden]{display:none!important}
+.bulk-meta{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bulk-cnt{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#FFFFFF}
+.bulk-cnt b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#2563EB;color:#FFFFFF;font-size:11.5px;font-variant-numeric:tabular-nums}
+.bulk-lnk{background:none;border:0;color:#93C5FD;font:inherit;font-size:12px;font-weight:600;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.bulk-lnk:hover{color:#FFFFFF}
+.bulk-fields{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1 1 auto}
+.bulk-f{display:inline-flex;align-items:center;gap:5px;color:#CBD5E1;font-size:12px;font-weight:500;white-space:nowrap}
+.bulk-f select,.bulk-f input{
+  height:30px;padding:0 8px;border-radius:7px;border:1px solid #334155;
+  background:#1E293B!important;background-image:none!important;color:#F8FAFC;font:inherit;font-size:12px;
+  min-width:104px;max-width:168px;outline:none;
+}
+.bulk-f select{padding-right:22px;cursor:pointer;-webkit-appearance:auto!important;appearance:auto!important}
+.bulk-f input{width:130px;min-width:110px}
+.bulk-f select:focus,.bulk-f input:focus{border-color:#60A5FA;box-shadow:0 0 0 2px rgba(96,165,250,.28)}
+.bulk-acts{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.bulk-bar .btn{height:30px;min-height:30px;padding:0 12px;font-size:12px;border-radius:7px;white-space:nowrap}
+.bulk-bar .btn.primary-bk{background:#2563EB;border-color:#2563EB;color:#FFFFFF;font-weight:600}
+.bulk-bar .btn.primary-bk:hover:not(:disabled){background:#1D4ED8}
+.bulk-bar .btn.primary-bk:disabled{opacity:.45;cursor:not-allowed}
+.bulk-bar .btn.ghost-bk{background:transparent;border:1px solid #475569;color:#E2E8F0}
+.bulk-bar .btn.ghost-bk:hover{background:#1E293B;color:#FFFFFF}
+
+/* Risiko & Isu indicators */
+.rk-ind{
+  display:inline-flex;align-items:center;gap:3px;flex:none;
+  height:18px;padding:0 5px;border-radius:999px;border:1px solid transparent;
+  font-size:10.5px;font-weight:700;line-height:1;cursor:pointer;
+  vertical-align:middle;font-variant-numeric:tabular-nums;
+  transition:transform .1s ease,filter .12s ease;
+}
+.rk-ind svg{width:10px;height:10px;flex:none}
+.rk-ind:hover{transform:translateY(-.5px);filter:brightness(.95)}
+.rk-ind.imp-tinggi{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
+.rk-ind.imp-sedang{background:#FFFBEB;color:#B45309;border-color:#FDE68A}
+.rk-ind.imp-rendah{background:#ECFDF5;color:#15803D;border-color:#BBF7D0}
+.tl-left .nm .rk-ind{margin-left:4px}
+.tl-track .rk-bar-ind{position:absolute;top:50%;transform:translateY(-50%);z-index:4}
+.tl-track .rk-bar-ind:hover{transform:translateY(-50%) scale(1.06)}
+.kc-ft .rk-ind{height:19px;padding:0 6px;font-size:10.5px}
+
+/* Risiko & Isu list inside #ovTask */
+.tk-rk-box{
+  margin:10px 0 4px;padding:10px 12px;border-radius:9px;
+  border:1px solid #E2E8F0;background:#F8FAFC;
+}
+.tk-rk-box[hidden]{display:none!important}
+.tk-rk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.tk-rk-head strong{font-size:12.5px;color:#0F172A;display:inline-flex;align-items:center;gap:6px}
+.tk-rk-add{
+  background:none;border:1px solid #CBD5E1;border-radius:6px;padding:3px 8px;
+  font:inherit;font-size:11.5px;font-weight:600;color:#0C66E4;background:#FFFFFF;cursor:pointer;
+}
+.tk-rk-add:hover{background:#EFF6FF;border-color:#93C5FD}
+.tk-rk-list{display:flex;flex-direction:column;gap:5px}
+.tk-rk-item{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  padding:6px 8px;border-radius:7px;border:1px solid #E2E8F0;background:#FFFFFF;
+  font:inherit;font-size:12px;color:#1E293B;cursor:pointer;
+}
+.tk-rk-item:hover{border-color:#93C5FD;background:#F0F7FF}
+.tk-rk-item.done{opacity:.65}
+.tk-rk-tag{flex:none;padding:2px 6px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.tk-rk-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.tk-rk-due{flex:none;font-size:11px;color:#64748B;white-space:nowrap}
+.tk-rk-due.late{color:#B91C1C;font-weight:700}
+.tk-rk-empty{font-size:12px;color:#64748B;margin:0}
+
+/* Clickable task link in Risiko table */
+.rk-tk-link{
+  display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:6px;
+  border:1px solid #BFDBFE;background:#EFF6FF;color:#1D4ED8;
+  font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.rk-tk-link:hover{background:#DBEAFE;border-color:#60A5FA}
+@keyframes rkFlash{
+  0%{background:#FEF08A!important;box-shadow:inset 0 0 0 2px #EAB308}
+  55%{background:#FEF9C3!important;box-shadow:inset 0 0 0 2px #FACC15}
+  100%{background:transparent;box-shadow:none}
+}
+.tl-row.rk-flash>.tl-left,.tl-row.rk-flash>.tl-track{animation:rkFlash 2.2s ease-out 1}
+#ovTask.ro-ov #taskRiskBox .tk-rk-add{display:none!important}
+@media (max-width:760px){
+  .bulk-bar{padding:8px 10px;gap:6px}
+  .bulk-fields{width:100%}
+  .bulk-f{flex:1 1 calc(50% - 4px);min-width:0}
+  .bulk-f select,.bulk-f input{flex:1 1 auto;min-width:0;max-width:none;width:100%}
+  .bulk-acts{width:100%;justify-content:flex-end;margin-left:0}
+  .tl-track .rk-bar-ind{display:none}
 }
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
@@ -4262,7 +4369,7 @@ header{
   </div>
 </div>
 <div class="two"><label class="f" data-k="start"><span>Mulai</span><input id="fStart" placeholder="dd/mm/yyyy" maxLength="10" inputMode="numeric"/></label><label class="f" data-k="end"><span>Selesai</span><input id="fEnd" placeholder="dd/mm/yyyy" maxLength="10" inputMode="numeric"/></label><label class="f" data-k="prio"><span>Prioritas</span><select id="fPrio"><option value="tinggi">Tinggi</option><option value="sedang">Sedang</option><option value="rendah">Rendah</option></select></label><label class="f" data-k="pred"><span>Predecessor</span><input id="fPred" placeholder="Mis. 2, 3SS+1" title="ID aktivitas pendahulu, tipe FS/SS/FF/SF, dan jeda hari (lag). Contoh: 2, 3SS+1, 4FF-2" aria-label="Predecessor aktivitas"/></label></div>
-<label class="f" data-k="who"><span>PIC aktivitas (opsional)</span><input id="fWho" maxLength="60" placeholder="Nama penanggung jawab"/></label><label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxLength="1000" placeholder="Tulis catatan untuk aktivitas ini…"></textarea></label><div id="ckBox" style="margin:10px 0"></div><div id="rcCloudTaskBox" hidden=""></div>
+<label class="f" data-k="who"><span>PIC aktivitas (opsional)</span><input id="fWho" maxLength="60" placeholder="Nama penanggung jawab"/></label><label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxLength="1000" placeholder="Tulis catatan untuk aktivitas ini…"></textarea></label><div id="ckBox" style="margin:10px 0"></div><div id="taskRiskBox" class="tk-rk-box" hidden=""></div>
 <p class="err" id="tErr"></p>
 <div class="acts acts-split"><div class="acts-grp acts-util"><button class="btn ghost" id="dupTask" type="button" title="Salin aktivitas ini (fase ikut menyalin isinya)">Duplikat</button><button class="btn ghost" id="shiftFrom" type="button" title="Geser jadwal aktivitas ini dan semua di bawahnya">Geser ↓</button><button class="btn danger" id="delTask" type="button">Hapus</button></div><div class="acts-grp acts-commit"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="saveTask" type="button">Simpan</button></div></div>
 </div>
@@ -5235,20 +5342,20 @@ function render(){
 
 let KB_MOB_COL='all';
 function board(){
-  const T=tasks(),PH={};
+  const T=tasks(),PH={},RKM=typeof rkByTask==='function'?rkByTask(proj()):{};
   T.filter(t=>t.type==='phase').sort(byOrd).forEach((t,i)=>PH[t.id]={n:t.title,c:COLORS[i%COLORS.length]});
   const cols=Object.keys(ST).map(s=>({s,L:T.filter(t=>t.stat===s&&t.type!=='phase'&&vis(t))}));
   const tot=cols.reduce((a,c)=>a+c.L.length,0);
   const mobBar=`<div class="kb-mob-bar" role="tablist" aria-label="Filter kolom Kanban"><button type="button" class="kb-mob-tab${KB_MOB_COL==='all'?' on':''}" data-kbmob="all">Semua <b>${tot}</b></button>`+cols.map(c=>`<button type="button" class="kb-mob-tab${KB_MOB_COL===c.s?' on':''}" data-kbmob="${c.s}"><i style="background:${SC[c.s]}"></i>${ST[c.s]} <b>${c.L.length}</b></button>`).join('')+`</div>`;
   const card=t=>{
-    const ph=PH[t.parent],ms=t.type==='milestone',pr=t.stat==='done'?100:(t.prog||0),late=window.rcLate?rcLate(t):0,ck=t.chk||[],dn=ck.filter(x=>x.d).length;
+    const ph=PH[t.parent],ms=t.type==='milestone',pr=t.stat==='done'?100:(t.prog||0),late=window.rcLate?rcLate(t):0,ck=t.chk||[],dn=ck.filter(x=>x.d).length,rkL=RKM[t.id]||[];
     const ini=(t.who||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
     return `<div class="card" draggable="true" data-id="${t.id}" tabindex="0"${ph?` style="--pc:${ph.c}"`:''}>
         <div class="kc-top"><span class="key">${ms?'◆ ':''}${esc(keyOf(t))}</span><span class="prio p-${t.prio}" title="Prioritas ${t.prio}">${{tinggi:"▲",sedang:"■",rendah:"▼"}[t.prio]}</span></div>
         <p>${esc(t.title)}</p>
         ${ph?`<div class="kc-ph"><i></i>${esc(ph.n)}</div>`:''}
         ${ms?'':`<button type="button" class="kc-pr-btn" data-qp="${t.id}" title="Ubah progres (${pr}%)" aria-label="Ubah progres ${esc(t.title)}"><div class="rc-bar"><i style="width:${pr}%"></i></div><b>${pr}%</b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>`}
-        <div class="kc-ft"><span class="kc-dt${late?' late':''}" title="${late?'Terlambat '+late+' hari':''}">${lbl(pd(t.start),{day:"numeric",month:"short"})} – ${lbl(pd(t.end),{day:"numeric",month:"short"})}</span>${late?`<span class="kc-lt">Terlambat ${late} hari</span>`:''}${ck.length?`<span class="kc-ck" title="Checklist dokumen">Dok. ${dn}/${ck.length}</span>`:''}${ini?`<span class="kc-av" title="${esc(t.who)}">${esc(ini)}</span>`:''}</div>
+        <div class="kc-ft"><span class="kc-dt${late?' late':''}" title="${late?'Terlambat '+late+' hari':''}">${lbl(pd(t.start),{day:"numeric",month:"short"})} – ${lbl(pd(t.end),{day:"numeric",month:"short"})}</span>${late?`<span class="kc-lt">Terlambat ${late} hari</span>`:''}${rkL.length&&typeof rkChipHTML==='function'?rkChipHTML(rkL,t.id):''}${ck.length?`<span class="kc-ck" title="Checklist dokumen">Dok. ${dn}/${ck.length}</span>`:''}${ini?`<span class="kc-av" title="${esc(t.who)}">${esc(ini)}</span>`:''}</div>
         <div class="kc-mob-stat"><select data-kstat="${t.id}" aria-label="Ubah status ${esc(t.title)}">${Object.keys(ST).map(k=>`<option value="${k}"${t.stat===k?' selected':''}>Status: ${ST[k]}</option>`).join('')}</select></div>
       </div>`};
   $("#view").innerHTML=mobBar+`<div class="board">`+cols.map(({s,L})=>{
@@ -6000,9 +6107,99 @@ const projProg=()=>{const lv=tasks().filter(t=>t.type!=='phase'),L=t=>(pd(t.end)
 function critSet(all){const T=all.filter(t=>t.type!=='phase'),by={},C=new Set();T.forEach(t=>by[t.num]=t);if(!T.length)return C;
   const fin=Math.max(...T.map(t=>pd(t.end))),walk=t=>{if(C.has(t.id))return;C.add(t.id);preds(t).forEach(([n,l,y])=>{const p=by[n];if(p&&p!==t&&nextWork(pcon(t,p,l,y))===pd(t.start))walk(p)})};
   T.filter(t=>pd(t.end)===fin).forEach(walk);return C}
+function tlScale(minD,maxD,Z,fitW,fitAll){
+  const dt=t=>new Date(t),q=s=>esc(s).replace(/'/g,'&#39;');
+  const d0=Math.min(today,isFinite(minD)?minD:today),d1=Math.max(today,isFinite(maxD)?maxD:today+14*DAY);
+  let a,b;
+  if(fitAll){
+    a=d0-2*DAY;b=d1+2*DAY;
+    if(b-a<7*DAY)b=a+7*DAY;
+  }else if(Z==='quarter'){
+    const sy=dt(d0).getUTCFullYear(),sm=dt(d0).getUTCMonth();
+    const ey=dt(d1).getUTCFullYear(),em=dt(d1).getUTCMonth();
+    a=Date.UTC(sy,Math.floor(sm/3)*3,1);
+    const eQEnd=Date.UTC(ey,Math.floor(em/3)*3+3,0);
+    b=Math.max(eQEnd,a+364*DAY);
+    const by=dt(b).getUTCFullYear(),bm=dt(b).getUTCMonth();
+    b=Date.UTC(by,Math.floor(bm/3)*3+3,0);
+  }else if(Z==='day'){
+    a=d0-3*DAY;b=d1+5*DAY;
+    a-=((dt(a).getUTCDay()+6)%7)*DAY;
+    if(b-a<20*DAY)b=a+20*DAY;
+    b+=((7-(Math.round((b-a)/DAY)+1)%7)%7)*DAY;
+  }else{
+    a=d0-3*DAY;b=d1+7*DAY;
+    a-=((dt(a).getUTCDay()+6)%7)*DAY;
+    if(b-a<91*DAY)b=a+91*DAY;
+    b+=((7-(Math.round((b-a)/DAY)+1)%7)%7)*DAY;
+  }
+  const n=Math.max(1,Math.round((b-a)/DAY)+1);
+  let dw;
+  if(fitAll)dw=Math.max(0.55,Math.min(96,fitW/n));
+  else if(Z==='day')dw=30;
+  else if(Z==='week')dw=Math.min(24,Math.max(7,fitW/n));
+  else if(Z==='month')dw=Math.min(10,Math.max(2.5,fitW/n));
+  else dw=Math.min(4.8,Math.max(0.85,fitW/n));
+  const hdr=fitAll?(dw>=20?'day':dw>=6.5?'week':dw>=2.2?'month':'quarter'):Z;
+  const W=fitAll?Math.max(240,Math.floor(fitW)):n*dw;
+  const dwEff=W/n;
+  const cells=(kf,lf,cf)=>{let h='',x=0;for(let i=0;i<n;){const k=kf(i);let c=1;while(i+c<n&&kf(i+c)===k)c++;const nx=i+c===n?W:x+c*dwEff;h+=`<div class='${cf(i,c)}' style='width:${(nx-x).toFixed(2)}px'>${lf(a+i*DAY,nx-x)}</div>`;x=nx;i+=c}return h};
+  const ykey=i=>dt(a+i*DAY).getUTCFullYear();
+  const mkey=i=>dt(a+i*DAY).getUTCFullYear()*12+dt(a+i*DAY).getUTCMonth();
+  const wkey=i=>mkey(Math.floor(i/7)*7);
+  const qkey=i=>dt(a+i*DAY).getUTCFullYear()*4+Math.floor(dt(a+i*DAY).getUTCMonth()/3);
+  const tY=dt(today).getUTCFullYear(),tM=dt(today).getUTCMonth(),tQ=tY*4+Math.floor(tM/3),tMK=tY*12+tM;
+  const qLbl=['Jan–Mar','Apr–Jun','Jul–Sep','Okt–Des'];
+  const topH=hdr==='quarter'?cells(ykey,t=>dt(t).getUTCFullYear(),()=>'mcell')
+    :hdr==='month'?cells(ykey,t=>dt(t).getUTCFullYear(),()=>'mcell')
+    :hdr==='week'?cells(wkey,t=>lbl(t,{month:'short',year:'numeric'}),()=>'mcell')
+    :cells(mkey,t=>lbl(t,{month:'long',year:'numeric'}),()=>'mcell');
+  const botH=hdr==='quarter'?cells(qkey,(t,w)=>{const d=dt(t),qi=Math.floor(d.getUTCMonth()/3);return `<span title='Q${qi+1} ${d.getUTCFullYear()} · ${qLbl[qi]}'>Q${qi+1}${w>=86?' '+qLbl[qi]:''}</span>`},i=>'dcell qc'+(qkey(i)===tQ?' curq':''))
+    :hdr==='month'?cells(mkey,(t,w)=>w>=28?lbl(t,{month:'short'}):lbl(t,{month:'short'}).slice(0,1),i=>'dcell wk mc'+(mkey(i)===tMK?' curm':''))
+    :hdr==='week'?cells(i=>Math.floor(i/7),t=>Math.floor((dt(t).getUTCDate()-1)/7)+1,()=>'dcell wk wc')
+    :cells(i=>i,t=>HM[fd(t)]?`<span title='${q(HM[fd(t)].name)}'>${dt(t).getUTCDate()}</span>`:dt(t).getUTCDate(),i=>{const t=a+i*DAY;return 'dcell'+(t===today?' today':HM[fd(t)]?' hol':!S.par.work.includes(dt(t).getUTCDay())?' we':'')});
+  let off='',run=null;
+  if(hdr==='day'){
+    for(let i=0;i<=n;i++){const t=a+i*DAY,h=i<n&&HM[fd(t)],w=i<n&&!S.par.work.includes(dt(t).getUTCDay()),k=h?'h':w?'w':'';
+      if(run&&run.k!==k){off+=`<i class='off ${run.k}' style='left:${run.i*dw}px;width:${(i-run.i)*dw}px'></i>`;run=null}
+      if(k&&!run)run={i,k}}
+  }else if(hdr==='quarter'){
+    let prev=qkey(0);for(let i=1;i<n;i++){const cur=qkey(i);if(cur!==prev){off+=`<i class='off ql' style='left:${i*dw}px'></i>`;prev=cur}}
+  }else if(hdr==='month'){
+    let prev=mkey(0);for(let i=1;i<n;i++){const cur=mkey(i);if(cur!==prev){off+=`<i class='off ml' style='left:${i*dw}px'></i>`;prev=cur}}
+  }
+  const bgStyle=(hdr==='month'||hdr==='quarter')?'background-image:none':'background-size:'+(hdr==='day'?dwEff:7*dwEff)+'px 100%';
+  return{a,b,n,dw:dwEff,W,hdr,topH,botH,off,bgStyle,dt,q};
+}
+function tlFitW(LW){
+  const v=$('#view');
+  if(!v)return 640;
+  const cs=getComputedStyle(v);
+  const pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0;
+  const sb=(typeof window.__tlFitSB==='number'&&window.__tlFitSB>0)?window.__tlFitSB:0;
+  return Math.max(220,Math.floor(v.clientWidth-pl-pr-LW-2-sb));
+}
+function tlBarLabel(txt,barLeft,barRight,W,attr,styleExtra){
+  const safe=esc(txt);
+  const est=Math.min(240,Math.max(46,String(txt||'').length*7.1+10));
+  const rightRoom=W-barRight-8;
+  const leftRoom=barLeft-10;
+  const ex=styleExtra?';'+styleExtra:'';
+  if(rightRoom>=est||rightRoom>=leftRoom){
+    const mw=Math.max(36,Math.floor(W-barRight-10));
+    return `<span class='ml'${attr?' '+attr:''} style='left:${Math.round(barRight+6)}px;max-width:${mw}px${ex}'>${safe}</span>`;
+  }
+  const mw=Math.max(36,Math.floor(leftRoom-4));
+  return `<span class='ml ml-l'${attr?' '+attr:''} style='right:${Math.round(W-barLeft+6)}px;max-width:${mw}px${ex}'>${safe}</span>`;
+}
+const tlZoomBar=(Z,fitAll)=>{
+  const opts=[['day','Hari'],['week','Pekan'],['month','Bulan'],['quarter','Kuartal']];
+  const fitIco=`<svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M15 3h6v6'/><path d='M9 21H3v-6'/><path d='M21 3l-7 7'/><path d='M3 21l7-7'/></svg>`;
+  return `<div class='seg tl-zoom' role='group' aria-label='Skala waktu timeline'>${opts.map(([k,l])=>`<button type='button' data-z='${k}' class='${!fitAll&&k===Z?'on':''}' aria-pressed='${!fitAll&&k===Z?'true':'false'}'>${l}</button>`).join('')}</div><div class='tb-nav'><button type='button' class='btn ghost' id='goToday' title='Geser ke garis hari ini'>Ke hari ini</button><button type='button' class='btn ghost${fitAll?' on':''}' id='fitAll' title='Tampilkan seluruh rentang proyek dalam satu layar' aria-pressed='${fitAll?'true':'false'}'>${fitIco}<span>Fit semua</span></button></div>`;
+};
 function parentTimeline(p){
   S.collapsed=S.collapsed||{};
-  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',RH=ROWH(),LW=curLW();
+  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',FIT=!!S.fitAll,RH=ROWH(),LW=curLW();
   const st=parentStats(p),kids=st.children;
   if(!kids.length){
     $('#view').innerHTML=`<div class='empty'>Belum ada Child Project di <b>${esc(p.name)}</b>.<br>Tambahkan Child Project terlebih dahulu untuk melihat Consolidated Gantt Chart.<br><br><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div>`;
@@ -6037,15 +6234,8 @@ function parentTimeline(p){
     cRows.push({kind:'parent',p,st,parKey,isExp:parExp,hasDates:hasParDates,childCount:kids.length});
     if(parExp)cRows.push(...childRows);
   }
-  let a=Math.min(today,isFinite(minD)?minD:today)-3*DAY,b=Math.max(today,isFinite(maxD)?maxD:today+14*DAY)+7*DAY;
-  a-=((new Date(a).getUTCDay()+6)%7)*DAY;
-  if(b-a<91*DAY)b=a+91*DAY;
-  b+=((7-(Math.round((b-a)/DAY)+1)%7)%7)*DAY;
-  const n=Math.round((b-a)/DAY)+1,fitW=Math.max(0,$('#view').clientWidth-44-LW),dw=Z==='day'?30:Math.min({week:24,month:10}[Z],Math.max({week:7,month:2.5}[Z],fitW/n)),W=n*dw,dt=t=>new Date(t),q=s=>esc(s).replace(/'/g,'&#39;');
-  const cells=(kf,lf,cf)=>{let h='';for(let i=0;i<n;){const k=kf(i);let c=1;while(i+c<n&&kf(i+c)===k)c++;h+=`<div class='${cf(i)}' style='width:${c*dw}px'>${lf(a+i*DAY)}</div>`;i+=c}return h};
-  const mkey=i=>dt(a+i*DAY).getUTCFullYear()*12+dt(a+i*DAY).getUTCMonth(),wkey=i=>mkey(Math.floor(i/7)*7);
-  const topH=Z==='month'?cells(i=>dt(a+i*DAY).getUTCFullYear(),t=>dt(t).getUTCFullYear(),()=>'mcell'):Z==='week'?cells(wkey,t=>lbl(t,{month:'short',year:'numeric'}),()=>'mcell'):cells(mkey,t=>lbl(t,{month:'long',year:'numeric'}),()=>'mcell');
-  const botH=Z==='day'?cells(i=>i,t=>HM[fd(t)]?`<span title='${q(HM[fd(t)].name)}'>${dt(t).getUTCDate()}</span>`:dt(t).getUTCDate(),i=>{const t=a+i*DAY;return 'dcell'+(t===today?' today':HM[fd(t)]?' hol':!S.par.work.includes(dt(t).getUTCDay())?' we':'')}):Z==='week'?cells(i=>Math.floor(i/7),t=>Math.floor((dt(t).getUTCDate()-1)/7)+1,()=>'dcell wk wc'):cells(mkey,t=>lbl(t,{month:'short'}),()=>'dcell wk');
+  const fitW=tlFitW(LW);
+  const {a,dw,W,hdr,topH,botH,off,bgStyle,q}=tlScale(minD,maxD,Z,fitW,FIT);
   const dd=t=>lbl(t,{day:'numeric',month:'short'}),pos={};
   const body=cRows.map((row,i)=>{
     if(row.kind==='parent'){
@@ -6054,33 +6244,35 @@ function parentTimeline(p){
       if(row.hasDates){
         const x=(parSt.s0-a)/DAY*dw,w=Math.max((parSt.e0-parSt.s0)/DAY*dw+dw,10);
         const tip=q(p.name)+' (Parent · '+dd(parSt.s0)+' – '+dd(parSt.e0)+', '+parSt.prog+'%)';
-        bar=`<div class='sum pg-sum${late?' late':''}' title='${tip}' style='left:${x}px;width:${w}px;background:${late?'#C9372C':'#0B2A5B'}'><i style='width:${parSt.prog}%'></i></div><span class='ml' style='left:${x+w+8}px;font-weight:700;color:${late?'#AE2E24':'#0B2A5B'}'>${esc(p.name)} (${parSt.prog}%)${late?' · Terlambat':''}</span>`;
+        bar=`<div class='sum pg-sum${late?' late':''}' title='${tip}' style='left:${x}px;width:${w}px;background:${late?'#C9372C':'#0B2A5B'}'><i style='width:${parSt.prog}%'></i></div>`+tlBarLabel(`${p.name} (${parSt.prog}%)${late?' · Terlambat':''}`,x,x+w,W,'',`font-weight:700;color:${late?'#AE2E24':'#0B2A5B'}`);
       }
-      return `<div class='tl-row pg'><div class='tl-left'><span class='idc'><i style='background:#0C66E422;color:#0C66E4;font-weight:700;border-radius:4px;padding:1px 5px;font-style:normal'>${esc(p.key||'PRJ')}</i></span><span class='nm'><button type='button' class='tg' data-ptog='${p.id}' data-x='${row.isExp?'1':'0'}' aria-expanded='${row.isExp?'true':'false'}' aria-label='Buka atau tutup Parent Project'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button><span class='pg-title' title='${q(p.name)}'>${esc(p.name)}</span><span class='pg-badge'>Parent</span></span><span class='c-dur cg-pic' title='PIC: ${q(p.pic||'–')}'>${esc(p.pic||'–')}</span><span class='c-st'>${row.hasDates?dmy(parSt.s0):'–'}</span><span class='c-en${late?' rc-late':''}'>${row.hasDates?dmy(parSt.e0):'–'}</span><span class='c-pc'>${parSt.prog}%</span><span class='c-pr'>${row.childCount} Child</span><span class='c-sx'><b class='sx' data-st='${pKey}'>${stTxt}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
+      return `<div class='tl-row pg'><div class='tl-left'><span class='idc'><i style='background:#0C66E422;color:#0C66E4;font-weight:700;border-radius:4px;padding:1px 5px;font-style:normal'>${esc(p.key||'PRJ')}</i></span><span class='nm'><button type='button' class='tg' data-ptog='${p.id}' data-x='${row.isExp?'1':'0'}' aria-expanded='${row.isExp?'true':'false'}' aria-label='Buka atau tutup Parent Project'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button><span class='pg-title' title='${q(p.name)}'>${esc(p.name)}</span><span class='pg-badge'>Parent</span></span><span class='c-dur cg-pic' title='PIC: ${q(p.pic||'–')}'>${esc(p.pic||'–')}</span><span class='c-st'>${row.hasDates?dmy(parSt.s0):'–'}</span><span class='c-en${late?' rc-late':''}'>${row.hasDates?dmy(parSt.e0):'–'}</span><span class='c-pc'>${parSt.prog}%</span><span class='c-pr'>${row.childCount} Child</span><span class='c-sx'><b class='sx' data-st='${pKey}'>${stTxt}</b></span></div><div class='tl-track' style='width:${W}px;${bgStyle}'>${bar}</div></div>`;
     }
     if(row.kind==='child'){
-      const c=row.c,cs=row.cs,locked=!!cs.locked,late=cs.st==='late';
+      const c=row.c,cs=row.cs,locked=!!cs.locked,late=cs.st==='late',cRkOp=locked?[]:rkOpen(c);
       let bar='';
       if(row.hasDates){
         const x=(cs.s0-a)/DAY*dw,w=Math.max((cs.e0-cs.s0)/DAY*dw+dw,8);
         const tip=q(c.name)+' ('+dd(cs.s0)+' – '+dd(cs.e0)+', '+cs.prog+'%)';
-        bar=`<button type='button' class='sum cg-sum${late?' late':''}' data-open-child='${c.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${late?'#C9372C':c.color}'><i style='width:${cs.prog}%'></i></button><span class='ml' style='left:${x+w+8}px;font-weight:600;color:${late?'#AE2E24':'var(--text)'}'>${esc(c.name)} (${cs.prog}%)${late?' · Terlambat':''}</span>`;
+        bar=`<button type='button' class='sum cg-sum${late?' late':''}' data-open-child='${c.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${late?'#C9372C':c.color}'><i style='width:${cs.prog}%'></i></button>`+tlBarLabel(`${c.name} (${cs.prog}%)${late?' · Terlambat':''}`,x,x+w,W,'',`font-weight:600;color:${late?'#AE2E24':'var(--text)'}`);
       }
       const stKey=row.pst,stTxt=ST[stKey]||'Terkunci';
-      return `<div class='tl-row cg ind'><div class='tl-left'><span class='idc'><i style='background:${c.color}22;color:${c.color};font-weight:700;border-radius:4px;padding:1px 5px;font-style:normal'>${esc(c.key)}</i></span><span class='nm'><button type='button' class='tg' data-ctog='${c.id}' data-x='${row.isExp?'1':'0'}' aria-expanded='${row.isExp?'true':'false'}' aria-label='Buka atau tutup Child Project'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button><button type='button' class='cg-link' data-open-child='${c.id}' title='Buka Child Project: ${q(c.name)}'>${esc(c.name)}${locked?' '+ICO_LOCK:''}</button></span><span class='c-dur cg-pic' title='PIC: ${q(c.pic||'–')}'>${esc(c.pic||'–')}</span><span class='c-st'>${row.hasDates?dmy(cs.s0):'–'}</span><span class='c-en${late?' rc-late':''}'>${row.hasDates?dmy(cs.e0):'–'}</span><span class='c-pc'>${locked?'–':cs.prog+'%'}</span><span class='c-pr'>${locked?ICO_LOCK:cs.done+'/'+cs.n}</span><span class='c-sx'><b class='sx' data-st='${stKey}'>${stTxt}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
+      const cRkTag=cRkOp.length&&typeof rkChipHTML==='function'?rkChipHTML(cRkOp,'',c.id,'tab'):'';
+      return `<div class='tl-row cg ind'><div class='tl-left'><span class='idc'><i style='background:${c.color}22;color:${c.color};font-weight:700;border-radius:4px;padding:1px 5px;font-style:normal'>${esc(c.key)}</i></span><span class='nm'><button type='button' class='tg' data-ctog='${c.id}' data-x='${row.isExp?'1':'0'}' aria-expanded='${row.isExp?'true':'false'}' aria-label='Buka atau tutup Child Project'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button><button type='button' class='cg-link' data-open-child='${c.id}' title='Buka Child Project: ${q(c.name)}'>${esc(c.name)}${locked?' '+ICO_LOCK:''}</button>${cRkTag}</span><span class='c-dur cg-pic' title='PIC: ${q(c.pic||'–')}'>${esc(c.pic||'–')}</span><span class='c-st'>${row.hasDates?dmy(cs.s0):'–'}</span><span class='c-en${late?' rc-late':''}'>${row.hasDates?dmy(cs.e0):'–'}</span><span class='c-pc'>${locked?'–':cs.prog+'%'}</span><span class='c-pr'>${locked?ICO_LOCK:cs.done+'/'+cs.n}</span><span class='c-sx'><b class='sx' data-st='${stKey}'>${stTxt}</b></span></div><div class='tl-track' style='width:${W}px;${bgStyle}'>${bar}</div></div>`;
     }
     const c=row.c,t=row.t,f=ef[t.id],ph=t.type==='phase',ms=t.type==='milestone';
     const x=(f.s-a)/DAY*dw,w=Math.max((f.e-f.s)/DAY*dw+dw,6),clr=ph?'#172B4D':SC[t.stat],cx=x+dw/2;
     pos[t.id]={xs:ms?cx-10:x,xe:ms?cx+10:x+w,y:i*RH+RH/2};
     const late=!ph&&t.stat!=='done'&&f.e<today;
-    const tip=q(c.key+'-'+t.num+' '+t.title)+' ('+dd(f.s)+(ms?'':' – '+dd(f.e))+', '+f.p+'%)';
-    const lab=lx=>`<span class='ml' style='left:${lx}px'>${esc(t.title)}</span>`;
+    const tRk=(!ph&&typeof rkByTask==='function')?(rkByTask(c)[t.id]||[]):[];
+    const tRkTag=tRk.length&&typeof rkChipHTML==='function'?rkChipHTML(tRk,t.id,c.id):'';
+    const tip=q(c.key+'-'+t.num+' '+t.title)+' ('+dd(f.s)+(ms?'':' – '+dd(f.e))+', '+f.p+'%)'+(tRk.length?' · '+tRk.length+' risiko/isu terbuka':'');
     let bar;
-    if(ms)bar=`<button type='button' class='ms' data-cg-task='${t.id}' data-cg-pid='${c.id}' title='${tip}' style='left:${cx-7}px;background:${clr}'></button>`+lab(cx+16);
-    else if(ph)bar=`<button type='button' class='sum' data-cg-task='${t.id}' data-cg-pid='${c.id}' title='${tip}' style='left:${x}px;width:${w}px'><i style='width:${f.p}%'></i></button>`+lab(x+w+8);
-    else bar=`<button type='button' class='bar${late?' late':''}' data-cg-task='${t.id}' data-cg-pid='${c.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${clr}'><i class='fill' style='width:${f.p}%'></i>${w>=120?'<b>'+esc(t.title)+'</b>':''}</button>`+(w<120?lab(x+w+6):'');
+    if(ms)bar=`<button type='button' class='ms' data-cg-task='${t.id}' data-cg-pid='${c.id}' title='${tip}' style='left:${cx-7}px;background:${clr}'></button>`+tlBarLabel(t.title,cx-10,cx+10,W);
+    else if(ph)bar=`<button type='button' class='sum' data-cg-task='${t.id}' data-cg-pid='${c.id}' title='${tip}' style='left:${x}px;width:${w}px'><i style='width:${f.p}%'></i></button>`+tlBarLabel(t.title,x,x+w,W);
+    else bar=`<button type='button' class='bar${late?' late':''}' data-cg-task='${t.id}' data-cg-pid='${c.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${clr}'><i class='fill' style='width:${f.p}%'></i>${w>=120?'<b>'+esc(t.title)+'</b>':''}</button>`+(w<120?tlBarLabel(t.title,x,x+w,W):'');
     const stKey=ph?pst(t):t.stat;
-    return `<div class='tl-row${ph?' ph':''} ${row.l===3?'ind3':'ind2'}'><div class='tl-left' data-cg-task='${t.id}' data-cg-pid='${c.id}' style='cursor:pointer' title='Klik untuk membuka aktivitas di Child Project ${q(c.name)}'><span class='idc'><i>${esc(c.key+'-'+t.num)}</i></span><span class='nm'>${ph?`<button type='button' class='tg' data-tog='${t.id}' data-x='${S.collapsed[t.id]?'0':'1'}' aria-expanded='${S.collapsed[t.id]?'false':'true'}' aria-label='Buka atau tutup fase'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button>`:ms?'◆ ':''}<span style='overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>${esc(tr(t.title))}</span></span><span class='c-dur cg-pic' title='${q(t.who||'–')}'>${esc(t.who||(ms?'0 hr':workdays(f.s,f.e)+' hr'))}</span><span class='c-st'>${dmy(f.s)}</span><span class='c-en${late?' rc-late':''}'>${dmy(f.e)}</span><span class='c-pc'>${f.p}%</span><span class='c-pr'>${esc(ph?'':t.pred||'')}</span><span class='c-sx'><b class='sx' data-st='${stKey}'>${ST[stKey]}</b></span></div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}</div></div>`;
+    return `<div class='tl-row${ph?' ph':''} ${row.l===3?'ind3':'ind2'}'><div class='tl-left' data-cg-task='${t.id}' data-cg-pid='${c.id}' style='cursor:pointer' title='Klik untuk membuka aktivitas di Child Project ${q(c.name)}'><span class='idc'><i>${esc(c.key+'-'+t.num)}</i></span><span class='nm'>${ph?`<button type='button' class='tg' data-tog='${t.id}' data-x='${S.collapsed[t.id]?'0':'1'}' aria-expanded='${S.collapsed[t.id]?'false':'true'}' aria-label='Buka atau tutup fase'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button>`:ms?'◆ ':''}<span style='overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>${esc(tr(t.title))}</span>${tRkTag}</span><span class='c-dur cg-pic' title='${q(t.who||'–')}'>${esc(t.who||(ms?'0 hr':workdays(f.s,f.e)+' hr'))}</span><span class='c-st'>${dmy(f.s)}</span><span class='c-en${late?' rc-late':''}'>${dmy(f.e)}</span><span class='c-pc'>${f.p}%</span><span class='c-pr'>${esc(ph?'':t.pred||'')}</span><span class='c-sx'><b class='sx' data-st='${stKey}'>${ST[stKey]}</b></span></div><div class='tl-track' style='width:${W}px;${bgStyle}'>${bar}</div></div>`;
   }).join('');
   let arr='';
   cRows.forEach(row=>{
@@ -6100,68 +6292,89 @@ function parentTimeline(p){
       arr+=`<path d='${d}' marker-end='url(#ah)'/>`;
     });
   });
-  let off='',run=null;
-  for(let i=0;Z==='day'&&i<=n;i++){const t=a+i*DAY,h=i<n&&HM[fd(t)],w=i<n&&!S.par.work.includes(dt(t).getUTCDay()),k=h?'h':w?'w':'';
-    if(run&&run.k!==k){off+=`<i class='off ${run.k}' style='left:${run.i*dw}px;width:${(i-run.i)*dw}px'></i>`;run=null}
-    if(k&&!run)run={i,k}}
   TX=(today-a)/DAY*dw+dw/2;
   const anyKidOpen=parExp&&kids.some(x=>!S.collapsed['__cg_'+x.p.id]);
   const MT=['split','chart','list'].includes(S.mobTl)?S.mobTl:'split';
-  $('#view').innerHTML=`<div class='tb'><div class='seg'>${['day','week','month'].map(z=>`<button data-z='${z}' class='${z===Z?'on':''}'>${{day:'Hari',week:'Pekan',month:'Bulan'}[z]}</button>`).join('')}</div><div class='seg mob-tl-seg' role='group' aria-label='Mode tampilan timeline'>${[['split','Split'],['chart','Grafik'],['list','Daftar']].map(([m,lbl])=>`<button type='button' data-mobtl='${m}' class='${MT===m?'on':''}'>${lbl}</button>`).join('')}</div><button class='btn ghost' id='goToday'>Ke hari ini</button><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='colAllChildren'>${anyKidOpen?'Tutup semua Child':'Buka semua Child'}</button><span class='hint'>Overall Progress: <b>${st.prog}%</b> · Klik nama Child Project untuk membuka detail</span><span class='legend'><span>◆ Milestone</span><span><i style='background:#0B2A5B'></i>Parent</span><span><i style='background:#172B4D'></i>Child / Fase</span><span><i style='background:#C9372C'></i>Terlambat</span><span>→ Predecessor</span></span></div>
-  <div class='tl tl-parent mob-${MT}' id='tl'><div class='tl-in ${lvl(LW)}${Z==='day'?'':' zc'}' data-dw='${dw}' style='width:calc(var(--lw) + ${W}px);--lw:${LW}px'><div class='tl-head'><div class='tl-corner tl-left hd'><span>ID</span><span>Parent / Child / Aktivitas</span><span class='c-dur'>PIC / Dur</span><span class='c-st'>Mulai</span><span class='c-en'>Selesai</span><span class='c-pc'>%</span><span class='c-pr'>Info</span><span class='c-sx'>Status</span></div><div class='tl-days' style='width:${W}px'><div class='mrow'>${topH}</div><div class='drow'>${botH}</div></div></div><div class='rows'><div class='offs' style='left:var(--lw);width:${W}px'>${off}</div>${body||`<div class='empty' style='padding:24px'>Tidak ada aktivitas yang cocok dengan filter pencarian.</div>`}<svg class='dep' width='${W}' height='${Math.max(1,cRows.length)*RH}'><defs><marker id='ah' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6z' style='fill:#626F86;stroke:none'/></marker></defs>${arr}</svg><div class='todayline' style='left:calc(var(--lw) + ${TX-1}px)'></div></div></div></div>`;
+  $('#view').innerHTML=`<div class='tb'>${tlZoomBar(Z,FIT)}<div class='seg mob-tl-seg' role='group' aria-label='Mode tampilan timeline'>${[['split','Split'],['chart','Grafik'],['list','Daftar']].map(([m,lbl])=>`<button type='button' data-mobtl='${m}' class='${MT===m?'on':''}'>${lbl}</button>`).join('')}</div><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='colAllChildren'>${anyKidOpen?'Tutup semua Child':'Buka semua Child'}</button><span class='hint'>Overall Progress: <b>${st.prog}%</b> · Klik nama Child Project untuk membuka detail</span><span class='legend'><span>◆ Milestone</span><span><i style='background:#0B2A5B'></i>Parent</span><span><i style='background:#172B4D'></i>Child / Fase</span><span><i style='background:#C9372C'></i>Terlambat</span><span>→ Predecessor</span></span></div>
+  <div class='tl tl-parent mob-${MT}${FIT?' fit-all':''}' id='tl'><div class='tl-in ${lvl(LW)}${hdr==='day'?'':' zc'}${FIT?' fit-all':''}' data-dw='${dw}' style='width:${FIT?LW+W+'px':'calc(var(--lw) + '+W+'px)'};--lw:${LW}px'><div class='tl-head'><div class='tl-corner tl-left hd'><span>ID</span><span>Parent / Child / Aktivitas</span><span class='c-dur'>PIC / Dur</span><span class='c-st'>Mulai</span><span class='c-en'>Selesai</span><span class='c-pc'>%</span><span class='c-pr'>Info</span><span class='c-sx'>Status</span></div><div class='tl-days' style='width:${W}px'><div class='mrow'>${topH}</div><div class='drow'>${botH}</div></div></div><div class='rows'><div class='offs' style='left:var(--lw);width:${W}px'>${off}</div>${body||`<div class='empty' style='padding:24px'>Tidak ada aktivitas yang cocok dengan filter pencarian.</div>`}<svg class='dep' width='${W}' height='${Math.max(1,cRows.length)*RH}'><defs><marker id='ah' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6z' style='fill:#626F86;stroke:none'/></marker></defs>${arr}</svg><div class='todayline' style='left:calc(var(--lw) + ${Math.min(W-2,Math.max(0,TX-1))}px)'></div></div></div></div>`;
   const box=$('#tl');box.style.maxHeight='calc(100% - 52px)';
-  if(sk){box.scrollLeft=sk[0];box.scrollTop=sk[1]}else box.scrollLeft=Math.max(0,TX-Math.max(60,box.clientWidth-LW)/3);
+  if(FIT&&!window.__tlFitRetry){
+    const sb=Math.max(0,box.offsetWidth-box.clientWidth-2);
+    if(sb!==(window.__tlFitSB||0)){window.__tlFitSB=sb;window.__tlFitRetry=1;try{return parentTimeline(p)}finally{window.__tlFitRetry=0}}
+  }
+  if(sk&&!FIT){box.scrollLeft=sk[0];box.scrollTop=sk[1]}else if(FIT){box.scrollLeft=0;if(sk)box.scrollTop=sk[1]}else box.scrollLeft=Math.max(0,TX-Math.max(60,box.clientWidth-LW)/3);
   RESET=0;BOT=0;
 }
 function timeline(){
   if(isParent(proj()))return parentTimeline(proj());
   S.collapsed=S.collapsed||{};
-  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',RH=ROWH(),LW=curLW();
-  const all=tasks().sort(byOrd);
+  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',FIT=!!S.fitAll,RH=ROWH(),LW=curLW();
+  const all=tasks().sort(byOrd),RKM=typeof rkByTask==='function'?rkByTask(proj()):{};
+  if(typeof bulkPrune==='function')bulkPrune(all);
+  const BK_ON=typeof BULK_ON!=='undefined'&&BULK_ON&&!document.body.classList.contains('ro');
   
   const ef={};all.forEach(t=>ef[t.id]=eff(t));const E=Object.values(ef).filter(f=>f&&Number.isFinite(f.s)&&Number.isFinite(f.e));
-  let a=Math.min(today,...E.map(f=>f.s))-3*DAY,b=Math.max(today,...E.map(f=>f.e))+7*DAY;
-  a-=((new Date(a).getUTCDay()+6)%7)*DAY;
-  if(b-a<91*DAY)b=a+91*DAY;
-  b+=((7-(Math.round((b-a)/DAY)+1)%7)%7)*DAY;
-  const n=Math.round((b-a)/DAY)+1,fitW=Math.max(0,$('#view').clientWidth-44-LW),dw=Z==='day'?30:Math.min({week:24,month:10}[Z],Math.max({week:7,month:2.5}[Z],fitW/n)),W=n*dw,dt=t=>new Date(t),q=s=>esc(s).replace(/'/g,'&#39;');
-  const cells=(kf,lf,cf)=>{let h='';for(let i=0;i<n;){const k=kf(i);let c=1;while(i+c<n&&kf(i+c)===k)c++;h+=`<div class='${cf(i)}' style='width:${c*dw}px'>${lf(a+i*DAY)}</div>`;i+=c}return h};
-  const mkey=i=>dt(a+i*DAY).getUTCFullYear()*12+dt(a+i*DAY).getUTCMonth(),wkey=i=>mkey(Math.floor(i/7)*7);
-  const topH=Z==='month'?cells(i=>dt(a+i*DAY).getUTCFullYear(),t=>dt(t).getUTCFullYear(),()=>'mcell'):Z==='week'?cells(wkey,t=>lbl(t,{month:'short',year:'numeric'}),()=>'mcell'):cells(mkey,t=>lbl(t,{month:'long',year:'numeric'}),()=>'mcell');
-  const botH=Z==='day'?cells(i=>i,t=>HM[fd(t)]?`<span title='${q(HM[fd(t)].name)}'>${dt(t).getUTCDate()}</span>`:dt(t).getUTCDate(),i=>{const t=a+i*DAY;return 'dcell'+(t===today?' today':HM[fd(t)]?' hol':!S.par.work.includes(dt(t).getUTCDay())?' we':'')}):Z==='week'?cells(i=>Math.floor(i/7),t=>Math.floor((dt(t).getUTCDate()-1)/7)+1,()=>'dcell wk wc'):cells(mkey,t=>lbl(t,{month:'short'}),()=>'dcell wk');
+  const minD=E.length?Math.min(...E.map(f=>f.s)):today,maxD=E.length?Math.max(...E.map(f=>f.e)):today+14*DAY;
+  const fitW=tlFitW(LW);
+  const {a,dw,W,hdr,topH,botH,off,bgStyle,q}=tlScale(minD,maxD,Z,fitW,FIT);
   const col={todo:'var(--todo)',doing:'var(--doing)',done:'var(--done)'},dd=t=>lbl(t,{day:'numeric',month:'short'});
   const CR=S.crit?critSet(all):null,BB=(proj().bls||[]).find(x=>x.id===proj().bsel),BL=t=>{const m=BB&&BB.m[t.id];return m&&t.type!=='phase'?`<i class='bl' title='Baseline: ${dmy(pd(m[0]))} – ${dmy(pd(m[1]))}' style='left:${(pd(m[0])-a)/DAY*dw}px;width:${Math.max((pd(m[1])-pd(m[0]))/DAY*dw+dw,6)}px;background:${pd(t.end)>pd(m[1])?'#E56910':'#9AA5B5'}'></i>`:''},rows=[];
   all.filter(t=>!t.parent||!all.some(p=>p.id===t.parent)).filter(t=>t.type==='phase'?(!Q&&!FS)||all.some(k=>k.parent===t.id&&vis(k)):vis(t)).forEach(t=>{rows.push({t,l:0});if(t.type==='phase'&&!S.collapsed[t.id])all.filter(k=>k.parent===t.id&&vis(k)).forEach(k=>rows.push({t:k,l:1}))});
   ROWS=rows;
+  const visTaskIds=rows.filter(r=>r.t.type!=='phase').map(r=>r.t.id);
+  const allSel=BK_ON&&visTaskIds.length>0&&visTaskIds.every(id=>BULK_SEL.has(id));
   const pos={};
   const body=rows.map(({t,l},i)=>{
     const f=ef[t.id],ph=t.type==='phase',ms=t.type==='milestone',x=(f.s-a)/DAY*dw,w=Math.max((f.e-f.s)/DAY*dw+dw,6),c=ph?'#172B4D':CR&&CR.has(t.id)?'#C9372C':SC[t.stat],cx=x+dw/2;
     pos[t.id]={xs:ms?cx-10:x,xe:ms?cx+10:x+w,y:i*RH+RH/2};
-    const tip=q(t.title)+' ('+dd(f.s)+(ms?'':' – '+dd(f.e))+', '+f.p+'%)',dur=ms?'0 hari':workdays(f.s,f.e)+' hari';
-    const lab=lx=>`<span class='ml' data-id='${t.id}' style='left:${lx}px'>${esc(t.title)}</span>`;
-    let bar;
-    if(ms)bar=`<button class='ms' data-id='${t.id}' title='${tip}' style='left:${cx-7}px;background:${c}'></button>`+lab(cx+16);
-    else if(ph)bar=`<button class='sum' data-id='${t.id}' title='${tip}' style='left:${x}px;width:${w}px'><i style='width:${f.p}%'></i></button>`+lab(x+w+8);
-    else bar=`<button class='bar${t.stat!=='done'&&f.e<today?' late':''}' data-id='${t.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${c}'><i class='fill' style='width:${f.p}%'></i>${w>=120?'<b>'+esc(t.title)+'</b>':''}</button>`+(w<120?lab(x+w+6):'');
-    return `<div class='tl-row${ph?' ph':''}${l?' ind':''}'><div class='tl-left' data-id='${t.id}'><span class='idc'><button class='gr' data-gr='${t.id}' title='Seret untuk menyusun ulang (atau tekan ↑ ↓)' aria-label='Susun ulang: ${q(t.title)}'><svg width='10' height='14' viewBox='0 0 10 14' fill='currentColor' aria-hidden='true'><circle cx='2.5' cy='2.5' r='1.4'/><circle cx='7.5' cy='2.5' r='1.4'/><circle cx='2.5' cy='7' r='1.4'/><circle cx='7.5' cy='7' r='1.4'/><circle cx='2.5' cy='11.5' r='1.4'/><circle cx='7.5' cy='11.5' r='1.4'/></svg></button><i>${t.num}</i></span><span class='nm'>${ph?`<button class='tg' data-tog='${t.id}' data-x='${S.collapsed[t.id]?'0':'1'}' aria-expanded='${S.collapsed[t.id]?'false':'true'}' aria-label='Buka atau tutup fase'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button>`:ms?'◆ ':''}<input class='ce' data-f='title' data-v='${qa(tr(t.title))}' value='${qa(tr(t.title))}'></span>${ce('dur',durTxt(ms?0:workdays(f.s,f.e)),ph||ms,'c-dur')}${ce('start',dmy(f.s),ph||preds(t).length>0,'c-st')}${ce('end',dmy(f.e),ph||ms,'c-en')}${ce('prog',f.p+'%',ph||ms,'c-pc')}${ce('pred',ph?'':t.pred||'',ph,'c-pr')}${stc(t)}</div><div class='tl-track' style='width:${W}px;${Z==='month'?'background-image:none':'background-size:'+(Z==='day'?dw:7*dw)+'px 100%'}'>${bar}${BL(t)}</div></div>`}).join('');
+    const rkL=ph?[]:(RKM[t.id]||[]);
+    const tip=q(t.title)+' ('+dd(f.s)+(ms?'':' – '+dd(f.e))+', '+f.p+'%)'+(rkL.length?' · '+rkL.length+' risiko/isu terbuka':''),dur=ms?'0 hari':workdays(f.s,f.e)+' hari';
+    const rkTag=rkL.length&&typeof rkChipHTML==='function'?rkChipHTML(rkL,t.id):'';
+    let bar,rkBar='';
+    if(ms){bar=`<button class='ms' data-id='${t.id}' title='${tip}' style='left:${cx-7}px;background:${c}'></button>`+tlBarLabel(t.title,cx-10,cx+10,W,`data-id='${t.id}'`);if(rkL.length&&cx>=46&&cx+40<=W&&typeof rkChipHTML==='function')rkBar=rkChipHTML(rkL,t.id,'','bar',Math.min(W-30,cx+12));}
+    else if(ph)bar=`<button class='sum' data-id='${t.id}' title='${tip}' style='left:${x}px;width:${w}px'><i style='width:${f.p}%'></i></button>`+tlBarLabel(t.title,x,x+w,W,`data-id='${t.id}'`);
+    else{
+      const barRight=x+w;
+      bar=`<button class='bar${t.stat!=='done'&&f.e<today?' late':''}' data-id='${t.id}' title='${tip}' style='left:${x}px;width:${w}px;background:${c}'><i class='fill' style='width:${f.p}%'></i>${w>=120?'<b>'+esc(t.title)+'</b>':''}</button>`+(w<120?tlBarLabel(t.title,x,barRight,W,`data-id='${t.id}'`):'');
+      if(rkL.length&&typeof rkChipHTML==='function'){
+        const rkX=barRight+34<=W?barRight+6:(x>=36?x-34:-1);
+        if(rkX>=0)rkBar=rkChipHTML(rkL,t.id,'','bar',rkX);
+      }
+    }
+    let cb='',selCls='';
+    if(BK_ON){
+      if(ph){
+        const kIds=all.filter(k=>k.parent===t.id&&k.type!=='phase'&&vis(k)).map(k=>k.id);
+        const kAll=kIds.length>0&&kIds.every(id=>BULK_SEL.has(id));
+        cb=`<input type='checkbox' class='bk-cb' data-bulk-ph='${t.id}'${kAll?' checked':''}${kIds.length?'':' disabled'} title='Pilih semua aktivitas di fase ini' aria-label='Pilih fase ${q(t.title)}'>`;
+      }else{
+        const on=BULK_SEL.has(t.id);if(on)selCls=' bk-sel';
+        cb=`<input type='checkbox' class='bk-cb' data-bulk='${t.id}'${on?' checked':''} title='Pilih aktivitas (Shift+klik untuk rentang)' aria-label='Pilih ${q(t.title)}'>`;
+      }
+    }
+    return `<div class='tl-row${ph?' ph':''}${l?' ind':''}${selCls}' data-row-id='${t.id}'><div class='tl-left' data-id='${t.id}'><span class='idc'>${cb}<button class='gr' data-gr='${t.id}' title='Seret untuk menyusun ulang (atau tekan ↑ ↓)' aria-label='Susun ulang: ${q(t.title)}'><svg width='10' height='14' viewBox='0 0 10 14' fill='currentColor' aria-hidden='true'><circle cx='2.5' cy='2.5' r='1.4'/><circle cx='7.5' cy='2.5' r='1.4'/><circle cx='2.5' cy='7' r='1.4'/><circle cx='7.5' cy='7' r='1.4'/><circle cx='2.5' cy='11.5' r='1.4'/><circle cx='7.5' cy='11.5' r='1.4'/></svg></button><i>${t.num}</i></span><span class='nm'>${ph?`<button class='tg' data-tog='${t.id}' data-x='${S.collapsed[t.id]?'0':'1'}' aria-expanded='${S.collapsed[t.id]?'false':'true'}' aria-label='Buka atau tutup fase'><svg width='11' height='11' viewBox='0 0 12 12' fill='currentColor' aria-hidden='true'><path d='M2.2 4.35a.55.55 0 0 1 .44-.23h6.72a.55.55 0 0 1 .44.88L6.44 8.75a.55.55 0 0 1-.88 0L2.2 5a.55.55 0 0 1 0-.65Z'/></svg></button>`:ms?'◆ ':''}<input class='ce' data-f='title' data-v='${qa(tr(t.title))}' value='${qa(tr(t.title))}'>${rkTag}</span>${ce('dur',durTxt(ms?0:workdays(f.s,f.e)),ph||ms,'c-dur')}${ce('start',dmy(f.s),ph||preds(t).length>0,'c-st')}${ce('end',dmy(f.e),ph||ms,'c-en')}${ce('prog',f.p+'%',ph||ms,'c-pc')}${ce('pred',ph?'':t.pred||'',ph,'c-pr')}${stc(t)}</div><div class='tl-track' style='width:${W}px;${bgStyle}'>${bar}${rkBar}${BL(t)}</div></div>`}).join('');
   let arr='';
   rows.forEach(({t})=>String(t.pred||'').split(',').map(x=>x.trim().replace(/^(\d+).*$/,'$1')).forEach(s=>{
     const p=all.find(x=>String(x.num)===s.trim()),A=p&&p!==t&&pos[p.id],B=pos[t.id];if(!A)return;
     const ty=((/^\d+\s*(SS|FF|SF)/i.exec(s.trim())||[])[1]||'FS').toUpperCase(),x1=ty==='SS'||ty==='SF'?A.xs:A.xe,y1=A.y,x2=ty==='FF'||ty==='SF'?B.xe:B.xs,y2=B.y,ym=y2>y1?y2-RH/2:y2+RH/2;
     const d=ty==='SS'?`M${x1} ${y1}H${Math.min(x1,x2)-6}V${y2}H${x2-1}`:ty==='FF'?`M${x1} ${y1}H${Math.max(x1,x2)+6}V${y2}H${x2+1}`:ty==='SF'?`M${x1} ${y1}H${x1-6}V${y2}H${x2+1}`:x2>=x1+12?`M${x1} ${y1}H${x1+6}V${y2}H${x2-1}`:`M${x1} ${y1}H${x1+6}V${ym}H${x2-8}V${y2}H${x2-1}`;
     arr+=`<path d='${d}' marker-end='url(#ah)'/>`}));
-  let off='',run=null;
-  for(let i=0;Z==='day'&&i<=n;i++){const t=a+i*DAY,h=i<n&&HM[fd(t)],w=i<n&&!S.par.work.includes(dt(t).getUTCDay()),k=h?'h':w?'w':'';
-    if(run&&run.k!==k){off+=`<i class='off ${run.k}' style='left:${run.i*dw}px;width:${(i-run.i)*dw}px'></i>`;run=null}
-    if(k&&!run)run={i,k}}
   TX=(today-a)/DAY*dw+dw/2;
   const MT=['split','chart','list'].includes(S.mobTl)?S.mobTl:'split';
-  $('#view').innerHTML=`<div class='tb'><div class='seg'>${['day','week','month'].map(z=>`<button data-z='${z}' class='${z===Z?'on':''}'>${{day:'Hari',week:'Pekan',month:'Bulan'}[z]}</button>`).join('')}</div><div class='seg mob-tl-seg' role='group' aria-label='Mode tampilan timeline'>${[['split','Split'],['chart','Grafik'],['list','Daftar']].map(([m,lbl])=>`<button type='button' data-mobtl='${m}' class='${MT===m?'on':''}'>${lbl}</button>`).join('')}</div><button class='btn ghost' id='goToday'>Ke hari ini</button><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri. Batas tabel juga bisa digeser.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='shiftBtn' title='Geser banyak aktivitas sekaligus'>⇄ Geser jadwal</button><button class='btn ghost' id='colAll'>${tasks().filter(t=>t.type==='phase').some(p=>!S.collapsed[p.id])?'Tutup semua fase':'Buka semua fase'}</button><select id='blSel' title='Bandingkan jadwal dengan baseline'><option value=''>Tanpa baseline</option>${(proj().bls||[]).map(b=>`<option value='${b.id}'${b.id===proj().bsel?' selected':''}>${esc(b.name)} · ${stamp(b.t)}</option>`).join('')}</select><button class='btn ghost' id='blBtn' title='Simpan dan kelola baseline (rencana awal pembanding)'>Baseline</button><span class='hint' title='Seret bar untuk memindah jadwal, tarik tepi kanannya untuk mengubah durasi. Seret ikon titik di kiri untuk menyusun ulang urutan. Seret batas tabel untuk melebarkan atau menyempitkan. Seret area kosong grafik untuk menggeser.'>Persentase selesai: <b>${projProg()}%</b></span><span class='legend'><span>◆ Milestone</span><span><i style='background:#172B4D'></i>Fase</span><span>→ Predecessor</span><span><i style='background:#FFEBE6;border:1px solid #F5C6BE'></i>Hari non-kerja</span></span></div>
-  <div class='tl mob-${MT}' id='tl'><div class='tl-in ${lvl(LW)}${Z==='day'?'':' zc'}' data-dw='${dw}' style='width:calc(var(--lw) + ${W}px);--lw:${LW}px'><div class='tl-head'><div class='tl-corner tl-left hd'><span>ID</span><span>Nama aktivitas</span><span class='c-dur'>Durasi</span><span class='c-st'>Mulai</span><span class='c-en'>Selesai</span><span class='c-pc'>%</span><span class='c-pr'>Pred.</span><span class='c-sx'>Status</span></div><div class='tl-days' style='width:${W}px'><div class='mrow'>${topH}</div><div class='drow'>${botH}</div></div></div><div class='rows'><div class='offs' style='left:var(--lw);width:${W}px'>${off}</div>${body}<div class='tl-row addrow'><div class='tl-left addl'><button class='qa-plus' id='qaPlus' aria-label='Tambah aktivitas' title='Tambah aktivitas'>+</button><span class='nm'><input id='qaName' class='ce' maxlength='120' placeholder='${innerWidth<=760&&MT==="split"?"Tambah cepat…":"Tambah aktivitas, lalu tekan Enter"}' aria-label='Nama aktivitas baru'></span><span class='c-dur'><input class='ce' id='qaDur' placeholder='3 hari' aria-label='Durasi'></span><span class='c-st'><input class='ce' id='qaSt' placeholder='dd/mm/yyyy' aria-label='Mulai'></span><span class='c-en'><input class='ce' id='qaEn' placeholder='dd/mm/yyyy' aria-label='Selesai'></span><span class='c-pc'><select id='qaType' aria-label='Jenis'><option value='task'>Aktivitas</option><option value='milestone'>Milestone</option><option value='phase'>Fase</option></select></span><span class='c-pr'><input class='ce' id='qaPred' placeholder='Pred.' aria-label='Pred.'></span><span class='c-sx'><select id='qaStat' aria-label='Status' style='width:100%;font-size:11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--muted)'>${Object.keys(ST).map(o=>`<option value='${o}'>${ST[o]}</option>`).join('')}</select></span></div><div class='tl-track' style='width:${W}px'></div></div><svg class='dep' width='${W}' height='${rows.length*RH}'><defs><marker id='ah' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6z' style='fill:#626F86;stroke:none'/></marker></defs>${arr}</svg><div class='todayline' style='left:calc(var(--lw) + ${TX-1}px)'></div></div></div></div>`;
-  const box=$('#tl');box.style.maxHeight='calc(100% - 52px)';
-  if(sk){box.scrollLeft=sk[0];box.scrollTop=BOT?1e9:sk[1]}else box.scrollLeft=Math.max(0,TX-Math.max(60,box.clientWidth-LW)/3);
+  const bkBarHtml=BK_ON&&typeof bulkBarHTML==='function'?bulkBarHTML(all,visTaskIds):'';
+  const hdId=BK_ON?`<span class='idc'><input type='checkbox' class='bk-cb' id='bulkAll'${allSel?' checked':''} title='Pilih semua aktivitas terlihat' aria-label='Pilih semua aktivitas'><i>ID</i></span>`:`<span>ID</span>`;
+  $('#view').innerHTML=`<div class='tb'>${tlZoomBar(Z,FIT)}<div class='seg mob-tl-seg' role='group' aria-label='Mode tampilan timeline'>${[['split','Split'],['chart','Grafik'],['list','Daftar']].map(([m,lbl])=>`<button type='button' data-mobtl='${m}' class='${MT===m?'on':''}'>${lbl}</button>`).join('')}</div><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri. Batas tabel juga bisa digeser.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='shiftBtn' title='Geser banyak aktivitas sekaligus'>⇄ Geser jadwal</button><button type='button' class='btn ghost${BK_ON?' on':''}' id='bulkToggle' title='Pilih beberapa aktivitas untuk ubah PIC, status, prioritas, atau fase sekaligus'>☑ Pilih${BK_ON&&BULK_SEL.size?' ('+BULK_SEL.size+')':''}</button><button class='btn ghost' id='colAll'>${tasks().filter(t=>t.type==='phase').some(p=>!S.collapsed[p.id])?'Tutup semua fase':'Buka semua fase'}</button><select id='blSel' title='Bandingkan jadwal dengan baseline'><option value=''>Tanpa baseline</option>${(proj().bls||[]).map(b=>`<option value='${b.id}'${b.id===proj().bsel?' selected':''}>${esc(b.name)} · ${stamp(b.t)}</option>`).join('')}</select><button class='btn ghost' id='blBtn' title='Simpan dan kelola baseline (rencana awal pembanding)'>Baseline</button><span class='hint' title='Seret bar untuk memindah jadwal, tarik tepi kanannya untuk mengubah durasi. Seret ikon titik di kiri untuk menyusun ulang urutan. Seret batas tabel untuk melebarkan atau menyempitkan. Seret area kosong grafik untuk menggeser.'>Persentase selesai: <b>${projProg()}%</b></span><span class='legend'><span>◆ Milestone</span><span><i style='background:#172B4D'></i>Fase</span><span>→ Predecessor</span><span><i style='background:#FFEBE6;border:1px solid #F5C6BE'></i>Hari non-kerja</span></span></div>${bkBarHtml}
+  <div class='tl mob-${MT}${BK_ON?' bulk-on':''}${FIT?' fit-all':''}' id='tl'><div class='tl-in ${lvl(LW)}${hdr==='day'?'':' zc'}${FIT?' fit-all':''}' data-dw='${dw}' style='width:${FIT?LW+W+'px':'calc(var(--lw) + '+W+'px)'};--lw:${LW}px'><div class='tl-head'><div class='tl-corner tl-left hd'>${hdId}<span>Nama aktivitas</span><span class='c-dur'>Durasi</span><span class='c-st'>Mulai</span><span class='c-en'>Selesai</span><span class='c-pc'>%</span><span class='c-pr'>Pred.</span><span class='c-sx'>Status</span></div><div class='tl-days' style='width:${W}px'><div class='mrow'>${topH}</div><div class='drow'>${botH}</div></div></div><div class='rows'><div class='offs' style='left:var(--lw);width:${W}px'>${off}</div>${body}<div class='tl-row addrow'><div class='tl-left addl'><button class='qa-plus' id='qaPlus' aria-label='Tambah aktivitas' title='Tambah aktivitas'>+</button><span class='nm'><input id='qaName' class='ce' maxlength='120' placeholder='${innerWidth<=760&&MT==="split"?"Tambah cepat…":"Tambah aktivitas, lalu tekan Enter"}' aria-label='Nama aktivitas baru'></span><span class='c-dur'><input class='ce' id='qaDur' placeholder='3 hari' aria-label='Durasi'></span><span class='c-st'><input class='ce' id='qaSt' placeholder='dd/mm/yyyy' aria-label='Mulai'></span><span class='c-en'><input class='ce' id='qaEn' placeholder='dd/mm/yyyy' aria-label='Selesai'></span><span class='c-pc'><select id='qaType' aria-label='Jenis'><option value='task'>Aktivitas</option><option value='milestone'>Milestone</option><option value='phase'>Fase</option></select></span><span class='c-pr'><input class='ce' id='qaPred' placeholder='Pred.' aria-label='Pred.'></span><span class='c-sx'><select id='qaStat' aria-label='Status' style='width:100%;font-size:11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--muted)'>${Object.keys(ST).map(o=>`<option value='${o}'>${ST[o]}</option>`).join('')}</select></span></div><div class='tl-track' style='width:${W}px'></div></div><svg class='dep' width='${W}' height='${rows.length*RH}'><defs><marker id='ah' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6z' style='fill:#626F86;stroke:none'/></marker></defs>${arr}</svg><div class='todayline' style='left:calc(var(--lw) + ${Math.min(W-2,Math.max(0,TX-1))}px)'></div></div></div></div>`;
+  const box=$('#tl');box.style.maxHeight=BK_ON?'calc(100% - 110px)':'calc(100% - 52px)';
+  if(FIT&&!window.__tlFitRetry){
+    const sb=Math.max(0,box.offsetWidth-box.clientWidth-2);
+    if(sb!==(window.__tlFitSB||0)){window.__tlFitSB=sb;window.__tlFitRetry=1;try{return timeline()}finally{window.__tlFitRetry=0}}
+  }
+  if(typeof bulkSyncUI==='function'&&BK_ON)bulkSyncUI();
+  if(sk&&!FIT){box.scrollLeft=sk[0];box.scrollTop=BOT?1e9:sk[1]}else if(FIT){box.scrollLeft=0;if(sk)box.scrollTop=BOT?1e9:sk[1]}else box.scrollLeft=Math.max(0,TX-Math.max(60,box.clientWidth-LW)/3);
   RESET=0;BOT=0;
 }
+if(!window.__tlFitRszBound){window.__tlFitRszBound=1;let __tlFitT=0;window.addEventListener('resize',()=>{if(typeof S==='undefined'||S.view!=='timeline'||!S.fitAll)return;clearTimeout(__tlFitT);__tlFitT=setTimeout(()=>{if(S.view==='timeline'&&S.fitAll){window.__tlFitSB=0;timeline()}},120)})}
 function calcTimelineLayout(P){
   const D=864e5,u=t=>new Date(t);
   const G=[];let cur=null;
@@ -6534,6 +6747,7 @@ function openTask(id,status){
   $('#fPred').dataset.taskNum=String(t?t.num:((proj()&&proj().n)||0)+1);
   $('#fPred').dataset.taskId=t?String(t.id):'';
   syncFields();syncTaskModalUI(false);
+  if(typeof drawTaskRisks==='function')drawTaskRisks(t);
   $("#delTask").style.display=t?"":"none";$('#dupTask').style.display=$('#shiftFrom').style.display=t?'':'none';
   $("#ovTask").classList.add("on");if(!t||innerWidth>760)$("#fTitle").focus();
 }
@@ -6578,6 +6792,8 @@ $("#delTask").onclick=async()=>{
     S.tasks.forEach(t=>{if(t.parent===target.id)t.parent=''});
     S.tasks=S.tasks.filter(t=>t!==target);
   }
+  {const pr=S.projects.find(x=>x.id===pid);if(pr&&pr.risks)pr.risks.forEach(r=>{if(r.tk===target.id)r.tk=''})}
+  if(typeof BULK_SEL!=='undefined'&&BULK_SEL.has(target.id))BULK_SEL.delete(target.id);
   closeAll();render();
 };
 
@@ -7042,7 +7258,8 @@ $("#projects").onclick=e=>{
   if(e.target.closest("[data-home]")){S.view='home';render();return}
   const b=e.target.closest("[data-p]");if(b){const sw=S.cur!==b.dataset.p||['params','home','admin'].includes(S.view);S.cur=b.dataset.p;RESET=1;if(sw)S.view='dash';render()}
 };
-$("#view").onclick=e=>{if(DRAG||e.target.closest('input,select,.gr'))return;
+$("#view").onclick=e=>{if(DRAG||e.target.closest('input,select,.gr,.bk-cb,#bulkBar,.rk-ind,.rk-tk-link'))return;
+  if(e.target.closest('#bulkToggle')){if(typeof toggleBulkMode==='function')toggleBulkMode();return}
   const kbm=e.target.closest('[data-kbmob]');if(kbm){KB_MOB_COL=kbm.dataset.kbmob;return renderLite()}
   const qp=e.target.closest('[data-qp]');
   if(qp){
@@ -7069,10 +7286,11 @@ $("#view").onclick=e=>{if(DRAG||e.target.closest('input,select,.gr'))return;
   }
   const add=e.target.closest("[data-add]"); if(add)return openTask(null,add.dataset.add);
   const tg=e.target.closest('[data-tog]'); if(tg){S.collapsed[tg.dataset.tog]=!S.collapsed[tg.dataset.tog];return render()}
-  const z=e.target.closest('[data-z]'); if(z){S.zoom=z.dataset.z;RESET=1;return render()}
+  const z=e.target.closest('[data-z]'); if(z){S.zoom=z.dataset.z;S.fitAll=false;RESET=1;return render()}
+  if(e.target.closest('#fitAll')){S.fitAll=!S.fitAll;RESET=1;return render()}
   const mt=e.target.closest('[data-mobtl]'); if(mt){S.mobTl=mt.dataset.mobtl;RESET=0;return render()}
   if(e.target.closest('#lwBtn')){const c=curLW();if(c>260){S.lw0=c;S.lw=220}else S.lw=S.lw0>260?S.lw0:defLW();RESET=0;return render()}
-  if(e.target.closest('#goToday')){const bx=$('#tl');bx.scrollLeft=Math.max(0,TX-Math.max(60,bx.clientWidth-curLW())/3);return}
+  if(e.target.closest('#goToday')){if(S.fitAll){S.fitAll=false;RESET=1;render();return}const bx=$('#tl');bx.scrollLeft=Math.max(0,TX-Math.max(60,bx.clientWidth-curLW())/3);return}
   if(e.target.closest('#critBtn')){S.crit=!S.crit;return render()}
   if(e.target.closest('#colAll')){const ph=tasks().filter(t=>t.type==='phase'),any=ph.some(p=>!S.collapsed[p.id]);ph.forEach(p=>S.collapsed[p.id]=any);return render()}
   const el=e.target.closest("[data-id]"); if(el)openTask(el.dataset.id);
@@ -7435,14 +7653,25 @@ function histUI(){const p=proj();let o=$('#ovHist');if(!o){o=document.createElem
 var CKL=[],CMT=[],CKEDIT=null;
 function drawCK(){const b=$('#ckBox');if(!b)return;const w0=$('#ckW')?$('#ckW').value:'',u0=$('#ckU')?$('#ckU').value:'',k0=$('#ckNew')?$('#ckNew').value:'',m0=$('#cmNew')?$('#cmNew').value:'';let by=$('#cmBy')?$('#cmBy').value:'';if(!by)try{by=localStorage.getItem('rencala.me')||''}catch(e){}
   const d=CKL.filter(x=>x.d).length;
+  const srvCm=(Array.isArray(window.__rcCloudCmts)?window.__rcCloudCmts:[]).map(c=>({srv:true,id:c.id,by:c.author||'',t:c.body||'',at:Date.parse(c.created_at)||0,canDel:!!c.can_delete}));
+  const locCm=(Array.isArray(CMT)?CMT:[]).map((x,i)=>({srv:false,i,by:x.by||'',t:x.t||'',at:x.at||0,canDel:true}));
+  const allCm=locCm.concat(srvCm).sort((a,b)=>(a.at||0)-(b.at||0));
+  const cmHint=window.__rcCloudCmtReady&&typeof editing!=='undefined'&&editing&&editing.id?' <small class="mut" style="font-weight:500">· tersinkron</small>':'';
   b.innerHTML=`<span>Checklist dokumen${CKL.length?' ('+d+'/'+CKL.length+')':''}</span><small class="mut" style="display:block;margin:-2px 0 6px">Daftar dokumen yang harus lengkap untuk aktivitas ini (mis. FSD, BRD, UAT sign-off). Centang bila sudah tersedia.</small><div>${CKL.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`:esc(x.t)}${x.w?`<small class="ckw"> · ${esc(x.w)}</small>`:''}</span><button type="button" class="ckx" data-cke="${i}" title="Ubah" aria-label="Ubah dokumen"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus dokumen">×</button></label>`).join('')}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Nama dokumen, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">${CKEDIT!=null?'Simpan':'Tambah'}</button></div><div class="ckadd"><input id="ckW" maxlength="40" placeholder="PIC (opsional)"><input id="ckU" maxlength="300" placeholder="Tautan dokumen (opsional)"></div>`
-   +`<span style="margin-top:12px">Komentar${CMT.length?' ('+CMT.length+')':''}</span><div>${CMT.map((x,i)=>`<div class="cmr"><small>${x.by?esc(x.by)+' · ':''}${stamp(x.at)}</small><div>${esc(x.t)}</div><button type="button" class="ckx" data-cmx="${i}" aria-label="Hapus komentar">×</button></div>`).join('')||'<small class="mut">Belum ada komentar.</small>'}</div><div class="ckadd"><input id="cmBy" maxlength="30" placeholder="Nama Anda" value="${esc(by)}"><input id="cmNew" maxlength="300" placeholder="Tulis komentar, lalu Enter"><button type="button" class="btn ghost" id="cmAdd">Kirim</button></div>`;
+   +`<span style="margin-top:12px">Komentar${allCm.length?' ('+allCm.length+')':''}${cmHint}</span><div>${allCm.map(x=>`<div class="cmr"><small>${x.by?esc(x.by)+' · ':''}${stamp(x.at)}</small><div>${esc(x.t)}</div>${x.canDel?`<button type="button" class="ckx" ${x.srv?`data-ccmx="${esc(x.id)}"`:`data-cmx="${x.i}"`} aria-label="Hapus komentar">×</button>`:''}</div>`).join('')||'<small class="mut">Belum ada komentar.</small>'}</div><div class="ckadd"><input id="cmBy" maxlength="40" placeholder="Nama Anda" value="${esc(by)}"><input id="cmNew" maxlength="1000" placeholder="Tulis komentar, lalu Enter"><button type="button" class="btn ghost" id="cmAdd">Kirim</button></div>`;
   $('#ckNew').value=k0;$('#ckW').value=w0;$('#ckU').value=u0;$('#cmNew').value=m0}
 function addCK(){const v=$('#ckNew').value.trim();if(!v)return;let u=$('#ckU').value.trim();if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^https?:\/\//i.test(u))u='';if(u&&!/^https?:\/\//i.test(u))u='https://'+u;if(u&&!/^https?:\/\/[^\s]+$/i.test(u))u='';const w=$('#ckW').value.trim(),it={id:uid(),t:v,d:false,w,u};if(CKEDIT!=null&&CKL[CKEDIT]){it.id=CKL[CKEDIT].id;it.d=CKL[CKEDIT].d;CKL[CKEDIT]=it}else CKL.push(it);CKEDIT=null;$('#ckNew').value=$('#ckW').value=$('#ckU').value='';drawCK();$('#ckNew').focus()}
-function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(!v)return;try{localStorage.setItem('rencala.me',by)}catch(e){}CMT.push({id:uid(),t:v,by,at:Date.now()});$('#cmNew').value='';drawCK();$('#cmNew').focus()}
+function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(!v)return;try{localStorage.setItem('rencala.me',by)}catch(e){}
+  const p=typeof proj==='function'?proj():null,tid=typeof editing!=='undefined'&&editing&&editing.id?String(editing.id):'';
+  $('#cmNew').value='';
+  if(p&&tid&&typeof window.__rcAddTaskComment==='function'&&window.__rcCanUseCloudCmt&&window.__rcCanUseCloudCmt()){
+    window.__rcAddTaskComment(p.id,tid,by||'Anggota tim',v).then(ok=>{if(!ok){CMT.push({id:uid(),t:v,by,at:Date.now()});drawCK();if(typeof toast==='function')toast('Komentar disimpan lokal (server belum siap / mode offline).')}});
+    return;
+  }
+  CMT.push({id:uid(),t:v,by,at:Date.now()});drawCK();$('#cmNew').focus()}
 {const b=$('#ckBox');
   b.addEventListener('change',e=>{const i=e.target.dataset.ck;if(i!=null){CKL[+i].d=e.target.checked;drawCK()}});
-  b.addEventListener('click',e=>{const t=e.target;if(t.dataset.cke!=null){const it=CKL[+t.dataset.cke];if(it){CKEDIT=+t.dataset.cke;drawCK();$('#ckNew').value=it.t;$('#ckW').value=it.w||'';$('#ckU').value=it.u||'';$('#ckNew').focus()}}else if(t.dataset.ckx!=null){CKEDIT=null;CKL.splice(+t.dataset.ckx,1);drawCK()}else if(t.dataset.cmx!=null){CMT.splice(+t.dataset.cmx,1);drawCK()}else if(t.id==='ckAdd')addCK();else if(t.id==='cmAdd')addCM()});
+  b.addEventListener('click',e=>{const t=e.target;if(t.dataset.cke!=null){const it=CKL[+t.dataset.cke];if(it){CKEDIT=+t.dataset.cke;drawCK();$('#ckNew').value=it.t;$('#ckW').value=it.w||'';$('#ckU').value=it.u||'';$('#ckNew').focus()}}else if(t.dataset.ckx!=null){CKEDIT=null;CKL.splice(+t.dataset.ckx,1);drawCK()}else if(t.dataset.cmx!=null){CMT.splice(+t.dataset.cmx,1);drawCK()}else if(t.dataset.ccmx!=null){if(typeof window.__rcDelTaskComment==='function')window.__rcDelTaskComment(t.dataset.ccmx)}else if(t.id==='ckAdd')addCK();else if(t.id==='cmAdd')addCM()});
   b.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='ckNew'||e.target.id==='ckW'||e.target.id==='ckU'||e.target.id==='cmNew')){e.preventDefault();e.stopPropagation();e.target.id==='cmNew'?addCM():addCK()}})}
 
 /* ===== Geser jadwal massal, risiko dan isu, duplikat ===== */
@@ -7560,24 +7789,29 @@ function riskView(){
   const od=op.filter(r=>r.due&&pd(r.due)<today),
     L=R.filter(r=>(all||r.s!=='done')&&(!ft||r.k===ft)).sort((a,b)=>((a.s==='done')-(b.s==='done'))||rk[a.i]-rk[b.i]||((a.due?pd(a.due):9e15)-(b.due?pd(b.due):9e15)));
   const row=r=>{const c=RK_I[r.i]||RK_I.sedang,t=r.tk&&tk[r.tk],late=r.s!=='done'&&r.due&&pd(r.due)<today;
-    return `<tr data-rk='${r.id}' class='${r.s==='done'?'dim':''}' tabindex='0'><td>${RK_T[r.k]||'Risiko'}</td><td class='rk-t'><b>${esc(r.t)}</b></td><td><span class='rkc' style='color:${c[1]};background:${c[2]}'>${c[0]}</span></td><td class='rk-a'>${esc(r.a||'–')}</td><td>${esc(r.w||'–')}</td><td class='${late?'rk-late':''}'>${r.due?dmy(pd(r.due)):'–'}${late?' · lewat':''}</td><td>${RK_S[r.s]||'Terbuka'}</td><td>${t?esc(keyOf(t)):'–'}</td></tr>`};
+    const tkCell=t?`<button type='button' class='rk-tk-link' data-rk-goto='${t.id}' data-rk-pid='${p.id}' title='Lihat ${esc(t.title)} di Timeline'>${esc(keyOf(t))}</button>`:'–';
+    return `<tr data-rk='${r.id}' class='${r.s==='done'?'dim':''}' tabindex='0'><td>${RK_T[r.k]||'Risiko'}</td><td class='rk-t'><b>${esc(r.t)}</b></td><td><span class='rkc' style='color:${c[1]};background:${c[2]}'>${c[0]}</span></td><td class='rk-a'>${esc(r.a||'–')}</td><td>${esc(r.w||'–')}</td><td class='${late?'rk-late':''}'>${r.due?dmy(pd(r.due)):'–'}${late?' · lewat':''}</td><td>${RK_S[r.s]||'Terbuka'}</td><td>${tkCell}</td></tr>`};
   const childFiltered=childRisks.filter(({r})=>(all||r.s!=='done')&&(!ft||r.k===ft)).sort((a,b)=>((a.r.s==='done')-(b.r.s==='done'))||rk[a.r.i]-rk[b.r.i]||((a.r.due?pd(a.r.due):9e15)-(b.r.due?pd(b.r.due):9e15)));
   const cRow=({c,r,t})=>{const col=RK_I[r.i]||RK_I.sedang,late=r.s!=='done'&&r.due&&pd(r.due)<today;
-    return `<tr data-rkc-pid='${c.id}' class='${r.s==='done'?'dim':''}' tabindex='0' title='Klik untuk membuka tab Risiko di Child Project ${esc(c.name)}'><td><span class='badge' style='background:#F3F0FF;color:#5E4DB2'>${esc(c.key)}</span> ${esc(c.name)}</td><td>${RK_T[r.k]||'Risiko'}</td><td class='rk-t'><b>${esc(r.t)}</b></td><td><span class='rkc' style='color:${col[1]};background:${col[2]}'>${col[0]}</span></td><td>${esc(r.w||'–')}</td><td class='${late?'rk-late':''}'>${r.due?dmy(pd(r.due)):'–'}${late?' · lewat':''}</td><td>${RK_S[r.s]||'Terbuka'}</td><td>${t?esc(keyOf(t,c)):'–'}</td></tr>`};
+    const tkCell=t?`<button type='button' class='rk-tk-link' data-rk-goto='${t.id}' data-rk-pid='${c.id}' title='Lihat ${esc(t.title)} di Timeline ${esc(c.name)}'>${esc(keyOf(t,c))}</button>`:'–';
+    return `<tr data-rkc-pid='${c.id}' class='${r.s==='done'?'dim':''}' tabindex='0' title='Klik untuk membuka tab Risiko di Child Project ${esc(c.name)}'><td><span class='badge' style='background:#F3F0FF;color:#5E4DB2'>${esc(c.key)}</span> ${esc(c.name)}</td><td>${RK_T[r.k]||'Risiko'}</td><td class='rk-t'><b>${esc(r.t)}</b></td><td><span class='rkc' style='color:${col[1]};background:${col[2]}'>${col[0]}</span></td><td>${esc(r.w||'–')}</td><td class='${late?'rk-late':''}'>${r.due?dmy(pd(r.due)):'–'}${late?' · lewat':''}</td><td>${RK_S[r.s]||'Terbuka'}</td><td>${tkCell}</td></tr>`};
   $('#view').innerHTML=`<div class='kpis rk'><div class='kpi'><small>Risiko terbuka</small><strong>${op.filter(r=>r.k==='risk').length}</strong></div><div class='kpi'><small>Isu terbuka</small><strong>${op.filter(r=>r.k==='issue').length}</strong></div><div class='kpi${op.some(r=>r.i==='tinggi')?' bad':''}'><small>Dampak tinggi (terbuka)</small><strong>${op.filter(r=>r.i==='tinggi').length}</strong></div><div class='kpi${od.length?' bad':''}'><small>Lewat target</small><strong>${od.length}</strong></div></div>
   <div class='tb'><button class='btn' id='rkAdd'>+ Tambah risiko / isu</button><div class='seg'>${[['','Semua'],['risk','Risiko'],['issue','Isu']].map(([k,n])=>`<button data-rkt='${k}' class='${k===ft?'on':''}'>${n}</button>`).join('')}</div><label class='sw' style='margin:0'><input type='checkbox' id='rkAll' ${all?'checked':''}> Tampilkan yang selesai</label><span class='hint'>${isPar?'Klik baris Child untuk membuka detail risikonya di Child Project.':'Klik baris untuk mengubah.'}</span></div>
   ${L.length?`<div class='rk-wrap'><table class='rk-tb'><thead><tr><th>Jenis</th><th>Uraian</th><th>Dampak</th><th>Tindak lanjut</th><th>PIC</th><th>Target</th><th>Status</th><th>Aktivitas</th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`:`<div class='empty'>${R.length?(ft?'Tidak ada yang cocok dengan filter ini.':'Semua risiko dan isu di proyek ini sudah selesai.'):(isPar?'Belum ada risiko atau isu langsung di level Parent Project.':'Belum ada risiko atau isu. Catat yang menghambat proyek di sini supaya tidak tercecer di chat.')}</div>`}
   ${isPar?`<div style='margin-top:16px'><h3 style='font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px'>Risiko &amp; Isu dari Child Project (${childFiltered.length})</h3>${childFiltered.length?`<div class='rk-wrap'><table class='rk-tb'><thead><tr><th>Child Project</th><th>Jenis</th><th>Uraian</th><th>Dampak</th><th>PIC</th><th>Target</th><th>Status</th><th>Aktivitas</th></tr></thead><tbody>${childFiltered.map(cRow).join('')}</tbody></table></div>`:`<div class='empty' style='padding:18px'>Tidak ada risiko atau isu terbuka di Child Project.</div>`}</div>`:''}`;
 }
-let rkEd=null;
-function openRisk(id){
+let rkEd=null,rkRetTask=null;
+function openRisk(id,presetTid,fromTaskOv){
   const p=proj(),r=id&&(p.risks||[]).find(x=>x.id===id);rkEd=r||null;
+  rkRetTask=fromTaskOv?((r&&r.tk)||presetTid||null):null;
   $('#mrk').textContent=r?'Ubah risiko / isu':'Tambah risiko / isu';
   $('#rkType').value=r?r.k:'risk';$('#rkTitle').value=r?r.t:'';$('#rkImp').value=r?r.i:'sedang';$('#rkAct').value=r?(r.a||''):'';$('#rkPIC').value=r?(r.w||''):'';
   $('#rkDue').value=r&&r.due?dmy(pd(r.due)):'';$('#rkSt').value=r?r.s:'open';
   $('#rkTask').innerHTML=`<option value=''>(Tidak terkait)</option>`+flatOrd().filter(t=>t.type!=='phase').map(t=>`<option value='${t.id}'>${esc(keyOf(t))} ${esc(t.title)}</option>`).join('');
-  $('#rkTask').value=r?(r.tk||''):'';
-  $('#rkErr').textContent='';$('#rkDel').style.display=r?'':'none';$('#ovRisk').classList.add('on');setTimeout(()=>$('#rkTitle').focus(),0)}
+  $('#rkTask').value=r?(r.tk||''):(presetTid||'');
+  $('#rkErr').textContent='';$('#rkDel').style.display=r?'':'none';
+  if(fromTaskOv)$('#ovTask').classList.remove('on');
+  $('#ovRisk').classList.add('on');setTimeout(()=>$('#rkTitle').focus(),0)}
 $('#rkSave').onclick=()=>{
   const p=proj(),t=$('#rkTitle').value.trim(),dv=$('#rkDue').value.trim(),dp=dv?pDMY(dv):null;
   if(!t)return $('#rkErr').textContent='Isi uraian dulu.';
@@ -7585,10 +7819,12 @@ $('#rkSave').onclick=()=>{
   const v={k:$('#rkType').value,t,i:$('#rkImp').value,a:$('#rkAct').value.trim(),w:$('#rkPIC').value.trim(),due:dp==null?'':fd(dp),s:$('#rkSt').value,tk:$('#rkTask').value};
   p.risks=p.risks||[];
   if(rkEd)Object.assign(rkEd,v);else p.risks.push(Object.assign({id:uid(),c:Date.now()},v));
-  closeAll();render()};
-$('#rkDel').onclick=()=>{if(!rkEd)return;const p=proj();p.risks=(p.risks||[]).filter(r=>r!==rkEd);closeAll();render()};
+  const backTid=rkRetTask;rkRetTask=null;
+  closeAll();render();if(backTid&&S.tasks.some(x=>x.id===backTid))openTask(backTid)};
+$('#rkDel').onclick=()=>{if(!rkEd)return;const p=proj();p.risks=(p.risks||[]).filter(r=>r!==rkEd);const backTid=rkRetTask;rkRetTask=null;closeAll();render();if(backTid&&S.tasks.some(x=>x.id===backTid))openTask(backTid)};
 ['rkTitle','rkDue'].forEach(i=>$('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#rkSave').click()}}));
 $('#view').addEventListener('click',e=>{if(S.view!=='risk')return;
+  if(e.target.closest('.rk-tk-link'))return;
   if(e.target.closest('#rkAdd'))return openRisk();
   const t=e.target.closest('[data-rkt]');if(t){S.rkT=t.dataset.rkt;return render()}
   const cr=e.target.closest('[data-rkc-pid]');if(cr){S.cur=cr.dataset.rkcPid;RESET=1;S.view='risk';return render()}
@@ -11032,19 +11268,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    [22] Template Server, Cloud Comments & Lampiran Storage, Realtime Sync
    ====================================================================== */
 (function(){
-  const BUCKET='rc-attachments';
-  const MAX_BYTES=10*1024*1024;
-  const ALLOWED_EXT=/\.(pdf|png|jpe?g|webp|gif|xlsx|xls|docx|doc|pptx|ppt|txt|csv)$/i;
   let tplSrvReady=true;
-  let cloudTaskReady=true;
-  let curAtts=[],curCmt=[],activePid='',activeTid='',cloudErr='';
+  window.__rcCloudCmtReady=false;
+  window.__rcCloudCmts=[];
+  let activePid='',activeTid='';
 
   const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fmtBytes=b=>{const n=Number(b)||0;if(n<1024)return n+' B';if(n<1024*1024)return(n/1024).toFixed(1)+' KB';return(n/(1024*1024)).toFixed(2)+' MB'};
-  const fmtDt=v=>{if(!v)return'—';try{return new Date(v).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(_){return String(v)}};
-  const isMissing=e=>/404|PGRST202|Could not find the function|tpl_|task_comment_|task_attachment_|project_signal_/i.test(String(e&&(e.message||e.status)||e||''));
-  const canEditCur=pid=>typeof ROLE==='undefined'||!ROLE.canEdit||ROLE.canEdit(pid)||Boolean(typeof AUTH!=='undefined'&&AUTH.admin&&AUTH.admin());
-  const safeFileSeg=name=>String(name||'file').replace(/[^a-zA-Z0-9._-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,80)||'file';
+  const isMissing=e=>/404|PGRST202|Could not find the function|tpl_|task_comment_|project_signal_/i.test(String(e&&(e.message||e.status)||e||''));
+  const isEdOrAdm=()=>Boolean((typeof ROLE!=='undefined'&&((ROLE.isAdm&&ROLE.isAdm())||(ROLE.isEditor&&ROLE.isEditor())))||(typeof AUTH!=='undefined'&&AUTH.admin&&AUTH.admin()));
 
   /* --- A. Template Proyek Tersinkron di Server --- */
   window.__rcSrvTemplates=[];
@@ -11139,212 +11370,62 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     }
   }
 
-  /* --- B. Komentar Cloud & Lampiran File (Supabase Storage Privat + Signed URL) --- */
-  function storageHeaders(extra){
-    const s=(typeof AUTH!=='undefined'&&AUTH.cur)?AUTH.cur():null;
-    const h={apikey:SB_KEY};
-    if(s&&s.access_token)h.Authorization='Bearer '+s.access_token;
-    return Object.assign(h,extra||{});
-  }
+  /* --- B. Komentar Tersinkron Terpadu (rc_task_comments + fallback t.cm) --- */
+  window.__rcCanUseCloudCmt=()=>typeof SB_ON!=='undefined'&&SB_ON&&Boolean(window.__rcCloudCmtReady)&&isEdOrAdm();
 
-  function renderCloudTaskBox(){
-    const box=document.getElementById('rcCloudTaskBox');
-    if(!box)return;
-    if(typeof SB_ON==='undefined'||!SB_ON||!activePid||!activeTid){box.hidden=true;return;}
-    box.hidden=false;
-    if(!cloudTaskReady){
-      box.innerHTML='<p class="rc-ctb-note">Lampiran &amp; komentar cloud siap dipakai setelah file <b>supabase-db-upgrade.sql</b> dijalankan di Supabase SQL Editor.</p>';
-      return;
+  async function loadCloudComments(){
+    if(typeof SB_ON==='undefined'||!SB_ON||!activePid||!activeTid){
+      window.__rcCloudCmts=[];return;
     }
-    let me='';try{me=localStorage.getItem('rencala.me')||''}catch(_){}
-    const canEd=canEditCur(activePid);
-    const attHTML=curAtts.length?curAtts.map(a=>`<div class="rc-att-row">
-      <div class="rc-att-info">
-        <span class="rc-att-name" title="${escH(a.file_name)}">${escH(a.file_name)}</span>
-        <span class="rc-att-meta">${fmtBytes(a.size_bytes)} · ${escH(a.uploader||'Tim')} · ${escH(fmtDt(a.created_at))}</span>
-      </div>
-      <div class="rc-att-acts">
-        <button type="button" class="btn ghost" data-att-open="${escH(a.storage_path)}">Buka</button>
-        ${(canEd&&a.can_delete)?`<button type="button" class="btn ghost" data-att-del="${escH(a.id)}" style="color:#B91C1C">Hapus</button>`:''}
-      </div>
-    </div>`).join(''):'<p class="rc-ctb-note">Belum ada lampiran file.</p>';
-
-    const cmtHTML=curCmt.length?curCmt.map(c=>`<div class="rc-ccmt-row">
-      <div class="rc-ccmt-body">
-        <div class="rc-ccmt-meta"><b>${escH(c.author||'Tim')}</b> · ${escH(fmtDt(c.created_at))}</div>
-        <div class="rc-ccmt-txt">${escH(c.body)}</div>
-      </div>
-      ${(canEd&&c.can_delete)?`<button type="button" class="rc-ccmt-del" data-ccmt-del="${escH(c.id)}" aria-label="Hapus komentar cloud">×</button>`:''}
-    </div>`).join(''):'<p class="rc-ctb-note">Belum ada komentar tersinkron.</p>';
-
-    box.innerHTML=`
-      <p class="rc-ctb-err" id="rcCtbErr">${escH(cloudErr)}</p>
-      <div class="rc-ctb-sec">
-        <div class="rc-ctb-h"><b>Lampiran file cloud (${curAtts.length})</b><small>Privat · maks 10 MB</small></div>
-        <div class="rc-att-list">${attHTML}</div>
-        <div class="rc-att-up">
-          <input type="file" id="rcAttFile" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.xlsx,.xls,.docx,.doc,.pptx,.ppt,.txt,.csv"/>
-          <button type="button" class="btn ghost" id="rcAttPick">+ Unggah lampiran</button>
-          <small class="rc-ctb-note">PDF, gambar, Office, TXT, CSV</small>
-        </div>
-      </div>
-      <div class="rc-ctb-sec">
-        <div class="rc-ctb-h"><b>Komentar cloud terpisah (${curCmt.length})</b><small>Aman edit paralel</small></div>
-        <div class="rc-ccmt-list">${cmtHTML}</div>
-        <div class="rc-ccmt-form">
-          <input type="text" id="rcCmtBy" maxlength="40" placeholder="Nama Anda" value="${escH(me)}"/>
-          <input type="text" id="rcCmtText" maxlength="1000" placeholder="Tulis komentar tersinkron…"/>
-          <button type="button" class="btn ghost" id="rcCmtSend">Kirim</button>
-        </div>
-      </div>`;
-  }
-
-  async function loadCloudTaskData(){
-    if(typeof SB_ON==='undefined'||!SB_ON||!activePid||!activeTid)return;
-    cloudErr='';
+    const reqPid=activePid,reqTid=activeTid;
     try{
-      const [ar,cr]=await Promise.all([
-        rpc('task_attachment_list',{p_project:activePid,p_task:activeTid}),
-        rpc('task_comment_list',{p_project:activePid,p_task:activeTid})
-      ]);
-      cloudTaskReady=true;
-      curAtts=(ar&&ar.ok&&Array.isArray(ar.items))?ar.items:[];
-      curCmt=(cr&&cr.ok&&Array.isArray(cr.items))?cr.items:[];
+      const r=await rpc('task_comment_list',{p_project:reqPid,p_task:reqTid});
+      if(activePid!==reqPid||activeTid!==reqTid)return;
+      window.__rcCloudCmtReady=true;
+      window.__rcCloudCmts=(r&&r.ok&&Array.isArray(r.items))?r.items:[];
+      if(typeof drawCK==='function')drawCK();
     }catch(e){
-      if(isMissing(e))cloudTaskReady=false;
-      else cloudErr='Belum dapat memuat lampiran/komentar cloud.';
-    }
-    renderCloudTaskBox();
-  }
-
-  async function uploadAttachment(file){
-    if(!file||!activePid||!activeTid)return;
-    cloudErr='';
-    if(file.size<=0||file.size>MAX_BYTES){cloudErr='Ukuran file harus di bawah 10 MB.';renderCloudTaskBox();return;}
-    if(!ALLOWED_EXT.test(file.name||'')){cloudErr='Format file tidak diizinkan. Gunakan PDF, gambar, Office, TXT, atau CSV.';renderCloudTaskBox();return;}
-    const btn=document.getElementById('rcAttPick');
-    if(btn){btn.disabled=true;btn.textContent='Mengunggah…';}
-    try{
-      if(typeof AUTH!=='undefined'&&AUTH.ensure)await AUTH.ensure();
-      const rand=(crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2,8));
-      const path=`${activePid}/${activeTid}/${rand}-${safeFileSeg(file.name)}`;
-      const encodedPath=path.split('/').map(encodeURIComponent).join('/');
-      const mime=file.type||'application/octet-stream';
-      const up=await fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${encodedPath}`,{
-        method:'POST',
-        headers:storageHeaders({'Content-Type':mime,'x-upsert':'false'}),
-        body:file
-      });
-      if(!up.ok)throw new Error('upload_'+up.status);
-      let uploader='Anggota tim';try{uploader=(document.getElementById('rcCmtBy')?.value||localStorage.getItem('rencala.me')||'').trim()||'Anggota tim'}catch(_){}
-      const reg=await rpc('task_attachment_add',{
-        p_project:activePid,p_task:activeTid,p_file_name:file.name,
-        p_storage_path:path,p_mime_type:mime,p_size_bytes:file.size,p_uploader_name:uploader
-      });
-      if(reg&&reg.ok&&reg.item){
-        curAtts=[reg.item,...curAtts];
-        if(typeof toast==='function')toast('Lampiran diunggah: '+file.name);
-      }else{
-        cloudErr='Gagal mencatat metadata lampiran di server.';
+      if(isMissing(e))window.__rcCloudCmtReady=false;
+      if(activePid===reqPid&&activeTid===reqTid){
+        window.__rcCloudCmts=[];
+        if(typeof drawCK==='function')drawCK();
       }
-    }catch(e){
-      cloudErr=String(e&&e.message||'').includes('upload_403')?'Akses unggah ditolak (khusus Admin/Editor).':'Gagal mengunggah file. Pastikan bucket privat rc-attachments sudah dibuat.';
-    }
-    renderCloudTaskBox();
-  }
-
-  async function openAttachment(path){
-    if(!path)return;
-    cloudErr='';
-    try{
-      if(typeof AUTH!=='undefined'&&AUTH.ensure)await AUTH.ensure();
-      const encodedPath=path.split('/').map(encodeURIComponent).join('/');
-      const r=await fetch(`${SB_URL}/storage/v1/object/sign/${BUCKET}/${encodedPath}`,{
-        method:'POST',
-        headers:storageHeaders({'Content-Type':'application/json'}),
-        body:JSON.stringify({expiresIn:300})
-      });
-      if(!r.ok)throw new Error('sign_'+r.status);
-      const d=await r.json();
-      const rawUrl=d&&d.signedURL?(d.signedURL.startsWith('http')?d.signedURL:(SB_URL+'/storage/v1'+d.signedURL)):'';
-      if(!rawUrl)throw new Error('empty_signed_url');
-      const a=document.createElement('a');
-      a.href=rawUrl;a.target='_blank';a.rel='noopener noreferrer';
-      document.body.appendChild(a);a.click();a.remove();
-    }catch(_){
-      cloudErr='Gagal membuat tautan unduhan sementara.';
-      renderCloudTaskBox();
     }
   }
 
-  async function sendCloudComment(){
-    const byEl=document.getElementById('rcCmtBy');
-    const txtEl=document.getElementById('rcCmtText');
-    const body=(txtEl?.value||'').trim();
-    const author=(byEl?.value||'').trim()||'Anggota tim';
-    if(!body||!activePid||!activeTid)return;
-    try{localStorage.setItem('rencala.me',author)}catch(_){}
-    cloudErr='';
-    const btn=document.getElementById('rcCmtSend');if(btn)btn.disabled=true;
+  window.__rcAddTaskComment=async function(pid,tid,author,body){
+    if(typeof SB_ON==='undefined'||!SB_ON||!pid||!tid||!body)return false;
     try{
-      const r=await rpc('task_comment_add',{p_project:activePid,p_task:activeTid,p_author:author,p_body:body});
+      const r=await rpc('task_comment_add',{p_project:pid,p_task:tid,p_author:author||'Anggota tim',p_body:body});
       if(r&&r.ok&&r.item){
-        curCmt.push(r.item);
-        if(txtEl)txtEl.value='';
-        if(typeof toast==='function')toast('Komentar cloud terkirim.');
-      }else{
-        cloudErr='Komentar tidak dapat disimpan.';
+        window.__rcCloudCmtReady=true;
+        if(activePid===pid&&activeTid===tid){
+          window.__rcCloudCmts=[...(window.__rcCloudCmts||[]),r.item];
+          if(typeof drawCK==='function')drawCK();
+          const inp=document.getElementById('cmNew');if(inp)inp.focus();
+        }
+        return true;
       }
     }catch(e){
-      cloudErr=String(e&&e.message||'').includes('42501')?'Hanya Admin atau Editor yang dapat mengirim komentar cloud.':'Gagal mengirim komentar cloud.';
+      if(isMissing(e))window.__rcCloudCmtReady=false;
     }
-    renderCloudTaskBox();
-  }
+    return false;
+  };
 
-  document.addEventListener('change',e=>{
-    if(e.target&&e.target.id==='rcAttFile'&&e.target.files&&e.target.files[0]){
-      uploadAttachment(e.target.files[0]);
-      e.target.value='';
+  window.__rcDelTaskComment=async function(id){
+    if(!id)return;
+    try{
+      const r=await rpc('task_comment_delete',{p_id:id});
+      if(r&&r.ok){
+        window.__rcCloudCmts=(window.__rcCloudCmts||[]).filter(x=>x.id!==id);
+        if(typeof drawCK==='function')drawCK();
+      }else if(typeof toast==='function'){
+        toast('Tidak dapat menghapus komentar ini.');
+      }
+    }catch(_){
+      if(typeof toast==='function')toast('Gagal menghapus komentar.');
     }
-  });
-  document.addEventListener('click',async e=>{
-    const t=e.target;if(!t||!t.closest)return;
-    if(t.closest('#rcAttPick')){const inp=document.getElementById('rcAttFile');if(inp)inp.click();return;}
-    if(t.closest('#rcCmtSend')){sendCloudComment();return;}
-    const op=t.closest('[data-att-open]');
-    if(op){openAttachment(op.dataset.attOpen);return;}
-    const delA=t.closest('[data-att-del]');
-    if(delA){
-      const id=delA.dataset.attDel;delA.disabled=true;
-      try{
-        const r=await rpc('task_attachment_delete',{p_id:id});
-        if(r&&r.ok){
-          curAtts=curAtts.filter(x=>x.id!==id);
-          if(r.storage_path){
-            const ep=r.storage_path.split('/').map(encodeURIComponent).join('/');
-            fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${ep}`,{method:'DELETE',headers:storageHeaders()}).catch(()=>{});
-          }
-          if(typeof toast==='function')toast('Lampiran dihapus.');
-        }else cloudErr='Tidak dapat menghapus lampiran ini.';
-      }catch(_){cloudErr='Gagal menghapus lampiran.';}
-      renderCloudTaskBox();return;
-    }
-    const delC=t.closest('[data-ccmt-del]');
-    if(delC){
-      const id=delC.dataset.ccmtDel;delC.disabled=true;
-      try{
-        const r=await rpc('task_comment_delete',{p_id:id});
-        if(r&&r.ok)curCmt=curCmt.filter(x=>x.id!==id);
-        else cloudErr='Tidak dapat menghapus komentar ini.';
-      }catch(_){cloudErr='Gagal menghapus komentar.';}
-      renderCloudTaskBox();return;
-    }
-  });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&e.target&&e.target.id==='rcCmtText'){
-      e.preventDefault();e.stopPropagation();sendCloudComment();
-    }
-  },true);
+  };
 
   {
     const ovT=document.getElementById('ovTask');
@@ -11356,10 +11437,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
           const p=typeof proj==='function'?proj():null;
           activePid=(p&&p.id)||'';
           activeTid=(typeof editing!=='undefined'&&editing&&editing.id)?String(editing.id):'';
-          curAtts=[];curCmt=[];cloudErr='';
-          if(activePid&&activeTid){renderCloudTaskBox();loadCloudTaskData();}
-          else{const box=document.getElementById('rcCloudTaskBox');if(box)box.hidden=true;}
-        }else if(!on&&was){activePid='';activeTid='';}
+          window.__rcCloudCmts=[];
+          if(activePid&&activeTid)loadCloudComments();
+        }else if(!on&&was){
+          activePid='';activeTid='';window.__rcCloudCmts=[];
+        }
         was=on;
       }).observe(ovT,{attributes:true,attributeFilter:['class']});
     }
@@ -11431,6 +11513,342 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initUpgrades,{once:true});
   else initUpgrades();
 })();
+</script>
+<script>
+/* ======================================================================
+   [24] Multi-Select Bulk Edit Aktivitas & Tautan Risiko/Isu ↔ Aktivitas
+   ====================================================================== */
+const RK_WARN_SVG=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.4 20h19.2L12 3.2Zm0 5.3a1 1 0 0 1 1 1v4.4a1 1 0 1 1-2 0V9.5a1 1 0 0 1 1-1Zm0 9.1a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>`;
+const RK_RANK={tinggi:0,sedang:1,rendah:2};
+
+function rkByTask(p){
+  const m={};
+  if(!p||!Array.isArray(p.risks))return m;
+  p.risks.forEach(r=>{
+    if(!r||r.s==='done'||!r.tk)return;
+    (m[r.tk]=m[r.tk]||[]).push(r);
+  });
+  Object.keys(m).forEach(k=>{
+    m[k].sort((a,b)=>((RK_RANK[a.i]??1)-(RK_RANK[b.i]??1))||((a.due?pd(a.due):9e15)-(b.due?pd(b.due):9e15)));
+  });
+  return m;
+}
+function rkMaxImp(list){
+  let best='rendah';
+  for(const r of list){
+    if((RK_RANK[r.i]??1)<(RK_RANK[best]??2))best=r.i;
+  }
+  return RK_I[best]?best:'sedang';
+}
+function rkTipText(list,mode){
+  const max=rkMaxImp(list),ml=(RK_I[max]||RK_I.sedang)[0];
+  const head=mode==='tab'
+    ?`${list.length} risiko/isu terbuka di Child ini (tertinggi: ${ml})`
+    :`${list.length} risiko/isu terbuka (tertinggi: ${ml})`;
+  const lines=list.slice(0,3).map(r=>`• [${RK_T[r.k]||'Risiko'} · ${(RK_I[r.i]||RK_I.sedang)[0]}] ${r.t}${r.due?' (target '+dmy(pd(r.due))+')':''}`);
+  if(list.length>3)lines.push(`… dan ${list.length-3} lainnya`);
+  return [head].concat(lines).join('\n');
+}
+function rkChipHTML(list,taskId,pid,mode,leftPx){
+  if(!list||!list.length)return '';
+  const max=rkMaxImp(list),first=list[0],tip=rkTipText(list,mode);
+  const isBar=mode==='bar';
+  const cls=`rk-ind imp-${max}${isBar?' rk-bar-ind':''}`;
+  const st=isBar?` style="left:${Math.max(2,Math.round(leftPx||0))}px"`:'';
+  const attrs=mode==='tab'
+    ?`data-rk-tab-pid="${esc(pid||'')}"`
+    :`data-rk-jump="${esc(first.id)}" data-rk-tid="${esc(taskId||'')}"${pid?` data-rk-pid="${esc(pid)}"`:''} data-rk-cnt="${list.length}"`;
+  return `<button type="button" class="${cls}" ${attrs}${st} title="${qa(tip)}" aria-label="${qa(tip)}">${RK_WARN_SVG}<b>${list.length}</b></button>`;
+}
+
+function drawTaskRisks(t){
+  const box=document.getElementById('taskRiskBox');
+  if(!box)return;
+  if(!t||t.type==='phase'){box.hidden=true;box.innerHTML='';return}
+  const p=proj();
+  const all=(p&&Array.isArray(p.risks)?p.risks:[]).filter(r=>r.tk===t.id);
+  const open=all.filter(r=>r.s!=='done').sort((a,b)=>((RK_RANK[a.i]??1)-(RK_RANK[b.i]??1))||((a.due?pd(a.due):9e15)-(b.due?pd(b.due):9e15)));
+  const doneCnt=all.length-open.length;
+  const rowsHtml=open.length
+    ?`<div class="tk-rk-list">`+open.map(r=>{
+        const col=RK_I[r.i]||RK_I.sedang,late=r.due&&pd(r.due)<today;
+        return `<button type="button" class="tk-rk-item" data-tk-rk-open="${esc(r.id)}" title="Klik untuk membuka detail risiko/isu">`
+          +`<span class="tk-rk-tag" style="color:${col[1]};background:${col[2]}">${esc(RK_T[r.k]||'Risiko')} · ${esc(col[0])}</span>`
+          +`<span class="tk-rk-txt">${esc(r.t)}</span>`
+          +(r.due?`<span class="tk-rk-due${late?' late':''}">${dmy(pd(r.due))}${late?' · lewat':''}</span>`:'')
+          +`</button>`;
+      }).join('')+`</div>`
+    :`<p class="tk-rk-empty">Belum ada risiko/isu terbuka untuk aktivitas ini${doneCnt?` (${doneCnt} sudah selesai)`:''}.</p>`;
+  box.hidden=false;
+  box.innerHTML=`<div class="tk-rk-head"><strong>${RK_WARN_SVG} Risiko &amp; isu terkait (${open.length} terbuka${doneCnt?' · '+doneCnt+' selesai':''})</strong><button type="button" class="tk-rk-add" data-tk-rk-new="${esc(t.id)}">+ Catat risiko</button></div>${rowsHtml}`;
+}
+
+function gotoTimelineTask(tid,pid){
+  if(!tid)return;
+  if(pid&&S.cur!==pid){S.cur=pid;RESET=1}
+  const tk=S.tasks.find(x=>x.id===tid);
+  if(tk&&tk.parent){S.collapsed=S.collapsed||{};S.collapsed[tk.parent]=false}
+  S.view='timeline';
+  render();
+  setTimeout(()=>{
+    const row=document.querySelector(`.tl-row[data-row-id="${tid}"]`)||document.querySelector(`.tl-left[data-id="${tid}"]`)?.closest('.tl-row');
+    if(!row)return;
+    try{row.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){row.scrollIntoView()}
+    row.classList.remove('rk-flash');
+    void row.offsetWidth;
+    row.classList.add('rk-flash');
+    setTimeout(()=>row.classList.remove('rk-flash'),2400);
+  },60);
+}
+
+/* --- Multi-Select / Bulk Edit Aktivitas --- */
+var BULK_ON=false,BULK_SEL=new Set(),BULK_PID='',BULK_LAST='';
+function bulkPrune(all){
+  if(BULK_PID!==S.cur){BULK_PID=S.cur;BULK_SEL.clear();BULK_LAST='';BULK_ON=false;return}
+  const valid=new Set((all||[]).filter(t=>t.type!=='phase').map(t=>t.id));
+  for(const id of Array.from(BULK_SEL)){if(!valid.has(id))BULK_SEL.delete(id)}
+}
+function toggleBulkMode(){
+  try{if(typeof ROLE!=='undefined'&&ROLE.canEdit&&!ROLE.canEdit(S.cur))return toast('Mode lihat saja. Tidak bisa ubah massal.')}catch(_){}
+  BULK_ON=!BULK_ON;
+  BULK_PID=S.cur;
+  if(!BULK_ON){BULK_SEL.clear();BULK_LAST=''}
+  render();
+}
+function bulkBarHTML(all,visTaskIds){
+  const pics=[...new Set(all.map(t=>(t.who||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
+  const phases=all.filter(t=>t.type==='phase');
+  return `<div class="bulk-bar" id="bulkBar" role="region" aria-label="Ubah massal aktivitas">
+    <div class="bulk-meta">
+      <span class="bulk-cnt"><b id="bkCnt">${BULK_SEL.size}</b> dipilih</span>
+      <button type="button" class="bulk-lnk" id="bkSelAll">Pilih semua (${visTaskIds.length})</button>
+      <button type="button" class="bulk-lnk" id="bkClear">Bersihkan</button>
+    </div>
+    <div class="bulk-fields">
+      <label class="bulk-f">PIC
+        <select id="bkWho" aria-label="Ubah PIC massal">
+          <option value="">– Tetap –</option>
+          <option value="__CLEAR__">(Kosongkan PIC)</option>
+          ${pics.map(n=>`<option value="${qa(n)}">${esc(n)}</option>`).join('')}
+          <option value="__NEW__">+ Nama baru…</option>
+        </select>
+        <input id="bkWhoNew" hidden="" maxLength="60" placeholder="Nama PIC baru" aria-label="Nama PIC baru">
+      </label>
+      <label class="bulk-f">Status
+        <select id="bkStat" aria-label="Ubah status massal">
+          <option value="">– Tetap –</option>
+          ${Object.keys(ST).map(k=>`<option value="${k}">${ST[k]}</option>`).join('')}
+        </select>
+      </label>
+      <label class="bulk-f">Prioritas
+        <select id="bkPrio" aria-label="Ubah prioritas massal">
+          <option value="">– Tetap –</option>
+          <option value="tinggi">Tinggi</option>
+          <option value="sedang">Sedang</option>
+          <option value="rendah">Rendah</option>
+        </select>
+      </label>
+      <label class="bulk-f">Fase
+        <select id="bkPhase" aria-label="Pindah fase massal">
+          <option value="">– Tetap –</option>
+          <option value="__NONE__">(Tanpa fase)</option>
+          ${phases.map(ph=>`<option value="${esc(ph.id)}">${esc(ph.title)}</option>`).join('')}
+        </select>
+      </label>
+    </div>
+    <div class="bulk-acts">
+      <button type="button" class="btn primary-bk" id="bkApply" disabled="">Terapkan</button>
+      <button type="button" class="btn ghost-bk" id="bkDone">Selesai</button>
+    </div>
+  </div>`;
+}
+function bulkSyncUI(){
+  const n=BULK_SEL.size;
+  const cnt=document.getElementById('bkCnt');if(cnt)cnt.textContent=String(n);
+  const tbtn=document.getElementById('bulkToggle');if(tbtn)tbtn.textContent='☑ Pilih'+(n?' ('+n+')':'');
+  const clearBtn=document.getElementById('bkClear');if(clearBtn)clearBtn.hidden=n===0;
+  const who=document.getElementById('bkWho'),whoNew=document.getElementById('bkWhoNew');
+  const stat=document.getElementById('bkStat'),prio=document.getElementById('bkPrio'),phase=document.getElementById('bkPhase');
+  const isNewWho=who&&who.value==='__NEW__';
+  if(whoNew)whoNew.hidden=!isNewWho;
+  const hasChange=Boolean(
+    (stat&&stat.value)||
+    (prio&&prio.value)||
+    (phase&&phase.value)||
+    (who&&who.value&&(!isNewWho||(whoNew&&whoNew.value.trim())))
+  );
+  const ap=document.getElementById('bkApply');if(ap)ap.disabled=(n===0||!hasChange);
+  const visCbs=Array.from(document.querySelectorAll('#tl input.bk-cb[data-bulk]'));
+  const allCb=document.getElementById('bulkAll');
+  if(allCb){
+    const allOn=visCbs.length>0&&visCbs.every(c=>c.checked);
+    const someOn=visCbs.some(c=>c.checked);
+    allCb.checked=allOn;allCb.indeterminate=!allOn&&someOn;
+  }
+  document.querySelectorAll('#tl input.bk-cb[data-bulk-ph]').forEach(pc=>{
+    const pid=pc.dataset.bulkPh;
+    const kids=tasks().filter(k=>k.parent===pid&&k.type!=='phase'&&vis(k));
+    const onK=kids.filter(k=>BULK_SEL.has(k.id)).length;
+    pc.checked=kids.length>0&&onK===kids.length;
+    pc.indeterminate=onK>0&&onK<kids.length;
+  });
+}
+function applyBulkEdit(){
+  try{if(typeof ROLE!=='undefined'&&ROLE.canEdit&&!ROLE.canEdit(S.cur))return toast('Mode lihat saja. Tidak bisa ubah massal.')}catch(_){}
+  if(!BULK_SEL.size)return toast('Pilih minimal satu aktivitas dulu.');
+  const who=document.getElementById('bkWho'),whoNew=document.getElementById('bkWhoNew');
+  const stat=document.getElementById('bkStat'),prio=document.getElementById('bkPrio'),phase=document.getElementById('bkPhase');
+  const wVal=who?who.value:'';
+  const wNew=wVal==='__NEW__'?(whoNew?whoNew.value.trim():''):wVal==='__CLEAR__'?'':wVal;
+  const doWho=Boolean(wVal&&(wVal!=='__NEW__'||wNew));
+  const doStat=Boolean(stat&&stat.value);
+  const doPrio=Boolean(prio&&prio.value);
+  const doPhase=Boolean(phase&&phase.value);
+  if(!doWho&&!doStat&&!doPrio&&!doPhase)return toast('Pilih minimal satu perubahan untuk diterapkan.');
+  const pId=doPhase?(phase.value==='__NONE__'?'':phase.value):'';
+  const selected=tasks().filter(t=>t.type!=='phase'&&BULK_SEL.has(t.id));
+  if(!selected.length)return;
+  selected.forEach(t=>{
+    if(doWho)t.who=wNew;
+    if(doPrio)t.prio=prio.value;
+    if(doStat){
+      const ns=stat.value;
+      t.stat=ns;t.sm=true;delete t.sa;
+      if(typeof rcSyncLegacyStat==='function')rcSyncLegacyStat(t);
+      if(t.type!=='milestone'){
+        if(ns==='done')t.prog=100;
+        else if(ns==='open'&&(t.prog||0)===100)t.prog=0;
+      }
+    }
+    if(doPhase){
+      t.parent=pId;
+      if(pId){S.collapsed=S.collapsed||{};S.collapsed[pId]=false}
+    }
+  });
+  const parts=[];
+  if(doWho)parts.push('PIC: '+(wNew||'dikosongkan'));
+  if(doStat)parts.push('Status: '+ST[stat.value]);
+  if(doPrio)parts.push('Prioritas: '+prio.value);
+  if(doPhase){const ph=S.tasks.find(x=>x.id===pId);parts.push('Fase: '+(ph?ph.title:'Tanpa fase'))}
+  BULK_SEL.clear();BULK_LAST='';
+  render();
+  toast(`${selected.length} aktivitas diperbarui (${parts.join(', ')}). Tekan Ctrl+Z untuk membatalkan.`);
+}
+
+/* --- Delegated listeners (capture guard agar tidak bentrok dengan drag timeline) --- */
+document.addEventListener('pointerdown',e=>{
+  if(e.target&&e.target.closest&&e.target.closest('#view .bk-cb,#view .rk-ind,#view .rk-tk-link,#bulkBar'))e.stopPropagation();
+},true);
+
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t||!t.closest)return;
+  // Klik indikator risiko di Timeline / Parent Timeline / Kanban
+  const rkTab=t.closest('[data-rk-tab-pid]');
+  if(rkTab){e.stopPropagation();e.preventDefault();S.cur=rkTab.dataset.rkTabPid;RESET=1;S.view='risk';return render()}
+  const rkJump=t.closest('[data-rk-jump]');
+  if(rkJump){
+    e.stopPropagation();e.preventDefault();
+    const pid=rkJump.dataset.rkPid,tid=rkJump.dataset.rkTid,rid=rkJump.dataset.rkJump,cnt=Number(rkJump.dataset.rkCnt)||1;
+    if(pid&&S.cur!==pid){S.cur=pid;RESET=1;S.view='timeline';render()}
+    if(cnt>1&&tid){openTask(tid);setTimeout(()=>{const b=document.getElementById('taskRiskBox');if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'})},40)}
+    else openRisk(rid);
+    return;
+  }
+  // Klik link aktivitas di tab Risiko & isu
+  const rkGo=t.closest('[data-rk-goto]');
+  if(rkGo){e.stopPropagation();e.preventDefault();return gotoTimelineTask(rkGo.dataset.rkGoto,rkGo.dataset.rkPid)}
+  // Klik item risiko / tombol + Catat risiko di dalam #ovTask
+  const tkOpen=t.closest('[data-tk-rk-open]');
+  if(tkOpen){e.stopPropagation();e.preventDefault();return openRisk(tkOpen.dataset.tkRkOpen,null,true)}
+  const tkNew=t.closest('[data-tk-rk-new]');
+  if(tkNew){e.stopPropagation();e.preventDefault();return openRisk(null,tkNew.dataset.tkRkNew,true)}
+  // Tombol bar Bulk Edit
+  if(t.closest('#bkSelAll')){
+    ROWS.forEach(r=>{if(r.t&&r.t.type!=='phase')BULK_SEL.add(r.t.id)});
+    document.querySelectorAll('#tl input.bk-cb[data-bulk]').forEach(c=>{c.checked=true;c.closest('.tl-row')?.classList.add('bk-sel')});
+    return bulkSyncUI();
+  }
+  if(t.closest('#bkClear')){
+    BULK_SEL.clear();BULK_LAST='';
+    document.querySelectorAll('#tl input.bk-cb[data-bulk]').forEach(c=>{c.checked=false;c.closest('.tl-row')?.classList.remove('bk-sel')});
+    return bulkSyncUI();
+  }
+  if(t.closest('#bkApply'))return applyBulkEdit();
+  if(t.closest('#bkDone')){BULK_ON=false;BULK_SEL.clear();BULK_LAST='';return render()}
+  // Shift+click range pada checkbox aktivitas
+  const cb=t.closest('#tl input.bk-cb[data-bulk]');
+  if(cb&&e.shiftKey&&BULK_LAST){
+    const visIds=ROWS.filter(r=>r.t&&r.t.type!=='phase').map(r=>r.t.id);
+    const i1=visIds.indexOf(BULK_LAST),i2=visIds.indexOf(cb.dataset.bulk);
+    if(i1>=0&&i2>=0){
+      const [lo,hi]=i1<i2?[i1,i2]:[i2,i1];
+      const want=cb.checked;
+      for(let i=lo;i<=hi;i++){
+        const id=visIds[i];
+        if(want)BULK_SEL.add(id);else BULK_SEL.delete(id);
+      }
+      document.querySelectorAll('#tl input.bk-cb[data-bulk]').forEach(c=>{
+        const on=BULK_SEL.has(c.dataset.bulk);c.checked=on;c.closest('.tl-row')?.classList.toggle('bk-sel',on);
+      });
+      bulkSyncUI();
+    }
+  }
+});
+
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t)return;
+  if(t.id==='bulkAll'){
+    const visIds=ROWS.filter(r=>r.t&&r.t.type!=='phase').map(r=>r.t.id);
+    visIds.forEach(id=>{if(t.checked)BULK_SEL.add(id);else BULK_SEL.delete(id)});
+    document.querySelectorAll('#tl input.bk-cb[data-bulk]').forEach(c=>{
+      const on=BULK_SEL.has(c.dataset.bulk);c.checked=on;c.closest('.tl-row')?.classList.toggle('bk-sel',on);
+    });
+    return bulkSyncUI();
+  }
+  if(t.matches&&t.matches('#tl input.bk-cb[data-bulk-ph]')){
+    const pid=t.dataset.bulkPh;
+    tasks().filter(k=>k.parent===pid&&k.type!=='phase'&&vis(k)).forEach(k=>{
+      if(t.checked)BULK_SEL.add(k.id);else BULK_SEL.delete(k.id);
+    });
+    document.querySelectorAll('#tl input.bk-cb[data-bulk]').forEach(c=>{
+      const on=BULK_SEL.has(c.dataset.bulk);c.checked=on;c.closest('.tl-row')?.classList.toggle('bk-sel',on);
+    });
+    return bulkSyncUI();
+  }
+  if(t.matches&&t.matches('#tl input.bk-cb[data-bulk]')){
+    const id=t.dataset.bulk;
+    if(t.checked)BULK_SEL.add(id);else BULK_SEL.delete(id);
+    BULK_LAST=id;
+    t.closest('.tl-row')?.classList.toggle('bk-sel',t.checked);
+    return bulkSyncUI();
+  }
+  if(t.closest&&t.closest('#bulkBar')){
+    bulkSyncUI();
+    if(t.id==='bkWho'&&t.value==='__NEW__'){setTimeout(()=>document.getElementById('bkWhoNew')?.focus(),0)}
+  }
+});
+
+document.addEventListener('input',e=>{
+  if(e.target&&e.target.id==='bkWhoNew')bulkSyncUI();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.getElementById('ovRisk')?.classList.contains('on')&&rkRetTask){
+    const tid=rkRetTask;rkRetTask=null;
+    setTimeout(()=>{if(S.tasks.some(x=>x.id===tid))openTask(tid)},0);
+  }
+});
+document.addEventListener('click',e=>{
+  if(rkRetTask&&e.target&&e.target.closest&&e.target.closest('#ovRisk [data-close]')){
+    const tid=rkRetTask;rkRetTask=null;
+    setTimeout(()=>{if(S.tasks.some(x=>x.id===tid))openTask(tid)},0);
+  }
+});
+document.addEventListener('mousedown',e=>{
+  if(rkRetTask&&e.target&&e.target.id==='ovRisk'){
+    const tid=rkRetTask;rkRetTask=null;
+    setTimeout(()=>{if(S.tasks.some(x=>x.id===tid))openTask(tid)},0);
+  }
+});
 </script>
 </body>
 </html>
