@@ -4135,6 +4135,84 @@ header{
   #ovAdmShare .sh-head{flex-direction:column;gap:6px}
   #ovAdmShare .sh-vis{margin-top:0}
 }
+/* ======================================================================
+   [22] Template Server, Cloud Comments & Lampiran Storage (#ovSaveTpl, #ovTask)
+   ====================================================================== */
+#ovSaveTpl .modal{max-width:520px}
+#ovSaveTpl .tpl-mgr{
+  margin:14px 0 0;padding-top:12px;border-top:1px solid #E4E7EC;
+  display:flex;flex-direction:column;gap:7px;
+}
+#ovSaveTpl .tpl-mgr-h{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;font-weight:700;color:#475569;
+}
+#ovSaveTpl .tpl-list{
+  display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;padding-right:2px;
+}
+#ovSaveTpl .tpl-item{
+  display:flex;align-items:center;gap:8px;padding:7px 9px;
+  border:1px solid #E4E7EC;border-radius:8px;background:#F8FAFC;
+}
+#ovSaveTpl .tpl-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#ovSaveTpl .tpl-name{font-size:12.5px;font-weight:600;color:#0F172A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ovSaveTpl .tpl-sub{font-size:11px;color:#64748B;display:flex;align-items:center;gap:6px}
+#ovSaveTpl .tpl-badge{
+  font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid transparent;line-height:1.35;
+}
+#ovSaveTpl .tpl-badge.srv{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+#ovSaveTpl .tpl-badge.loc{background:#F1F5F9;border-color:#CBD5E1;color:#475569}
+#ovSaveTpl .tpl-item .btn{min-height:28px;padding:3px 9px;font-size:11.5px;border-radius:7px;color:#B91C1C;flex:none}
+#ovSaveTpl .tpl-item .btn:hover{background:#FEF2F2;color:#991B1B}
+#ovSaveTpl .tpl-empty{font-size:12px;color:#64748B;text-align:center;padding:10px;border:1px dashed #CBD5E1;border-radius:8px;background:#FAFBFC}
+
+#rcCloudTaskBox{
+  margin:12px 0 6px;padding:12px;border:1px solid #E4E7EC;border-radius:10px;background:#F8FAFC;
+  display:flex;flex-direction:column;gap:12px;
+}
+#rcCloudTaskBox[hidden]{display:none!important}
+.rc-ctb-sec{display:flex;flex-direction:column;gap:7px}
+.rc-ctb-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rc-ctb-h>b{font-size:12px;font-weight:700;color:#334155}
+.rc-ctb-h>small{font-size:11px;color:#64748B}
+.rc-ctb-note{font-size:11.5px;color:#64748B;line-height:1.4;margin:0}
+.rc-ctb-err{font-size:11.5px;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;border-radius:7px;padding:6px 9px;margin:0}
+.rc-ctb-err:empty{display:none}
+.rc-att-list,.rc-ccmt-list{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto;padding-right:2px}
+.rc-att-row,.rc-ccmt-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 9px;border:1px solid #E4E7EC;border-radius:8px;background:#FFFFFF;
+}
+.rc-ccmt-row{align-items:flex-start}
+.rc-att-info,.rc-ccmt-body{flex:1;min-width:0}
+.rc-att-name{
+  display:block;font-size:12.5px;font-weight:600;color:#0F172A;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.rc-att-meta,.rc-ccmt-meta{font-size:11px;color:#64748B;line-height:1.35}
+.rc-ccmt-txt{font-size:12.5px;color:#0F172A;line-height:1.45;white-space:pre-wrap;word-break:break-word;margin-top:2px}
+.rc-att-acts{display:flex;gap:5px;flex:none;align-items:center}
+.rc-att-acts .btn,.rc-ccmt-del{min-height:27px;padding:2px 8px;font-size:11.5px;border-radius:6px}
+.rc-ccmt-del{border:1px solid transparent;background:transparent;color:#94A3B8;cursor:pointer;flex:none}
+.rc-ccmt-del:hover{color:#B91C1C;background:#FEF2F2}
+.rc-att-up{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rc-att-up input[type="file"]{display:none}
+.rc-att-up .btn{min-height:31px;padding:4px 10px;font-size:12px;border-radius:7px}
+.rc-ccmt-form{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:6px;align-items:center}
+.rc-ccmt-form input{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  padding:0 9px!important;margin:0!important;font-size:12.5px!important;
+  border:1px solid #CBD5E1!important;border-radius:7px!important;background:#FFFFFF!important;
+}
+.rc-ccmt-form .btn{height:34px;min-height:34px;padding:0 12px;font-size:12px;border-radius:7px;white-space:nowrap}
+#ovTask.ro-ov #rcCloudTaskBox .rc-att-up,
+#ovTask.ro-ov #rcCloudTaskBox .rc-ccmt-form,
+#ovTask.ro-ov #rcCloudTaskBox .rc-ccmt-del,
+#ovTask.ro-ov #rcCloudTaskBox [data-att-del]{display:none!important}
+@media (max-width:600px){
+  .rc-ccmt-form{grid-template-columns:1fr auto}
+  .rc-ccmt-form #rcCmtBy{grid-column:1/-1}
+}
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
@@ -4184,7 +4262,7 @@ header{
   </div>
 </div>
 <div class="two"><label class="f" data-k="start"><span>Mulai</span><input id="fStart" placeholder="dd/mm/yyyy" maxLength="10" inputMode="numeric"/></label><label class="f" data-k="end"><span>Selesai</span><input id="fEnd" placeholder="dd/mm/yyyy" maxLength="10" inputMode="numeric"/></label><label class="f" data-k="prio"><span>Prioritas</span><select id="fPrio"><option value="tinggi">Tinggi</option><option value="sedang">Sedang</option><option value="rendah">Rendah</option></select></label><label class="f" data-k="pred"><span>Predecessor</span><input id="fPred" placeholder="Mis. 2, 3SS+1" title="ID aktivitas pendahulu, tipe FS/SS/FF/SF, dan jeda hari (lag). Contoh: 2, 3SS+1, 4FF-2" aria-label="Predecessor aktivitas"/></label></div>
-<label class="f" data-k="who"><span>PIC aktivitas (opsional)</span><input id="fWho" maxLength="60" placeholder="Nama penanggung jawab"/></label><label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxLength="1000" placeholder="Tulis catatan untuk aktivitas ini…"></textarea></label><div id="ckBox" style="margin:10px 0"></div>
+<label class="f" data-k="who"><span>PIC aktivitas (opsional)</span><input id="fWho" maxLength="60" placeholder="Nama penanggung jawab"/></label><label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxLength="1000" placeholder="Tulis catatan untuk aktivitas ini…"></textarea></label><div id="ckBox" style="margin:10px 0"></div><div id="rcCloudTaskBox" hidden=""></div>
 <p class="err" id="tErr"></p>
 <div class="acts acts-split"><div class="acts-grp acts-util"><button class="btn ghost" id="dupTask" type="button" title="Salin aktivitas ini (fase ikut menyalin isinya)">Duplikat</button><button class="btn ghost" id="shiftFrom" type="button" title="Geser jadwal aktivitas ini dan semua di bawahnya">Geser ↓</button><button class="btn danger" id="delTask" type="button">Hapus</button></div><div class="acts-grp acts-commit"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="saveTask" type="button">Simpan</button></div></div>
 </div>
@@ -4297,8 +4375,9 @@ header{
 </div>
 </div>
 <div class="ov" id="ovSaveTpl"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTplTitle"><h3 id="saveTplTitle">Simpan jadi template</h3>
-<p class="hint">Simpan struktur proyek ini di browser agar bisa dipakai ulang.</p>
+<p class="hint" id="saveTplHint">Simpan struktur proyek ini agar bisa dipakai ulang di perangkat Admin/Editor (tersinkron ke server bila aktif, otomatis tersimpan lokal bila offline).</p>
 <label class="f"><span>Nama template</span><input id="saveTplName" maxLength="60" placeholder="Mis. Template CR Standar"/></label><p class="err" id="saveTplErr"></p>
+<div class="tpl-mgr" id="tplMgrWrap"></div>
 <div class="acts"><button type="button" class="btn ghost" data-close="true">Batal</button><button type="button" class="btn" id="saveTplGo">Simpan template</button></div>
 </div>
 </div>
@@ -4917,7 +4996,7 @@ async function cloudPush(keep){
       try{
         markDirty(p.id);
         const r=await saveP(p.id,d,keep);
-        if(r.ok){clearDirty(p.id);if(r.rev!=null)REV[p.id]=r.rev;delete CONF[p.id];delete REMX[p.id];delete FORCE[p.id];SYNCED[p.id]=js;if(!LK[p.id])LK[p.id]={locked:false,ok:true}}
+        if(r.ok){clearDirty(p.id);if(r.rev!=null)REV[p.id]=r.rev;delete CONF[p.id];delete REMX[p.id];delete FORCE[p.id];SYNCED[p.id]=js;if(!LK[p.id])LK[p.id]={locked:false,ok:true};if(typeof window.__rcBumpSignal==='function')window.__rcBumpSignal(p.id,r.rev||REV[p.id]||0)}
         else{ok=false;if(r.err==="conflict")onConflict(p.id);else if(r.err==="badpw"||r.locked){if(r.locked&&typeof toast==="function")toast(lockMsg(r));LK[p.id]={locked:true,ok:false};delPW(p.id);render()}}
       }catch(e){ok=false;console.warn('simpan proyek gagal',p.id,e)}
     }
@@ -7272,7 +7351,7 @@ function applyTpl(p,k){
   const sd=pDMY(($('#pStart')||{value:''}).value||''),base=nextWork(sd==null?today:sd),s0=fd(base);
   const mk=x=>Object.assign({id:uid(),pid:p.id,stat:'open',status:'todo',prio:'sedang',who:'',parent:'',pred:'',prog:0,dur:1},x);
   const pt=$('#pTpl');
-  if(k&&String(k).startsWith('custom:')){
+  if(k&&(String(k).startsWith('custom:')||String(k).startsWith('srv:'))){
     const tpls=window.RencalaPatch&&typeof window.RencalaPatch.loadCustomTemplates==='function'?window.RencalaPatch.loadCustomTemplates():[];
     const tpl=tpls.find(x=>x.id===k);
     if(tpl&&Array.isArray(tpl.tasks)){
@@ -9260,7 +9339,7 @@ cloudLoad();
   /* -------------------------------------------------------------------------
    * Enhancement 2: Simpan proyek aktif sebagai template kustom
    * ------------------------------------------------------------------------- */
-  function loadCustomTemplates() {
+  function loadLocalTemplates() {
     try {
       const parsed = JSON.parse(localStorage.getItem(CUSTOM_TPL_KEY) || '[]');
       return Array.isArray(parsed) ? parsed : [];
@@ -9269,16 +9348,19 @@ cloudLoad();
     }
   }
 
-  function saveProjectAsTemplate(name, taskList) {
-    const cleanName = String(name || '').trim();
-    if (!cleanName) return null;
-    const id = `custom:${Date.now()}`;
+  function loadCustomTemplates() {
+    const srv = Array.isArray(window.__rcSrvTemplates) ? window.__rcSrvTemplates : [];
+    const loc = loadLocalTemplates().map(t => Object.assign({}, t, { source: t.source || 'local' }));
+    return [...srv, ...loc];
+  }
+
+  function buildTemplateTasks(taskList) {
     const sorted = (taskList || []).slice().sort((a, b) => {
       const ao = a.ord != null ? a.ord : (a.num || 0);
       const bo = b.ord != null ? b.ord : (b.num || 0);
       return ao - bo;
     });
-    const templateTasks = sorted.map(t => ({
+    return sorted.map(t => ({
       id: t.id,
       num: t.num,
       type: t.type || 'task',
@@ -9289,10 +9371,23 @@ cloudLoad();
       pred: t.pred || t.predecessor || '',
       note: t.note || ''
     }));
-    const next = [...loadCustomTemplates(), { id, name: cleanName, tasks: templateTasks, createdAt: wibTodayISO() }];
+  }
+
+  function saveProjectAsTemplate(name, taskList) {
+    const cleanName = String(name || '').trim();
+    if (!cleanName) return null;
+    const id = `custom:${Date.now()}`;
+    const templateTasks = buildTemplateTasks(taskList);
+    const next = [...loadLocalTemplates(), { id, name: cleanName, tasks: templateTasks, createdAt: wibTodayISO(), source: 'local' }];
     if (!safeStorageSet(CUSTOM_TPL_KEY, JSON.stringify(next))) return null;
     syncCustomTemplatesIntoDropdown();
-    return { id, name: cleanName, count: templateTasks.length };
+    return { id, name: cleanName, count: templateTasks.length, source: 'local' };
+  }
+
+  function deleteLocalTemplate(id) {
+    const next = loadLocalTemplates().filter(t => t.id !== id);
+    safeStorageSet(CUSTOM_TPL_KEY, JSON.stringify(next));
+    syncCustomTemplatesIntoDropdown();
   }
 
   function syncCustomTemplatesIntoDropdown() {
@@ -9303,7 +9398,9 @@ cloudLoad();
       const opt = document.createElement('option');
       opt.value = tpl.id;
       opt.dataset.customTpl = '1';
-      opt.textContent = `Template saya: ${tpl.name} (${tpl.tasks.length} item)`;
+      const prefix = tpl.source === 'server' ? 'Template tim (server)' : 'Template lokal';
+      const cnt = Array.isArray(tpl.tasks) ? tpl.tasks.length : 0;
+      opt.textContent = `${prefix}: ${tpl.name} (${cnt} item)`;
       sel.appendChild(opt);
     }
   }
@@ -9333,7 +9430,7 @@ cloudLoad();
     if (!go || !inp || go.dataset.rcWired) return;
     go.dataset.rcWired = '1';
 
-    function submit() {
+    async function submit() {
       const name = inp.value.trim();
       if (!name) {
         if (err) err.textContent = 'Isi nama template terlebih dahulu.';
@@ -9345,12 +9442,27 @@ cloudLoad();
         if (err) err.textContent = 'Proyek belum memiliki aktivitas untuk disimpan.';
         return;
       }
-      const saved = saveProjectAsTemplate(name, taskList);
-      if (saved) {
-        if (ov) ov.classList.remove('on');
-        if (typeof toast === 'function') toast(`Template "${saved.name}" tersimpan (${saved.count} item) dan siap dipilih di "+ Proyek baru".`);
-      } else if (err) {
-        err.textContent = 'Gagal menyimpan template ke penyimpanan browser.';
+      go.disabled = true;
+      if (err) err.textContent = '';
+      try {
+        if (typeof window.__rcSaveServerTemplate === 'function') {
+          const srv = await window.__rcSaveServerTemplate(name, buildTemplateTasks(taskList));
+          if (srv && srv.ok) {
+            syncCustomTemplatesIntoDropdown();
+            if (ov) ov.classList.remove('on');
+            if (typeof toast === 'function') toast(`Template "${srv.name}" tersimpan di server (${srv.count} item) dan tersedia untuk semua perangkat.`);
+            return;
+          }
+        }
+        const saved = saveProjectAsTemplate(name, taskList);
+        if (saved) {
+          if (ov) ov.classList.remove('on');
+          if (typeof toast === 'function') toast(`Template "${saved.name}" tersimpan lokal di browser (${saved.count} item).`);
+        } else if (err) {
+          err.textContent = 'Gagal menyimpan template.';
+        }
+      } finally {
+        go.disabled = false;
       }
     }
 
@@ -9415,6 +9527,10 @@ cloudLoad();
     evaluateScheduleRhythm,
     renderScheduleRhythmPanel,
     loadCustomTemplates,
+    loadLocalTemplates,
+    deleteLocalTemplate,
+    syncCustomTemplatesIntoDropdown,
+    buildTemplateTasks,
     saveProjectAsTemplate
   };
 })();
@@ -10910,6 +11026,410 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     else setTimeout(redeemHashIfPresent,150);
   }
   window.addEventListener('hashchange',redeemHashIfPresent);
+})();
+
+/* ======================================================================
+   [22] Template Server, Cloud Comments & Lampiran Storage, Realtime Sync
+   ====================================================================== */
+(function(){
+  const BUCKET='rc-attachments';
+  const MAX_BYTES=10*1024*1024;
+  const ALLOWED_EXT=/\.(pdf|png|jpe?g|webp|gif|xlsx|xls|docx|doc|pptx|ppt|txt|csv)$/i;
+  let tplSrvReady=true;
+  let cloudTaskReady=true;
+  let curAtts=[],curCmt=[],activePid='',activeTid='',cloudErr='';
+
+  const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtBytes=b=>{const n=Number(b)||0;if(n<1024)return n+' B';if(n<1024*1024)return(n/1024).toFixed(1)+' KB';return(n/(1024*1024)).toFixed(2)+' MB'};
+  const fmtDt=v=>{if(!v)return'—';try{return new Date(v).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(_){return String(v)}};
+  const isMissing=e=>/404|PGRST202|Could not find the function|tpl_|task_comment_|task_attachment_|project_signal_/i.test(String(e&&(e.message||e.status)||e||''));
+  const canEditCur=pid=>typeof ROLE==='undefined'||!ROLE.canEdit||ROLE.canEdit(pid)||Boolean(typeof AUTH!=='undefined'&&AUTH.admin&&AUTH.admin());
+  const safeFileSeg=name=>String(name||'file').replace(/[^a-zA-Z0-9._-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,80)||'file';
+
+  /* --- A. Template Proyek Tersinkron di Server --- */
+  window.__rcSrvTemplates=[];
+  async function loadServerTemplates(){
+    if(typeof SB_ON==='undefined'||!SB_ON||typeof rpc!=='function')return;
+    try{
+      const r=await rpc('tpl_list',{});
+      if(r&&r.ok&&Array.isArray(r.items)){
+        tplSrvReady=true;
+        window.__rcSrvTemplates=r.items.map(x=>Object.assign({},x,{source:'server'}));
+        if(window.RencalaPatch&&typeof window.RencalaPatch.syncCustomTemplatesIntoDropdown==='function'){
+          window.RencalaPatch.syncCustomTemplatesIntoDropdown();
+        }
+        renderTplManager();
+      }
+    }catch(e){
+      if(isMissing(e))tplSrvReady=false;
+    }
+  }
+
+  window.__rcSaveServerTemplate=async function(name,taskList){
+    if(typeof SB_ON==='undefined'||!SB_ON||!tplSrvReady)return{ok:false};
+    const isEd=(typeof ROLE!=='undefined'&&((ROLE.isAdm&&ROLE.isAdm())||(ROLE.isEditor&&ROLE.isEditor())))||(typeof AUTH!=='undefined'&&AUTH.admin&&AUTH.admin());
+    if(!isEd)return{ok:false};
+    try{
+      const r=await rpc('tpl_save',{p_name:name,p_tasks:taskList});
+      if(r&&r.ok&&r.item){
+        window.__rcSrvTemplates=[r.item,...window.__rcSrvTemplates.filter(x=>x.db_id!==r.item.db_id)];
+        renderTplManager();
+        return{ok:true,id:r.item.id,name:r.item.name,count:Array.isArray(r.item.tasks)?r.item.tasks.length:taskList.length};
+      }
+    }catch(e){
+      if(isMissing(e))tplSrvReady=false;
+    }
+    return{ok:false};
+  };
+
+  function renderTplManager(){
+    const wrap=document.getElementById('tplMgrWrap');
+    if(!wrap)return;
+    const all=(window.RencalaPatch&&typeof window.RencalaPatch.loadCustomTemplates==='function')?window.RencalaPatch.loadCustomTemplates():[];
+    const rows=all.map(t=>{
+      const isSrv=t.source==='server';
+      const cnt=Array.isArray(t.tasks)?t.tasks.length:0;
+      const canDel=isSrv?Boolean(t.can_delete):true;
+      return `<div class="tpl-item">
+        <div class="tpl-meta">
+          <span class="tpl-name" title="${escH(t.name)}">${escH(t.name)}</span>
+          <span class="tpl-sub"><span class="tpl-badge ${isSrv?'srv':'loc'}">${isSrv?'Server':'Lokal'}</span><span>${cnt} aktivitas</span></span>
+        </div>
+        ${canDel?`<button type="button" class="btn ghost" data-tpl-del="${escH(t.id)}" data-tpl-src="${isSrv?'srv':'loc'}" data-tpl-db="${escH(t.db_id||'')}">Hapus</button>`:''}
+      </div>`;
+    }).join('');
+    wrap.innerHTML=`<div class="tpl-mgr-h"><span>Template tersimpan (${all.length})</span><small style="font-weight:500;color:#64748B">${tplSrvReady?'Sinkron server aktif':'Mode lokal'}</small></div>
+      <div class="tpl-list">${rows||'<div class="tpl-empty">Belum ada template kustom.</div>'}</div>`;
+  }
+
+  document.addEventListener('click',async e=>{
+    const b=e.target&&e.target.closest&&e.target.closest('[data-tpl-del]');
+    if(!b)return;
+    const src=b.dataset.tplSrc,id=b.dataset.tplDel,dbId=b.dataset.tplDb;
+    if(src==='srv'&&dbId){
+      b.disabled=true;
+      try{
+        const r=await rpc('tpl_delete',{p_id:dbId});
+        if(r&&r.ok){
+          window.__rcSrvTemplates=window.__rcSrvTemplates.filter(x=>x.db_id!==dbId);
+          if(window.RencalaPatch&&window.RencalaPatch.syncCustomTemplatesIntoDropdown)window.RencalaPatch.syncCustomTemplatesIntoDropdown();
+          renderTplManager();
+          if(typeof toast==='function')toast('Template server dihapus.');
+        }else{
+          b.disabled=false;
+          if(typeof toast==='function')toast('Tidak dapat menghapus template ini.');
+        }
+      }catch(_){b.disabled=false;if(typeof toast==='function')toast('Gagal menghapus template server.')}
+    }else if(window.RencalaPatch&&window.RencalaPatch.deleteLocalTemplate){
+      window.RencalaPatch.deleteLocalTemplate(id);
+      renderTplManager();
+      if(typeof toast==='function')toast('Template lokal dihapus.');
+    }
+  });
+
+  {
+    const ovTpl=document.getElementById('ovSaveTpl');
+    if(ovTpl&&typeof MutationObserver!=='undefined'){
+      let was=false;
+      new MutationObserver(()=>{
+        const on=ovTpl.classList.contains('on');
+        if(on&&!was){renderTplManager();loadServerTemplates();}
+        was=on;
+      }).observe(ovTpl,{attributes:true,attributeFilter:['class']});
+    }
+  }
+
+  /* --- B. Komentar Cloud & Lampiran File (Supabase Storage Privat + Signed URL) --- */
+  function storageHeaders(extra){
+    const s=(typeof AUTH!=='undefined'&&AUTH.cur)?AUTH.cur():null;
+    const h={apikey:SB_KEY};
+    if(s&&s.access_token)h.Authorization='Bearer '+s.access_token;
+    return Object.assign(h,extra||{});
+  }
+
+  function renderCloudTaskBox(){
+    const box=document.getElementById('rcCloudTaskBox');
+    if(!box)return;
+    if(typeof SB_ON==='undefined'||!SB_ON||!activePid||!activeTid){box.hidden=true;return;}
+    box.hidden=false;
+    if(!cloudTaskReady){
+      box.innerHTML='<p class="rc-ctb-note">Lampiran &amp; komentar cloud siap dipakai setelah file <b>supabase-db-upgrade.sql</b> dijalankan di Supabase SQL Editor.</p>';
+      return;
+    }
+    let me='';try{me=localStorage.getItem('rencala.me')||''}catch(_){}
+    const canEd=canEditCur(activePid);
+    const attHTML=curAtts.length?curAtts.map(a=>`<div class="rc-att-row">
+      <div class="rc-att-info">
+        <span class="rc-att-name" title="${escH(a.file_name)}">${escH(a.file_name)}</span>
+        <span class="rc-att-meta">${fmtBytes(a.size_bytes)} · ${escH(a.uploader||'Tim')} · ${escH(fmtDt(a.created_at))}</span>
+      </div>
+      <div class="rc-att-acts">
+        <button type="button" class="btn ghost" data-att-open="${escH(a.storage_path)}">Buka</button>
+        ${(canEd&&a.can_delete)?`<button type="button" class="btn ghost" data-att-del="${escH(a.id)}" style="color:#B91C1C">Hapus</button>`:''}
+      </div>
+    </div>`).join(''):'<p class="rc-ctb-note">Belum ada lampiran file.</p>';
+
+    const cmtHTML=curCmt.length?curCmt.map(c=>`<div class="rc-ccmt-row">
+      <div class="rc-ccmt-body">
+        <div class="rc-ccmt-meta"><b>${escH(c.author||'Tim')}</b> · ${escH(fmtDt(c.created_at))}</div>
+        <div class="rc-ccmt-txt">${escH(c.body)}</div>
+      </div>
+      ${(canEd&&c.can_delete)?`<button type="button" class="rc-ccmt-del" data-ccmt-del="${escH(c.id)}" aria-label="Hapus komentar cloud">×</button>`:''}
+    </div>`).join(''):'<p class="rc-ctb-note">Belum ada komentar tersinkron.</p>';
+
+    box.innerHTML=`
+      <p class="rc-ctb-err" id="rcCtbErr">${escH(cloudErr)}</p>
+      <div class="rc-ctb-sec">
+        <div class="rc-ctb-h"><b>Lampiran file cloud (${curAtts.length})</b><small>Privat · maks 10 MB</small></div>
+        <div class="rc-att-list">${attHTML}</div>
+        <div class="rc-att-up">
+          <input type="file" id="rcAttFile" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.xlsx,.xls,.docx,.doc,.pptx,.ppt,.txt,.csv"/>
+          <button type="button" class="btn ghost" id="rcAttPick">+ Unggah lampiran</button>
+          <small class="rc-ctb-note">PDF, gambar, Office, TXT, CSV</small>
+        </div>
+      </div>
+      <div class="rc-ctb-sec">
+        <div class="rc-ctb-h"><b>Komentar cloud terpisah (${curCmt.length})</b><small>Aman edit paralel</small></div>
+        <div class="rc-ccmt-list">${cmtHTML}</div>
+        <div class="rc-ccmt-form">
+          <input type="text" id="rcCmtBy" maxlength="40" placeholder="Nama Anda" value="${escH(me)}"/>
+          <input type="text" id="rcCmtText" maxlength="1000" placeholder="Tulis komentar tersinkron…"/>
+          <button type="button" class="btn ghost" id="rcCmtSend">Kirim</button>
+        </div>
+      </div>`;
+  }
+
+  async function loadCloudTaskData(){
+    if(typeof SB_ON==='undefined'||!SB_ON||!activePid||!activeTid)return;
+    cloudErr='';
+    try{
+      const [ar,cr]=await Promise.all([
+        rpc('task_attachment_list',{p_project:activePid,p_task:activeTid}),
+        rpc('task_comment_list',{p_project:activePid,p_task:activeTid})
+      ]);
+      cloudTaskReady=true;
+      curAtts=(ar&&ar.ok&&Array.isArray(ar.items))?ar.items:[];
+      curCmt=(cr&&cr.ok&&Array.isArray(cr.items))?cr.items:[];
+    }catch(e){
+      if(isMissing(e))cloudTaskReady=false;
+      else cloudErr='Belum dapat memuat lampiran/komentar cloud.';
+    }
+    renderCloudTaskBox();
+  }
+
+  async function uploadAttachment(file){
+    if(!file||!activePid||!activeTid)return;
+    cloudErr='';
+    if(file.size<=0||file.size>MAX_BYTES){cloudErr='Ukuran file harus di bawah 10 MB.';renderCloudTaskBox();return;}
+    if(!ALLOWED_EXT.test(file.name||'')){cloudErr='Format file tidak diizinkan. Gunakan PDF, gambar, Office, TXT, atau CSV.';renderCloudTaskBox();return;}
+    const btn=document.getElementById('rcAttPick');
+    if(btn){btn.disabled=true;btn.textContent='Mengunggah…';}
+    try{
+      if(typeof AUTH!=='undefined'&&AUTH.ensure)await AUTH.ensure();
+      const rand=(crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2,8));
+      const path=`${activePid}/${activeTid}/${rand}-${safeFileSeg(file.name)}`;
+      const encodedPath=path.split('/').map(encodeURIComponent).join('/');
+      const mime=file.type||'application/octet-stream';
+      const up=await fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${encodedPath}`,{
+        method:'POST',
+        headers:storageHeaders({'Content-Type':mime,'x-upsert':'false'}),
+        body:file
+      });
+      if(!up.ok)throw new Error('upload_'+up.status);
+      let uploader='Anggota tim';try{uploader=(document.getElementById('rcCmtBy')?.value||localStorage.getItem('rencala.me')||'').trim()||'Anggota tim'}catch(_){}
+      const reg=await rpc('task_attachment_add',{
+        p_project:activePid,p_task:activeTid,p_file_name:file.name,
+        p_storage_path:path,p_mime_type:mime,p_size_bytes:file.size,p_uploader_name:uploader
+      });
+      if(reg&&reg.ok&&reg.item){
+        curAtts=[reg.item,...curAtts];
+        if(typeof toast==='function')toast('Lampiran diunggah: '+file.name);
+      }else{
+        cloudErr='Gagal mencatat metadata lampiran di server.';
+      }
+    }catch(e){
+      cloudErr=String(e&&e.message||'').includes('upload_403')?'Akses unggah ditolak (khusus Admin/Editor).':'Gagal mengunggah file. Pastikan bucket privat rc-attachments sudah dibuat.';
+    }
+    renderCloudTaskBox();
+  }
+
+  async function openAttachment(path){
+    if(!path)return;
+    cloudErr='';
+    try{
+      if(typeof AUTH!=='undefined'&&AUTH.ensure)await AUTH.ensure();
+      const encodedPath=path.split('/').map(encodeURIComponent).join('/');
+      const r=await fetch(`${SB_URL}/storage/v1/object/sign/${BUCKET}/${encodedPath}`,{
+        method:'POST',
+        headers:storageHeaders({'Content-Type':'application/json'}),
+        body:JSON.stringify({expiresIn:300})
+      });
+      if(!r.ok)throw new Error('sign_'+r.status);
+      const d=await r.json();
+      const rawUrl=d&&d.signedURL?(d.signedURL.startsWith('http')?d.signedURL:(SB_URL+'/storage/v1'+d.signedURL)):'';
+      if(!rawUrl)throw new Error('empty_signed_url');
+      const a=document.createElement('a');
+      a.href=rawUrl;a.target='_blank';a.rel='noopener noreferrer';
+      document.body.appendChild(a);a.click();a.remove();
+    }catch(_){
+      cloudErr='Gagal membuat tautan unduhan sementara.';
+      renderCloudTaskBox();
+    }
+  }
+
+  async function sendCloudComment(){
+    const byEl=document.getElementById('rcCmtBy');
+    const txtEl=document.getElementById('rcCmtText');
+    const body=(txtEl?.value||'').trim();
+    const author=(byEl?.value||'').trim()||'Anggota tim';
+    if(!body||!activePid||!activeTid)return;
+    try{localStorage.setItem('rencala.me',author)}catch(_){}
+    cloudErr='';
+    const btn=document.getElementById('rcCmtSend');if(btn)btn.disabled=true;
+    try{
+      const r=await rpc('task_comment_add',{p_project:activePid,p_task:activeTid,p_author:author,p_body:body});
+      if(r&&r.ok&&r.item){
+        curCmt.push(r.item);
+        if(txtEl)txtEl.value='';
+        if(typeof toast==='function')toast('Komentar cloud terkirim.');
+      }else{
+        cloudErr='Komentar tidak dapat disimpan.';
+      }
+    }catch(e){
+      cloudErr=String(e&&e.message||'').includes('42501')?'Hanya Admin atau Editor yang dapat mengirim komentar cloud.':'Gagal mengirim komentar cloud.';
+    }
+    renderCloudTaskBox();
+  }
+
+  document.addEventListener('change',e=>{
+    if(e.target&&e.target.id==='rcAttFile'&&e.target.files&&e.target.files[0]){
+      uploadAttachment(e.target.files[0]);
+      e.target.value='';
+    }
+  });
+  document.addEventListener('click',async e=>{
+    const t=e.target;if(!t||!t.closest)return;
+    if(t.closest('#rcAttPick')){const inp=document.getElementById('rcAttFile');if(inp)inp.click();return;}
+    if(t.closest('#rcCmtSend')){sendCloudComment();return;}
+    const op=t.closest('[data-att-open]');
+    if(op){openAttachment(op.dataset.attOpen);return;}
+    const delA=t.closest('[data-att-del]');
+    if(delA){
+      const id=delA.dataset.attDel;delA.disabled=true;
+      try{
+        const r=await rpc('task_attachment_delete',{p_id:id});
+        if(r&&r.ok){
+          curAtts=curAtts.filter(x=>x.id!==id);
+          if(r.storage_path){
+            const ep=r.storage_path.split('/').map(encodeURIComponent).join('/');
+            fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${ep}`,{method:'DELETE',headers:storageHeaders()}).catch(()=>{});
+          }
+          if(typeof toast==='function')toast('Lampiran dihapus.');
+        }else cloudErr='Tidak dapat menghapus lampiran ini.';
+      }catch(_){cloudErr='Gagal menghapus lampiran.';}
+      renderCloudTaskBox();return;
+    }
+    const delC=t.closest('[data-ccmt-del]');
+    if(delC){
+      const id=delC.dataset.ccmtDel;delC.disabled=true;
+      try{
+        const r=await rpc('task_comment_delete',{p_id:id});
+        if(r&&r.ok)curCmt=curCmt.filter(x=>x.id!==id);
+        else cloudErr='Tidak dapat menghapus komentar ini.';
+      }catch(_){cloudErr='Gagal menghapus komentar.';}
+      renderCloudTaskBox();return;
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&e.target&&e.target.id==='rcCmtText'){
+      e.preventDefault();e.stopPropagation();sendCloudComment();
+    }
+  },true);
+
+  {
+    const ovT=document.getElementById('ovTask');
+    if(ovT&&typeof MutationObserver!=='undefined'){
+      let was=false;
+      new MutationObserver(()=>{
+        const on=ovT.classList.contains('on');
+        if(on&&!was){
+          const p=typeof proj==='function'?proj():null;
+          activePid=(p&&p.id)||'';
+          activeTid=(typeof editing!=='undefined'&&editing&&editing.id)?String(editing.id):'';
+          curAtts=[];curCmt=[];cloudErr='';
+          if(activePid&&activeTid){renderCloudTaskBox();loadCloudTaskData();}
+          else{const box=document.getElementById('rcCloudTaskBox');if(box)box.hidden=true;}
+        }else if(!on&&was){activePid='';activeTid='';}
+        was=on;
+      }).observe(ovT,{attributes:true,attributeFilter:['class']});
+    }
+  }
+
+  /* --- C. Supabase Realtime Signals (fallback otomatis ke polling 30 detik) --- */
+  let rtWs=null,rtBeat=0,rtRetry=0,rtRef=1,rtBackoff=5000,rtDisabled=false;
+  window.__rcBumpSignal=function(pid,rev){
+    if(typeof SB_ON==='undefined'||!SB_ON||!pid||rtDisabled)return;
+    try{
+      if(typeof rpc==='function')rpc('project_signal_bump',{p_project:pid,p_rev:Number(rev)||0}).catch(e=>{if(isMissing(e))rtDisabled=true;});
+    }catch(_){}
+  };
+
+  function connectRealtime(){
+    if(rtDisabled||typeof SB_ON==='undefined'||!SB_ON||typeof WebSocket==='undefined'||rtWs)return;
+    try{
+      const wsBase=SB_URL.replace(/^http/i,'ws').replace(/\/+$/,'');
+      const ws=new WebSocket(`${wsBase}/realtime/v1/websocket?apikey=${encodeURIComponent(SB_KEY)}&vsn=1.0.0`);
+      rtWs=ws;
+      ws.onopen=()=>{
+        rtBackoff=5000;
+        const joinRef=String(rtRef++);
+        ws.send(JSON.stringify({
+          topic:'realtime:public:rc_project_signals',
+          event:'phx_join',
+          payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[{event:'*',schema:'public',table:'rc_project_signals'}]}},
+          ref:joinRef
+        }));
+        clearInterval(rtBeat);
+        rtBeat=setInterval(()=>{
+          if(ws.readyState===1)ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(rtRef++)}));
+        },25000);
+      };
+      ws.onmessage=ev=>{
+        try{
+          const msg=JSON.parse(ev.data);
+          if(msg&&msg.event==='phx_reply'&&msg.payload&&msg.payload.status==='error'&&msg.topic==='realtime:public:rc_project_signals'){
+            rtDisabled=true;try{ws.close()}catch(_){}return;
+          }
+          if(msg&&msg.event==='postgres_changes'&&msg.payload&&msg.payload.data&&msg.payload.data.record){
+            const rec=msg.payload.data.record;
+            const p=typeof proj==='function'?proj():null;
+            if(p&&rec.project_id===p.id&&Number(rec.rev)>(REV[p.id]||0)&&!pushing&&!cloudTimer&&!CONF[p.id]){
+              REMX[p.id]=1;
+              if(typeof syncBar==='function')syncBar();
+            }
+          }
+        }catch(_){}
+      };
+      ws.onclose=()=>{
+        clearInterval(rtBeat);rtWs=null;
+        if(!document.hidden&&!rtDisabled){
+          clearTimeout(rtRetry);
+          rtRetry=setTimeout(connectRealtime,rtBackoff);
+          rtBackoff=Math.min(rtBackoff*1.8,60000);
+        }
+      };
+      ws.onerror=()=>{try{ws.close()}catch(_){}};
+    }catch(_){rtWs=null;}
+  }
+
+  function initUpgrades(){
+    loadServerTemplates();
+    if(typeof AUTH!=='undefined'&&AUTH.onChange)AUTH.onChange(()=>loadServerTemplates());
+    setTimeout(connectRealtime,1800);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rtWs)connectRealtime()});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initUpgrades,{once:true});
+  else initUpgrades();
 })();
 </script>
 </body>
