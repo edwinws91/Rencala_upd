@@ -3989,6 +3989,77 @@ header{
 @media (prefers-reduced-motion:reduce){
   .rc-wel,.rc-wel-card,.rc-wel-gbar,.rc-wel-pbar i{transition:none}
 }
+
+/* ======================================================================
+   [21] Admin Share Links Manager (#ovAdmShare) — khusus Panel Admin
+   ====================================================================== */
+#ovAdmShare .modal{max-width:680px}
+.sh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sh-head h3{margin:0}
+.sh-vis{
+  flex:none;display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;
+  border:1px solid #E4E7EC;background:#F8FAFC;color:#475569;
+}
+.sh-vis.pub{background:#F0FDF4;border-color:#BBF7D0;color:#15803D}
+.sh-note{
+  margin:8px 0 12px;padding:9px 11px;border-radius:8px;
+  background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;
+  font-size:12px;line-height:1.45;
+}
+.sh-note.warn{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+.sh-form{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px;align-items:end;
+  padding:12px;border:1px solid #E4E7EC;border-radius:10px;background:#F8FAFC;margin-bottom:14px;
+}
+.sh-form .f{margin:0}
+.sh-form .f span{font-size:11px;font-weight:600;color:#475569;margin-bottom:4px;display:block}
+.sh-form input,.sh-form select{height:36px;padding:0 9px;font-size:13px;border-radius:8px;border:1px solid #CBD5E1;background:#FFFFFF;width:100%}
+.sh-form .btn{height:36px;white-space:nowrap;padding:0 13px;font-size:12.5px}
+.sh-list{display:flex;flex-direction:column;gap:9px;max-height:360px;overflow-y:auto;padding-right:2px}
+.sh-empty{
+  padding:22px 14px;text-align:center;border:1px dashed #CBD5E1;border-radius:10px;
+  color:#64748B;font-size:13px;background:#FAFBFC;
+}
+.sh-card{
+  border:1px solid #E4E7EC;border-radius:10px;background:#FFFFFF;padding:11px 12px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.sh-card.is-revoked,.sh-card.is-expired{background:#F8FAFC;opacity:.9}
+.sh-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sh-ttl{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+.sh-ttl b{font-size:13.5px;color:#0F172A;word-break:break-word}
+.sh-st{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;
+  border:1px solid transparent;line-height:1.3;
+}
+.sh-st.active{background:#F0FDF4;border-color:#BBF7D0;color:#15803D}
+.sh-st.expired{background:#FFFBEB;border-color:#FDE68A;color:#B45309}
+.sh-st.revoked{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.sh-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:#64748B}
+.sh-meta b{color:#334155;font-weight:600}
+.sh-url-row{display:flex;gap:6px;align-items:center}
+.sh-url-inp{
+  flex:1;min-width:0;height:32px;padding:0 9px;border:1px solid #E4E7EC;border-radius:7px;
+  background:#F8FAFC;font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#334155;
+}
+.sh-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sh-acts .btn{min-height:29px;padding:4px 9px;font-size:11.5px;border-radius:7px}
+.sh-acts .btn.danger{color:#B91C1C}
+.sh-acts .btn.danger:hover{background:#FEF2F2;color:#991B1B}
+.sh-logs{
+  border-top:1px solid #F1F5F9;padding-top:8px;font-size:11.5px;color:#475569;
+  display:flex;flex-direction:column;gap:4px;max-height:140px;overflow-y:auto;
+}
+.sh-log-row{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.sh-log-row small{color:#94A3B8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.sh-sum{font-size:11.5px;color:#64748B;margin:0 0 8px}
+@media (max-width:680px){
+  .sh-form{grid-template-columns:1fr 1fr}
+  .sh-form .sh-lbl-f,.sh-form .btn{grid-column:1/-1}
+  .sh-form .btn{width:100%;justify-content:center}
+  .sh-url-row{flex-direction:column;align-items:stretch}
+}
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
@@ -4132,6 +4203,22 @@ header{
 <label class="f"><span>Kode akses</span><div class="adm-code-modal-row"><input id="admCodeVal" type="text" readOnly="" placeholder="Belum ada kode"/><button type="button" class="btn ghost" id="admCodeCopy">Salin</button></div>
 </label><p class="err" id="admCodeErr"></p>
 <div class="acts acts-split"><div class="acts-grp acts-util"><button type="button" class="btn danger" id="admCodeClear">Hapus kode</button><button type="button" class="btn ghost" id="admCodeRefresh">↻ Buat kode baru</button></div><div class="acts-grp acts-commit"><button type="button" class="btn" data-close="true">Tutup</button></div></div>
+</div>
+</div>
+<div class="ov" id="ovAdmShare"><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="admShareTitle">
+<div class="sh-head"><h3 id="admShareTitle">Link Share Proyek</h3><span class="sh-vis" id="admShareVis">Privat</span></div>
+<p class="hint" id="admShareInfo"></p>
+<div class="sh-note" id="admShareNote" hidden=""></div>
+<div class="sh-form" id="admShareForm">
+  <label class="f sh-lbl-f"><span>Label link</span><input id="shLabel" type="text" maxlength="60" placeholder="Mis. Direksi, Klien A, Vendor"/></label>
+  <label class="f"><span>Tab awal</span><select id="shTab"><option value="timeline">Timeline</option><option value="dash">Overview</option><option value="board">Papan Kanban</option><option value="risk">Risiko &amp; isu</option></select></label>
+  <label class="f"><span>Masa berlaku</span><select id="shExp"><option value="7">7 hari</option><option value="14">14 hari</option><option value="30" selected="">30 hari</option><option value="90">90 hari</option><option value="365">1 tahun</option><option value="0">Tanpa batas</option></select></label>
+  <button type="button" class="btn" id="shCreateBtn">+ Buat link</button>
+</div>
+<p class="err" id="admShareErr"></p>
+<p class="sh-sum" id="admShareSum"></p>
+<div class="sh-list" id="admShareList"></div>
+<div class="acts acts-split"><div class="acts-grp acts-util"><button type="button" class="btn ghost" id="admShareReload">↻ Muat ulang</button></div><div class="acts-grp acts-commit"><button type="button" class="btn" data-close="true">Tutup</button></div></div>
 </div>
 </div>
 <div class="ov" id="ovSaveTpl"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTplTitle"><h3 id="saveTplTitle">Simpan jadi template</h3>
@@ -7704,7 +7791,7 @@ function admRowHTML(p,isChildRow,parProj,kidCount,collapsed,isLastChild){
   const b=(a,t,c,dis,tip)=>`<button class="btn ${c==null?'ghost':c}" data-pa="${a}" data-pid="${esc(p.id)}"${dis?' disabled':''}${tip?` title="${esc(tip)}"`:''}>${t}</button>`;
   const hasCode=!!(VIS[p.id]&&VIS[p.id].code),knownCode=hasCode?getAdminCode(p.id):'';
   const codePh=hasCode?'Kode aktif (↻ refresh)':'Belum ada kode';
-  const codeRow=`<div class="adm-code-row"><input type="text" class="adm-code-inp" readonly value="${esc(knownCode)}" placeholder="${esc(codePh)}" aria-label="Kode akses ${esc(p.name||p.id)}" title="${hasCode?(knownCode?'Kode akses (tidak bisa diedit langsung)':'Kode aktif di server. Klik ↻ untuk membuat kode baru agar tampil.'):'Belum ada kode akses. Klik Buat untuk membuat kode.'}">${knownCode?`<button type="button" class="btn ghost adm-code-btn" data-adm-copycode="${esc(p.id)}" title="Salin kode akses">Salin</button>`:''}<button type="button" class="btn ghost adm-code-btn" data-adm-refreshcode="${esc(p.id)}" title="${hasCode?'Buat ulang (refresh) kode akses baru':'Buat kode akses baru'}">${hasCode?'↻':'+ Buat'}</button>${hasCode?`<button type="button" class="btn ghost adm-code-btn danger" data-adm-clearcode="${esc(p.id)}" title="Hapus kode akses">×</button>`:''}</div>`;
+  const codeRow=`<div class="adm-code-row"><input type="text" class="adm-code-inp" readonly value="${esc(knownCode)}" placeholder="${esc(codePh)}" aria-label="Kode akses ${esc(p.name||p.id)}" title="${hasCode?(knownCode?'Kode akses (tidak bisa diedit langsung)':'Kode aktif di server. Klik ↻ untuk membuat kode baru agar tampil.'):'Belum ada kode akses. Klik Buat untuk membuat kode.'}">${knownCode?`<button type="button" class="btn ghost adm-code-btn" data-adm-copycode="${esc(p.id)}" title="Salin kode akses">Salin</button>`:''}<button type="button" class="btn ghost adm-code-btn" data-adm-refreshcode="${esc(p.id)}" title="${hasCode?'Buat ulang (refresh) kode akses baru':'Buat kode akses baru'}">${hasCode?'↻':'+ Buat'}</button>${hasCode?`<button type="button" class="btn ghost adm-code-btn danger" data-adm-clearcode="${esc(p.id)}" title="Hapus kode akses">×</button>`:''}<button type="button" class="btn ghost adm-code-btn" data-adm-share="${esc(p.id)}" title="Kelola link share (khusus Admin)">Link</button></div>`;
   const prefix=par&&kidCount>0
     ?`<button type="button" class="adm-exp" data-adm-tog="${esc(p.id)}" aria-expanded="${collapsed?'false':'true'}" title="${collapsed?'Tampilkan':'Sembunyikan'} ${kidCount} Child Project">${collapsed?'▸':'▾'}</button>`
     :isChildRow
@@ -9800,12 +9887,15 @@ cloudLoad();
       try{await adminClearCode(id)}catch(err){toast((err&&err.message)||'Gagal menghapus kode akses.')}finally{cl.disabled=false}
       return;
     }
+    const sh=e.target.closest&&e.target.closest('[data-adm-share]');
+    if(sh){if(typeof window.openAdmShare==='function')window.openAdmShare(sh.dataset.admShare);return}
     const b=e.target.closest&&e.target.closest('[data-pa]');if(!b||b.disabled)return;
     const id=b.dataset.pid,a=b.dataset.pa;
     if(!S.projects.some(p=>p.id===id))return;
     if(a==='open'){S.cur=id;RESET=1;S.view='dash';render();return}
     if(a==='info'){S.cur=id;document.getElementById('infoProj').click();return}
     if(a==='dup'){S.cur=id;document.getElementById('dupProj').click();return}
+    if(a==='share'){if(typeof window.openAdmShare==='function')window.openAdmShare(id);return}
     if(a==='vis')adminVis(id);if(a==='smp')adminSmp(id);if(a==='pfx')prefixOpen(id);if(a==='del')delOpen(id);
   });
   document.addEventListener('input',e=>{
@@ -9973,12 +10063,14 @@ cloudLoad();
     globe:admIcon('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'),
     star:admIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),
     refresh:admIcon('<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'),
+    link:admIcon('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
     trash:admIcon('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>')
   };
   function items(p){
     const v=VIS[p.id]||{},l=!!(LK[p.id]&&LK[p.id].locked),pub=v.vis==='public';
     return [
       l?{u:1,i:ICONS.unlock,t:'Buka kunci',d:'Hapus password proyek di server agar isinya bisa dibuka'}:null,
+      {a:'share',i:ICONS.link,t:'Kelola link share',d:'Buat banyak link, atur masa berlaku & statistik buka'},
       {a:'pfx',i:ICONS.tag,t:'Ubah Key proyek',d:l?'Buka kunci dulu untuk mengubah Key':'Prefix ID aktivitas (mis. ODL-1) & inisial ikon',dis:l},
       {a:'vis',i:pub?ICONS.lock:ICONS.globe,t:pub?'Jadikan privat':'Jadikan publik',d:pub?'Proyek kembali privat':'Bisa dilihat siapa pun yang tahu alamat web'},
       {a:'smp',i:ICONS.star,t:p.smp?'Bukan contoh':'Jadikan contoh',d:l?'Buka kunci dulu':pub?'Tampil di paling atas daftar untuk semua orang':'Jadikan publik dulu agar bisa menjadi contoh',dis:l||!pub},
@@ -10429,10 +10521,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
   let needWelcome=false;
   try{needWelcome=!localStorage.getItem(WEL_KEY)}catch(_){needWelcome=false}
-  if(needWelcome){
+  const hasShareHash=/^#share=[A-Za-z0-9_-]{16,128}$/.test(String(location.hash||''));
+  if(needWelcome&&!hasShareHash&&!window.__rcShareOpening){
     window.__rcWelPending=true;
     let opened=false;
-    const launch=()=>{if(opened)return;opened=true;setTimeout(()=>openWelcome(false),120)};
+    const launch=()=>{if(opened||window.__rcShareOpening)return;opened=true;setTimeout(()=>{if(!window.__rcShareOpening)openWelcome(false)},120)};
     if(typeof gateEl!=='undefined'&&gateEl){
       window.addEventListener('rencala:gate-off',launch,{once:true});
       setTimeout(launch,3500);
@@ -10440,6 +10533,308 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
       requestAnimationFrame(launch);
     }
   }
+})();
+
+/* ======================================================================
+   [21] Admin Share Links Manager (multi-link, expiry, revoke, logs)
+        + Pembuka link otomatis (#share=<token>) baca-saja
+   ====================================================================== */
+(function(){
+  const TAB_LABEL={dash:'Overview',timeline:'Timeline',board:'Papan Kanban',risk:'Risiko & isu'};
+  const ST_LABEL={active:'Aktif',expired:'Kadaluarsa',revoked:'Dicabut'};
+  const TOKEN_RE=/^[A-Za-z0-9_-]{16,128}$/;
+  const escHtml=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shareUrl=tok=>`${location.origin}${location.pathname}#share=${encodeURIComponent(tok)}`;
+  const fmtDT=iso=>{
+    if(!iso)return '';
+    const d=new Date(iso);
+    if(isNaN(d))return '';
+    try{return d.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+    catch(_){return d.toISOString().slice(0,16).replace('T',' ')}
+  };
+  const fmtDate=iso=>{
+    if(!iso)return 'Tanpa batas';
+    const d=new Date(iso);
+    if(isNaN(d))return '—';
+    try{return 's/d '+d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+    catch(_){return 's/d '+d.toISOString().slice(0,10)}
+  };
+  const isMissingRpc=e=>/404|Could not find the function|admin_share_|share_redeem/i.test(String(e&&e.message||e||''));
+  async function copyText(text,okMsg){
+    if(!text)return;
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);
+      else{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+      if(typeof toast==='function')toast(okMsg||'Link share disalin');
+    }catch(_){if(typeof toast==='function')toast('Gagal menyalin otomatis. Salin link dari kotak teks.')}
+  }
+
+  let curPid=null,links=[],openLogs={},logsData={};
+  const ov=()=>document.getElementById('ovAdmShare');
+  const errEl=()=>document.getElementById('admShareErr');
+  const noteEl=()=>document.getElementById('admShareNote');
+  const listEl=()=>document.getElementById('admShareList');
+  const sumEl=()=>document.getElementById('admShareSum');
+  const setErr=m=>{const el=errEl();if(el)el.textContent=m||''};
+  const setNote=(m,warn)=>{const el=noteEl();if(!el)return;el.hidden=!m;el.textContent=m||'';el.classList.toggle('warn',!!warn)};
+
+  function isAdminPanel(){
+    return typeof AUTH!=='undefined'&&AUTH.admin()&&!AUTH.adminExpired()&&S.view==='admin'&&ADMIN_SESSION;
+  }
+
+  function renderList(){
+    const box=listEl(),sm=sumEl();
+    if(!box)return;
+    const activeCount=links.filter(x=>x.status==='active').length;
+    const totalOpens=links.reduce((a,x)=>a+(Number(x.open_count)||0),0);
+    if(sm)sm.textContent=links.length?`${links.length} link · ${activeCount} aktif · ${totalOpens} total pembukaan`:'';
+    if(!links.length){
+      box.innerHTML='<div class="sh-empty">Belum ada link share untuk proyek ini. Buat link pertama di atas untuk mulai membagikan tampilan baca-saja.</div>';
+      return;
+    }
+    box.innerHTML=links.map(l=>{
+      const url=shareUrl(l.token);
+      const st=ST_LABEL[l.status]?l.status:'active';
+      const tabLbl=TAB_LABEL[l.default_tab]||'Timeline';
+      const opens=Number(l.open_count)||0;
+      const lastTxt=l.last_opened_at?fmtDT(l.last_opened_at):'Belum pernah dibuka';
+      const logOpen=!!openLogs[l.id];
+      const lgArr=logsData[l.id];
+      const logHTML=logOpen?`<div class="sh-logs">${
+        lgArr===undefined?'<small>Memuat riwayat pembukaan…</small>':
+        !lgArr.length?'<small>Belum ada riwayat pembukaan untuk link ini.</small>':
+        lgArr.map(x=>`<div class="sh-log-row"><span>${escHtml(fmtDT(x.opened_at))}</span><small>${escHtml(x.viewer_uid?String(x.viewer_uid).slice(0,8)+'…':'anon')}</small></div>`).join('')
+      }</div>`:'';
+      return `<div class="sh-card is-${st}" data-sh-card="${escHtml(l.id)}">
+        <div class="sh-top">
+          <div class="sh-ttl"><b>${escHtml(l.label||'Link share')}</b><span class="sh-st ${st}">${escHtml(ST_LABEL[st])}</span></div>
+          <small style="color:#64748B;font-size:11px">${escHtml(tabLbl)}</small>
+        </div>
+        <div class="sh-meta">
+          <span>Masa berlaku: <b>${escHtml(fmtDate(l.expires_at))}</b></span>
+          <span>Dibuka: <b>${opens}×</b></span>
+          <span>Terakhir: <b>${escHtml(lastTxt)}</b></span>
+        </div>
+        <div class="sh-url-row">
+          <input type="text" class="sh-url-inp" readonly value="${escHtml(url)}" aria-label="URL share ${escHtml(l.label||'Link share')}"/>
+          <button type="button" class="btn ghost adm-code-btn" data-sh-copy="${escHtml(l.id)}">Salin link</button>
+        </div>
+        <div class="sh-acts">
+          <button type="button" class="btn ghost" data-sh-log="${escHtml(l.id)}">${logOpen?'Tutup riwayat':'Riwayat buka'}</button>
+          <button type="button" class="btn ghost" data-sh-ext="${escHtml(l.id)}" title="Perpanjang masa berlaku 30 hari dari sekarang">+30 hari</button>
+          <button type="button" class="btn ghost" data-sh-rev="${escHtml(l.id)}" data-sh-restore="${st==='revoked'?'1':'0'}">${st==='revoked'?'Aktifkan ulang':'Cabut link'}</button>
+          <button type="button" class="btn ghost danger" data-sh-del="${escHtml(l.id)}">Hapus</button>
+        </div>
+        ${logHTML}
+      </div>`;
+    }).join('');
+  }
+
+  async function loadLinks(){
+    if(!curPid||!isAdminPanel())return;
+    setErr('');
+    const box=listEl();
+    if(box)box.innerHTML='<div class="sh-empty">Memuat daftar link share…</div>';
+    try{
+      const r=await adminRpc('admin_share_list',{p_project:curPid});
+      links=Array.isArray(r&&r.links)?r.links:[];
+      renderList();
+    }catch(e){
+      links=[];
+      if(box)box.innerHTML='<div class="sh-empty">Daftar link belum tersedia.</div>';
+      if(isMissingRpc(e)){
+        setNote('Migrasi SQL belum dijalankan di Supabase. Jalankan file supabase-share-links.sql di Supabase SQL Editor lalu klik Muat ulang.',true);
+      }else{
+        setErr((e&&e.message)||'Gagal memuat daftar link share.');
+      }
+    }
+  }
+
+  async function openAdmShare(id){
+    if(!isAdminPanel()){
+      if(typeof toast==='function')toast('Fitur Link Share hanya dapat diakses oleh Admin di Panel Admin.');
+      return;
+    }
+    const p=(S.projects||[]).find(x=>x.id===id);
+    if(!p)return;
+    curPid=id;links=[];openLogs={};logsData={};
+    const isPub=!!(VIS[id]&&VIS[id].vis==='public');
+    const tEl=document.getElementById('admShareTitle');
+    const iEl=document.getElementById('admShareInfo');
+    const vEl=document.getElementById('admShareVis');
+    const lInp=document.getElementById('shLabel');
+    if(tEl)tEl.textContent='Link Share · '+(p.name||p.id);
+    if(iEl)iEl.textContent='Kelola link baca-saja untuk proyek ini. Setiap link bisa punya label, tab awal, masa berlaku, dan dicabut terpisah.';
+    if(vEl){vEl.textContent=isPub?'Publik':'Privat';vEl.classList.toggle('pub',isPub)}
+    if(lInp)lInp.value='';
+    setErr('');
+    setNote(isPub?'':'Proyek ini berstatus Privat. Pastikan hook grant di supabase-share-links.sql sudah dihubungkan agar penerima link otomatis mendapat akses baca tanpa kode.',false);
+    const modal=ov();if(modal)modal.classList.add('on');
+    await loadLinks();
+  }
+
+  async function createLink(){
+    if(!curPid||!isAdminPanel())return;
+    const btn=document.getElementById('shCreateBtn');
+    const lbl=(document.getElementById('shLabel')?.value||'').trim()||'Link share';
+    const tab=document.getElementById('shTab')?.value||'timeline';
+    const expDays=Number(document.getElementById('shExp')?.value??30);
+    setErr('');
+    if(btn)btn.disabled=true;
+    try{
+      const r=await adminRpc('admin_share_create',{
+        p_project:curPid,p_label:lbl,p_default_tab:tab,p_expires_days:expDays
+      });
+      if(!r||!r.ok||!r.link)throw new Error('Server gagal membuat link share.');
+      links.unshift(r.link);
+      if(document.getElementById('shLabel'))document.getElementById('shLabel').value='';
+      renderList();
+      await copyText(shareUrl(r.link.token),'Link share dibuat & disalin');
+    }catch(e){
+      if(isMissingRpc(e))setNote('Migrasi SQL belum dijalankan di Supabase. Jalankan file supabase-share-links.sql di Supabase SQL Editor lalu klik Muat ulang.',true);
+      else setErr((e&&e.message)||'Gagal membuat link share.');
+    }finally{if(btn)btn.disabled=false}
+  }
+
+  const crBtn=document.getElementById('shCreateBtn');
+  if(crBtn)crBtn.addEventListener('click',createLink);
+  const rlBtn=document.getElementById('admShareReload');
+  if(rlBtn)rlBtn.addEventListener('click',loadLinks);
+
+  const lContainer=listEl();
+  if(lContainer){
+    lContainer.addEventListener('click',async e=>{
+      const cp=e.target.closest('[data-sh-copy]');
+      if(cp){const l=links.find(x=>x.id===cp.dataset.shCopy);if(l)await copyText(shareUrl(l.token),'Link "'+l.label+'" disalin');return}
+      const lg=e.target.closest('[data-sh-log]');
+      if(lg){
+        const lid=lg.dataset.shLog;
+        openLogs[lid]=!openLogs[lid];
+        renderList();
+        if(openLogs[lid]&&logsData[lid]===undefined){
+          try{
+            const r=await adminRpc('admin_share_logs',{p_link_id:lid,p_limit:20});
+            logsData[lid]=Array.isArray(r&&r.logs)?r.logs:[];
+          }catch(_){logsData[lid]=[]}
+          renderList();
+        }
+        return;
+      }
+      const ex=e.target.closest('[data-sh-ext]');
+      if(ex){
+        const lid=ex.dataset.shExt;ex.disabled=true;setErr('');
+        try{
+          const r=await adminRpc('admin_share_update',{p_id:lid,p_expires_days:30,p_keep_expiry:false});
+          if(!r||!r.ok||!r.link)throw new Error('Gagal memperpanjang link.');
+          links=links.map(x=>x.id===lid?r.link:x);
+          renderList();
+          if(typeof toast==='function')toast('Masa berlaku diperpanjang 30 hari');
+        }catch(err){setErr((err&&err.message)||'Gagal memperpanjang link.')}
+        finally{ex.disabled=false}
+        return;
+      }
+      const rv=e.target.closest('[data-sh-rev]');
+      if(rv){
+        const lid=rv.dataset.shRev,restore=rv.dataset.shRestore==='1';
+        if(!restore&&typeof rcConfirm==='function'){
+          const ok=await rcConfirm('Cabut link share?','Link ini akan langsung berhenti bekerja bagi penerima. Link lain pada proyek ini tidak terpengaruh.','Cabut link',true);
+          if(!ok)return;
+        }
+        rv.disabled=true;setErr('');
+        try{
+          const r=await adminRpc('admin_share_revoke',{p_id:lid,p_restore:restore});
+          if(!r||!r.ok)throw new Error('Gagal mengubah status link.');
+          await loadLinks();
+          if(typeof toast==='function')toast(restore?'Link diaktifkan kembali':'Link dicabut');
+        }catch(err){setErr((err&&err.message)||'Gagal mengubah status link.')}
+        finally{rv.disabled=false}
+        return;
+      }
+      const dl=e.target.closest('[data-sh-del]');
+      if(dl){
+        const lid=dl.dataset.shDel;
+        const ok=typeof rcConfirm==='function'?await rcConfirm('Hapus link share?','Link dan seluruh riwayat pembukaannya akan dihapus permanen.','Hapus',true):false;
+        if(!ok)return;
+        dl.disabled=true;setErr('');
+        try{
+          const r=await adminRpc('admin_share_delete',{p_id:lid});
+          if(!r||!r.ok)throw new Error('Gagal menghapus link.');
+          links=links.filter(x=>x.id!==lid);
+          delete openLogs[lid];delete logsData[lid];
+          renderList();
+          if(typeof toast==='function')toast('Link share dihapus');
+        }catch(err){setErr((err&&err.message)||'Gagal menghapus link.')}
+        finally{dl.disabled=false}
+      }
+    });
+  }
+
+  window.openAdmShare=openAdmShare;
+
+  /* ---------- Pembuka otomatis link share (#share=<token>) ---------- */
+  async function redeemHashIfPresent(){
+    const rawHash=String(location.hash||'');
+    const m=/^#share=([^&]+)$/.exec(rawHash);
+    if(!m)return;
+    let tok='';
+    try{tok=decodeURIComponent(m[1]).trim()}catch(_){tok=''}
+    // Hapus token dari address bar secepatnya agar tidak tertinggal di screenshot/riwayat
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+    if(!TOKEN_RE.test(tok)){
+      if(typeof toast==='function')toast('Format link share tidak valid.');
+      return;
+    }
+    window.__rcShareOpening=true;
+    const wel=document.getElementById('rcWelcome');
+    if(wel)wel.hidden=true;
+    if(typeof SB_ON==='undefined'||!SB_ON){
+      if(typeof toast==='function')toast('Koneksi Supabase belum aktif untuk membuka link share.');
+      window.__rcShareOpening=false;
+      return;
+    }
+    try{
+      const r=await rpc('share_redeem',{p_token:tok});
+      if(!r||!r.ok){
+        const msg=r&&r.err==='expired'?'Link share ini sudah melewati masa berlaku. Minta link baru ke Admin.':
+                  r&&r.err==='revoked'?'Link share ini telah dicabut oleh Admin.':
+                  'Link share tidak valid atau sudah dihapus.';
+        if(typeof rcAlert==='function')rcAlert('Link Share Tidak Aktif',msg);
+        else if(typeof toast==='function')toast(msg);
+        return;
+      }
+      if(!S.projects.some(p=>p.id===r.project)){
+        await cloudLoad();
+      }
+      if(window.ROLE&&typeof ROLE.load==='function'){
+        try{await ROLE.load()}catch(_){}
+      }
+      if(S.projects.some(p=>p.id===r.project)){
+        S.cur=r.project;
+        RESET=1;
+        S.view=TAB_LABEL[r.default_tab]?r.default_tab:'timeline';
+        render();
+        if(typeof toast==='function')toast('Membuka via link share: '+(r.label||'Proyek'));
+      }else{
+        const msg='Link share valid ('+(r.label||'Proyek')+'), tetapi proyek Privat belum dapat dibuka otomatis. Hubungkan hook grant di supabase-share-links.sql atau gunakan kode akses.';
+        if(typeof toast==='function')toast(msg);
+      }
+    }catch(e){
+      if(isMissingRpc(e)){
+        if(typeof toast==='function')toast('Server belum menjalankan migrasi supabase-share-links.sql.');
+      }else{
+        if(typeof toast==='function')toast('Gagal membuka link share. Periksa koneksi Anda.');
+      }
+    }finally{
+      window.__rcShareOpening=false;
+    }
+  }
+
+  if(/^#share=/.test(String(location.hash||''))){
+    window.__rcShareOpening=true;
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(redeemHashIfPresent,150),{once:true});
+    else setTimeout(redeemHashIfPresent,150);
+  }
+  window.addEventListener('hashchange',redeemHashIfPresent);
 })();
 </script>
 </body>
