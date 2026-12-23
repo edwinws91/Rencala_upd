@@ -1427,6 +1427,26 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
 .adm-acc{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .adm-acc .admin-status{white-space:nowrap}
 .adm-vis{font-size:12px;color:var(--muted);white-space:nowrap}
+.adm-vis.pub{color:var(--ok,#15803D);font-weight:600}
+.adm-vis.listed{color:var(--accent,#1D4ED8);font-weight:600}
+.vis-opts{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.vis-opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;padding:11px 13px;border:1.5px solid var(--line-strong);border-radius:11px;background:var(--surface,#fff);color:var(--text);cursor:pointer;transition:border-color .12s,background .12s,box-shadow .12s}
+.vis-opt:hover{background:var(--surface-2)}
+.vis-opt.on{border-color:var(--accent,#1D4ED8);background:var(--accent-bg,#EFF6FF);box-shadow:0 0 0 2px var(--accent-ring,rgba(29,78,216,.14))}
+.vis-opt-ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--surface-3);color:var(--muted)}
+.vis-opt.on .vis-opt-ico{background:#fff;color:var(--accent,#1D4ED8)}
+.vis-opt-b{flex:1;min-width:0}
+.vis-opt-b b{display:block;font-size:13.5px;line-height:1.3}
+.vis-opt-b small{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+.vis-opt-rad{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong);flex:none;margin-top:3px;position:relative}
+.vis-opt.on .vis-opt-rad{border-color:var(--accent,#1D4ED8);background:var(--accent,#1D4ED8);box-shadow:inset 0 0 0 3px #fff}
+.gs-grp.gs-grp-lock{display:flex;align-items:center;gap:6px;margin-top:6px;border-top:1px solid var(--line);padding-top:9px}
+.gs-item.gs-locked .gs-ico{opacity:.9}
+.gs-req-btn{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--accent-bg,#EFF6FF);color:var(--accent,#1D4ED8);border:1px solid rgba(29,78,216,.22);white-space:nowrap}
+.gs-req-btn.wait{background:#FEF3C7;color:#92400E;border-color:rgba(146,64,14,.22)}
+.gs-req-btn.rej{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
+.gs-item.gs-locked:hover .gs-req-btn:not(.wait){background:var(--accent,#1D4ED8);color:#fff;border-color:var(--accent,#1D4ED8)}
+.gs-lock-svg{width:12px;height:12px;flex:none;opacity:.85}
 .adm-code-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
 .adm-code-inp{width:116px;min-width:94px;padding:4px 8px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface-2);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:default;user-select:all}
 .adm-code-inp::placeholder{font-family:inherit;letter-spacing:0;font-weight:500;font-size:11px;color:var(--subtle)}
@@ -4836,6 +4856,35 @@ body.ro .pc-arch-act{display:none!important}
 <label class="f"><span>Kode akses</span><div class="adm-code-modal-row"><input id="admCodeVal" type="text" readOnly="" placeholder="Belum ada kode"/><button type="button" class="btn ghost" id="admCodeCopy">Salin</button></div>
 </label><p class="err" id="admCodeErr"></p>
 <div class="acts acts-split"><div class="acts-grp acts-util"><button type="button" class="btn danger" id="admCodeClear">Hapus kode</button><button type="button" class="btn ghost" id="admCodeRefresh">↻ Buat kode baru</button></div><div class="acts-grp acts-commit"><button type="button" class="btn" data-close="true">Tutup</button></div></div>
+</div>
+</div>
+<div class="ov" id="ovAdmVis"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="admVisTitle"><h3 id="admVisTitle">Atur visibilitas proyek</h3>
+<p class="hint" id="admVisInfo"></p>
+<div class="vis-opts" id="admVisOpts" role="radiogroup" aria-label="Pilihan visibilitas">
+  <button type="button" class="vis-opt" data-vis-opt="private" role="radio" aria-checked="false">
+    <span class="vis-opt-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg></span>
+    <span class="vis-opt-b"><b>Privat (tersembunyi)</b><small>Tidak muncul di Cari cepat. Hanya bisa dibuka oleh yang sudah punya akses atau kode akses.</small></span>
+    <span class="vis-opt-rad" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="vis-opt" data-vis-opt="listed" role="radio" aria-checked="false">
+    <span class="vis-opt-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+    <span class="vis-opt-b"><b>Terdaftar / Terkunci</b><small>Muncul di Cari cepat hanya nama &amp; key-nya (tanpa aktivitas/risiko) dengan tombol Minta akses ke Admin.</small></span>
+    <span class="vis-opt-rad" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="vis-opt" data-vis-opt="public" role="radio" aria-checked="false">
+    <span class="vis-opt-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+    <span class="vis-opt-b"><b>Publik (baca saja)</b><small>Langsung bisa dibuka dan dilihat siapa pun yang mengakses alamat web ini.</small></span>
+    <span class="vis-opt-rad" aria-hidden="true"></span>
+  </button>
+</div>
+<p class="err" id="admVisErr"></p>
+<div class="acts"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="admVisSave" type="button">Simpan visibilitas</button></div>
+</div>
+</div>
+<div class="ov" id="ovViewReq"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="vrTitle"><h3 id="vrTitle">Minta akses lihat proyek</h3>
+<p class="hint" id="vrInfo"></p>
+<label class="f"><span>Nama Anda</span><input id="vrName" maxLength="40" autoComplete="name" placeholder="Nama yang dikenali admin"/></label><p class="err" id="vrErr"></p>
+<div class="acts"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="vrGo" type="button">Kirim permintaan</button></div>
 </div>
 </div>
 <div class="ov" id="ovAdmShare"><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="admShareTitle">
@@ -8556,7 +8605,9 @@ async function adminSignOut(reason){
 })();
 /* ===== Kode akses proyek (pengunjung) & kontrol visibilitas (Admin) ===== */
 function codeBar(){return `<div class="codebar"><div><b>Punya kode akses proyek?</b><span>Masukkan kode untuk membuka timeline proyek (hanya lihat).</span></div><button class="btn" id="openCode" type="button">Masukkan kode</button></div>`}
-function visLbl(id){const v=VIS[id]||{},a=[v.vis==='public'?'Publik':'Privat'];if(v.code)a.push('Kode aktif');return a.join(' · ')}
+function visKey(id){const v=(VIS[id]&&VIS[id].vis)||'private';return v==='public'?'public':v==='listed'?'listed':'private'}
+function visShort(id){const k=visKey(id);return k==='public'?'Publik':k==='listed'?'Terdaftar (terkunci)':'Privat'}
+function visLbl(id){const v=VIS[id]||{},a=[visShort(id)];if(v.code)a.push('Kode aktif');return a.join(' · ')}
 /* .codebar styles sudah terpusat di <style> utama */
 function openCodeModal(){
   let o=document.getElementById('ovCode');
@@ -8637,16 +8688,53 @@ function adminSmp(id){
   if(p.smp)delete p.smp;else p.smp=true;
   render();toast(p.smp?'Ditandai sebagai proyek contoh':'Tidak lagi proyek contoh');
 }
-async function adminVis(id){
-  const p=S.projects.find(x=>x.id===id),cur=(VIS[id]&&VIS[id].vis)||'private',nx=cur==='public'?'private':'public';
+let admVisCurId=null,admVisSel='private';
+function syncAdmVisOpts(){
+  document.querySelectorAll('#admVisOpts [data-vis-opt]').forEach(b=>{
+    const on=b.dataset.visOpt===admVisSel;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-checked',on?'true':'false');
+  });
+}
+function adminVis(id){
+  const p=S.projects.find(x=>x.id===id);if(!p)return;
+  const ov=$('#ovAdmVis');if(!ov)return;
+  admVisCurId=id;admVisSel=visKey(id);
+  const info=$('#admVisInfo'),err=$('#admVisErr');
+  if(info)info.textContent='Pilih siapa saja yang bisa melihat "'+(p.name||id)+'" di Cari cepat dan workspace.';
+  if(err)err.textContent='';
+  syncAdmVisOpts();
+  ov.classList.add('on');
+}
+document.addEventListener('click',e=>{
+  const opt=e.target.closest&&e.target.closest('#admVisOpts [data-vis-opt]');
+  if(opt){admVisSel=opt.dataset.visOpt;syncAdmVisOpts();const err=$('#admVisErr');if(err)err.textContent='';}
+});
+if($('#admVisSave'))$('#admVisSave').onclick=async()=>{
+  const id=admVisCurId,nx=admVisSel,p=S.projects.find(x=>x.id===id);
+  const cur=visKey(id),btn=$('#admVisSave'),err=$('#admVisErr');
+  if(!id)return;
+  if(nx===cur){closeAll();return}
   if(nx==='public'&&!(await rcConfirm('Jadikan proyek publik?','Jadikan "'+(p?p.name:id)+'" PUBLIK?\n\nSiapa pun yang tahu alamat web bisa melihat seluruh isinya (aktivitas, jadwal, risiko) dan menyalinnya. Pastikan ini proyek contoh berisi data karangan, bukan proyek asli.','Jadikan publik',false)))return;
-  if(nx==='private'&&!(await rcConfirm('Kembalikan ke privat?','Kembalikan "'+(p?p.name:id)+'" ke PRIVAT? Pengunjung tidak lagi melihat proyek ini.','Jadikan privat',false)))return;
+  if(nx==='private'&&!(await rcConfirm('Kembalikan ke privat?','Kembalikan "'+(p?p.name:id)+'" ke PRIVAT? Proyek tidak lagi muncul di Cari cepat bagi pengguna yang belum punya akses.','Jadikan privat',false)))return;
+  btn.disabled=true;if(err)err.textContent='';
   try{
     const r=await adminRpc('admin_set_visibility',{p_project:id,p_visibility:nx});
-    if(!r||r.ok!==true)throw new Error('Server menolak perubahan.');
-    VIS[id]=Object.assign(VIS[id]||{},{vis:nx});render();toast(nx==='public'?'Proyek kini publik':'Proyek kini privat');
-  }catch(e){toast((e&&e.message)||'Gagal mengubah visibilitas.')}
-}
+    if(!r||r.ok!==true){
+      if(nx==='listed'&&r&&(r.err==='badvis'||r.err==='bad_visibility'))throw new Error('Server belum mendukung opsi Terdaftar. Jalankan supabase-visibility-directory.sql di SQL Editor Supabase terlebih dulu.');
+      throw new Error('Server menolak perubahan.');
+    }
+    VIS[id]=Object.assign(VIS[id]||{},{vis:nx});
+    if(typeof window.rcInvalidateDir==='function')window.rcInvalidateDir();
+    closeAll();render();
+    toast(nx==='public'?'Proyek kini publik (baca saja)':nx==='listed'?'Proyek kini terdaftar (terkunci) di Cari cepat':'Proyek kini privat (tersembunyi)');
+  }catch(e){
+    const msg=(e&&e.message)||'Gagal mengubah visibilitas.';
+    if(err)err.textContent=(nx==='listed'&&/badvis|constraint|check|visibility|404/i.test(msg))
+      ?'Opsi Terdaftar belum aktif di database. Jalankan supabase-visibility-directory.sql di Supabase SQL Editor dulu.'
+      :msg;
+  }finally{btn.disabled=false}
+};
 let admCodeCurId=null;
 function syncAdmCodeModal(){
   const id=admCodeCurId,p=S.projects.find(x=>x.id===id),v=VIS[id]||{};
@@ -8742,7 +8830,8 @@ function admRowHTML(p,isChildRow,parProj,kidCount,collapsed,isLastChild){
   const acts=arch
     ?`${l?`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}${b('restore','Pulihkan','ghost',l,'Buka kunci dulu untuk memulihkan dari arsip')}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button>`
     :`${l?`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:''}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${par?'':b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?'':`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button>`;
-  return `<tr${rowCls?` class="${rowCls}"`:''}><td><div class="adm-pcell">${prefix}<div class="adm-proj adm-open" role="button" tabindex="0" data-pa="open" data-pid="${esc(p.id)}" title="Klik untuk membuka proyek"><span class="adm-av${isChildRow?' sm':''}" style="background:${esc(p.color||'#6B778C')}">${esc(String(p.key||'?').slice(0,2).toUpperCase())}</span><div class="adm-pt"><b>${esc(p.name||'Tanpa nama')}</b> ${kindTxt}${archTxt}<div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></div></div></div></td><td>${esc(ids||'—')}<div class="mut">${par?kidCount+' Child Project':n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><div class="adm-acc"><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><span class="adm-vis">${visLbl(p.id)}</span>${codeRow}</div></td><td><div class="admin-actions adm3">${acts}</div></td></tr>`;
+  const vk=visKey(p.id),vCls=vk==='public'?' pub':vk==='listed'?' listed':'';
+  return `<tr${rowCls?` class="${rowCls}"`:''}><td><div class="adm-pcell">${prefix}<div class="adm-proj adm-open" role="button" tabindex="0" data-pa="open" data-pid="${esc(p.id)}" title="Klik untuk membuka proyek"><span class="adm-av${isChildRow?' sm':''}" style="background:${esc(p.color||'#6B778C')}">${esc(String(p.key||'?').slice(0,2).toUpperCase())}</span><div class="adm-pt"><b>${esc(p.name||'Tanpa nama')}</b> ${kindTxt}${archTxt}<div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></div></div></div></td><td>${esc(ids||'—')}<div class="mut">${par?kidCount+' Child Project':n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><div class="adm-acc"><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><span class="adm-vis${vCls}">${visLbl(p.id)}</span>${codeRow}</div></td><td><div class="admin-actions adm3">${acts}</div></td></tr>`;
 }
 function admRows(){
   const q=ADMQ.trim().toLowerCase();
@@ -10630,13 +10719,15 @@ cloudLoad();
     if(!still()){R.pending=0;badge0();return}
     try{const d=await call('admin_delete_list',{});R.pending+=Array.isArray(d)?d.length:0}catch(e){warn('admin_delete_list',e)}
     if(!still()){R.pending=0;badge0();return}
+    try{const vr=await call('admin_view_req_list',{p_status:'pending'});R.pending+=Array.isArray(vr)?vr.length:0}catch(e){}
+    if(!still()){R.pending=0;badge0();return}
     const b=document.getElementById('goAdmin');
     if(b){
       let s=b.querySelector('.edbadge');
-      if(R.pending>0){if(!s){s=document.createElement('span');s.className='edbadge';b.appendChild(s)}s.textContent=R.pending;s.title=R.pending+' permintaan menunggu (akses edit / hapus proyek)'}
+      if(R.pending>0){if(!s){s=document.createElement('span');s.className='edbadge';b.appendChild(s)}s.textContent=R.pending;s.title=R.pending+' permintaan menunggu (akses lihat / edit / hapus proyek)'}
       else if(s)s.remove();
     }
-    if(R.pending!==before&&S.view==='admin'&&document.getElementById('rcEd'))adminList();
+    if(R.pending!==before&&S.view==='admin'){if(document.getElementById('rcEd'))adminList();if(document.getElementById('rcViewReq'))vrList();}
   }
   function decorEd(){
     const wrap=document.querySelector('.admin-wrap');
@@ -10671,7 +10762,66 @@ cloudLoad();
     const ed=wrap.querySelector('#rcEd');ed?ed.after(sec):wrap.appendChild(sec);
     sec.querySelector('#delReload').addEventListener('click',()=>{delList();pend()});
     delList();
+    decorVR();
   }
+  let VRF='pending';
+  function decorVR(){
+    const wrap=document.querySelector('.admin-wrap');
+    if(!wrap||wrap.querySelector('#rcViewReq'))return;
+    const sec=document.createElement('section');sec.className='admin-panel';sec.id='rcViewReq';
+    sec.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0;flex:1">Permintaan akses lihat</h3>'
+      +'<select id="vrFilter" aria-label="Filter status akses lihat"><option value="pending">Menunggu</option><option value="approved">Disetujui</option><option value="">Semua</option></select>'
+      +'<button class="btn ghost" id="vrReload" type="button">Muat ulang</button></div>'
+      +'<p class="admin-note">Setujui atau tolak permintaan akses lihat dari Cari cepat untuk proyek berstatus Terdaftar (terkunci).</p>'
+      +'<div id="vrBox"></div>';
+    const anchor=wrap.querySelector('#rcDel')||wrap.querySelector('#rcEd');
+    anchor?anchor.after(sec):wrap.appendChild(sec);
+    const f=sec.querySelector('#vrFilter');f.value=VRF;
+    f.addEventListener('change',()=>{VRF=f.value;vrList()});
+    sec.querySelector('#vrReload').addEventListener('click',()=>{vrList();pend()});
+    vrList();
+  }
+  function vrActs(r){
+    const a=(st,l,c)=>'<button class="btn'+(c?' '+c:'')+'" data-vr="'+st+'" data-vp="'+esc(r.project_id)+'" data-vu="'+esc(r.user_id)+'">'+l+'</button>';
+    if(r.status==='pending')return a('approved','Setujui')+a('rejected','Tolak','ghost');
+    if(r.status==='approved')return a('revoked','Cabut','ghost');
+    return a('approved','Setujui','ghost');
+  }
+  async function vrList(){
+    const box=document.getElementById('vrBox');if(!box)return;
+    box.innerHTML='<div class="admin-empty">Memuat…</div>';
+    try{
+      const L=await adminRpc('admin_view_req_list',{p_status:VRF||null});
+      if(!Array.isArray(L)||!L.length){box.innerHTML='<div class="admin-empty">'+(VRF==='pending'?'Tidak ada permintaan akses lihat yang menunggu.':'Belum ada data.')+'</div>';return}
+      box.innerHTML='<div style="overflow:auto"><table class="admin-table adm-log"><thead><tr><th>Proyek &amp; peminta</th><th>Diminta</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'
+        +L.map(r=>'<tr><td><b>'+esc(r.project_name||pname(r.project_id))+(r.project_key?' <span class="mut">['+esc(r.project_key)+']</span>':'')+'</b><div class="mut">'+esc(r.name||'Tanpa nama')+' · perangkat '+esc(String(r.user_id).slice(0,8))+'</div></td>'
+          +'<td>'+esc(when(r.requested_at))+'</td>'
+          +'<td><span class="admin-status '+(r.status==='approved'?'open':(r.status==='pending'?'':'locked'))+'">'+esc(ST[r.status]||r.status)+'</span></td>'
+          +'<td><div class="admin-actions">'+vrActs(r)+'</div></td></tr>').join('')
+        +'</tbody></table></div>';
+    }catch(e){
+      const msg=(e&&e.message)||'error';
+      if(/404|not found|could not find/i.test(msg)){
+        box.innerHTML='<div class="admin-empty">Fitur direktori belum aktif di server. Jalankan <b>supabase-visibility-directory.sql</b> di Supabase SQL Editor untuk mengaktifkan persetujuan akses lihat.</div>';
+      }else{
+        box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(msg)+'. Pastikan supabase-visibility-directory.sql sudah dijalankan.</div>';
+      }
+    }
+  }
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest&&e.target.closest('[data-vr]');if(!b)return;
+    const st=b.dataset.vr;
+    if(st==='revoked'&&!(await rcConfirm('Cabut akses lihat?','Cabut izin lihat perangkat ini untuk proyek tersebut?','Cabut akses',true)))return;
+    b.disabled=true;
+    try{
+      const r=await adminRpc('admin_view_req_decide',{p_project:b.dataset.vp,p_user:b.dataset.vu,p_status:st});
+      if(!r||r.ok!==true)throw new Error('Server menolak perubahan.');
+      toast(st==='approved'?'Akses lihat disetujui':st==='rejected'?'Permintaan ditolak':'Akses lihat dicabut');
+      if(typeof window.rcInvalidateDir==='function')window.rcInvalidateDir();
+      if(typeof window.rcBroadcast==='function')window.rcBroadcast('role');
+    }catch(err){toast(err.message||'Gagal memproses.')}
+    vrList();pend();
+  });
   async function delList(){
     const box=document.getElementById('delBox');if(!box)return;
     box.innerHTML='<div class="admin-empty">Memuat…</div>';
@@ -11073,12 +11223,12 @@ cloudLoad();
     trash:admIcon('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>')
   };
   function items(p){
-    const v=VIS[p.id]||{},l=!!(LK[p.id]&&LK[p.id].locked),pub=v.vis==='public',arch=!!p.archived;
+    const v=VIS[p.id]||{},l=!!(LK[p.id]&&LK[p.id].locked),vk=visKey(p.id),pub=vk==='public',arch=!!p.archived;
     return [
       l?{u:1,i:ICONS.unlock,t:'Buka kunci',d:'Hapus password proyek di server agar isinya bisa dibuka'}:null,
       {a:'share',i:ICONS.link,t:'Kelola link share',d:'Buat banyak link, atur masa berlaku & statistik buka'},
       {a:'pfx',i:ICONS.tag,t:'Ubah Key proyek',d:l?'Buka kunci dulu untuk mengubah Key':'Prefix ID aktivitas (mis. ODL-1) & inisial ikon',dis:l},
-      {a:'vis',i:pub?ICONS.lock:ICONS.globe,t:pub?'Jadikan privat':'Jadikan publik',d:pub?'Proyek kembali privat':'Bisa dilihat siapa pun yang tahu alamat web'},
+      {a:'vis',i:pub?ICONS.globe:ICONS.lock,t:'Atur visibilitas',d:'Saat ini: '+visShort(p.id)},
       {a:'smp',i:ICONS.star,t:p.smp?'Bukan contoh':'Jadikan contoh',d:l?'Buka kunci dulu':pub?'Tampil di paling atas daftar untuk semua orang':'Jadikan publik dulu agar bisa menjadi contoh',dis:l||!pub},
       l?null:{r:1,i:ICONS.refresh,t:'Kunci ulang',d:'Buat password baru dan kunci proyek di server'},
       'hr',
@@ -12504,6 +12654,90 @@ async function toggleArchiveProject(pid,forceRestore){
 
 /* --- Cari Cepat --- */
 let GS_TYPE='all',GS_ITEMS=[],GS_IDX=-1;
+let DIR_CACHE=[],DIR_TS=0,DIR_BUSY=false,DIR_ERR404=false,VR_CUR=null;
+const GS_LOCK_SVG='<svg class="gs-lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+window.rcInvalidateDir=()=>{DIR_TS=0;DIR_ERR404=false};
+async function loadDir(force){
+  if(typeof SB_ON==='undefined'||!SB_ON||typeof rpc!=='function')return DIR_CACHE;
+  const now=Date.now();
+  if(!force&&DIR_BUSY)return DIR_CACHE;
+  if(!force&&DIR_ERR404&&(now-DIR_TS)<60000)return DIR_CACHE;
+  if(!force&&DIR_TS&&(now-DIR_TS)<20000)return DIR_CACHE;
+  DIR_BUSY=true;
+  try{
+    const rows=await rpc('proj_directory',{});
+    DIR_ERR404=false;DIR_TS=Date.now();
+    DIR_CACHE=Array.isArray(rows)?rows.filter(r=>r&&r.id&&r.id!=='__settings'):[];
+    const ov=document.getElementById('ovGlobalSearch');
+    if(ov&&ov.classList.contains('on'))runGlobalSearch();
+  }catch(e){
+    DIR_TS=Date.now();
+    if(e&&/404/.test(String(e.message||'')))DIR_ERR404=true;
+  }finally{DIR_BUSY=false}
+  return DIR_CACHE;
+}
+function dirItemsFiltered(projects){
+  const own=new Set(projects.map(p=>p.id));
+  (S.projects||[]).forEach(p=>{if(!p.ph)own.add(p.id)});
+  return DIR_CACHE.filter(d=>d&&d.id&&!own.has(d.id)&&d.req_status!=='approved');
+}
+function openViewReqModal(it){
+  const ov=document.getElementById('ovViewReq');if(!ov||!it)return;
+  VR_CUR=it;
+  const info=document.getElementById('vrInfo'),inp=document.getElementById('vrName'),err=document.getElementById('vrErr');
+  const label=it.key?`${it.title} [${it.key}]`:it.title;
+  if(info)info.textContent=it.reqStatus==='pending'
+    ?`Permintaan akses lihat untuk "${label}" sedang menunggu persetujuan Admin. Anda bisa memperbarui nama bila perlu.`
+    :`Ajukan permintaan akses lihat untuk proyek "${label}" kepada Admin. Setelah disetujui, proyek akan muncul di Proyek Anda (baca saja).`;
+  let nm='';try{nm=(localStorage.getItem('rencala.me')||'').trim()}catch(e){}
+  if(inp)inp.value=nm;
+  if(err)err.textContent='';
+  ov.classList.add('on');
+  setTimeout(()=>{if(inp)inp.focus()},30);
+}
+if(document.getElementById('vrGo')){
+  document.getElementById('vrGo').addEventListener('click',async()=>{
+    const it=VR_CUR,inp=document.getElementById('vrName'),err=document.getElementById('vrErr'),btn=document.getElementById('vrGo');
+    if(!it||!inp||btn.disabled)return;
+    const nm=inp.value.trim();
+    if(nm.length<2){err.textContent='Isi nama Anda (minimal 2 huruf) agar admin mengenali Anda.';return}
+    btn.disabled=true;err.textContent='';
+    try{
+      const r=await rpc('view_access_request',{p_project:it.pid,p_name:nm});
+      if(!r||r.ok!==true){
+        err.textContent=r&&r.err==='notfound'?'Proyek tidak ditemukan di server.'
+          :r&&r.err==='notlisted'?'Proyek ini sudah tidak lagi berstatus Terdaftar.'
+          :r&&r.err==='name'?'Nama harus 2 sampai 40 huruf.'
+          :r&&r.err==='auth'?'Perangkat belum punya identitas. Muat ulang halaman lalu coba lagi.'
+          :'Permintaan gagal dikirim.';
+        return;
+      }
+      try{localStorage.setItem('rencala.me',nm)}catch(e){}
+      if(typeof window.rcRefreshMe==='function')window.rcRefreshMe();
+      if(typeof window.rcBroadcast==='function')window.rcBroadcast('name');
+      const hit=DIR_CACHE.find(d=>d.id===it.pid);
+      if(hit)hit.req_status=r.status||'pending';
+      closeAll();
+      if(r.status==='approved'){
+        toast('Akses lihat Anda sudah disetujui. Memuat proyek…');
+        DIR_TS=0;
+        if(typeof cloudLoad==='function'&&typeof SB_ON!=='undefined'&&SB_ON)await cloudLoad();
+      }else{
+        toast('Permintaan akses lihat terkirim. Tunggu persetujuan admin.');
+      }
+    }catch(e){
+      const msg=(e&&e.message)||'error';
+      err.textContent=/404/.test(msg)
+        ?'Fitur permintaan akses belum aktif di Supabase. Jalankan supabase-visibility-directory.sql dulu.'
+        :'Tidak dapat menghubungi server ('+msg+').';
+    }finally{btn.disabled=false}
+  });
+}
+if(document.getElementById('vrName')){
+  document.getElementById('vrName').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();document.getElementById('vrGo')?.click()}
+  });
+}
 function gsEscReg(s){return String(s||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 function gsHi(text,q){
   const raw=String(text||'');
@@ -12521,6 +12755,7 @@ function openGlobalSearch(initialQ){
   ov.classList.add('on');
   if(typeof initialQ==='string')inp.value=initialQ;
   runGlobalSearch();
+  loadDir(false);
   setTimeout(()=>{inp.focus();inp.select()},0);
 }
 function runGlobalSearch(){
@@ -12534,24 +12769,40 @@ function runGlobalSearch(){
   const ql=q.toLowerCase();
   const projects=S.projects.filter(p=>!p.ph&&(incArch||!p.archived));
   const lockedCnt=projects.filter(p=>LK[p.id]&&LK[p.id].locked&&!LK[p.id].ok).length;
+  const dirAll=dirItemsFiltered(projects);
   GS_ITEMS=[];GS_IDX=-1;
 
   if(!q){
     const rec=(S.recent||[]).map(id=>projects.find(p=>p.id===id)).filter(Boolean).slice(0,5);
     const list=rec.length?rec:projects.slice(0,6);
-    list.forEach(p=>GS_ITEMS.push({kind:'proj',pid:p.id,p,title:p.name,sub:[p.key,p.projectId,p.crId].filter(Boolean).join(' · ')||(isParent(p)?'Parent Project':'Proyek'),arch:!!p.archived}));
+    const parts=[];
+    if(list.length){
+      parts.push(`<div class="gs-grp">Proyek Anda</div>`);
+      list.forEach(p=>{
+        const it={kind:'proj',pid:p.id,p,title:p.name,sub:[p.key,p.projectId,p.crId].filter(Boolean).join(' · ')||(isParent(p)?'Parent Project':'Proyek'),arch:!!p.archived};
+        const idx=GS_ITEMS.length;GS_ITEMS.push(it);parts.push(gsItemHTML(it,idx,''));
+      });
+    }
+    if((GS_TYPE==='all'||GS_TYPE==='proj')&&dirAll.length){
+      const shownD=dirAll.slice(0,4);
+      parts.push(`<div class="gs-grp gs-grp-lock">${GS_LOCK_SVG}<span>Proyek lain (terkunci) · ${dirAll.length}</span></div>`);
+      shownD.forEach(d=>{
+        const it={kind:'dir',pid:d.id,key:d.key||'',color:d.color||'#64748B',title:d.name||d.id,sub:[d.key||'Proyek terdaftar','Akses terbatas · hanya nama & key'].filter(Boolean).join(' · '),reqStatus:d.req_status||''};
+        const idx=GS_ITEMS.length;GS_ITEMS.push(it);parts.push(gsItemHTML(it,idx,''));
+      });
+    }
     if(GS_ITEMS.length){
       GS_IDX=0;
-      res.innerHTML=`<div class="gs-grp">${rec.length?'Terakhir dibuka':'Proyek tersedia'}</div>`+GS_ITEMS.map((it,idx)=>gsItemHTML(it,idx,'')).join('');
+      res.innerHTML=parts.join('');
       res.querySelector('[data-gs-idx="0"]')?.classList.add('act');
     }else{
       res.innerHTML=`<div class="gs-empty">Belum ada proyek yang dapat dicari.</div>`;
     }
-    meta.textContent=`${projects.length-lockedCnt} proyek siap dicari${lockedCnt?' · '+lockedCnt+' terkunci':''}`;
+    meta.textContent=`${projects.length-lockedCnt} proyek Anda${lockedCnt?' · '+lockedCnt+' terkunci password':''}${dirAll.length?' · '+dirAll.length+' proyek lain (terkunci)':''}`;
     return;
   }
 
-  const hitsP=[],hitsT=[],hitsR=[];
+  const hitsP=[],hitsT=[],hitsR=[],hitsD=[];
   projects.forEach(p=>{
     const locked=!!(LK[p.id]&&LK[p.id].locked&&!LK[p.id].ok);
     const par=parentOf(p);
@@ -12583,12 +12834,20 @@ function runGlobalSearch(){
       });
     }
   });
+  if(GS_TYPE==='all'||GS_TYPE==='proj'){
+    dirAll.forEach(d=>{
+      const hay=[d.name,d.key].filter(Boolean).join(' ').toLowerCase();
+      if(hay.includes(ql)){
+        hitsD.push({kind:'dir',pid:d.id,key:d.key||'',color:d.color||'#64748B',title:d.name||d.id,sub:[d.key||'Proyek terdaftar','Akses terbatas · hanya nama & key'].filter(Boolean).join(' · '),reqStatus:d.req_status||''});
+      }
+    });
+  }
 
   const cap=25;
-  const gP=hitsP.slice(0,cap),gT=hitsT.slice(0,cap),gR=hitsR.slice(0,cap);
+  const gP=hitsP.slice(0,cap),gT=hitsT.slice(0,cap),gR=hitsR.slice(0,cap),gD=hitsD.slice(0,cap);
   const parts=[];
   if(gP.length){
-    parts.push(`<div class="gs-grp">Proyek · ${hitsP.length}</div>`);
+    parts.push(`<div class="gs-grp">Proyek Anda · ${hitsP.length}</div>`);
     gP.forEach(it=>{const idx=GS_ITEMS.length;GS_ITEMS.push(it);parts.push(gsItemHTML(it,idx,q))});
   }
   if(gT.length){
@@ -12599,6 +12858,10 @@ function runGlobalSearch(){
     parts.push(`<div class="gs-grp">Risiko &amp; Isu · ${hitsR.length}</div>`);
     gR.forEach(it=>{const idx=GS_ITEMS.length;GS_ITEMS.push(it);parts.push(gsItemHTML(it,idx,q))});
   }
+  if(gD.length){
+    parts.push(`<div class="gs-grp gs-grp-lock">${GS_LOCK_SVG}<span>Proyek lain (terkunci) · ${hitsD.length}</span></div>`);
+    gD.forEach(it=>{const idx=GS_ITEMS.length;GS_ITEMS.push(it);parts.push(gsItemHTML(it,idx,q))});
+  }
   if(!GS_ITEMS.length){
     res.innerHTML=`<div class="gs-empty">Tidak ditemukan hasil untuk “<b>${esc(q)}</b>”.${hasArch&&!incArch?'<br>Coba centang “Termasuk arsip”.':''}</div>`;
   }else{
@@ -12606,10 +12869,27 @@ function runGlobalSearch(){
     res.innerHTML=parts.join('');
     res.querySelector('[data-gs-idx="0"]')?.classList.add('act');
   }
-  const total=hitsP.length+hitsT.length+hitsR.length;
-  meta.textContent=`${total} hasil di ${projects.length-lockedCnt} proyek${lockedCnt?' · '+lockedCnt+' terkunci dilewati':''}${total>GS_ITEMS.length?' · tampil '+GS_ITEMS.length+' teratas':''}`;
+  const total=hitsP.length+hitsT.length+hitsR.length+hitsD.length;
+  meta.textContent=`${total} hasil${hitsD.length?' ('+hitsD.length+' terkunci)':''} di ${projects.length-lockedCnt} proyek Anda${total>GS_ITEMS.length?' · tampil '+GS_ITEMS.length+' teratas':''}`;
 }
 function gsItemHTML(it,idx,q){
+  if(it.kind==='dir'){
+    const st=it.reqStatus||'';
+    const ico=(it.key||'P').slice(0,2).toUpperCase();
+    const badge=st==='pending'
+      ?`<span class="gs-req-btn wait">Menunggu</span>`
+      :st==='rejected'||st==='revoked'
+        ?`<span class="gs-req-btn rej">Ajukan lagi</span>`
+        :`<span class="gs-req-btn">Minta akses</span>`;
+    return `<button type="button" class="gs-item gs-locked" role="option" data-gs-idx="${idx}">
+      <span class="gs-ico" style="background:${esc(it.color||'#64748B')}">${esc(ico)}</span>
+      <span class="gs-body">
+        <div class="gs-title" style="display:flex;align-items:center;gap:5px">${GS_LOCK_SVG}<span>${gsHi(it.title,q)}</span></div>
+        <div class="gs-sub">${gsHi(it.sub,q)}</div>
+      </span>
+      <span class="gs-meta">${badge}</span>
+    </button>`;
+  }
   const isP=it.kind==='proj',isR=it.kind==='risk';
   const rc=isR?(RK_I[it.imp]||RK_I.sedang):null;
   const icoStyle=isR?`background:${rc[2]};color:${rc[1]}`:isP?`background:${it.p.color||'#1D4ED8'}`:`background:#EFF6FF;color:#1D4ED8`;
@@ -12632,7 +12912,9 @@ function gsSelectItem(idx){
   const it=GS_ITEMS[idx];if(!it)return;
   const ov=document.getElementById('ovGlobalSearch');
   if(ov)ov.classList.remove('on');
-  if(it.kind==='proj'){
+  if(it.kind==='dir'){
+    openViewReqModal(it);
+  }else if(it.kind==='proj'){
     S.cur=it.pid;RESET=1;S.view='dash';render();
   }else if(it.kind==='task'){
     if(typeof gotoTimelineTask==='function')gotoTimelineTask(it.tid,it.pid);
