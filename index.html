@@ -1447,6 +1447,24 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
 .gs-req-btn.rej{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
 .gs-item.gs-locked:hover .gs-req-btn:not(.wait){background:var(--accent,#1D4ED8);color:#fff;border-color:var(--accent,#1D4ED8)}
 .gs-lock-svg{width:12px;height:12px;flex:none;opacity:.85}
+.vis-revoke-opt{display:flex;align-items:flex-start;gap:9px;margin:10px 0 2px;padding:10px 12px;border:1px solid #FDE68A;border-radius:10px;background:#FFFBEB;color:#92400E;font-size:12.5px;line-height:1.4;cursor:pointer}
+.vis-revoke-opt[hidden]{display:none!important}
+.vis-revoke-opt input{margin-top:2px;flex:none}
+.vis-revoke-opt b{display:block;color:#78350F;font-size:12.5px}
+.vis-revoke-opt small{display:block;color:#92400E;font-size:11.5px;margin-top:1px}
+.vr-note-disp{margin-top:3px;font-size:12px;color:#334155;background:#F1F5F9;border-left:2px solid #94A3B8;padding:3px 7px;border-radius:0 5px 5px 0;max-width:340px;white-space:normal;word-break:break-word}
+.vr-hbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 12px;border:1px solid #DCE3EC;border-radius:11px;background:#F8FAFC;font-size:12.5px;color:#334155}
+.vr-hbar[hidden]{display:none!important}
+.vr-hbar-lbl{font-weight:700;color:#0F172A;display:inline-flex;align-items:center;gap:5px;margin-right:2px;white-space:nowrap}
+.vr-hchip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 9px;border-radius:999px;border:1px solid #DCE3EC;background:#fff;font-size:12px;max-width:100%}
+.vr-hchip.pending{border-color:#FDE68A;background:#FFFBEB;color:#92400E}
+.vr-hchip.approved{border-color:#BBF7D0;background:#F0FDF4;color:#15803D}
+.vr-hchip.rejected,.vr-hchip.revoked{border-color:#E2E8F0;background:#F8FAFC;color:#475569}
+.vr-hchip-t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.vr-hchip-s{font-size:11px;opacity:.85;white-space:nowrap}
+.vr-hchip-act{border:0;background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 2px;white-space:nowrap}
+.vr-hchip-x{border:0;background:transparent;color:inherit;opacity:.65;cursor:pointer;font-size:14px;line-height:1;padding:0 2px;border-radius:4px}
+.vr-hchip-x:hover{opacity:1;background:rgba(15,23,42,.08)}
 .adm-code-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
 .adm-code-inp{width:116px;min-width:94px;padding:4px 8px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface-2);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:default;user-select:all}
 .adm-code-inp::placeholder{font-family:inherit;letter-spacing:0;font-weight:500;font-size:11px;color:var(--subtle)}
@@ -2810,6 +2828,7 @@ aside#side #projects .proj.is-child{
   body.side-min aside#side .side-add,
   body.side-min aside#side .side-badge,
   body.side-min aside#side .proj-title-txt,
+  body.side-min aside#side .gs-kbd,
   body.side-min aside#side .side-empty{display:none!important}
   body.side-min aside#side .side-label{
     width:28px;
@@ -2927,11 +2946,51 @@ aside#side #projects .proj.is-child{
   }
   body.side-min aside#side .grp[open] summary{display:none}
   body.side-min aside#side #goAdmin{
+    position:relative;
     margin-top:4px;
     padding-top:0!important;
     border-top:0!important;
     border-radius:8px!important;
   }
+  body.side-min aside#side #goAdmin .edbadge{
+    position:absolute;
+    top:1px;
+    right:1px;
+    margin:0;
+    min-width:16px;
+    height:16px;
+    padding:0 4px;
+    font-size:10px;
+    line-height:16px;
+    box-shadow:0 0 0 1.5px #F8FAFC;
+  }
+  body.side-min aside#side .grp:not([open]) summary{position:relative}
+  body.side-min aside#side .grp:not([open]):has(#goAdmin .edbadge) summary::after{
+    content:"";
+    position:absolute;
+    top:5px;
+    right:5px;
+    width:8px;
+    height:8px;
+    border-radius:999px;
+    background:#C9372C;
+    box-shadow:0 0 0 1.5px #F8FAFC;
+  }
+  body.side-min aside#side .side-arch{
+    width:100%;
+    margin:6px 0 0;
+    padding:6px 0 0;
+    border-top:1px solid #E4E7EC;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  body.side-min aside#side .side-arch:not([open]){
+    padding:0;
+    border-top:0;
+    margin:0;
+  }
+  body.side-min aside#side .side-arch>summary{display:none!important}
 }
 /* Mobile sidebar styling unified in [19] mobile section below */
 aside#side .proj{
@@ -3669,6 +3728,12 @@ header{
   body.side-min aside#side .grp[open] summary::before{content:'▾'!important;display:inline!important;font-size:11px;line-height:1}
   aside#side .grp summary .side-gear,
   body.side-min aside#side .grp summary .side-gear{display:none!important}
+  aside#side .gs-kbd,
+  body.side-min aside#side .gs-kbd{display:none!important}
+  aside#side .side-arch,
+  body.side-min aside#side .side-arch{display:block!important;width:auto!important;margin:8px 8px 4px!important;padding-top:6px!important;border-top:1px solid #E4E7EC!important}
+  aside#side .side-arch>summary,
+  body.side-min aside#side .side-arch>summary{display:flex!important}
   header{padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0!important}
   .crumb{display:none!important}
   .title-row{margin:0 0 10px!important;gap:8px!important;row-gap:6px!important;flex-wrap:wrap!important}
@@ -3839,206 +3904,295 @@ header{
 .rc-wel{
   position:fixed;inset:0;z-index:9980;
   display:flex;align-items:center;justify-content:center;
-  padding:20px;
+  padding:28px 24px;
   background:
-    radial-gradient(1000px 520px at 14% 12%,rgba(29,78,216,.08),transparent 62%),
-    radial-gradient(760px 440px at 88% 86%,rgba(15,23,42,.05),transparent 65%),
-    rgba(248,249,251,.985);
-  overflow-y:auto;
+    radial-gradient(640px 420px at 92% 10%,rgba(147,197,253,.32),transparent 70%),
+    radial-gradient(560px 380px at 96% 96%,rgba(96,165,250,.28),transparent 68%),
+    radial-gradient(520px 360px at 4% 88%,rgba(191,219,254,.26),transparent 70%),
+    linear-gradient(180deg,#F5F9FF 0%,#EEF4FE 100%);
+  overflow:auto;
   opacity:0;transition:opacity .22s ease;
+}
+.rc-wel::before{
+  content:"";position:fixed;top:24px;left:28px;width:116px;height:76px;
+  background-image:radial-gradient(rgba(59,130,246,.22) 2.2px,transparent 2.4px);
+  background-size:20px 20px;
+  pointer-events:none;
+}
+.rc-wel::after{
+  content:"";position:fixed;right:-120px;top:-110px;width:440px;height:440px;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 38%,rgba(191,219,254,.45),rgba(147,197,253,.14) 62%,transparent 74%);
+  pointer-events:none;
 }
 .rc-wel.on{opacity:1}
 .rc-wel-card{
-  width:min(980px,100%);
+  position:relative;z-index:1;
+  width:min(1080px,100%);
   background:#FFFFFF;
-  border:1px solid #E4E7EC;
-  border-radius:18px;
-  box-shadow:0 20px 50px rgba(15,23,42,.08);
+  border:1px solid #E2EAF5;
+  border-radius:24px;
+  box-shadow:0 24px 64px rgba(15,41,92,.09),0 4px 14px rgba(15,41,92,.04);
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
   overflow:hidden;
-  transform:translateY(8px);
+  transform:translateY(10px);
   transition:transform .24s cubic-bezier(.16,1,.3,1);
 }
 .rc-wel.on .rc-wel-card{transform:none}
 .rc-wel-left{
-  padding:34px 32px 30px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:20px;
-  border-right:1px solid #E4E7EC;
+  padding:42px 42px 38px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:22px;
+  border-right:1px solid #E8EEF7;
+  background:#FFFFFF;
 }
 .rc-wel-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:18px;
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:22px;
 }
-.rc-wel-logo{display:block;width:138px;height:auto;mix-blend-mode:multiply;margin:0}
-.rc-wel-skip{
-  min-height:34px;padding:0 12px;border-radius:8px;
-  border:1px solid #E4E7EC;background:#FFFFFF;color:#475569;
-  font:600 12.5px/1 inherit;cursor:pointer;flex:none;
-  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-  transition:background .15s,border-color .15s,color .15s;
-}
-.rc-wel-skip:hover{background:#F1F5F9;border-color:#CBD5E1;color:#0F172A}
-.rc-wel-skip:focus-visible{outline:0;box-shadow:0 0 0 2px rgba(15,23,42,.22)}
+.rc-wel-logo{display:block;width:168px;height:auto;mix-blend-mode:multiply;margin:0}
 .rc-wel-eye{
-  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:#1D4ED8;margin-bottom:8px;
+  display:inline-flex;align-items:center;
+  padding:5px 12px;border-radius:999px;
+  background:var(--accent-bg,#EFF6FF);color:var(--accent,#1D4ED8);
+  font-size:11.5px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;
+  margin-bottom:16px;
 }
 .rc-wel-left h1{
-  margin:0 0 10px;font-size:28px;line-height:1.18;letter-spacing:-.02em;
-  color:#0F172A;font-weight:750;
+  margin:0 0 14px;
+  font-size:clamp(26px,2.75vw,34px);line-height:1.18;letter-spacing:-.025em;
+  color:#0B1F44;font-weight:760;
+  text-wrap:balance;
 }
-.rc-wel-lead{margin:0;font-size:14px;line-height:1.6;color:#475569}
-.rc-wel-name{display:block;margin-top:18px}
-.rc-wel-name>span{display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:6px}
-.rc-wel-name small{font-weight:500;color:#64748B}
+.rc-wel-lead{
+  margin:0;font-size:15px;line-height:1.58;color:#475569;max-width:410px;
+}
+.rc-wel-name{display:block;margin-top:24px}
+.rc-wel-name>span{
+  display:block;font-size:13px;font-weight:700;color:#0B1F44;margin-bottom:8px;
+}
+.rc-wel-inpwrap{
+  position:relative;display:flex;align-items:center;
+}
+.rc-wel-inpico{
+  position:absolute;left:14px;width:18px;height:18px;color:#64748B;
+  pointer-events:none;flex:none;
+}
 .rc-wel-name input{
-  width:100%;height:40px;padding:0 12px;
-  border:1px solid #D5DCE6;border-radius:10px;
-  background:#F8FAFC;color:#0F172A;font:inherit;font-size:13.5px;
+  width:100%;height:42px;padding:0 12px 0 38px;
+  border:1px solid var(--line-strong,#CBD5E1);border-radius:8px;
+  background:var(--surface-2,#F8FAFC);color:var(--text,#0F172A);font:inherit;font-size:14px;
   transition:border-color .15s,background .15s,box-shadow .15s;
 }
+.rc-wel-name input::placeholder{color:#8695AB}
 .rc-wel-name input:focus{
-  outline:0;background:#FFFFFF;border-color:#1D4ED8;
-  box-shadow:0 0 0 3px rgba(29,78,216,.12);
+  outline:0;background:#FFFFFF;border-color:var(--accent,#1D4ED8);
+  box-shadow:0 0 0 3px var(--accent-ring,rgba(29,78,216,.14));
 }
 .rc-wel-name input.is-err{
   border-color:#C9372C;background:#FFFBFB;
   box-shadow:0 0 0 3px rgba(201,55,44,.12);
 }
 .rc-wel-req{display:inline;color:#C9372C;font-weight:700;margin-left:2px}
-.rc-wel-err{margin:6px 0 0;font-size:12px;font-weight:600;color:#C9372C}
+.rc-wel-err{margin:7px 0 0;font-size:12px;font-weight:600;color:#C9372C}
 .rc-wel-err[hidden]{display:none}
-.rc-wel-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.rc-wel-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rc-wel-go{
-  min-height:42px;padding:0 18px;border-radius:10px!important;
-  font-size:13.5px;font-weight:650;
-  display:inline-flex;align-items:center;gap:8px;
+  min-height:42px;padding:0 18px;border-radius:8px!important;
+  border:0!important;background:var(--accent,#1D4ED8)!important;color:#FFFFFF!important;
+  font-size:13.5px;font-weight:600;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:8px;box-shadow:none;
+  transition:background .15s,opacity .15s;
 }
-.rc-wel-go:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.2)}
+.rc-wel-go:hover:not(:disabled){background:var(--accent-hover,#1E40AF)!important}
+.rc-wel-go:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.15)}
+.rc-wel-go:focus-visible,.rc-wel-acts .btn.ghost:focus-visible{
+  outline:0;box-shadow:0 0 0 3px var(--accent-ring,rgba(29,78,216,.22));
+}
 .rc-wel-acts .btn.ghost{
-  min-height:42px;padding:0 14px;border-radius:10px!important;
-  border:1px solid #E4E7EC;background:#FFFFFF;color:#334155;font-size:13px;font-weight:600;
+  min-height:42px;padding:0 16px;border-radius:8px!important;
+  border:1px solid var(--line,#E4E7EC);background:var(--surface-3,#EEF1F6);color:var(--text-2,#334155);
+  font-size:13.5px;font-weight:600;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
 }
-.rc-wel-acts .btn.ghost:hover{background:#F1F5F9;border-color:#CBD5E1;color:#0F172A}
-.rc-wel-foot{font-size:12px;color:#64748B;line-height:1.45}
+.rc-wel-acts .btn.ghost:hover{background:#E2E8F0;border-color:var(--line-strong,#CBD5E1);color:var(--text,#0F172A)}
+.rc-wel-trust{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  font-size:13px;color:var(--muted,#64748B);line-height:1.4;
+}
+.rc-wel-trust svg{width:17px;height:17px;color:var(--ok-solid,#16A34A);flex:none}
 
 .rc-wel-right{
-  background:#F8FAFC;
-  padding:24px 24px 22px;
-  display:flex;flex-direction:column;gap:14px;min-width:0;
+  background:linear-gradient(180deg,#F8FBFF 0%,#F3F8FF 100%);
+  padding:34px 32px 32px;
+  display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0;
+}
+.rc-wel-rhead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.rc-wel-rhead h2{
+  margin:0;font-size:17.5px;font-weight:750;letter-spacing:-.02em;color:var(--text,#0F172A);
+}
+.rc-wel-live{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:600;color:var(--ok,#15803D);
+  background:var(--ok-bg,#ECFDF5);border:1px solid var(--ok-border,#A7F3D0);
+  padding:3px 9px;border-radius:6px;
 }
 .rc-wel-tabs{
-  display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
-  background:#FFFFFF;border:1px solid #E4E7EC;border-radius:10px;padding:4px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  background:#FFFFFF;border:1px solid var(--line,#E4E7EC);border-radius:10px;
+  padding:4px;gap:4px;
 }
 .rc-wel-tab{
-  border:0;border-radius:7px;background:transparent;color:#475569;
-  padding:7px 10px;font:600 12.5px/1.2 inherit;cursor:pointer;
+  position:relative;border:0;border-radius:7px;background:transparent;color:var(--text-2,#334155);
+  padding:8px 10px;font:600 13px/1.2 inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
   transition:background .15s,color .15s;white-space:nowrap;
 }
-.rc-wel-tab:hover{color:#0F172A;background:#F1F5F9}
-.rc-wel-tab.on{background:#0F172A;color:#FFFFFF}
-.rc-wel-tab:focus-visible{outline:0;box-shadow:0 0 0 2px rgba(15,23,42,.22)}
+.rc-wel-tab svg{width:15px;height:15px;flex:none;opacity:.85}
+.rc-wel-tab:hover:not(.on){color:var(--text,#0F172A);background:var(--surface-3,#F1F5F9)}
+.rc-wel-tab.on{background:var(--accent,#1D4ED8);color:#FFFFFF}
+.rc-wel-tab.on svg{opacity:1}
+.rc-wel-tab:focus-visible{outline:0;box-shadow:0 0 0 2px var(--accent-ring,rgba(29,78,216,.28))}
 
 .rc-wel-stage{
-  flex:1;display:flex;flex-direction:column;gap:12px;
-  background:#FFFFFF;border:1px solid #E4E7EC;border-radius:12px;padding:16px;
-  min-height:292px;
+  display:flex;flex-direction:column;gap:14px;
+  background:#FFFFFF;border:1px solid var(--line,#E4E7EC);border-radius:14px;padding:20px 20px 18px;
+  min-height:296px;
 }
 .rc-wel-st-top{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding-bottom:10px;border-bottom:1px solid #EEF2F6;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:10px;border-bottom:1px solid #EEF2F7;
 }
-.rc-wel-st-top b{font-size:13px;color:#0F172A}
-.rc-wel-st-top span{font-size:12px;font-weight:650;color:#1D4ED8;font-variant-numeric:tabular-nums}
+.rc-wel-st-top b{font-size:16px;font-weight:750;letter-spacing:-.015em;color:var(--text,#0F172A)}
+.rc-wel-st-top span{
+  font-size:15px;font-weight:750;color:var(--accent,#1D4ED8);font-variant-numeric:tabular-nums;
+}
 
-.rc-wel-gantt{display:flex;flex-direction:column;gap:8px}
+.rc-wel-ggrid{
+  display:flex;flex-direction:column;gap:2px;margin-top:2px;
+}
+.rc-wel-gdates{
+  display:grid;grid-template-columns:138px repeat(5,minmax(0,1fr));align-items:center;
+  padding:0 6px 6px;
+}
+.rc-wel-gdates span{
+  font-size:11px;font-weight:500;color:#64748B;text-align:center;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.rc-wel-gbody{
+  display:flex;flex-direction:column;gap:4px;
+  border-top:1px solid #EEF2F7;padding-top:6px;
+}
 .rc-wel-grow{
   display:grid;grid-template-columns:138px 1fr;align-items:center;gap:10px;
-  padding:7px 8px;border-radius:8px;border:1px solid transparent;cursor:pointer;
+  padding:6px;border-radius:9px;border:1px solid transparent;cursor:pointer;
   transition:background .14s,border-color .14s;
 }
-.rc-wel-grow:hover{background:#F8FAFC}
+.rc-wel-grow:hover{background:#F5F9FF}
 .rc-wel-grow.on{background:#EFF6FF;border-color:#BFDBFE}
-.rc-wel-glbl{font-size:12px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rc-wel-glbl.ph{font-weight:700;color:#0F172A}
-.rc-wel-gtrk{position:relative;height:20px;background:#F1F5F8;border-radius:6px;overflow:hidden}
+.rc-wel-grow:focus-visible{outline:0;box-shadow:0 0 0 2px rgba(11,99,229,.28)}
+.rc-wel-glbl{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  font-size:12.5px;font-weight:500;color:#1E293B;
+}
+.rc-wel-glbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-wel-gdot{width:8px;height:8px;border-radius:50%;flex:none;background:#1D6CF2}
+.rc-wel-gdot.sky{background:#8BB8FA}
+.rc-wel-gdot.deep{background:#1557C0}
+.rc-wel-gtrk{
+  position:relative;height:24px;border-radius:6px;overflow:visible;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#F1F5F9 calc(20% - 1px) 20%);
+}
 .rc-wel-gbar{
-  position:absolute;top:3px;height:14px;border-radius:4px;background:#1D4ED8;overflow:hidden;
-  transition:width .18s ease,left .18s ease;
+  position:absolute;top:2px;height:20px;border-radius:6px;background:#1D6CF2;
+  overflow:hidden;transition:width .18s ease,left .18s ease;
 }
-.rc-wel-gbar.ph{background:#0F172A}
-.rc-wel-gbar i{display:block;height:100%;background:rgba(255,255,255,.32);transition:width .15s ease}
+.rc-wel-gbar.sky{background:#9DC4FC}
+.rc-wel-gbar.deep{background:#1557C0}
+.rc-wel-gbar i{
+  display:block;height:100%;background:rgba(255,255,255,.28);
+  transition:width .15s ease;
+}
 .rc-wel-gms{
-  position:absolute;top:5px;width:10px;height:10px;background:#15803D;
-  transform:rotate(45deg);border-radius:2px;
+  position:absolute;top:6px;width:12px;height:12px;background:#94A3B8;
+  transform:rotate(45deg);border-radius:2px;transition:background .15s;
 }
+.rc-wel-gms.done{background:#16A34A}
 .rc-wel-ctrl{
-  margin-top:auto;padding-top:10px;border-top:1px solid #EEF2F6;
+  margin-top:auto;padding-top:10px;border-top:1px solid #EEF2F7;
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
 }
 .rc-wel-ctrl label{font-size:12px;font-weight:600;color:#475569;flex:none}
-.rc-wel-ctrl input[type=range]{flex:1;min-width:110px;accent-color:#1D4ED8;cursor:pointer}
-.rc-wel-ctrl b{font-size:12.5px;color:#0F172A;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.rc-wel-ctrl input[type=range]{flex:1;min-width:110px;accent-color:var(--accent,#1D4ED8);cursor:pointer}
+.rc-wel-ctrl b{
+  font-size:12.5px;color:#0B1F44;min-width:44px;text-align:right;font-variant-numeric:tabular-nums;
+}
 
-.rc-wel-kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rc-wel-kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:4px}
 .rc-wel-kbcol{
-  background:#F8FAFC;border:1px solid #E4E7EC;border-radius:10px;padding:8px;
-  display:flex;flex-direction:column;gap:6px;min-height:178px;
+  background:#F5F9FF;border:1px solid #E2EAF5;border-radius:11px;padding:9px;
+  display:flex;flex-direction:column;gap:7px;min-height:142px;
 }
 .rc-wel-kbcol h4{
-  margin:0 0 2px;font-size:11.5px;color:#475569;display:flex;justify-content:space-between;align-items:center;
+  margin:0 0 2px;font-size:11.5px;font-weight:700;color:#334155;
+  display:flex;justify-content:space-between;align-items:center;
 }
+.rc-wel-kbcol h4 b{color:var(--accent,#1D4ED8);font-variant-numeric:tabular-nums}
 .rc-wel-kbcard{
-  width:100%;text-align:left;background:#FFFFFF;border:1px solid #E4E7EC;border-radius:8px;
+  width:100%;text-align:left;background:#FFFFFF;border:1px solid #DCE5F2;border-radius:8px;
   padding:8px 9px;cursor:pointer;font:inherit;transition:border-color .14s,transform .12s;
 }
 .rc-wel-kbcard:hover{border-color:#93C5FD;transform:translateY(-1px)}
-.rc-wel-kbcard b{display:block;font-size:12px;color:#0F172A;margin-bottom:3px;line-height:1.3}
+.rc-wel-kbcard b{display:block;font-size:12px;color:#0B1F44;margin-bottom:3px;line-height:1.3}
 .rc-wel-kbcard small{font-size:11px;color:#64748B;font-variant-numeric:tabular-nums}
 
-.rc-wel-par{display:flex;flex-direction:column;gap:10px}
+.rc-wel-par{display:flex;flex-direction:column;gap:9px;margin-top:4px}
 .rc-wel-parhead{
-  background:#F8FAFC;border:1px solid #E4E7EC;border-radius:10px;padding:10px 12px;
+  background:#F5F9FF;border:1px solid #E2EAF5;border-radius:11px;padding:11px 13px;
 }
-.rc-wel-parhead-r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:12.5px}
-.rc-wel-parhead-r b{color:#0F172A}
-.rc-wel-parhead-r span{font-weight:700;color:#1D4ED8;font-variant-numeric:tabular-nums}
-.rc-wel-pbar{height:7px;background:#E2E8F0;border-radius:4px;overflow:hidden}
-.rc-wel-pbar i{display:block;height:100%;background:#1D4ED8;transition:width .2s ease}
+.rc-wel-parhead-r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;font-size:13px}
+.rc-wel-parhead-r b{color:#0B1F44}
+.rc-wel-parhead-r span{font-weight:750;color:var(--accent,#1D4ED8);font-variant-numeric:tabular-nums}
+.rc-wel-pbar{height:8px;background:#DCE7F7;border-radius:4px;overflow:hidden}
+.rc-wel-pbar i{display:block;height:100%;background:var(--accent,#1D4ED8);transition:width .2s ease}
 .rc-wel-child{
-  display:flex;align-items:center;gap:10px;padding:9px 11px;
-  border:1px solid #E4E7EC;border-radius:9px;background:#FFFFFF;
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
+  border:1px solid #E2EAF5;border-radius:10px;background:#FFFFFF;
 }
 .rc-wel-child>div{flex:1;min-width:0}
-.rc-wel-child b{display:block;font-size:12.5px;color:#0F172A}
+.rc-wel-child b{display:block;font-size:12.5px;color:#0B1F44}
 .rc-wel-child small{font-size:11.5px;color:#64748B;font-variant-numeric:tabular-nums}
 .rc-wel-stepbtn{
-  border:1px solid #D5DCE6;background:#F8FAFC;color:#0F172A;border-radius:7px;
-  padding:5px 10px;font:600 11.5px inherit;cursor:pointer;font-variant-numeric:tabular-nums;
+  border:1px solid var(--line,#E4E7EC);background:var(--surface-3,#EEF1F6);color:var(--text,#0F172A);border-radius:8px;
+  padding:5px 11px;font:600 11.5px inherit;cursor:pointer;font-variant-numeric:tabular-nums;
+  transition:background .14s,border-color .14s,color .14s;
 }
-.rc-wel-stepbtn:hover{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
+.rc-wel-stepbtn:hover{background:var(--accent-bg,#EFF6FF);border-color:var(--accent-border,#BFDBFE);color:var(--accent,#1D4ED8)}
 .rc-wel-cue{margin:0;font-size:11.5px;color:#64748B;line-height:1.4}
 
-@media (max-width:860px){
+@media (max-width:940px){
   .rc-wel{align-items:flex-start;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(108px + env(safe-area-inset-bottom,0px))}
   body.kb-open .rc-wel{padding-bottom:calc(16px + var(--kb,0px))}
-  .rc-wel-card{grid-template-columns:1fr}
-  .rc-wel-left{border-right:0;border-bottom:1px solid #E4E7EC;padding:22px 20px 20px}
-  .rc-wel-left h1{font-size:22px}
-  .rc-wel-skip{min-height:38px;padding:0 14px}
-  .rc-wel-right{padding:18px 16px}
+  .rc-wel-card{grid-template-columns:1fr;border-radius:18px}
+  .rc-wel-left{border-right:0;border-bottom:1px solid #E8EEF7;padding:24px 20px 22px;gap:18px}
+  .rc-wel-logo{width:146px}
+  .rc-wel-left h1{font-size:24px}
+  .rc-wel-right{padding:20px 16px}
   .rc-wel-stage{min-height:auto}
-  .rc-wel-grow{grid-template-columns:112px 1fr}
+  .rc-wel-gdates,.rc-wel-grow{grid-template-columns:112px 1fr}
+  .rc-wel-gdates{grid-template-columns:112px repeat(5,minmax(0,1fr))}
+  .rc-wel-gdates span{font-size:10px}
   .rc-wel-kb{grid-template-columns:1fr}
   .rc-wel-kbcol{min-height:auto}
 }
 @media (max-width:480px){
   .rc-wel-acts .btn{flex:1 1 auto;justify-content:center}
+  .rc-wel-tab{font-size:12px;padding:8px 6px;gap:5px}
 }
 @media (prefers-reduced-motion:reduce){
-  .rc-wel,.rc-wel-card,.rc-wel-gbar,.rc-wel-pbar i{transition:none}
+  .rc-wel,.rc-wel-card,.rc-wel-gbar,.rc-wel-pbar i,.rc-wel-go,.rc-wel-tab{transition:none}
 }
 
 /* ======================================================================
@@ -4063,6 +4217,7 @@ header{
   border:1px solid #E4E7EC;background:#F8FAFC;color:#475569;margin-top:2px;
 }
 #ovAdmShare .sh-vis.pub{background:#F0FDF4;border-color:#BBF7D0;color:#15803D}
+#ovAdmShare .sh-vis.listed{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
 #ovAdmShare .hint{
   margin:0 0 12px;font-size:12.5px;line-height:1.45;color:#64748B;
 }
@@ -4383,15 +4538,15 @@ body.ro #bulkToggle,body.ro #bulkBar,body.ro .bk-cb,body.ro .tk-rk-add{display:n
 .arch-banner strong{color:#78350F}
 .arch-banner .btn{height:28px;min-height:28px;padding:0 10px;font-size:12px;border-radius:7px}
 .arch-banner .btn[hidden],body.ro .arch-banner .btn{display:none!important}
-.side-arch{margin:8px 8px 4px;border-top:1px solid rgba(255,255,255,.1);padding-top:6px}
+.side-arch{margin:8px 4px 4px;border-top:1px solid #E4E7EC;padding-top:6px}
 .side-arch>summary{
-  list-style:none;cursor:pointer;font-size:11px;font-weight:700;text-transform:uppercase;
-  letter-spacing:.05em;color:rgba(255,255,255,.65);padding:5px 8px;border-radius:6px;
+  list-style:none;cursor:pointer;font-size:10.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;color:#64748B;padding:5px 8px;border-radius:6px;
   display:flex;align-items:center;justify-content:space-between;gap:6px;
 }
 .side-arch>summary::-webkit-details-marker{display:none}
-.side-arch>summary:hover{background:rgba(255,255,255,.08);color:#fff}
-.side-arch .proj{opacity:.8}
+.side-arch>summary:hover{background:#E8ECF2;color:#0F172A}
+.side-arch .proj{opacity:.82}
 .side-arch .proj:hover{opacity:1}
 .arch-tag{
   display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;
@@ -4438,10 +4593,10 @@ body.ro .pc-arch-act{display:none!important}
   background:#F1F5F9;border:1px solid #E2E8F0;color:#64748B;letter-spacing:.02em;
 }
 .gs-kbd{
-  margin-left:auto;font-size:10px;font-weight:600;padding:1px 5px;border-radius:4px;
-  background:rgba(255,255,255,.14);color:rgba(255,255,255,.8);letter-spacing:.02em;
+  margin-left:auto;font-size:10px;font-weight:600;line-height:1.2;padding:2px 5px;border-radius:4px;
+  background:#E2E8F0;border:1px solid #CBD5E1;color:#475569;letter-spacing:.02em;flex:none;
 }
-#side.min .gs-kbd{display:none}
+body.side-min aside#side .gs-kbd{display:none!important}
 /* Command Palette / Quick Action Modals (Cari cepat & Kode akses) */
 #ovGlobalSearch,#ovCode{background:rgba(15,23,42,.44);align-items:flex-start;padding-top:min(11vh,84px)}
 #ovGlobalSearch .modal,#ovCode .modal{
@@ -4867,8 +5022,8 @@ body.ro .pc-arch-act{display:none!important}
     <span class="vis-opt-rad" aria-hidden="true"></span>
   </button>
   <button type="button" class="vis-opt" data-vis-opt="listed" role="radio" aria-checked="false">
-    <span class="vis-opt-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-    <span class="vis-opt-b"><b>Terdaftar / Terkunci</b><small>Muncul di Cari cepat hanya nama &amp; key-nya (tanpa aktivitas/risiko) dengan tombol Minta akses ke Admin.</small></span>
+    <span class="vis-opt-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span>
+    <span class="vis-opt-b"><b>Terdaftar (minta akses)</b><small>Muncul di Cari cepat hanya nama &amp; key-nya (tanpa aktivitas/risiko). Pengguna dapat mengirim permintaan izin lihat ke Admin.</small></span>
     <span class="vis-opt-rad" aria-hidden="true"></span>
   </button>
   <button type="button" class="vis-opt" data-vis-opt="public" role="radio" aria-checked="false">
@@ -4877,13 +5032,19 @@ body.ro .pc-arch-act{display:none!important}
     <span class="vis-opt-rad" aria-hidden="true"></span>
   </button>
 </div>
+<label class="vis-revoke-opt" id="admVisRevokeWrap" hidden="">
+  <input type="checkbox" id="admVisRevoke"/>
+  <span><b>Cabut juga akses lihat yang sudah disetujui sebelumnya</b><small>Jika dicentang, viewer yang pernah disetujui Admin tidak lagi dapat membuka proyek ini. Jika tidak, mereka tetap bisa membaca sampai dicabut manual.</small></span>
+</label>
 <p class="err" id="admVisErr"></p>
 <div class="acts"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="admVisSave" type="button">Simpan visibilitas</button></div>
 </div>
 </div>
 <div class="ov" id="ovViewReq"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="vrTitle"><h3 id="vrTitle">Minta akses lihat proyek</h3>
 <p class="hint" id="vrInfo"></p>
-<label class="f"><span>Nama Anda</span><input id="vrName" maxLength="40" autoComplete="name" placeholder="Nama yang dikenali admin"/></label><p class="err" id="vrErr"></p>
+<label class="f"><span>Nama Anda</span><input id="vrName" maxLength="40" autoComplete="name" placeholder="Nama yang dikenali admin"/></label>
+<label class="f"><span>Alasan / catatan <small class="rc-field-note">(opsional, maks. 160 karakter)</small></span><textarea id="vrNote" rows="2" maxLength="160" placeholder="Mis. Untuk koordinasi integrasi Q2"></textarea></label>
+<p class="err" id="vrErr"></p>
 <div class="acts"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="vrGo" type="button">Kirim permintaan</button></div>
 </div>
 </div>
@@ -6431,7 +6592,8 @@ function home(){
   });
   if(!ALL_P.length){
     const RR=window.ROLE&&ROLE.state,canNew=!RR||(RR.legacy||RR.admin||RR.canCreate);
-    $('#view').innerHTML=`<div class="rc-empty">${bnEmptySVG()}<h3>${canNew?'Belum ada proyek':'Belum ada proyek yang terlihat'}</h3><p>Buat proyek baru atau masukkan kode akses untuk mulai bekerja.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="bnEmptyNew" type="button">+ Proyek baru</button><button class="btn ghost" id="openCode" type="button">Masukkan kode akses</button></div></div>`;
+    $('#view').innerHTML=`<div id="vrHomeBar" class="vr-hbar" hidden></div><div class="rc-empty">${bnEmptySVG()}<h3>${canNew?'Belum ada proyek':'Belum ada proyek yang terlihat'}</h3><p>Buat proyek baru atau masukkan kode akses untuk mulai bekerja.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="bnEmptyNew" type="button">+ Proyek baru</button><button class="btn ghost" id="openCode" type="button">Masukkan kode akses</button></div></div>`;
+    if(typeof window.rcRenderVrHome==='function')window.rcRenderVrHome();
     if(!bnWas)$('#view').scrollTop=0;bnWas=true;
     return;
   }
@@ -6456,7 +6618,7 @@ function home(){
   const avgProg=openTasks.length?Math.round(openTasks.reduce((a,t)=>a+(t.stat==='done'?100:(t.prog||0)),0)/openTasks.length):0;
   const scopeBtn=archList.length?`<div class="bn-scope" role="tablist" aria-label="Cakupan proyek"><button type="button" data-bnscope="active" class="${sc==='active'?'on':''}">Aktif <b>${actList.length}</b></button><button type="button" data-bnscope="arch" class="${sc==='arch'?'on':''}">Arsip <b>${archList.length}</b></button></div>`:'';
   const gsBtn=`<button type="button" class="gs-trig-btn" data-open-gs="1" title="Cari cepat proyek, aktivitas, atau risiko (Ctrl+Shift+F)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Cari cepat</span><span class="gs-trig-kbd">Ctrl+⇧+F</span></button>`;
-  $('#view').innerHTML=`<div class="bn"><div class="bn-print">Daftar proyek <small>dicetak ${dmy(today)}</small></div>
+  $('#view').innerHTML=`<div class="bn"><div class="bn-print">Daftar proyek <small>dicetak ${dmy(today)}</small></div><div id="vrHomeBar" class="vr-hbar" hidden></div>
   ${sc==='active'?`<div class="kpis"><div class="kpi click${hp.f==='all'?' on':''}" data-bnf="all" data-kpi="1" role="button" tabindex="0" title="Tampilkan semua proyek"><small>Total proyek aktif</small><strong>${BA.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}${archList.length?' · '+archList.length+' diarsipkan':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
   <div class="kpi click${hp.f==='ok'?' on':''}" data-bnf="ok" data-kpi="1" role="button" tabindex="0" title="Filter: sesuai jadwal"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
   <div class="kpi click${nLate?' bad':''}${hp.f==='late'?' on':''}" data-bnf="late" data-kpi="1" role="button" tabindex="0" title="Filter: proyek terlambat"><small>Proyek terlambat</small><strong>${nLate}</strong>${od?`<span class="bn-sub">${od} aktivitas terlambat</span>`:''}</div>
@@ -6466,6 +6628,7 @@ function home(){
   ${od||soon||lk||rkL.length?`<details class="bn-att"${innerWidth>760?' open':''}><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section><section><h3>Risiko &amp; isu terbuka <small class="mut">(${rkL.length})</small></h3><ul>${rli}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">${ICO_LOCK} Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}`:''}
   <div class="bn-tool">${scopeBtn}<input id="bnq" type="search" placeholder="Cari proyek, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(bnQ)}" autocomplete="off">${gsBtn}<label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>${chips?`<div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div>`:''}</div>
   <div id="bnres">${bnRes()}</div></div>`;
+  if(typeof window.rcRenderVrHome==='function')window.rcRenderVrHome();
   if(!bnWas)$('#view').scrollTop=0;bnWas=true;
   if(had){const i=$('#bnq');if(i){i.focus();try{i.setSelectionRange(ss,ss)}catch(_){}}}
 }
@@ -8606,7 +8769,7 @@ async function adminSignOut(reason){
 /* ===== Kode akses proyek (pengunjung) & kontrol visibilitas (Admin) ===== */
 function codeBar(){return `<div class="codebar"><div><b>Punya kode akses proyek?</b><span>Masukkan kode untuk membuka timeline proyek (hanya lihat).</span></div><button class="btn" id="openCode" type="button">Masukkan kode</button></div>`}
 function visKey(id){const v=(VIS[id]&&VIS[id].vis)||'private';return v==='public'?'public':v==='listed'?'listed':'private'}
-function visShort(id){const k=visKey(id);return k==='public'?'Publik':k==='listed'?'Terdaftar (terkunci)':'Privat'}
+function visShort(id){const k=visKey(id);return k==='public'?'Publik':k==='listed'?'Terdaftar':'Privat'}
 function visLbl(id){const v=VIS[id]||{},a=[visShort(id)];if(v.code)a.push('Kode aktif');return a.join(' · ')}
 /* .codebar styles sudah terpusat di <style> utama */
 function openCodeModal(){
@@ -8695,16 +8858,20 @@ function syncAdmVisOpts(){
     b.classList.toggle('on',on);
     b.setAttribute('aria-checked',on?'true':'false');
   });
+  const rw=$('#admVisRevokeWrap'),cur=admVisCurId?visKey(admVisCurId):'private';
+  if(rw)rw.hidden=!(admVisSel==='private'&&cur!=='private');
 }
 function adminVis(id){
   const p=S.projects.find(x=>x.id===id);if(!p)return;
   const ov=$('#ovAdmVis');if(!ov)return;
   admVisCurId=id;admVisSel=visKey(id);
-  const info=$('#admVisInfo'),err=$('#admVisErr');
+  const info=$('#admVisInfo'),err=$('#admVisErr'),rk=$('#admVisRevoke');
   if(info)info.textContent='Pilih siapa saja yang bisa melihat "'+(p.name||id)+'" di Cari cepat dan workspace.';
   if(err)err.textContent='';
+  if(rk)rk.checked=false;
   syncAdmVisOpts();
   ov.classList.add('on');
+  setTimeout(()=>{const f=ov.querySelector('#admVisOpts [data-vis-opt].on')||ov.querySelector('#admVisOpts [data-vis-opt]');if(f)f.focus()},20);
 }
 document.addEventListener('click',e=>{
   const opt=e.target.closest&&e.target.closest('#admVisOpts [data-vis-opt]');
@@ -8713,13 +8880,28 @@ document.addEventListener('click',e=>{
 if($('#admVisSave'))$('#admVisSave').onclick=async()=>{
   const id=admVisCurId,nx=admVisSel,p=S.projects.find(x=>x.id===id);
   const cur=visKey(id),btn=$('#admVisSave'),err=$('#admVisErr');
+  const revokeViews=!!(nx==='private'&&$('#admVisRevoke')&&$('#admVisRevoke').checked);
   if(!id)return;
   if(nx===cur){closeAll();return}
   if(nx==='public'&&!(await rcConfirm('Jadikan proyek publik?','Jadikan "'+(p?p.name:id)+'" PUBLIK?\n\nSiapa pun yang tahu alamat web bisa melihat seluruh isinya (aktivitas, jadwal, risiko) dan menyalinnya. Pastikan ini proyek contoh berisi data karangan, bukan proyek asli.','Jadikan publik',false)))return;
-  if(nx==='private'&&!(await rcConfirm('Kembalikan ke privat?','Kembalikan "'+(p?p.name:id)+'" ke PRIVAT? Proyek tidak lagi muncul di Cari cepat bagi pengguna yang belum punya akses.','Jadikan privat',false)))return;
+  if(nx==='private'){
+    const msg=revokeViews
+      ?'Kembalikan "'+(p?p.name:id)+'" ke PRIVAT dan cabut SEMUA akses lihat yang sebelumnya sudah disetujui? Viewer lama tidak lagi dapat membuka proyek ini.'
+      :'Kembalikan "'+(p?p.name:id)+'" ke PRIVAT? Proyek tidak lagi muncul di Cari cepat bagi pengguna baru. Viewer yang sudah disetujui tetap bisa membaca sampai dicabut manual.';
+    if(!(await rcConfirm('Kembalikan ke privat?',msg,'Jadikan privat',revokeViews)))return;
+  }
   btn.disabled=true;if(err)err.textContent='';
   try{
-    const r=await adminRpc('admin_set_visibility',{p_project:id,p_visibility:nx});
+    let r;
+    try{
+      r=await adminRpc('admin_set_visibility',{p_project:id,p_visibility:nx,p_revoke_views:revokeViews});
+    }catch(e0){
+      const m0=(e0&&e0.message)||'';
+      if(/404|could not find|function/i.test(m0)){
+        r=await adminRpc('admin_set_visibility',{p_project:id,p_visibility:nx});
+        if(revokeViews)toast('Opsi cabut otomatis memerlukan update supabase-visibility-directory.sql.');
+      }else throw e0;
+    }
     if(!r||r.ok!==true){
       if(nx==='listed'&&r&&(r.err==='badvis'||r.err==='bad_visibility'))throw new Error('Server belum mendukung opsi Terdaftar. Jalankan supabase-visibility-directory.sql di SQL Editor Supabase terlebih dulu.');
       throw new Error('Server menolak perubahan.');
@@ -8727,7 +8909,8 @@ if($('#admVisSave'))$('#admVisSave').onclick=async()=>{
     VIS[id]=Object.assign(VIS[id]||{},{vis:nx});
     if(typeof window.rcInvalidateDir==='function')window.rcInvalidateDir();
     closeAll();render();
-    toast(nx==='public'?'Proyek kini publik (baca saja)':nx==='listed'?'Proyek kini terdaftar (terkunci) di Cari cepat':'Proyek kini privat (tersembunyi)');
+    const revN=r&&typeof r.revoked_views==='number'?r.revoked_views:0;
+    toast(nx==='public'?'Proyek kini publik (baca saja)':nx==='listed'?'Proyek kini Terdaftar (minta akses) di Cari cepat':revN>0?`Proyek kini privat · ${revN} akses lihat dicabut`:'Proyek kini privat (tersembunyi)');
   }catch(e){
     const msg=(e&&e.message)||'Gagal mengubah visibilitas.';
     if(err)err.textContent=(nx==='listed'&&/badvis|constraint|check|visibility|404/i.test(msg))
@@ -9233,7 +9416,7 @@ cloudLoad();
   const sync=()=>{if(n>0){if(!t&&!bar.classList.contains('on'))t=setTimeout(()=>{t=null;if(n>0){bar.classList.add('on');bar.setAttribute('aria-hidden','false')}},150)}
     else{if(t){clearTimeout(t);t=null}bar.classList.remove('on');bar.setAttribute('aria-hidden','true')}};
   window.rcBusy=async function(p){n++;sync();try{return await p}finally{n=Math.max(0,n-1);sync()}};
-  if(window.fetch){const of=window.fetch.bind(window);window.fetch=function(u,o){const q=String(u&&u.url||u||'');if(q.indexOf('/rpc/proj_revs')>-1||q.indexOf('/rpc/presence_')>-1||(o&&o.keepalive))return of.apply(null,arguments);return window.rcBusy(of.apply(null,arguments))}}
+  if(window.fetch){const of=window.fetch.bind(window);window.fetch=function(u,o){const q=String(u&&u.url||u||'');if(q.indexOf('/rpc/proj_revs')>-1||q.indexOf('/rpc/presence_')>-1||q.indexOf('/rpc/proj_directory')>-1||q.indexOf('/rpc/view_access_mine')>-1||(o&&o.keepalive))return of.apply(null,arguments);return window.rcBusy(of.apply(null,arguments))}}
   if(typeof runPpt==='function'){const or=runPpt;runPpt=function(){return window.rcBusy(or.apply(this,arguments))}}
 })();
 
@@ -10663,7 +10846,7 @@ cloudLoad();
       else if(s==='pending'){ico=ICO_HIST;txt='Menunggu persetujuan admin';cls='wait'}
       else if(s==='rejected'){txt='Permintaan ditolak';btn='Ajukan lagi'}
       else if(s==='revoked'){txt='Akses edit dicabut';btn='Ajukan lagi'}
-      else{const vi=VIS[id]||{};if(vi.vis==='public'){ico=ICO_GLOBE;txt='Contoh publik · hanya lihat'}else if(vi.grant){ico=ICO_KEY;txt='Akses lihat · hanya baca'}else{ico=ICO_EYE;txt='Hanya lihat'}btn='Minta akses edit';if(vi.grant)rel='<button type="button" data-act="release">Lepas akses</button>'}
+      else{const vi=VIS[id]||{},pr=proj();if(vi.vis==='public'){ico=ICO_GLOBE;txt=pr&&pr.smp?'Contoh publik · hanya lihat':'Publik · hanya lihat'}else if(vi.grant){ico=ICO_KEY;txt='Akses lihat · hanya baca'}else if(vi.vis==='listed'){ico=ICO_EYE;txt='Akses disetujui · hanya lihat'}else{ico=ICO_EYE;txt='Hanya lihat'}btn='Minta akses edit';if(vi.grant)rel='<button type="button" data-act="release">Lepas akses</button>'}
     }
     c.hidden=false;c.className='rochip'+(cls?' '+cls:'');c.title=tip;
     c.innerHTML='<span>'+(ico?ico+' ':'')+esc(txt)+'</span>'+(btn?'<button type="button">'+esc(btn)+'</button>':'')+rel;
@@ -10727,7 +10910,7 @@ cloudLoad();
       if(R.pending>0){if(!s){s=document.createElement('span');s.className='edbadge';b.appendChild(s)}s.textContent=R.pending;s.title=R.pending+' permintaan menunggu (akses lihat / edit / hapus proyek)'}
       else if(s)s.remove();
     }
-    if(R.pending!==before&&S.view==='admin'){if(document.getElementById('rcEd'))adminList();if(document.getElementById('rcViewReq'))vrList();}
+    if(R.pending!==before&&S.view==='admin'){if(document.getElementById('rcEd'))adminList();if(document.getElementById('rcDel'))delList();if(document.getElementById('rcViewReq'))vrList();}
   }
   function decorEd(){
     const wrap=document.querySelector('.admin-wrap');
@@ -10772,7 +10955,7 @@ cloudLoad();
     sec.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0;flex:1">Permintaan akses lihat</h3>'
       +'<select id="vrFilter" aria-label="Filter status akses lihat"><option value="pending">Menunggu</option><option value="approved">Disetujui</option><option value="">Semua</option></select>'
       +'<button class="btn ghost" id="vrReload" type="button">Muat ulang</button></div>'
-      +'<p class="admin-note">Setujui atau tolak permintaan akses lihat dari Cari cepat untuk proyek berstatus Terdaftar (terkunci).</p>'
+      +'<p class="admin-note">Setujui atau tolak permintaan akses lihat dari Cari cepat untuk proyek berstatus Terdaftar (minta akses).</p>'
       +'<div id="vrBox"></div>';
     const anchor=wrap.querySelector('#rcDel')||wrap.querySelector('#rcEd');
     anchor?anchor.after(sec):wrap.appendChild(sec);
@@ -10794,7 +10977,7 @@ cloudLoad();
       const L=await adminRpc('admin_view_req_list',{p_status:VRF||null});
       if(!Array.isArray(L)||!L.length){box.innerHTML='<div class="admin-empty">'+(VRF==='pending'?'Tidak ada permintaan akses lihat yang menunggu.':'Belum ada data.')+'</div>';return}
       box.innerHTML='<div style="overflow:auto"><table class="admin-table adm-log"><thead><tr><th>Proyek &amp; peminta</th><th>Diminta</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'
-        +L.map(r=>'<tr><td><b>'+esc(r.project_name||pname(r.project_id))+(r.project_key?' <span class="mut">['+esc(r.project_key)+']</span>':'')+'</b><div class="mut">'+esc(r.name||'Tanpa nama')+' · perangkat '+esc(String(r.user_id).slice(0,8))+'</div></td>'
+        +L.map(r=>'<tr><td><b>'+esc(r.project_name||pname(r.project_id))+(r.project_key?' <span class="mut">['+esc(r.project_key)+']</span>':'')+'</b><div class="mut">'+esc(r.name||'Tanpa nama')+' · perangkat '+esc(String(r.user_id).slice(0,8))+'</div>'+(r.note&&String(r.note).trim()?'<div class="vr-note-disp">'+esc(String(r.note).trim())+'</div>':'')+'</td>'
           +'<td>'+esc(when(r.requested_at))+'</td>'
           +'<td><span class="admin-status '+(r.status==='approved'?'open':(r.status==='pending'?'':'locked'))+'">'+esc(ST[r.status]||r.status)+'</span></td>'
           +'<td><div class="admin-actions">'+vrActs(r)+'</div></td></tr>').join('')
@@ -11356,16 +11539,19 @@ cloudLoad();
     o.innerHTML='<div class="ab-box"><h4>Cadangan otomatis</h4><p>Salinan harian disimpan di browser ini (7 hari terakhir). Unduh salah satunya, lalu pulihkan lewat menu <b>Pulihkan data</b> bila diperlukan.</p>'+
       (all.length?all.map(x=>'<div class="ab-row"><div>'+new Date(x.at).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+'<small>'+new Date(x.at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' · '+x.p+' proyek · '+x.t+' aktivitas</small></div><button data-d="'+x.d+'">Unduh</button></div>').join(''):'<p>Belum ada cadangan. Cadangan pertama dibuat beberapa detik setelah aplikasi dibuka.</p>')+
       '<button class="ab-x">Tutup</button></div>';
+    const closeAb=()=>{document.removeEventListener('keydown',onAbKey);o.remove()};
+    const onAbKey=e=>{if(e.key==='Escape')closeAb()};
+    document.addEventListener('keydown',onAbKey);
     document.body.appendChild(o);
     o.addEventListener('click',e=>{
-      if(e.target===o||e.target.closest('.ab-x'))return o.remove();
+      if(e.target===o||e.target.closest('.ab-x'))return closeAb();
       const b=e.target.closest('button[data-d]');if(!b)return;
       const x=all.find(y=>y.d===b.dataset.d);if(!x)return;
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x.json],{type:'application/json'}));a.download='Cadangan Rencala '+x.d+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
     });
   }
   const bkp=document.getElementById('bkp');
-  if(bkp&&!document.getElementById('abBtn')){const c=bkp.cloneNode(true);c.id='abBtn';const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let n,last;while(n=w.nextNode())if(n.nodeValue.trim())last=n;if(last)last.nodeValue='Cadangan otomatis';c.addEventListener('click',e=>{e.stopPropagation();show()});bkp.insertAdjacentElement('afterend',c)}
+  if(bkp&&!document.getElementById('abBtn')){const c=bkp.cloneNode(true);c.id='abBtn';c.title='Cadangan otomatis';c.setAttribute('aria-label','Cadangan otomatis');const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let n,last;while(n=w.nextNode())if(n.nodeValue.trim())last=n;if(last)last.nodeValue='Cadangan otomatis';c.addEventListener('click',e=>{e.stopPropagation();show()});bkp.insertAdjacentElement('afterend',c)}
 })();
 
 /* ===== pita "Urungkan" (snackbar): muncul sesaat setelah menghapus aktivitas/proyek ===== */
@@ -11483,6 +11669,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const escH=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const st={tab:'timeline',tlFocus:'api',tlProg:65,tlUat:0,kb:[{id:'k1',title:'Review CR & FSD',col:0},{id:'k2',title:'Integrasi API & DB',col:1},{id:'k3',title:'Sign-off UAT',col:2}],c1:70,c2:40};
 
+  const ICO_CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M13 17h3"/></svg>';
+  const ICO_KB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>';
+  const ICO_TREE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M12 8v4M12 12l-4.6 4.5M12 12l4.6 4.5"/></svg>';
+  const ICO_USER='<svg class="rc-wel-inpico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0-4.2-4.2A4.2 4.2 0 0 0 12 12Zm0 2c-4.2 0-7.5 2.1-7.5 4.8a1.2 1.2 0 0 0 1.2 1.2h12.6a1.2 1.2 0 0 0 1.2-1.2C19.5 16.1 16.2 14 12 14Z"/></svg>';
+  const ICO_SHIELD='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2 4.2 5.4v5.8c0 5 3.3 9.4 7.8 10.6 4.5-1.2 7.8-5.6 7.8-10.6V5.4L12 2.2Zm-1.2 13.6-3.3-3.3 1.4-1.4 1.9 1.9 4.5-4.5 1.4 1.4-5.9 5.9Z"/></svg>';
+
   function renderStage(){
     const stage=el.querySelector('#rcWelStage');
     if(!stage)return;
@@ -11494,23 +11686,26 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     if(st.tab==='timeline'){
       const phPct=Math.round((st.tlProg+st.tlUat)/2);
       const isUat=st.tlFocus==='uat';
-      const ctrlLbl=isUat?'Status UAT Ready (Milestone)':st.tlFocus==='phase'?'Pengembangan (otomatis) → ubah API':'Progres API &amp; Integrasi';
+      const ctrlLbl=isUat?'Status UAT Ready (Milestone)':st.tlFocus==='phase'?'Progres Fase (otomatis dari API)':'Progres API &amp; Integrasi';
       const sVal=isUat?st.tlUat:st.tlProg;
-      const cueTxt=isUat?'Geser ke kanan (100%) untuk menandai milestone UAT selesai.':st.tlFocus==='phase'?'Progres fase dihitung otomatis dari aktivitas di dalamnya.':'Geser slider atau klik baris lain untuk mencoba.';
+      const cueTxt=isUat?'Geser ke kanan (100%) untuk menandai milestone UAT selesai.':st.tlFocus==='phase'?'Progres Rollout QRIS dihitung otomatis dari aktivitas &amp; milestone.':'Klik baris lain atau geser slider untuk mencoba pratinjau.';
       stage.innerHTML=`
-        <div class="rc-wel-st-top"><b>Contoh Timeline · Rollout QRIS</b><span>Fase ${phPct}%</span></div>
-        <div class="rc-wel-gantt">
-          <div class="rc-wel-grow${st.tlFocus==='phase'?' on':''}" data-wrow="phase" tabindex="0">
-            <span class="rc-wel-glbl ph">▾ Pengembangan</span>
-            <div class="rc-wel-gtrk"><span class="rc-wel-gbar ph" style="left:4%;width:86%"><i style="width:${phPct}%"></i></span></div>
-          </div>
-          <div class="rc-wel-grow${st.tlFocus==='api'?' on':''}" data-wrow="api" tabindex="0">
-            <span class="rc-wel-glbl">API &amp; Integrasi</span>
-            <div class="rc-wel-gtrk"><span class="rc-wel-gbar" style="left:8%;width:54%"><i style="width:${st.tlProg}%"></i></span></div>
-          </div>
-          <div class="rc-wel-grow${st.tlFocus==='uat'?' on':''}" data-wrow="uat" tabindex="0">
-            <span class="rc-wel-glbl">◆ UAT Ready</span>
-            <div class="rc-wel-gtrk"><span class="rc-wel-gms" style="left:66%;background:${st.tlUat>=100?'#16A34A':''}" title="Milestone"></span></div>
+        <div class="rc-wel-st-top"><b>Rollout QRIS</b><span id="rcWelTopPct">${phPct}%</span></div>
+        <div class="rc-wel-ggrid">
+          <div class="rc-wel-gdates" aria-hidden="true"><span></span><span>Des 15</span><span>Des 22</span><span>Des 29</span><span>Jan 05</span><span>Jan 12</span></div>
+          <div class="rc-wel-gbody">
+            <div class="rc-wel-grow${st.tlFocus==='phase'?' on':''}" data-wrow="phase" tabindex="0">
+              <div class="rc-wel-glbl"><i class="rc-wel-gdot"></i><span>Pengembangan</span></div>
+              <div class="rc-wel-gtrk"><span class="rc-wel-gbar" style="left:2%;width:44%"><i style="width:${phPct}%"></i></span></div>
+            </div>
+            <div class="rc-wel-grow${st.tlFocus==='api'?' on':''}" data-wrow="api" tabindex="0">
+              <div class="rc-wel-glbl"><i class="rc-wel-gdot sky"></i><span>API &amp; Integrasi</span></div>
+              <div class="rc-wel-gtrk"><span class="rc-wel-gbar sky" style="left:20%;width:52%"><i style="width:${st.tlProg}%"></i></span></div>
+            </div>
+            <div class="rc-wel-grow${st.tlFocus==='uat'?' on':''}" data-wrow="uat" tabindex="0">
+              <div class="rc-wel-glbl"><i class="rc-wel-gdot deep"></i><span>UAT Ready</span></div>
+              <div class="rc-wel-gtrk"><span class="rc-wel-gbar deep" style="left:66%;width:21%"></span><span class="rc-wel-gms${st.tlUat>=100?' done':''}" style="left:91%" title="Milestone UAT Ready"></span></div>
+            </div>
           </div>
         </div>
         <div class="rc-wel-ctrl">
@@ -11525,17 +11720,17 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
       const cols=['Open','On Progress','Done'];
       const doneN=st.kb.filter(x=>x.col===2).length;
       stage.innerHTML=`
-        <div class="rc-wel-st-top"><b>Contoh Papan Kanban</b><span>${doneN}/${st.kb.length} selesai</span></div>
+        <div class="rc-wel-st-top"><b>Papan Kanban</b><span id="rcWelTopPct">${doneN}/${st.kb.length} selesai</span></div>
         <div class="rc-wel-kb">${cols.map((nm,ci)=>{
           const cards=st.kb.filter(c=>c.col===ci);
           return `<div class="rc-wel-kbcol"><h4><span>${nm}</span><b>${cards.length}</b></h4>${cards.map(c=>`<button type="button" class="rc-wel-kbcard" data-wkb="${c.id}"><b>${escH(c.title)}</b><small>${ci===0?'0% · klik geser →':ci===1?'55% · klik selesai →':'100% · klik ulang ↺'}</small></button>`).join('')||'<small class="rc-wel-cue" style="padding:8px 2px">Kosong</small>'}</div>`;
         }).join('')}</div>
-        <p class="rc-wel-cue">Klik kartu untuk memindahkan status.</p>`;
+        <p class="rc-wel-cue">Klik kartu untuk memindahkan status aktivitas antar kolom.</p>`;
       return;
     }
     const avg=Math.round((st.c1+st.c2)/2);
     stage.innerHTML=`
-      <div class="rc-wel-st-top"><b>Hierarki Parent &amp; Child Project</b><span>Total ${avg}%</span></div>
+      <div class="rc-wel-st-top"><b>Parent–Child Project</b><span id="rcWelTopPct">${avg}%</span></div>
       <div class="rc-wel-par">
         <div class="rc-wel-parhead">
           <div class="rc-wel-parhead-r"><b>Parent · Platform Pembayaran</b><span id="rcWelParPct">${avg}%</span></div>
@@ -11550,7 +11745,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
           <button type="button" class="rc-wel-stepbtn" data-wchild="c2">+15%</button>
         </div>
       </div>
-      <p class="rc-wel-cue">Klik +15% pada Child untuk melihat agregasi Parent.</p>`;
+      <p class="rc-wel-cue">Klik +15% pada Child untuk melihat agregasi progres Parent.</p>`;
   }
 
   function setWelErr(msg){
@@ -11572,13 +11767,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     el.innerHTML=`<div class="rc-wel-card">
       <div class="rc-wel-left">
         <div>
-          <div class="rc-wel-head">${logoSrc?`<img class="rc-wel-logo" src="${logoSrc}" alt="Rencala" width="138" height="39">`:'<span></span>'}</div>
-          <div class="rc-wel-eye">MANAJEMEN PROYEK TERPADU</div>
-          <h1 id="rcWelTitle">Rencanakan jelas. Gerakkan tim bersama.</h1>
-          <p class="rc-wel-lead">Pantau jadwal Timeline Gantt, kelola Papan Kanban, catat Risiko &amp; Isu, hingga gabungkan Child Project dalam satu workspace yang langsung tersinkron.</p>
+          <div class="rc-wel-head">${logoSrc?`<img class="rc-wel-logo" src="${logoSrc}" alt="Rencala" width="168" height="48">`:'<span style="font-size:24px;font-weight:800;color:#0B1F44">Rencala</span>'}</div>
+          <div class="rc-wel-eye">Ruang Kerja Proyek</div>
+          <h1 id="rcWelTitle">Kelola proyek lebih terarah. Eksekusi lebih terkendali.</h1>
+          <p class="rc-wel-lead">Pantau jadwal, aktivitas, risiko, dan proyek turunan dalam satu workspace yang sinkron.</p>
           <label class="rc-wel-name">
             <span>Nama Anda<span class="rc-wel-req" aria-hidden="true">*</span></span>
-            <input id="rcWelName" maxlength="30" required autocomplete="name" placeholder="Masukkan nama Anda" value="">
+            <div class="rc-wel-inpwrap">${ICO_USER}<input id="rcWelName" maxlength="30" required autocomplete="name" placeholder="Masukkan nama Anda" value=""></div>
           </label>
           <p class="rc-wel-err" id="rcWelErr" role="alert" hidden></p>
         </div>
@@ -11587,13 +11782,18 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
             <button type="button" class="btn rc-wel-go" id="rcWelEnter" disabled>Masuk ke Beranda <span aria-hidden="true">→</span></button>
             <button type="button" class="btn ghost" id="rcWelHelp">Panduan singkat</button>
           </div>
+          <div class="rc-wel-trust">${ICO_SHIELD}<span>Perubahan tersimpan otomatis dan sinkron antar perangkat.</span></div>
         </div>
       </div>
       <div class="rc-wel-right">
+        <div class="rc-wel-rhead">
+          <h2>Workspace Rencala</h2>
+          <span class="rc-wel-live">Pratinjau interaktif</span>
+        </div>
         <div class="rc-wel-tabs" role="tablist" aria-label="Pratinjau fitur Rencala">
-          <button type="button" class="rc-wel-tab on" role="tab" aria-selected="true" data-wtab="timeline">Timeline</button>
-          <button type="button" class="rc-wel-tab" role="tab" aria-selected="false" data-wtab="kanban">Kanban</button>
-          <button type="button" class="rc-wel-tab" role="tab" aria-selected="false" data-wtab="parent">Parent–Child</button>
+          <button type="button" class="rc-wel-tab on" role="tab" aria-selected="true" data-wtab="timeline">${ICO_CAL}<span>Timeline</span></button>
+          <button type="button" class="rc-wel-tab" role="tab" aria-selected="false" data-wtab="kanban">${ICO_KB}<span>Kanban</span></button>
+          <button type="button" class="rc-wel-tab" role="tab" aria-selected="false" data-wtab="parent">${ICO_TREE}<span>Parent–Child</span></button>
         </div>
         <div class="rc-wel-stage" id="rcWelStage"></div>
       </div>
@@ -11669,7 +11869,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
       if(st.tlFocus==='uat'){
         st.tlUat=+e.target.value>=50?100:0;
         const pctEl=el.querySelector('#rcWelPct');if(pctEl)pctEl.textContent=st.tlUat>=100?'Selesai':'Belum';
-        const ms=el.querySelector('.rc-wel-gms');if(ms)ms.style.background=st.tlUat>=100?'#16A34A':'';
+        const ms=el.querySelector('.rc-wel-gms');if(ms)ms.classList.toggle('done',st.tlUat>=100);
       }else{
         st.tlProg=+e.target.value;
         const pctEl=el.querySelector('#rcWelPct');if(pctEl)pctEl.textContent=st.tlProg+'%';
@@ -11679,12 +11879,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
       const phPct=Math.round((st.tlProg+st.tlUat)/2);
       const bars=el.querySelectorAll('.rc-wel-gbar i');
       if(bars[0])bars[0].style.width=phPct+'%';
-      const top=el.querySelector('.rc-wel-st-top span');
-      if(top)top.textContent='Fase '+phPct+'%';
+      const top=el.querySelector('#rcWelTopPct');
+      if(top)top.textContent=phPct+'%';
     }
   });
   el.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&e.target&&e.target.id==='rcWelName'){e.preventDefault();closeWelcome(false)}
+    if(e.key==='Enter'&&e.target&&e.target.id==='rcWelName'){e.preventDefault();closeWelcome(false);return}
+    const row=e.target&&e.target.closest&&e.target.closest('[data-wrow]');
+    if(row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.tlFocus=row.dataset.wrow;renderStage()}
   });
   document.addEventListener('keydown',e=>{
     const hb=document.getElementById('rencalaHelpBackdrop');
@@ -11838,17 +12040,18 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     const p=(S.projects||[]).find(x=>x.id===id);
     if(!p)return;
     curPid=id;links=[];openLogs={};logsData={};
-    const isPub=!!(VIS[id]&&VIS[id].vis==='public');
+    const vk=typeof visKey==='function'?visKey(id):((VIS[id]&&VIS[id].vis)||'private');
+    const isPub=vk==='public',isListed=vk==='listed';
     const tEl=document.getElementById('admShareTitle');
     const iEl=document.getElementById('admShareInfo');
     const vEl=document.getElementById('admShareVis');
     const lInp=document.getElementById('shLabel');
     if(tEl)tEl.textContent='Link Share · '+(p.name||p.id);
     if(iEl)iEl.textContent='Kelola link baca-saja untuk proyek ini. Setiap link bisa punya label, tab awal, masa berlaku, dan dicabut terpisah.';
-    if(vEl){vEl.textContent=isPub?'Publik':'Privat';vEl.classList.toggle('pub',isPub)}
+    if(vEl){vEl.textContent=isPub?'Publik':isListed?'Terdaftar':'Privat';vEl.classList.toggle('pub',isPub);vEl.classList.toggle('listed',isListed)}
     if(lInp)lInp.value='';
     setErr('');
-    setNote(isPub?'':'Proyek ini berstatus Privat. Pastikan hook grant di supabase-share-links.sql sudah dihubungkan agar penerima link otomatis mendapat akses baca tanpa kode.',false);
+    setNote(isPub?'':isListed?'Proyek ini berstatus Terdaftar (muncul tanpa isi di Cari cepat agar pengguna dapat minta izin). Password/kode akses tetap terpisah.':'Proyek ini berstatus Privat. Pastikan hook grant di supabase-share-links.sql sudah dihubungkan agar penerima link otomatis mendapat akses baca tanpa kode.',false);
     const modal=ov();if(modal)modal.classList.add('on');
     await loadLinks();
   }
@@ -12652,11 +12855,92 @@ async function toggleArchiveProject(pid,forceRestore){
   }
 }
 
-/* --- Cari Cepat --- */
+/* --- Cari Cepat & Status Permintaan Akses di Beranda --- */
 let GS_TYPE='all',GS_ITEMS=[],GS_IDX=-1;
 let DIR_CACHE=[],DIR_TS=0,DIR_BUSY=false,DIR_ERR404=false,VR_CUR=null;
-const GS_LOCK_SVG='<svg class="gs-lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
-window.rcInvalidateDir=()=>{DIR_TS=0;DIR_ERR404=false};
+let VR_MINE=[],VR_MINE_TS=0,VR_MINE_BUSY=false,VR_MINE_404=false;
+const VR_DISMISS_KEY='rencala.vrDismissed';
+const GS_LOCK_SVG='<svg class="gs-lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>';
+function getVrDismiss(){try{return JSON.parse(localStorage.getItem(VR_DISMISS_KEY)||'{}')||{}}catch(_){return{}}}
+function setVrDismiss(m){try{localStorage.setItem(VR_DISMISS_KEY,JSON.stringify(m||{}))}catch(_){}}
+window.rcInvalidateDir=()=>{DIR_TS=0;DIR_ERR404=false;VR_MINE_TS=0;VR_MINE_404=false};
+function vrSig(r){return (r.status||'')+'|'+(r.decided_at||r.requested_at||'')}
+function renderVrHomeBar(){
+  const bar=document.getElementById('vrHomeBar');if(!bar)return;
+  if(!VR_MINE.length){bar.hidden=true;bar.innerHTML='';return}
+  const dis=getVrDismiss();
+  const isAdm=(()=>{try{return !!(typeof isArchAdmin==='function'&&isArchAdmin())}catch(_){return false}})();
+  if(isAdm){bar.hidden=true;bar.innerHTML='';return}
+  const dirMap=new Map(DIR_CACHE.map(d=>[d.id,d]));
+  const items=VR_MINE.filter(r=>{
+    if(!r||!r.project_id)return false;
+    if(r.status==='pending')return true;
+    return dis[r.project_id]!==vrSig(r);
+  });
+  if(!items.length){bar.hidden=true;bar.innerHTML='';return}
+  const nPend=items.filter(x=>x.status==='pending').length;
+  const nApp=items.filter(x=>x.status==='approved').length;
+  const sum=[nPend?`${nPend} menunggu`:'',nApp?`${nApp} disetujui`:''].filter(Boolean).join(' · ');
+  const chips=items.slice(0,6).map(r=>{
+    const p=S.projects.find(x=>x.id===r.project_id);
+    const d=dirMap.get(r.project_id);
+    const nm=r.project_name||(p&&p.name)||(d&&d.name)||r.project_id;
+    const ky=r.project_key||(p&&p.key)||(d&&d.key)||'';
+    const label=ky?`${nm} [${ky}]`:nm;
+    const stTxt=r.status==='pending'?'Menunggu':r.status==='approved'?'Disetujui':r.status==='rejected'?'Ditolak':'Dicabut';
+    const act=r.status==='approved'&&p
+      ?`<button type="button" class="vr-hchip-act" data-vr-open="${esc(r.project_id)}">Buka</button>`
+      :r.status!=='approved'&&d
+        ?`<button type="button" class="vr-hchip-act" data-vr-find="${esc(nm)}">${r.status==='pending'?'Lihat':'Ajukan lagi'}</button>`
+        :'';
+    const cls=r.status==='approved'?'approved':r.status==='pending'?'pending':r.status==='revoked'?'revoked':'rejected';
+    const xBtn=r.status!=='pending'?`<button type="button" class="vr-hchip-x" data-vr-dismiss="${esc(r.project_id)}" aria-label="Tutup notifikasi ${esc(nm)}" title="Tutup">×</button>`:'';
+    return `<span class="vr-hchip ${cls}"><span class="vr-hchip-t" title="${esc(label)}">${esc(label)}</span><span class="vr-hchip-s">· ${stTxt}</span>${act}${xBtn}</span>`;
+  }).join('');
+  bar.innerHTML=`<span class="vr-hbar-lbl">Permintaan akses${sum?` <small class="mut" style="font-weight:600">(${sum})</small>`:''}:</span>${chips}`;
+  bar.hidden=false;
+}
+window.rcRenderVrHome=()=>{renderVrHomeBar();loadVrMine(false)};
+async function loadVrMine(force){
+  if(typeof SB_ON==='undefined'||!SB_ON||typeof rpc!=='function')return VR_MINE;
+  const now=Date.now();
+  if(!force&&VR_MINE_BUSY)return VR_MINE;
+  if(!force&&VR_MINE_404&&(now-VR_MINE_TS)<60000)return VR_MINE;
+  if(!force&&VR_MINE_TS&&(now-VR_MINE_TS)<20000)return VR_MINE;
+  VR_MINE_BUSY=true;
+  try{
+    const prevPend=new Set(VR_MINE.filter(r=>r&&r.status==='pending').map(r=>r.project_id));
+    const rows=await rpc('view_access_mine',{});
+    VR_MINE_404=false;VR_MINE_TS=Date.now();
+    VR_MINE=Array.isArray(rows)?rows.filter(r=>r&&r.project_id):[];
+    const newlyApproved=VR_MINE.some(r=>r.status==='approved'&&prevPend.has(r.project_id)&&!(S.projects||[]).some(p=>p.id===r.project_id));
+    if(newlyApproved&&typeof cloudLoad==='function'){
+      await cloudLoad();
+      if(window.ROLE&&typeof ROLE.load==='function')await ROLE.load();
+      render();
+      toast('Permintaan akses lihat disetujui. Proyek ditambahkan ke Proyek Anda.');
+    }else{
+      renderVrHomeBar();
+    }
+  }catch(e){
+    VR_MINE_TS=Date.now();
+    if(e&&/404/.test(String(e.message||'')))VR_MINE_404=true;
+  }finally{VR_MINE_BUSY=false}
+  return VR_MINE;
+}
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t||!t.closest)return;
+  const op=t.closest('[data-vr-open]');
+  if(op){const id=op.dataset.vrOpen;if(S.projects.some(p=>p.id===id)){S.cur=id;RESET=1;S.view='dash';render()}return}
+  const fd=t.closest('[data-vr-find]');
+  if(fd){openGlobalSearch(fd.dataset.vrFind||'');return}
+  const dx=t.closest('[data-vr-dismiss]');
+  if(dx){
+    const id=dx.dataset.vrDismiss,row=VR_MINE.find(r=>r.project_id===id);
+    if(row){const m=getVrDismiss();m[id]=vrSig(row);setVrDismiss(m)}
+    renderVrHomeBar();
+  }
+});
 async function loadDir(force){
   if(typeof SB_ON==='undefined'||!SB_ON||typeof rpc!=='function')return DIR_CACHE;
   const now=Date.now();
@@ -12665,9 +12949,27 @@ async function loadDir(force){
   if(!force&&DIR_TS&&(now-DIR_TS)<20000)return DIR_CACHE;
   DIR_BUSY=true;
   try{
+    const prevPending=DIR_CACHE.filter(d=>d&&d.req_status==='pending').map(d=>d.id);
     const rows=await rpc('proj_directory',{});
     DIR_ERR404=false;DIR_TS=Date.now();
     DIR_CACHE=Array.isArray(rows)?rows.filter(r=>r&&r.id&&r.id!=='__settings'):[];
+    const nextIds=new Set(DIR_CACHE.map(d=>d.id));
+    const vanished=prevPending.filter(id=>!nextIds.has(id)&&!(S.projects||[]).some(p=>p.id===id));
+    if(vanished.length){
+      try{
+        const mine=await rpc('view_access_mine',{});
+        if(Array.isArray(mine)){VR_MINE=mine;VR_MINE_TS=Date.now()}
+        const approvedNow=Array.isArray(mine)&&mine.some(m=>vanished.includes(m.project_id)&&m.status==='approved');
+        if(approvedNow&&typeof cloudLoad==='function'){
+          await cloudLoad();
+          if(window.ROLE&&typeof ROLE.load==='function')await ROLE.load();
+          render();
+          toast('Permintaan akses lihat disetujui. Proyek ditambahkan ke Proyek Anda.');
+        }else{
+          renderVrHomeBar();
+        }
+      }catch(_){}
+    }
     const ov=document.getElementById('ovGlobalSearch');
     if(ov&&ov.classList.contains('on'))runGlobalSearch();
   }catch(e){
@@ -12684,26 +12986,38 @@ function dirItemsFiltered(projects){
 function openViewReqModal(it){
   const ov=document.getElementById('ovViewReq');if(!ov||!it)return;
   VR_CUR=it;
-  const info=document.getElementById('vrInfo'),inp=document.getElementById('vrName'),err=document.getElementById('vrErr');
+  const info=document.getElementById('vrInfo'),inp=document.getElementById('vrName'),note=document.getElementById('vrNote'),err=document.getElementById('vrErr');
   const label=it.key?`${it.title} [${it.key}]`:it.title;
   if(info)info.textContent=it.reqStatus==='pending'
-    ?`Permintaan akses lihat untuk "${label}" sedang menunggu persetujuan Admin. Anda bisa memperbarui nama bila perlu.`
+    ?`Permintaan akses lihat untuk "${label}" sedang menunggu persetujuan Admin. Anda bisa memperbarui nama atau catatan bila perlu.`
     :`Ajukan permintaan akses lihat untuk proyek "${label}" kepada Admin. Setelah disetujui, proyek akan muncul di Proyek Anda (baca saja).`;
   let nm='';try{nm=(localStorage.getItem('rencala.me')||'').trim()}catch(e){}
   if(inp)inp.value=nm;
+  if(note){
+    const prev=VR_MINE.find(r=>r.project_id===it.pid);
+    note.value=(prev&&prev.note)||'';
+  }
   if(err)err.textContent='';
   ov.classList.add('on');
-  setTimeout(()=>{if(inp)inp.focus()},30);
+  setTimeout(()=>{if(inp&&!inp.value)inp.focus();else if(note)note.focus()},30);
 }
 if(document.getElementById('vrGo')){
   document.getElementById('vrGo').addEventListener('click',async()=>{
-    const it=VR_CUR,inp=document.getElementById('vrName'),err=document.getElementById('vrErr'),btn=document.getElementById('vrGo');
+    const it=VR_CUR,inp=document.getElementById('vrName'),noteEl=document.getElementById('vrNote'),err=document.getElementById('vrErr'),btn=document.getElementById('vrGo');
     if(!it||!inp||btn.disabled)return;
     const nm=inp.value.trim();
+    const note=noteEl?noteEl.value.trim().slice(0,160):'';
     if(nm.length<2){err.textContent='Isi nama Anda (minimal 2 huruf) agar admin mengenali Anda.';return}
     btn.disabled=true;err.textContent='';
     try{
-      const r=await rpc('view_access_request',{p_project:it.pid,p_name:nm});
+      let r;
+      try{
+        r=await rpc('view_access_request',{p_project:it.pid,p_name:nm,p_note:note});
+      }catch(e0){
+        if(e0&&/404/.test(String(e0.message||''))){
+          r=await rpc('view_access_request',{p_project:it.pid,p_name:nm});
+        }else throw e0;
+      }
       if(!r||r.ok!==true){
         err.textContent=r&&r.err==='notfound'?'Proyek tidak ditemukan di server.'
           :r&&r.err==='notlisted'?'Proyek ini sudah tidak lagi berstatus Terdaftar.'
@@ -12717,11 +13031,16 @@ if(document.getElementById('vrGo')){
       if(typeof window.rcBroadcast==='function')window.rcBroadcast('name');
       const hit=DIR_CACHE.find(d=>d.id===it.pid);
       if(hit)hit.req_status=r.status||'pending';
+      const mineRow={project_id:it.pid,project_name:it.title,project_key:it.key||'',status:r.status||'pending',note,requested_at:new Date().toISOString()};
+      const mi=VR_MINE.findIndex(x=>x.project_id===it.pid);
+      if(mi>=0)VR_MINE[mi]=Object.assign({},VR_MINE[mi],mineRow);else VR_MINE.unshift(mineRow);
+      VR_MINE_TS=0;
+      renderVrHomeBar();
       closeAll();
       if(r.status==='approved'){
         toast('Akses lihat Anda sudah disetujui. Memuat proyek…');
         DIR_TS=0;
-        if(typeof cloudLoad==='function'&&typeof SB_ON!=='undefined'&&SB_ON)await cloudLoad();
+        if(typeof cloudLoad==='function'&&typeof SB_ON!=='undefined'&&SB_ON){await cloudLoad();if(window.ROLE&&typeof ROLE.load==='function')await ROLE.load();render()}
       }else{
         toast('Permintaan akses lihat terkirim. Tunggu persetujuan admin.');
       }
@@ -12773,6 +13092,12 @@ function runGlobalSearch(){
   GS_ITEMS=[];GS_IDX=-1;
 
   if(!q){
+    if(GS_TYPE==='task'||GS_TYPE==='risk'){
+      const lbl=GS_TYPE==='task'?'aktivitas atau milestone':'risiko atau isu';
+      res.innerHTML=`<div class="gs-empty">Ketik kata kunci untuk mulai mencari ${lbl} di ${projects.length-lockedCnt} proyek Anda.</div>`;
+      meta.textContent=`Filter: ${GS_TYPE==='task'?'Aktivitas':'Risiko & isu'} · ${projects.length-lockedCnt} proyek siap dicari`;
+      return;
+    }
     const rec=(S.recent||[]).map(id=>projects.find(p=>p.id===id)).filter(Boolean).slice(0,5);
     const list=rec.length?rec:projects.slice(0,6);
     const parts=[];
@@ -12785,7 +13110,7 @@ function runGlobalSearch(){
     }
     if((GS_TYPE==='all'||GS_TYPE==='proj')&&dirAll.length){
       const shownD=dirAll.slice(0,4);
-      parts.push(`<div class="gs-grp gs-grp-lock">${GS_LOCK_SVG}<span>Proyek lain (terkunci) · ${dirAll.length}</span></div>`);
+      parts.push(`<div class="gs-grp gs-grp-lock">${GS_LOCK_SVG}<span>Proyek lain (perlu izin) · ${dirAll.length}</span></div>`);
       shownD.forEach(d=>{
         const it={kind:'dir',pid:d.id,key:d.key||'',color:d.color||'#64748B',title:d.name||d.id,sub:[d.key||'Proyek terdaftar','Akses terbatas · hanya nama & key'].filter(Boolean).join(' · '),reqStatus:d.req_status||''};
         const idx=GS_ITEMS.length;GS_ITEMS.push(it);parts.push(gsItemHTML(it,idx,''));
@@ -12798,7 +13123,7 @@ function runGlobalSearch(){
     }else{
       res.innerHTML=`<div class="gs-empty">Belum ada proyek yang dapat dicari.</div>`;
     }
-    meta.textContent=`${projects.length-lockedCnt} proyek Anda${lockedCnt?' · '+lockedCnt+' terkunci password':''}${dirAll.length?' · '+dirAll.length+' proyek lain (terkunci)':''}`;
+    meta.textContent=`${projects.length-lockedCnt} proyek Anda${lockedCnt?' · '+lockedCnt+' terkunci password':''}${dirAll.length?' · '+dirAll.length+' proyek lain (perlu izin)':''}`;
     return;
   }
 
@@ -12859,7 +13184,7 @@ function runGlobalSearch(){
     gR.forEach(it=>{const idx=GS_ITEMS.length;GS_ITEMS.push(it);parts.push(gsItemHTML(it,idx,q))});
   }
   if(gD.length){
-    parts.push(`<div class="gs-grp gs-grp-lock">${GS_LOCK_SVG}<span>Proyek lain (terkunci) · ${hitsD.length}</span></div>`);
+    parts.push(`<div class="gs-grp gs-grp-lock">${GS_LOCK_SVG}<span>Proyek lain (perlu izin) · ${hitsD.length}</span></div>`);
     gD.forEach(it=>{const idx=GS_ITEMS.length;GS_ITEMS.push(it);parts.push(gsItemHTML(it,idx,q))});
   }
   if(!GS_ITEMS.length){
@@ -12870,7 +13195,7 @@ function runGlobalSearch(){
     res.querySelector('[data-gs-idx="0"]')?.classList.add('act');
   }
   const total=hitsP.length+hitsT.length+hitsR.length+hitsD.length;
-  meta.textContent=`${total} hasil${hitsD.length?' ('+hitsD.length+' terkunci)':''} di ${projects.length-lockedCnt} proyek Anda${total>GS_ITEMS.length?' · tampil '+GS_ITEMS.length+' teratas':''}`;
+  meta.textContent=`${total} hasil${hitsD.length?' ('+hitsD.length+' perlu izin)':''} di ${projects.length-lockedCnt} proyek Anda${total>GS_ITEMS.length?' · tampil '+GS_ITEMS.length+' teratas':''}`;
 }
 function gsItemHTML(it,idx,q){
   if(it.kind==='dir'){
