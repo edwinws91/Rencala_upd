@@ -32,48 +32,34 @@
     return {ini,hue};
   }
   function meLabel(){
+    const oldSb=document.getElementById('sideMeBtn');
+    if(oldSb&&oldSb.parentNode)oldSb.parentNode.removeChild(oldSb);
     let c=document.getElementById('rcMe');
     if(!c){const tr=document.querySelector('.title-row');if(!tr)return;c=document.createElement('button');c.id='rcMe';c.type='button';c.onclick=nameUI;const ha=document.getElementById('hActions');ha?tr.insertBefore(c,ha):tr.appendChild(c)}
-    let sb=document.getElementById('sideMeBtn');
-    if(!sb){
-      const side=document.getElementById('side');
-      const grp=document.getElementById('grpSet');
-      if(side){
-        sb=document.createElement('button');
-        sb.id='sideMeBtn';
-        sb.type='button';
-        sb.className='proj side-me-btn';
-        sb.onclick=nameUI;
-        if(grp&&grp.parentNode===side)side.insertBefore(sb,grp);
-        else side.appendChild(sb);
-      }
-    }
     const n=myName();
     if(!n){
       c.className='rc-me empty';c.title='Isi nama Anda';c.innerHTML='<span class="rc-av">?</span><span class="rc-tx"><b>Isi nama Anda</b><small>Belum diatur</small></span>';
-      if(sb){sb.title='Isi nama pengguna';sb.innerHTML='<span class="pic side-me-av">?</span><span class="side-txt side-me-tx"><b>Isi nama Anda</b><small>Belum diatur</small></span>';}
       return;
     }
     const {ini,hue}=nameMeta(n);
     c.className='rc-me';c.title='Anda mengedit sebagai '+n+'. Klik untuk mengganti nama.';
     c.innerHTML='<span class="rc-av" style="background:hsl('+hue+' 55% 42%)">'+esc(ini)+'</span><span class="rc-tx"><b>'+esc(n)+'</b><small><i></i>Sedang mengedit</small></span>';
-    if(sb){
-      sb.title='Masuk sebagai '+n+'. Klik untuk ganti nama.';
-      sb.innerHTML='<span class="pic side-me-av" style="background:hsl('+hue+' 55% 42%)">'+esc(ini)+'</span><span class="side-txt side-me-tx"><b>'+esc(n)+'</b><small>Ganti nama</small></span>';
-    }
   }
   function nameUI(after){after=typeof after==='function'?after:null;
     let o=document.getElementById('ovName');
     if(!o){
       o=document.createElement('div');o.className='ov';o.id='ovName';
-      o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mnm"><h3 id="mnm">Ganti nama pengguna</h3><p class="hint">Ditampilkan sebagai penanda pembuat perubahan, komentar, dan kehadiran.</p><label class="f"><span>Nama</span><input id="meName" maxlength="30" autocomplete="name" placeholder="Nama Anda"></label><div class="acts acts-split"><div class="acts-grp"><button class="btn ghost" id="meWelcome" type="button">Layar sambutan</button></div><div class="acts-grp acts-commit"><button class="btn ghost" data-close type="button">Batal</button><button class="btn" id="meSave" type="button">Simpan</button></div></div></div>';
+      o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mnm"><h3 id="mnm">Ganti nama pengguna</h3><p class="hint">Ditampilkan sebagai penanda pembuat perubahan, komentar, dan kehadiran.</p><label class="f"><span>Nama</span><input id="meName" maxlength="30" autocomplete="name" placeholder="Nama Anda"></label><p class="err" id="meErr" hidden></p><div class="acts acts-split"><div class="acts-grp"><button class="btn ghost" id="meWelcome" type="button">Layar sambutan</button></div><div class="acts-grp acts-commit"><button class="btn ghost" data-close type="button">Batal</button><button class="btn" id="meSave" type="button">Simpan</button></div></div></div>';
       document.body.appendChild(o);
-      const saveMe=()=>{const v=o.querySelector('#meName').value.trim();if(!v)return;try{localStorage.setItem(ME,v);localStorage.setItem('rencala.welcomed.v1','1')}catch(e){}o.classList.remove('on');if(typeof window.rcRefreshMe==='function')window.rcRefreshMe();if(typeof window.rcBroadcast==='function')window.rcBroadcast('name');if(typeof toast==='function')toast('Nama disimpan: '+v);const f=o._after;o._after=null;if(f)setTimeout(f,60)};
+      const errEl=o.querySelector('#meErr');
+      const saveMe=()=>{const v=o.querySelector('#meName').value.trim();if(!v){if(errEl){errEl.textContent='Silakan isi nama terlebih dahulu.';errEl.hidden=false}o.querySelector('#meName').focus();return}if(errEl)errEl.hidden=true;try{localStorage.setItem(ME,v);localStorage.setItem('rencala.welcomed.v1','1')}catch(e){}o.classList.remove('on');if(typeof window.rcRefreshMe==='function')window.rcRefreshMe();if(typeof window.rcBroadcast==='function')window.rcBroadcast('name');if(typeof toast==='function')toast('Nama disimpan: '+v);const f=o._after;o._after=null;if(f)setTimeout(f,60)};
       o.querySelector('#meSave').onclick=saveMe;
       const wb=o.querySelector('#meWelcome');
       if(wb)wb.onclick=()=>{o.classList.remove('on');if(typeof window.rcOpenWelcome==='function')window.rcOpenWelcome()};
+      o.querySelector('#meName').addEventListener('input',()=>{if(errEl)errEl.hidden=true});
       o.querySelector('#meName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveMe()}});
     }
+    const errEl=o.querySelector('#meErr');if(errEl)errEl.hidden=true;
     o._after=after;o.querySelector('#meName').value=myName();o.classList.add('on');setTimeout(()=>o.querySelector('#meName').focus(),30);
   }
   window.rcRefreshMe=()=>{meLabel();try{if(typeof renderLite==='function')renderLite();else if(typeof render==='function')render()}catch(e){};try{if(typeof listNow==='function')listNow()}catch(e){}};

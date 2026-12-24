@@ -5264,9 +5264,9 @@ body.side-min aside#side .gs-kbd{display:none!important}
   body.side-min.side-peek aside#side .side-children{margin:2px 0 6px 26px!important;padding-left:8px!important;border-left:1.5px solid #CBD5E1!important;align-items:stretch!important}
   body.side-min.side-peek aside#side .side-sep{width:auto!important;margin:8px 4px!important}
   body.side-min.side-peek aside#side .grp{align-items:stretch!important;width:100%!important}
-  body.side-min.side-peek aside#side .grp summary{width:auto!important;height:auto!important;min-height:34px!important;margin:0 2px 4px!important;padding:4px 6px!important;display:flex!important;align-items:center!important;gap:6px!important}
+  body.side-min.side-peek aside#side .grp summary{width:100%!important;height:auto!important;min-height:34px!important;margin:0 0 4px!important;padding:4px 8px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:6px!important}
   body.side-min.side-peek aside#side .grp summary::before{content:'▸'!important;display:inline!important;font-size:11px;line-height:1}
-  body.side-min.side-peek aside#side .grp[open] summary{display:flex!important}
+  body.side-min.side-peek aside#side .grp[open] summary{display:flex!important;justify-content:flex-start!important;text-align:left!important}
   body.side-min.side-peek aside#side .grp[open] summary::before{content:'▾'!important;display:inline!important;font-size:11px;line-height:1}
   body.side-min.side-peek aside#side .grp summary .side-gear{display:none!important}
   body.side-min.side-peek aside#side .grp:not([open]):has(#goAdmin .edbadge) summary::after{display:none!important}
@@ -5423,14 +5423,8 @@ body.app-booting #mobBotNav{visibility:hidden!important}
 .rc-boot-retry:hover{background:#0055CC}
 .rc-boot-retry:disabled{opacity:.65;cursor:wait}
 
-/* ===== [29] Ganti nama cepat, kartu Lanjut sebagai…, & antrean sinkronisasi ===== */
-.side-me-btn{margin-top:8px;border:1px solid #E2E8F0;background:#F8FAFC}
-.side-me-btn:hover{background:#EFF6FF;border-color:#BFDBFE}
-.side-me-av{background:#64748B;color:#FFFFFF;font-size:10.5px;font-weight:800;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
-.side-me-tx{display:flex;flex-direction:column;min-width:0;line-height:1.18}
-.side-me-tx b{font-size:12.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side-me-tx small{font-size:11px;color:#64748B;font-weight:500}
-body.side-min .side-me-btn{border-color:transparent;background:transparent;padding-left:0;padding-right:0}
+/* ===== [29] Kartu Lanjut sebagai… & antrean sinkronisasi ===== */
+body:not(.side-min) aside#side .grp summary{justify-content:flex-start!important;text-align:left!important}
 
 .rc-wel-resume{margin-top:16px;padding:14px;border-radius:12px;background:#F8FAFC;border:1px solid #DBEAFE;display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px 12px;align-items:center}
 .rc-wel-resume[hidden]{display:none!important}
