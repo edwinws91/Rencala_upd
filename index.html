@@ -4520,35 +4520,72 @@ body.ro #bulkToggle,body.ro #bulkBar,body.ro .bk-cb,body.ro .tk-rk-add{display:n
 .tl-row.bk-sel:hover>.tl-left,.tl-row.bk-sel:hover>.tl-track{background:#E0EEFF!important}
 
 .bulk-bar{
+  position:relative;z-index:26;
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
-  margin:0 0 8px;padding:8px 12px;border-radius:10px;
-  background:#0F172A;color:#F8FAFC;
-  box-shadow:0 4px 14px rgba(15,23,42,.18);
+  margin:0 0 8px;padding:8px 12px;border-radius:12px;
+  background:#F0F6FF;color:#0F172A;
+  border:1px solid #C7DCFE;
+  box-shadow:0 2px 10px rgba(29,78,216,.06);
   font-size:12.5px;
 }
 .bulk-bar[hidden]{display:none!important}
-.bulk-meta{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.bulk-cnt{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#FFFFFF}
-.bulk-cnt b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#2563EB;color:#FFFFFF;font-size:11.5px;font-variant-numeric:tabular-nums}
-.bulk-lnk{background:none;border:0;color:#93C5FD;font:inherit;font-size:12px;font-weight:600;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.bulk-lnk:hover{color:#FFFFFF}
-.bulk-fields{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1 1 auto}
-.bulk-f{display:inline-flex;align-items:center;gap:5px;color:#CBD5E1;font-size:12px;font-weight:500;white-space:nowrap}
-.bulk-f select,.bulk-f input{
-  height:30px;padding:0 8px;border-radius:7px;border:1px solid #334155;
-  background:#1E293B!important;background-image:none!important;color:#F8FAFC;font:inherit;font-size:12px;
-  min-width:104px;max-width:168px;outline:none;
+.bulk-meta{display:flex;align-items:center;gap:9px;white-space:nowrap;flex-wrap:wrap}
+.bulk-cnt{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#1E3A8A}
+.bulk-cnt b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:21px;padding:0 6px;border-radius:999px;background:#1D4ED8;color:#FFFFFF;font-size:11.5px;font-variant-numeric:tabular-nums}
+.bulk-hint{font-size:12px;color:#475569;font-weight:500}
+.bulk-hint[hidden]{display:none!important}
+.bulk-lnk{background:none;border:0;color:#1D4ED8;font:inherit;font-size:12px;font-weight:600;padding:2px 0;cursor:pointer}
+.bulk-lnk:hover{color:#1E40AF;text-decoration:underline;text-underline-offset:2px}
+.bulk-lnk[hidden]{display:none!important}
+.bulk-sep{width:1px;height:20px;background:#CBD5E1;flex:none}
+.bulk-acts{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bulk-end{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.bulk-bar .btn{height:32px;min-height:32px;padding:0 11px;font-size:12.5px;border-radius:8px;white-space:nowrap;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.bulk-bar .btn svg{width:14px;height:14px;flex:none}
+.bulk-bar .bk-trig{
+  background:#FFFFFF;border:1px solid #CBD5E1;color:#1E293B;
 }
-.bulk-f select{padding-right:22px;cursor:pointer;-webkit-appearance:auto!important;appearance:auto!important}
-.bulk-f input{width:130px;min-width:110px}
-.bulk-f select:focus,.bulk-f input:focus{border-color:#60A5FA;box-shadow:0 0 0 2px rgba(96,165,250,.28)}
-.bulk-acts{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
-.bulk-bar .btn{height:30px;min-height:30px;padding:0 12px;font-size:12px;border-radius:7px;white-space:nowrap}
-.bulk-bar .btn.primary-bk{background:#2563EB;border-color:#2563EB;color:#FFFFFF;font-weight:600}
-.bulk-bar .btn.primary-bk:hover:not(:disabled){background:#1D4ED8}
+.bulk-bar .bk-trig:hover:not(:disabled){background:#F8FAFC;border-color:#94A3B8;color:#0F172A}
+.bulk-bar .bk-trig:disabled{opacity:.48;cursor:not-allowed}
+.bulk-bar .bk-trig.has-val{border-color:#60A5FA;color:#1D4ED8;background:#FFFFFF}
+.bulk-bar .btn.danger-bk{
+  background:#FFFFFF;border:1px solid #FECACA;color:#DC2626;
+}
+.bulk-bar .btn.danger-bk:hover:not(:disabled){background:#FEF2F2;border-color:#F87171;color:#B91C1C}
+.bulk-bar .btn.danger-bk:disabled{opacity:.45;cursor:not-allowed}
+.bulk-bar .btn.ghost-bk{
+  background:transparent;border:1px solid transparent;color:#334155;
+}
+.bulk-bar .btn.ghost-bk:hover{background:#DBEAFE;color:#1E3A8A}
+.bulk-bar .btn.primary-bk{background:#1D4ED8;border:1px solid #1D4ED8;color:#FFFFFF;font-weight:600}
+.bulk-bar .btn.primary-bk:hover:not(:disabled){background:#1E40AF}
 .bulk-bar .btn.primary-bk:disabled{opacity:.45;cursor:not-allowed}
-.bulk-bar .btn.ghost-bk{background:transparent;border:1px solid #475569;color:#E2E8F0}
-.bulk-bar .btn.ghost-bk:hover{background:#1E293B;color:#FFFFFF}
+.bk-pop{min-width:268px!important;padding:13px!important;gap:10px!important}
+.bk-pop-shift{min-width:252px!important}
+.bk-pop-sub{margin:-4px 0 0;font-size:11.5px;color:#64748B;line-height:1.4}
+.bk-pop-grid{display:flex;flex-direction:column;gap:9px}
+.bk-pf{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#334155}
+.bk-pf select,.bk-pf input{
+  width:100%!important;height:34px;padding:0 9px;border-radius:8px;
+  border:1px solid #CBD5E1;background:#FFFFFF!important;background-image:none!important;
+  color:#0F172A;font:inherit;font-size:12.5px;font-weight:500;outline:none;
+}
+.bk-pf select:focus,.bk-pf input:focus{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+.bk-sh-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.bk-sh-chip{
+  height:31px;padding:0 4px;border-radius:8px;border:1px solid #CBD5E1;
+  background:#F8FAFC;color:#334155;font-size:12px;font-weight:600;cursor:pointer;
+  font-variant-numeric:tabular-nums;transition:background .12s,border-color .12s,color .12s;
+}
+.bk-sh-chip:hover{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
+.bk-sh-row{display:flex;align-items:center;gap:8px}
+.bk-sh-row input{
+  width:74px;height:34px;padding:0 8px;border-radius:8px;border:1px solid #CBD5E1;
+  background:#FFFFFF;color:#0F172A;font-size:13px;font-weight:600;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.bk-sh-row input:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+.bk-sh-row span{font-size:12px;color:#64748B;flex:1}
 
 /* Risiko & Isu indicators */
 .rk-ind{
@@ -4570,30 +4607,56 @@ body.ro #bulkToggle,body.ro #bulkBar,body.ro .bk-cb,body.ro .tk-rk-add{display:n
 
 /* Risiko & Isu list inside #ovTask */
 .tk-rk-box{
-  margin:10px 0 4px;padding:10px 12px;border-radius:9px;
+  margin:12px 0 2px;padding:12px 13px;border-radius:11px;
   border:1px solid #E2E8F0;background:#F8FAFC;
 }
 .tk-rk-box[hidden]{display:none!important}
-.tk-rk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.tk-rk-head strong{font-size:12.5px;color:#0F172A;display:inline-flex;align-items:center;gap:6px}
+.tk-rk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.tk-rk-head strong{
+  font-size:12.5px;font-weight:700;color:#0F172A;min-width:0;
+  display:inline-flex;align-items:center;gap:8px;line-height:1.3;
+}
+.tk-rk-ico{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:26px;height:26px;border-radius:8px;background:#FEF3C7;color:#D97706;
+  border:1px solid #FDE68A;
+}
+.tk-rk-ico svg{width:14px!important;height:14px!important;display:block;flex:none}
+.tk-rk-head strong svg{width:14px!important;height:14px!important;flex:none}
+.tk-rk-title{white-space:nowrap}
+.tk-rk-cnt{
+  display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;
+  background:#E2E8F0;color:#475569;font-size:11px;font-weight:600;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.tk-rk-cnt.has-open{background:#FEE2E2;color:#B91C1C}
 .tk-rk-add{
-  background:none;border:1px solid #CBD5E1;border-radius:6px;padding:3px 8px;
-  font:inherit;font-size:11.5px;font-weight:600;color:#0C66E4;background:#FFFFFF;cursor:pointer;
+  flex:none;white-space:nowrap;
+  border:1px solid #CBD5E1;border-radius:8px;padding:5px 10px;
+  font:inherit;font-size:12px;font-weight:600;color:#1D4ED8;background:#FFFFFF;cursor:pointer;
+  transition:background .12s,border-color .12s;
 }
 .tk-rk-add:hover{background:#EFF6FF;border-color:#93C5FD}
-.tk-rk-list{display:flex;flex-direction:column;gap:5px}
+.tk-rk-list{display:flex;flex-direction:column;gap:6px}
 .tk-rk-item{
   display:flex;align-items:center;gap:8px;width:100%;text-align:left;
-  padding:6px 8px;border-radius:7px;border:1px solid #E2E8F0;background:#FFFFFF;
+  padding:7px 9px;border-radius:8px;border:1px solid #E2E8F0;background:#FFFFFF;
   font:inherit;font-size:12px;color:#1E293B;cursor:pointer;
+  transition:border-color .12s,background .12s;
 }
 .tk-rk-item:hover{border-color:#93C5FD;background:#F0F7FF}
 .tk-rk-item.done{opacity:.65}
-.tk-rk-tag{flex:none;padding:2px 6px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.tk-rk-tag{flex:none;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
 .tk-rk-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .tk-rk-due{flex:none;font-size:11px;color:#64748B;white-space:nowrap}
 .tk-rk-due.late{color:#B91C1C;font-weight:700}
-.tk-rk-empty{font-size:12px;color:#64748B;margin:0}
+.tk-rk-empty{
+  font-size:12px;color:#64748B;margin:0;padding:2px 0 0 34px;line-height:1.45;
+}
+@media (max-width:520px){
+  .tk-rk-head{flex-wrap:wrap}
+  .tk-rk-empty{padding-left:0}
+}
 
 /* Clickable task link in Risiko table */
 .rk-tk-link{
@@ -4610,11 +4673,11 @@ body.ro #bulkToggle,body.ro #bulkBar,body.ro .bk-cb,body.ro .tk-rk-add{display:n
 .tl-row.rk-flash>.tl-left,.tl-row.rk-flash>.tl-track{animation:rkFlash 2.2s ease-out 1}
 #ovTask.ro-ov #taskRiskBox .tk-rk-add{display:none!important}
 @media (max-width:760px){
-  .bulk-bar{padding:8px 10px;gap:6px}
-  .bulk-fields{width:100%}
-  .bulk-f{flex:1 1 calc(50% - 4px);min-width:0}
-  .bulk-f select,.bulk-f input{flex:1 1 auto;min-width:0;max-width:none;width:100%}
-  .bulk-acts{width:100%;justify-content:flex-end;margin-left:0}
+  .bulk-bar{padding:8px 10px;gap:7px 8px}
+  .bulk-sep{display:none}
+  .bulk-meta{width:100%}
+  .bulk-acts{flex:1 1 auto}
+  .bulk-end{margin-left:auto}
   .tl-track .rk-bar-ind{display:none}
 }
 /* ======================================================================
@@ -4981,8 +5044,286 @@ body.side-min aside#side .gs-kbd{display:none!important}
 @media (prefers-reduced-motion:reduce){
   .ov.on,.rcdlg.on,.ov.on .modal,.rcdlg.on .rcdlg-box{animation:none!important}
 }
+
+/* ===== [Enhancement Batch] Task tabs, Mobile Bottom Nav, Timeline Popovers, Side-peek, Risk Matrix, Bulk Shift/Delete ===== */
+/* 1. Tabs di dalam modal Aktivitas (#ovTask) */
+.tk-tabs{
+  display:flex;align-items:center;gap:4px;
+  padding:0 0 0;margin:0 var(--mx,20px) 14px;
+  border-bottom:1px solid #E2E8F0;
+}
+.tk-tab{
+  position:relative;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px 10px;border:0;background:transparent;
+  color:#64748B;font-size:13px;font-weight:600;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .14s ease,border-color .14s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.tk-tab:hover{color:#0F172A}
+.tk-tab.on{color:#1D4ED8;border-bottom-color:#1D4ED8}
+.tk-tab:focus-visible{outline:2px solid #2563EB;outline-offset:2px;border-radius:6px 6px 0 0}
+.tk-tab-cnt{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:19px;height:18px;padding:0 5px;border-radius:999px;
+  background:#EEF2F6;color:#475569;font-size:11px;font-weight:700;
+  font-variant-numeric:tabular-nums;line-height:1;
+}
+.tk-tab.on .tk-tab-cnt{background:#DBEAFE;color:#1D4ED8}
+#ovTask .tk-ck-wrap{margin:0!important}
+#ovTask[data-tk-tab="detail"] .tk-pane:not([data-tk-p="detail"]),
+#ovTask[data-tk-tab="chk"] .tk-pane:not([data-tk-p="chk"]),
+#ovTask[data-tk-tab="cmt"] .tk-pane:not([data-tk-p="cmt"]){display:none!important}
+#ovTask[data-tk-tab="chk"] .tk-ck-wrap > [data-tk-p="cmt"],
+#ovTask[data-tk-tab="cmt"] .tk-ck-wrap > [data-tk-p="chk"]{display:none!important}
+#ovTask[data-tk-tab="detail"] .tk-ck-wrap{display:none!important}
+#ovTask .tk-ck-pane > span:first-child,
+#ovTask .tk-cm-pane > span:first-child{display:block;font-weight:600;color:#0F172A;margin:0 0 6px}
+@media (max-width:760px){
+  .tk-tabs{margin:0 var(--mx,16px) 12px;gap:2px}
+  .tk-tab{flex:1;justify-content:center;padding:9px 8px 10px;font-size:12.5px}
+}
+
+/* 2. Navigasi bawah di HP (bottom bar) */
+.mob-bnav{display:none}
+@media (max-width:760px){
+  body.mob-bnav-on .tabs .tabrow{display:none!important}
+  body.mob-bnav-on .tabs:not(:has(#q:not([hidden]),#fs:not([hidden]))){display:none!important}
+  body.mob-bnav-on .view{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px) + var(--kb,0px))!important}
+  body.mob-bnav-on .mob-bnav{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    position:fixed;left:0;right:0;bottom:0;z-index:72;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+    background:rgba(255,255,255,.96);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid #E2E8F0;
+    box-shadow:0 -4px 18px rgba(15,23,42,.08);
+  }
+  body.mob-bnav-on.kb-open .mob-bnav,
+  body.mob-bnav-on.drawer .mob-bnav{display:none!important}
+  .mob-bnav.has-3{grid-template-columns:repeat(3,1fr)!important}
+  .mob-bnav-it{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:48px;padding:4px 2px;border:0;border-radius:10px;
+    background:transparent;color:#64748B;font-size:11px;font-weight:600;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:color .14s ease,background .14s ease;
+  }
+  .mob-bnav-it[hidden]{display:none!important}
+  .mob-bnav-it svg{width:20px;height:20px;flex:none}
+  .mob-bnav-it.on{color:#1D4ED8;background:#EFF6FF}
+  .mob-bnav-it:active{background:#E2E8F0}
+  .mob-bnav-bdg{
+    position:absolute;top:3px;left:50%;margin-left:5px;
+    min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+    background:#DC2626;color:#fff;font-size:10px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-variant-numeric:tabular-nums;border:1.5px solid #fff;line-height:1;
+  }
+  .mob-bnav-bdg[hidden]{display:none!important}
+}
+
+/* 3. Toolbar Timeline dikelompokkan & rapi */
+.tl-tb{gap:8px!important;align-items:center!important;flex-wrap:wrap}
+.tl-tb-acts{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tl-tb-meta{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.tl-prog-chip{
+  display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;
+  border-radius:8px;background:#F1F5F9;border:1px solid #E2E8F0;
+  color:#475569;font-size:12px;font-weight:500;white-space:nowrap;
+}
+.tl-prog-chip b{color:#0F172A;font-weight:700;font-variant-numeric:tabular-nums}
+.tl-pop-wrap{position:relative;display:inline-flex}
+.tl-pop-btn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tl-pop-btn.has-val{border-color:#93C5FD!important;background:#EFF6FF!important;color:#1D4ED8!important}
+.tl-pop-dot{width:6px;height:6px;border-radius:50%;background:#1D4ED8;display:inline-block;flex:none}
+.tl-pop{
+  display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:68;
+  min-width:228px;padding:8px;border-radius:12px;
+  background:#fff;border:1px solid #DCE3ED;
+  box-shadow:0 14px 36px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.06);
+  flex-direction:column;gap:4px;
+}
+.tl-pop.align-r{left:auto;right:0}
+.tl-pop-wrap.open>.tl-pop{display:flex}
+.tl-pop-lbl{
+  padding:4px 8px 3px;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:#64748B;
+}
+.tl-pop-sep{height:1px;background:#E2E8F0;margin:4px 2px}
+.tl-pop .btn.ghost{
+  width:100%!important;justify-content:flex-start!important;text-align:left!important;
+  height:34px!important;min-height:34px!important;padding:0 10px!important;
+  border:0!important;border-radius:8px!important;background:transparent!important;
+  color:#1E293B!important;font-size:12.5px!important;font-weight:500!important;
+}
+.tl-pop .btn.ghost:hover{background:#F1F5F9!important;color:#0F172A!important}
+.tl-pop select{
+  width:100%!important;height:34px;padding:0 8px;border-radius:8px;
+  border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-size:12.5px;
+}
+.tl-pop-leg{min-width:210px;padding:10px 12px;gap:7px}
+.tl-leg-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#334155}
+.tl-leg-row i{width:14px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.tl-leg-ico{width:14px;text-align:center;color:#475569;font-weight:700;flex:none}
+@media (max-width:760px){
+  .tl-tb-meta{margin-left:0;width:100%;justify-content:space-between}
+  .tl-pop{position:fixed;left:12px!important;right:12px!important;top:auto!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;min-width:0!important;max-width:none!important;z-index:84}
+}
+
+/* 4. Sidebar hover-peek saat ciut di desktop (tetap fixed agar timeline tidak melompat) */
+@media (min-width:761px) and (hover:hover) and (pointer:fine){
+  body.side-min main{margin-left:60px!important}
+  body.side-min aside#side{
+    position:fixed!important;left:0;top:0;bottom:0;z-index:92!important;
+    width:60px!important;min-width:60px!important;
+    transition:width .18s cubic-bezier(.16,1,.3,1),box-shadow .18s ease!important;
+    will-change:width;
+  }
+  body.side-min.side-peek aside#side{
+    width:256px!important;min-width:256px!important;
+    padding:14px 10px 14px!important;
+    align-items:stretch!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    box-shadow:6px 0 28px rgba(15,23,42,.18)!important;
+    scrollbar-width:thin!important;
+  }
+  body.side-min.side-peek aside#side .brand{justify-content:space-between!important;padding:0 4px 12px!important}
+  body.side-min.side-peek aside#side .brand img{display:block!important;width:148px!important;height:auto!important}
+  body.side-min.side-peek aside#side .side-txt,
+  body.side-min.side-peek aside#side .side-search,
+  body.side-min.side-peek aside#side .side-sub,
+  body.side-min.side-peek aside#side .side-exp,
+  body.side-min.side-peek aside#side .side-exp-pad,
+  body.side-min.side-peek aside#side .side-add,
+  body.side-min.side-peek aside#side .side-badge,
+  body.side-min.side-peek aside#side .proj-title-txt,
+  body.side-min.side-peek aside#side .side-empty{display:revert!important}
+  body.side-min.side-peek aside#side .gs-kbd{display:inline-flex!important}
+  body.side-min.side-peek aside#side .side-label{
+    width:auto!important;height:auto!important;min-height:0!important;
+    margin:10px 4px 6px!important;padding:10px 6px 0!important;
+    border-top:1px solid #E4E7EC!important;background:transparent!important;
+    font-size:10.5px!important;line-height:1.4!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;overflow:visible!important;
+  }
+  body.side-min.side-peek aside#side .side-label *{display:inline!important}
+  body.side-min.side-peek aside#side .proj{
+    width:100%!important;min-width:0!important;height:auto!important;min-height:36px!important;
+    padding:7px 9px!important;margin:0 0 2px!important;
+    justify-content:flex-start!important;gap:9px!important;border-radius:8px!important;white-space:nowrap!important;
+  }
+  body.side-min.side-peek aside#side > .proj{height:36px!important;min-height:36px!important;margin:0 0 4px!important}
+  body.side-min.side-peek aside#side #projects .proj.is-child{min-height:32px!important;padding:5px 8px!important;gap:8px!important}
+  body.side-min.side-peek aside#side .add-proj{
+    width:100%!important;height:36px!important;min-height:36px!important;
+    padding:7px 10px!important;margin:0 0 8px!important;justify-content:center!important;gap:6px!important;
+  }
+  body.side-min.side-peek aside#side #projects{display:block!important;width:100%!important;border-top:0!important;margin:0!important;padding:2px 0 10px!important}
+  body.side-min.side-peek aside#side .side-parent-row{justify-content:flex-start!important;padding:0!important}
+  body.side-min.side-peek aside#side .side-parent-row .proj{flex:1!important}
+  body.side-min.side-peek aside#side .side-children{margin:2px 0 6px 26px!important;padding-left:8px!important;border-left:1.5px solid #CBD5E1!important;align-items:stretch!important}
+  body.side-min.side-peek aside#side .side-sep{width:auto!important;margin:8px 4px!important}
+  body.side-min.side-peek aside#side .grp{align-items:stretch!important;width:100%!important}
+  body.side-min.side-peek aside#side .grp summary{width:auto!important;height:auto!important;min-height:34px!important;margin:0 2px 4px!important;padding:4px 6px!important;display:flex!important;align-items:center!important;gap:6px!important}
+  body.side-min.side-peek aside#side .grp summary::before{content:'▸'!important;display:inline!important;font-size:11px;line-height:1}
+  body.side-min.side-peek aside#side .grp[open] summary{display:flex!important}
+  body.side-min.side-peek aside#side .grp[open] summary::before{content:'▾'!important;display:inline!important;font-size:11px;line-height:1}
+  body.side-min.side-peek aside#side .grp summary .side-gear{display:none!important}
+  body.side-min.side-peek aside#side .grp:not([open]):has(#goAdmin .edbadge) summary::after{display:none!important}
+  body.side-min.side-peek aside#side #goAdmin{width:100%!important;justify-content:flex-start!important;padding:7px 9px!important}
+  body.side-min.side-peek aside#side .side-arch{display:block!important;width:auto!important;margin:8px 8px 4px!important;padding-top:6px!important;border-top:1px solid #E4E7EC!important}
+  body.side-min.side-peek aside#side .side-arch>summary{display:flex!important}
+}
+
+/* 6. Matriks Risiko 3x3 interaktif */
+.rk-mx-card{
+  background:#fff;border:1px solid #E2E8F0;border-radius:12px;
+  padding:12px 14px;margin:0 0 12px;
+}
+.rk-mx-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:9px;flex-wrap:wrap;
+}
+.rk-mx-title{font-size:12.5px;font-weight:700;color:#0F172A;display:flex;align-items:center;gap:6px}
+.rk-mx-title small{font-weight:500;color:#64748B;font-size:11.5px}
+.rk-mx-reset{
+  border:1px solid #CBD5E1;background:#F8FAFC;color:#334155;
+  border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600;cursor:pointer;
+}
+.rk-mx-reset:hover{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
+.rk-mx-grid{
+  display:grid;grid-template-columns:72px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch;
+}
+.rk-mx-ch{
+  font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase;
+  letter-spacing:.04em;text-align:center;padding:2px 4px;
+}
+.rk-mx-rh{
+  display:flex;align-items:center;font-size:12px;font-weight:600;color:#334155;padding-right:4px;
+}
+.rk-mx-cell{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  min-height:38px;padding:6px 8px;border-radius:9px;
+  border:1px solid #E2E8F0;background:#F8FAFC;color:#475569;
+  font-size:13px;font-weight:700;cursor:pointer;
+  transition:transform .1s ease,box-shadow .14s ease,border-color .14s ease;
+  font-variant-numeric:tabular-nums;
+}
+.rk-mx-cell:hover{transform:translateY(-1px);border-color:#94A3B8}
+.rk-mx-cell.is-zero{opacity:.52;font-weight:500}
+.rk-mx-cell.t-high-open{background:#FEE2E2;border-color:#FCA5A5;color:#B91C1C}
+.rk-mx-cell.t-high-act{background:#FFEDD5;border-color:#FDBA74;color:#C2410C}
+.rk-mx-cell.t-med-open{background:#FEF3C7;border-color:#FCD34D;color:#B45309}
+.rk-mx-cell.t-med-act{background:#FEF9C3;border-color:#FDE047;color:#A16207}
+.rk-mx-cell.t-low-open{background:#DCFCE7;border-color:#86EFAC;color:#15803D}
+.rk-mx-cell.t-low-act{background:#E0F2FE;border-color:#7DD3FC;color:#0369A1}
+.rk-mx-cell.t-done{background:#F1F5F9;border-color:#CBD5E1;color:#475569}
+.rk-mx-cell.on{box-shadow:0 0 0 2.5px #1D4ED8;border-color:#1D4ED8!important;opacity:1!important}
+.rk-mx-cell small{font-size:10.5px;font-weight:500;opacity:.85}
+@media (max-width:600px){
+  .rk-mx-grid{grid-template-columns:58px repeat(3,minmax(0,1fr));gap:5px}
+  .rk-mx-cell{min-height:36px;padding:4px;font-size:12.5px}
+  .rk-mx-cell small{display:none}
+}
+
+/* 8. Menu Aksi Proyek (#hMore) — putih bersih, transparan saat diam, ikon SVG asli seragam */
+.hmore.hpop{
+  width:258px!important;padding:6px!important;border-radius:12px!important;
+  background:#FFFFFF!important;border:1px solid #E2E8F0!important;
+  box-shadow:0 12px 32px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.06)!important;
+}
+.hsec{gap:1px!important;padding:2px 0!important}
+.hsec+.hsec{border-top:1px solid #EEF2F6!important;margin-top:4px!important;padding-top:6px!important}
+.hsec-lbl{font-size:10px!important;letter-spacing:.06em!important;color:#64748B!important;padding:4px 10px 4px!important;font-weight:700!important}
+#hMore .btn,
+#hMore .btn.ghost{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  min-height:34px!important;height:auto!important;padding:6px 10px!important;
+  border-radius:7px!important;font-size:13px!important;font-weight:500!important;
+  color:#1E293B!important;gap:9px!important;justify-content:flex-start!important;
+  width:100%!important;text-align:left!important;
+  transition:background .12s ease,color .12s ease!important;
+}
+#hMore .btn:hover:not(:disabled),
+#hMore .btn:focus-visible:not(:disabled){background:#F1F5F9!important;color:#0F172A!important}
+#hMore .btn:disabled{opacity:.42!important;cursor:not-allowed!important;background:transparent!important}
+#hMore .btn svg{width:15px!important;height:15px!important;flex:none;color:#64748B;display:block}
+#hMore .btn:hover:not(:disabled) svg{color:#1D4ED8}
+#hMore .hsec-danger .btn,
+#hMore .hsec-danger .btn.ghost{color:#DC2626!important;font-weight:550!important}
+#hMore .hsec-danger .btn svg{color:#DC2626!important}
+#hMore .hsec-danger .btn:hover:not(:disabled),
+#hMore .hsec-danger .btn:focus-visible:not(:disabled){background:#FEF2F2!important;color:#B91C1C!important}
+#hMore .hsec-danger .btn:hover:not(:disabled) svg{color:#B91C1C!important}
+#hMore .hsec-danger .btn.danger{background:#FEF2F2!important;color:#B91C1C!important;font-weight:700!important}
+#hMore .ddm{background:#F8FAFC!important;border:1px solid #E2E8F0!important;margin:4px 0 2px!important;padding:4px!important;border-radius:8px!important}
+#hMore .ddm button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;padding:7px 9px!important;border-radius:6px!important}
+#hMore .ddm button:hover{background:#EFF6FF!important}
+#hMore .ddm button b{font-size:12.5px!important;color:#0F172A!important}
+#hMore .ddm button small{font-size:11px!important;color:#64748B!important;line-height:1.35}
 </style>
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
 <aside id="side"><div class="brand"><img id="logo" alt="Rencala: Plan clearly. Move forward." width="148" height="36"/><button type="button" class="side-min-btn" id="sideMinBtn" aria-controls="side" aria-expanded="true" aria-label="Kecilkan sidebar" title="Kecilkan sidebar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button></div>
 <button type="button" class="proj" id="goHome" title="Beranda"><span class="pic" style="background:#3B6FC4"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
@@ -5000,15 +5341,14 @@ body.side-min aside#side .gs-kbd{display:none!important}
 <main><header><div class="crumb">Proyek</div>
 <div class="title-row"><button type="button" class="menu-btn" id="menuBtn" aria-label="Buka menu navigasi" aria-controls="side" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><h2 id="ptitle"></h2>
 <span class="lkchip" id="lkChip" hidden=""></span><span class="spacer"></span><div class="hactions" id="hActions"><button type="button" class="btn ghost htrigger" id="backParentBtn" hidden="" title="Kembali ke Parent Project">← Parent</button><button type="button" class="btn ghost htrigger" id="printBtn" hidden="" title="Cetak atau simpan PDF (A4 Landscape)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3h12v6"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Cetak</span></button><div class="hgroup" id="moreGroup"><button type="button" class="btn ghost more-btn htrigger" id="moreBtn" aria-label="Menu aksi" aria-haspopup="menu" aria-expanded="false" aria-controls="hMore" hidden=""><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.2" cy="8" r="1.3"></circle><circle cx="8" cy="8" r="1.3"></circle><circle cx="12.8" cy="8" r="1.3"></circle></svg>
-<span class="more-lbl">Aksi</span><span class="hcaret" aria-hidden="true">▾</span></button><div class="hmore hpop" id="hMore" role="menu" aria-label="Aksi proyek"><div class="hsec" data-sec="exp" id="expXlsSlot"><div class="hsec-lbl">Ekspor</div>
-<button type="button" class="btn ghost hpop-item" id="menuPrintBtn">Cetak / Simpan PDF…</button><button type="button" class="btn ghost hpop-item" id="copyDigestBtn" hidden="" title="Salin ringkasan mingguan proyek siap tempel ke WhatsApp/Email/Teams">Salin ringkasan mingguan</button><span class="dd"><button type="button" class="btn ghost hpop-item" id="dlPpt" aria-haspopup="menu" aria-expanded="false">Unduh PPT ▾</button><div class="ddm" id="ddPpt" role="menu" hidden=""><button type="button" role="menuitem" data-m="timeline"><b>Timeline saja</b><small>1 slide 16:9 dengan kolom tabel dan status di kanan</small></button><button type="button" role="menuitem" data-m="progress"><b>Progress keseluruhan</b><small>Ringkasan, status, persentase, dan timeline</small></button></div>
-</span></div>
-<div class="hsec" data-sec="proj" id="hSecProj"><div class="hsec-lbl">Proyek</div>
-<button type="button" class="btn ghost" id="infoProj" title="Ubah Project ID, CR ID, dan deskripsi proyek">Info proyek</button><button type="button" class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button><button type="button" class="btn ghost" id="archProj" title="Arsipkan proyek yang sudah selesai atau pulihkan kembali">Arsipkan proyek</button></div>
-<div class="hsec" data-sec="ver" id="hSecVer"><div class="hsec-lbl">Versi &amp; riwayat</div>
-<button type="button" class="btn ghost" id="verBtn" title="Simpan dan muat versi proyek">Versi proyek</button></div>
-<div class="hsec" data-sec="sec" id="hSecSec"><div class="hsec-lbl">Keamanan</div>
-<button type="button" class="btn ghost" id="pwBtn" hidden="">Beri password</button><button type="button" class="btn ghost" id="lockNowBtn" hidden="">Kunci sekarang</button></div>
+<span class="more-lbl">Aksi</span><span class="hcaret" aria-hidden="true">▾</span></button><div class="hmore hpop" id="hMore" role="menu" aria-label="Aksi proyek"><div class="hsec" data-sec="exp" id="expXlsSlot"><div class="hsec-lbl">Bagikan &amp; Ekspor</div>
+<button type="button" class="btn ghost hpop-item" id="menuPrintBtn">Cetak / Simpan PDF</button><button type="button" class="btn ghost hpop-item" id="copyDigestBtn" hidden="" title="Salin ringkasan mingguan proyek siap tempel ke WhatsApp/Email/Teams">Salin ringkasan mingguan</button><button type="button" class="btn ghost hpop-item" id="dlExport" title="Ekspor timeline atau laporan progress ke PowerPoint (PPT) atau gambar PNG">Ekspor PPT / PNG…</button></div>
+<div class="hsec" data-sec="proj" id="hSecProj"><div class="hsec-lbl">Pengaturan proyek</div>
+<button type="button" class="btn ghost" id="infoProj" title="Ubah Project ID, CR ID, dan deskripsi proyek">Detail &amp; info proyek</button><button type="button" class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button><button type="button" class="btn ghost" id="archProj" title="Arsipkan proyek yang sudah selesai atau pulihkan kembali">Arsipkan proyek</button></div>
+<div class="hsec" data-sec="ver" id="hSecVer"><div class="hsec-lbl">Riwayat &amp; Versi</div>
+<button type="button" class="btn ghost" id="verBtn" title="Simpan dan muat versi proyek">Snapshot versi</button></div>
+<div class="hsec" data-sec="sec" id="hSecSec"><div class="hsec-lbl">Akses &amp; Keamanan</div>
+<button type="button" class="btn ghost" id="pwBtn" hidden="">Atur password</button><button type="button" class="btn ghost" id="lockNowBtn" hidden="">Kunci proyek sekarang</button></div>
 <div class="hsec hsec-danger" data-sec="danger" id="hSecDanger"><button type="button" class="btn ghost" id="delProj">Hapus proyek</button></div>
 </div>
 </div>
@@ -5020,6 +5360,12 @@ body.side-min aside#side .gs-kbd{display:none!important}
 <div class="arch-banner" id="archBanner" hidden=""><span id="archBannerTxt">Proyek ini berada di <strong>Arsip</strong>.</span><button type="button" class="btn ghost" id="archRestoreBtn">Pulihkan ke aktif</button></div>
 <div class="view" id="view"></div>
 </main>
+<nav class="mob-bnav" id="mobBotNav" aria-label="Navigasi utama proyek">
+  <button type="button" class="mob-bnav-it" data-mbv="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span data-mbv-lbl="dash">Overview</span></button>
+  <button type="button" class="mob-bnav-it" data-mbv="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="6" height="14" x="3" y="5" rx="1.5"/><rect width="6" height="10" x="11" y="5" rx="1.5"/><rect width="4" height="16" x="19" y="5" rx="1"/></svg><span>Kanban</span></button>
+  <button type="button" class="mob-bnav-it" data-mbv="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="14" y2="6"/><line x1="7" y1="12" x2="21" y2="12"/><line x1="4" y1="18" x2="17" y2="18"/></svg><span data-mbv-lbl="timeline">Timeline</span></button>
+  <button type="button" class="mob-bnav-it" data-mbv="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Risiko</span><b class="mob-bnav-bdg" id="mobRkBdg" hidden="">0</b></button>
+</nav>
 <div class="ov" id="ovGlobalSearch"><div class="modal" role="dialog" aria-modal="true" aria-label="Cari cepat">
   <div class="gs-head">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
@@ -5054,7 +5400,13 @@ body.side-min aside#side .gs-kbd{display:none!important}
   </div>
   <div class="gs-foot"><span id="dgMeta">Siap disalin.</span><button type="button" class="btn ac-go" id="dgCopyGo">Salin teks</button></div>
 </div></div>
-<div class="ov" id="ovTask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3><svg class="ov-hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span id="mt">Buat aktivitas</span></h3>
+<div class="ov" id="ovTask" data-tk-tab="detail"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3><svg class="ov-hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span id="mt">Buat aktivitas</span></h3>
+<div class="tk-tabs" role="tablist" aria-label="Bagian detail aktivitas">
+  <button type="button" class="tk-tab on" role="tab" aria-selected="true" data-tk-tab-btn="detail">Detail</button>
+  <button type="button" class="tk-tab" role="tab" aria-selected="false" data-tk-tab-btn="chk">Checklist <span class="tk-tab-cnt" id="tkTabCkN">0</span></button>
+  <button type="button" class="tk-tab" role="tab" aria-selected="false" data-tk-tab-btn="cmt">Komentar <span class="tk-tab-cnt" id="tkTabCmN">0</span></button>
+</div>
+<div class="tk-pane" data-tk-p="detail">
 <div class="two"><label class="f"><span>Tipe</span><select id="fType"><option value="task">Aktivitas</option><option value="milestone">Milestone</option><option value="phase">Fase (ringkasan)</option></select></label><label class="f" data-k="parent"><span>Masuk ke fase</span><select id="fParent"></select></label></div>
 <label class="f"><span>Judul</span><input id="fTitle" maxLength="120"/></label>
 <div class="ov-prog-card" data-k="status">
@@ -5066,7 +5418,9 @@ body.side-min aside#side .gs-kbd{display:none!important}
   </div>
 </div>
 <div class="two"><label class="f" data-k="start"><span>Mulai</span><input id="fStart" placeholder="dd/mm/yyyy" maxLength="10" inputMode="numeric"/></label><label class="f" data-k="end"><span>Selesai</span><input id="fEnd" placeholder="dd/mm/yyyy" maxLength="10" inputMode="numeric"/></label><label class="f" data-k="prio"><span>Prioritas</span><select id="fPrio"><option value="tinggi">Tinggi</option><option value="sedang">Sedang</option><option value="rendah">Rendah</option></select></label><label class="f" data-k="pred"><span>Predecessor</span><input id="fPred" placeholder="Mis. 2, 3SS+1" title="ID aktivitas pendahulu, tipe FS/SS/FF/SF, dan jeda hari (lag). Contoh: 2, 3SS+1, 4FF-2" aria-label="Predecessor aktivitas"/></label></div>
-<label class="f" data-k="who"><span>PIC aktivitas (opsional)</span><input id="fWho" maxLength="60" placeholder="Nama penanggung jawab"/></label><label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxLength="1000" placeholder="Tulis catatan untuk aktivitas ini…"></textarea></label><div id="ckBox" style="margin:10px 0"></div><div id="taskRiskBox" class="tk-rk-box" hidden=""></div>
+<label class="f" data-k="who"><span>PIC aktivitas (opsional)</span><input id="fWho" maxLength="60" placeholder="Nama penanggung jawab"/></label><label class="f"><span>Catatan</span><textarea id="fNote" rows="3" maxLength="1000" placeholder="Tulis catatan untuk aktivitas ini…"></textarea></label><div id="taskRiskBox" class="tk-rk-box" hidden=""></div>
+</div>
+<div id="ckBox" class="tk-ck-wrap"></div>
 <p class="err" id="tErr"></p>
 <div class="acts acts-split"><div class="acts-grp acts-util"><button class="btn ghost" id="dupTask" type="button" title="Salin aktivitas ini (fase ikut menyalin isinya)">Duplikat</button><button class="btn ghost" id="shiftFrom" type="button" title="Geser jadwal aktivitas ini dan semua di bawahnya">Geser ↓</button><button class="btn danger" id="delTask" type="button">Hapus</button></div><div class="acts-grp acts-commit"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="saveTask" type="button">Simpan</button></div></div>
 </div>
@@ -5634,7 +5988,7 @@ body.side-min aside#side .gs-kbd{display:none!important}
 </section>
 <section class="rc-help-panel rc-manual-section" data-panel="versi"><h2 class="rc-manual-heading">Cadangan, Riwayat &amp; Pintasan</h2>
 <div class="rc-mini-shot wide" aria-label="Ilustrasi Riwayat Server, Cadangkan JSON, dan Pintasan Keyboard"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Pengamanan Data &amp; Tombol Cepat</b></div>
-<svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="12" width="166" height="96" rx="8" fill="#F8FAFD" stroke="#DCE3ED"></rect><text x="22" y="29" font-size="9" fill="#172B4D" font-weight="700">Riwayat Server</text><text x="22" y="46" font-size="8" fill="#44546F">Aksi → Versi &amp; riwayat</text><text x="22" y="62" font-size="8" fill="#44546F">• Simpan 30 versi otomatis</text><text x="22" y="77" font-size="8" fill="#44546F">• Klik Pulihkan 2× untuk balik</text><text x="22" y="93" font-size="7.5" fill="#0C66E4">Tetap bisa di-Undo (Ctrl+Z)</text><rect x="188" y="12" width="166" height="96" rx="8" fill="#EFFAF5" stroke="#A8DCCB"></rect><text x="198" y="29" font-size="9" fill="#14463A" font-weight="700">Cadangkan JSON</text><text x="198" y="46" font-size="8" fill="#44546F">Pengaturan → Cadangkan data</text><text x="198" y="62" font-size="8" fill="#44546F">• Unduh semua proyek ke file</text><text x="198" y="77" font-size="8" fill="#44546F">• Pulihkan data untuk muat ulang</text><text x="198" y="93" font-size="7.5" fill="#1F845A">Disarankan sebelum ubah massal</text><rect x="364" y="12" width="164" height="96" rx="8" fill="#F7FAFF" stroke="#B8D8FF"></rect><text x="374" y="29" font-size="9" fill="#0055CC" font-weight="700">Pintasan Utama</text><text x="374" y="46" font-size="7.8" fill="#172B4D" font-weight="650">Ctrl+⇧+F Cari cepat</text><text x="374" y="60" font-size="7.8" fill="#172B4D" font-weight="650">?        Buka Bantuan</text><text x="374" y="74" font-size="7.8" fill="#172B4D" font-weight="650">Ctrl+Z/Y Batal / Ulangi</text><text x="374" y="88" font-size="7.8" fill="#172B4D" font-weight="650">Alt+↓    Pemilih tanggal</text><text x="374" y="101" font-size="7.8" fill="#172B4D" font-weight="650">Esc      Tutup pop-up</text></svg>
+<svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="12" width="166" height="96" rx="8" fill="#F8FAFD" stroke="#DCE3ED"></rect><text x="22" y="29" font-size="9" fill="#172B4D" font-weight="700">Riwayat Server</text><text x="22" y="46" font-size="8" fill="#44546F">Aksi → Versi &amp; riwayat</text><text x="22" y="62" font-size="8" fill="#44546F">• Simpan 30 versi otomatis</text><text x="22" y="77" font-size="8" fill="#44546F">• Klik Pulihkan 2× untuk balik</text><text x="22" y="93" font-size="7.5" fill="#0C66E4">Tetap bisa di-Undo (Ctrl+Z)</text><rect x="188" y="12" width="166" height="96" rx="8" fill="#EFFAF5" stroke="#A8DCCB"></rect><text x="198" y="29" font-size="9" fill="#14463A" font-weight="700">Cadangkan JSON</text><text x="198" y="46" font-size="8" fill="#44546F">Pengaturan → Cadangkan data</text><text x="198" y="62" font-size="8" fill="#44546F">• Unduh semua proyek ke file</text><text x="198" y="77" font-size="8" fill="#44546F">• Pulihkan data untuk muat ulang</text><text x="198" y="93" font-size="7.5" fill="#1F845A">Disarankan sebelum ubah massal</text><rect x="364" y="12" width="164" height="96" rx="8" fill="#F7FAFF" stroke="#B8D8FF"></rect><text x="374" y="29" font-size="9" fill="#0055CC" font-weight="700">Pintasan Utama</text><text x="374" y="46" font-size="7.6" fill="#172B4D" font-weight="650">Ctrl+⇧+F Cari cepat</text><text x="374" y="59" font-size="7.6" fill="#172B4D" font-weight="650">Ctrl+B   Ciut/buka sidebar</text><text x="374" y="72" font-size="7.6" fill="#172B4D" font-weight="650">Ctrl+Z/Y Batal / Ulangi</text><text x="374" y="85" font-size="7.6" fill="#172B4D" font-weight="650">?        Buka Bantuan</text><text x="374" y="98" font-size="7.6" fill="#172B4D" font-weight="650">Esc      Tutup pop-up</text></svg>
 </div>
 <article class="rc-card rc-searchable"><h3>Riwayat &amp; Cadangan Data</h3>
 <ul><li><strong>Riwayat server</strong> (Aksi → Versi &amp; riwayat → <strong>Riwayat server</strong>) mencatat 30 simpanan terakhir otomatis. Klik <strong>Pulihkan</strong> dua kali untuk memulihkan; hasilnya menjadi versi terbaru sehingga masih bisa dibatalkan.</li>
@@ -6134,7 +6488,7 @@ function render(){
   HM=holMap();schedule();document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   $("#ptitle").textContent=S.view==='home'?'Beranda':S.view==='admin'?'Admin':S.view==='params'?'Kalender proyek':curP.name;
   $('#goPar').classList.toggle('on',S.view==='params');$('#goAdmin').classList.toggle('on',S.view==='admin');$('#goAdmin').hidden=false;if(S.view==='params'||S.view==='admin')$('#grpSet').open=true;
-  {const LKD=LOCKED(),PJ=S.view==='dash'||S.view==='board'||S.view==='timeline'||S.view==='risk';$('#addTask').hidden=S.view==='params'||LKD||curPar;$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;$('#dlPpt').hidden=!PJ||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;{const ap=$('#archProj'),canArch=typeof isArchAdmin==='function'&&isArchAdmin();if(ap){ap.hidden=S.view==='params'||LKD||!PJ||!canArch;ap.textContent=curP&&curP.archived?'Pulihkan dari arsip':'Arsipkan proyek';}}{const pb=$('#pwBtn'),l=LK[curP.id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.innerHTML=l&&l.locked?ICO_LOCK+' <span>Password</span>':ICO_UNLOCK+' <span>Beri password</span>';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.innerHTML=ICO_LOCK+' '+(l&&l.ok?'Dikunci · terbuka di perangkat ini':'Dikunci')}}
+  {const LKD=LOCKED(),PJ=S.view==='dash'||S.view==='board'||S.view==='timeline'||S.view==='risk';$('#addTask').hidden=S.view==='params'||LKD||curPar;$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;if($('#dlExport'))$('#dlExport').hidden=!PJ||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;{const ap=$('#archProj'),canArch=typeof isArchAdmin==='function'&&isArchAdmin();if(ap){ap.hidden=S.view==='params'||LKD||!PJ||!canArch;ap.textContent=curP&&curP.archived?'Pulihkan dari arsip':'Arsipkan proyek';}}{const pb=$('#pwBtn'),l=LK[curP.id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.innerHTML=l&&l.locked?ICO_LOCK+' <span>Password</span>':ICO_UNLOCK+' <span>Beri password</span>';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.innerHTML=ICO_LOCK+' '+(l&&l.ok?'Dikunci · terbuka di perangkat ini':'Dikunci')}}
   {const H=S.view==='home'||S.view==='admin',HT=H||S.view==='params';if(PD&&S.view!=='params'){const dd=parDirty();PD=null;if(dd)toast('Perubahan kalender yang belum disimpan dibuang')}document.querySelector('.tabs').hidden=HT;$('#addProjHome').hidden=S.view!=='home';document.querySelector('.crumb').innerHTML=crumbHTML(curP);$('#goHome').classList.toggle('on',H);
     {const ab=$('#archBanner'),at=$('#archBannerTxt'),arb=$('#archRestoreBtn');if(ab){const show=!HT&&!LOCKED()&&!!(curP&&curP.archived),canArch=typeof isArchAdmin==='function'&&isArchAdmin();ab.hidden=!show;if(arb)arb.hidden=!canArch;if(show&&at)at.innerHTML=`Proyek ini berada di <strong>Arsip</strong>${curP.archAt?' (diarsipkan '+dmy(curP.archAt)+')':''}.${canArch?' Tidak dihitung di ringkasan proyek aktif.':' Hubungi Admin untuk memulihkan.'}`}}
     const tDash=document.querySelector('.tab[data-v="dash"]'),tBoard=document.querySelector('.tab[data-v="board"]'),tTl=document.querySelector('.tab[data-v="timeline"]');
@@ -6147,7 +6501,7 @@ function render(){
     if(prb)prb.hidden=HT||LOCKED();
     if(mpr)mpr.hidden=HT||LOCKED();
     if(acb)acb.hidden=HT||isChild(curP)||LOCKED();
-    if(HT)['addTask','infoProj','dupProj','archProj','delProj','verBtn','dlPpt','pwBtn','lockNowBtn','lkChip','q','fs','backParentBtn','printBtn','addChildBtn','menuPrintBtn','copyDigestBtn','dlPng','rcSaveTplBtn','logBtn','moreBtn'].forEach(i=>{const e=$('#'+i);if(e)e.hidden=true});if(!H)bnWas=false;
+    if(HT)['addTask','infoProj','dupProj','archProj','delProj','verBtn','dlExport','pwBtn','lockNowBtn','lkChip','q','fs','backParentBtn','printBtn','addChildBtn','menuPrintBtn','copyDigestBtn','rcSaveTplBtn','logBtn','moreBtn'].forEach(i=>{const e=$('#'+i);if(e)e.hidden=true});if(!H)bnWas=false;
     if(['dash','board','timeline','risk'].includes(S.view))S.pview=S.view;
     if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur)S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}
   document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.view);b.setAttribute("aria-selected",b.dataset.v===S.view)});
@@ -6783,7 +7137,7 @@ function bnRes(){
   const hp=bnP(),q=bnQ.trim().toLowerCase(),sc=window.bnScope==='arch'?'arch':'active';
   const realCount=BA.filter(x=>!isSmp(x.p)).length;
   const L=bnSort(BA.filter(x=>(sc==='arch'?true:bnIn(x.s,hp.f))&&(!q||bnHay(x).includes(q))),hp.sort);
-  if(!L.length)return `<div class="empty">${sc==='arch'?'Belum ada proyek di Arsip atau tidak ada yang cocok dengan pencarian.':'Tidak ada proyek yang cocok dengan pencarian atau filter ini.'}<br><br><button class="btn ghost" data-bnclear>Hapus pencarian dan filter</button></div>`;
+  if(!L.length)return `<div class="empty">${sc==='arch'?'Belum ada proyek di Arsip atau tidak ada yang cocok dengan pencarian.':'Tidak ada proyek yang cocok dengan pencarian atau filter ini.'}<br><br><div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn ghost" data-bnclear>Hapus filter</button>${sc==='active'?`<button type="button" class="btn ghost" data-open-gs="1"${q?` data-gs-q="${qa(bnQ.trim())}"`:''}>Cari di aktivitas &amp; risiko…</button>`:''}</div></div>`;
   const countTxt=sc==='arch'?`${L.length} proyek di Arsip`:(realCount===0?`${L.length} proyek contoh · belum ada proyek Anda`:`${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · disematkan di atas':''}`);
   const yourBox=(sc==='active'&&realCount===0&&!q&&hp.f==='all')?bnYourEmptyBox():'';
   return `<div class="bn-count">${countTxt}</div>`+(hp.mode==='card'?`<div class="pcs">${L.map(bnCard).join('')}</div>`:bnCrTable(L))+yourBox;
@@ -6829,7 +7183,6 @@ function home(){
   const dnTasks=openTasks.filter(t=>t.stat==='done').length;
   const avgProg=openTasks.length?Math.round(openTasks.reduce((a,t)=>a+(t.stat==='done'?100:(t.prog||0)),0)/openTasks.length):0;
   const scopeBtn=archList.length?`<div class="bn-scope" role="tablist" aria-label="Cakupan proyek"><button type="button" data-bnscope="active" class="${sc==='active'?'on':''}">Aktif <b>${actList.length}</b></button><button type="button" data-bnscope="arch" class="${sc==='arch'?'on':''}">Arsip <b>${archList.length}</b></button></div>`:'';
-  const gsBtn=`<button type="button" class="gs-trig-btn" data-open-gs="1" title="Cari cepat proyek, aktivitas, atau risiko (Ctrl+Shift+F)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Cari cepat</span><span class="gs-trig-kbd">Ctrl+⇧+F</span></button>`;
   $('#view').innerHTML=`<div class="bn"><div class="bn-print">Daftar proyek <small>dicetak ${dmy(today)}</small></div><div id="vrHomeBar" class="vr-hbar" hidden></div>
   ${sc==='active'?`<div class="kpis"><div class="kpi click${hp.f==='all'?' on':''}" data-bnf="all" data-kpi="1" role="button" tabindex="0" title="Tampilkan semua proyek"><small>Total proyek aktif</small><strong>${BA.length}</strong><span class="bn-sub">${n('run')} berjalan${lk?' · '+lk+' terkunci':''}${archList.length?' · '+archList.length+' diarsipkan':''}</span><div class="bn-dist" role="img" aria-label="Sebaran status proyek">${dist}</div></div>
   <div class="kpi click${hp.f==='ok'?' on':''}" data-bnf="ok" data-kpi="1" role="button" tabindex="0" title="Filter: sesuai jadwal"><small>Sesuai jadwal</small><strong>${BA.filter(x=>x.s.st==='ok').length}</strong></div>
@@ -6838,7 +7191,7 @@ function home(){
   <div class="kpi click${rkHi?' bad':''}${hp.f==='risk'?' on':''}" data-bnf="risk" data-kpi="1" role="button" tabindex="0" title="Filter: proyek dengan risiko terbuka"><small>Risiko &amp; isu terbuka</small><strong>${rkL.length}</strong>${rkL.length?`<span class="bn-sub">${rkHi?rkHi+' dampak tinggi · ':''}di ${rkP} proyek</span>`:''}</div>
   <div class="kpi" id="rcKpiAvg"><small>Rata-rata progres</small><strong>${avgProg}%</strong><span class="bn-sub">${dnTasks} dari ${openTasks.length} aktivitas selesai</span><div class="bn-dist" role="img" aria-label="Progres rata-rata ${avgProg} persen"><i style="flex:${Math.max(avgProg,.01)};background:#1D4ED8"></i><i style="flex:${Math.max(100-avgProg,.01)};background:#E4E7EC"></i></div></div></div>
   ${od||soon||lk||rkL.length?`<details class="bn-att"${innerWidth>760?' open':''}><summary>Perlu perhatian</summary><div class="grid2"><section><h3>Terlambat <small class="mut">(${od})</small></h3><ul>${li(lateL)}</ul></section><section><h3>Jatuh tempo 7 hari ke depan <small class="mut">(${soon})</small></h3><ul>${li(soonL)}</ul></section><section><h3>Risiko &amp; isu terbuka <small class="mut">(${rkL.length})</small></h3><ul>${rli}</ul></section></div>${lk?`<p class="mut" style="margin:8px 0 0">${ICO_LOCK} Ada ${lk} proyek terkunci, tenggatnya tidak ditampilkan di sini.</p>`:''}</details>`:''}`:''}
-  <div class="bn-tool">${scopeBtn}<input id="bnq" type="search" placeholder="Cari proyek, Project ID, CR ID…" aria-label="Cari proyek" value="${esc(bnQ)}" autocomplete="off">${gsBtn}<label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>${chips?`<div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div>`:''}</div>
+  <div class="bn-tool">${scopeBtn}<input id="bnq" type="search" placeholder="Filter proyek, Project ID, atau CR…" aria-label="Filter proyek" value="${esc(bnQ)}" autocomplete="off"><label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>${chips?`<div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div>`:''}</div>
   <div id="bnres">${bnRes()}</div></div>`;
   if(typeof window.rcRenderVrHome==='function')window.rcRenderVrHome();
   if(!bnWas)$('#view').scrollTop=0;bnWas=true;
@@ -7223,7 +7576,9 @@ function timeline(){
   const MT=['split','chart','list'].includes(S.mobTl)?S.mobTl:'split';
   const bkBarHtml=BK_ON&&typeof bulkBarHTML==='function'?bulkBarHTML(all,visTaskIds):'';
   const hdId=BK_ON?`<span class='idc'><input type='checkbox' class='bk-cb' id='bulkAll'${allSel?' checked':''} title='Pilih semua aktivitas terlihat' aria-label='Pilih semua aktivitas'><i>ID</i></span>`:`<span>ID</span>`;
-  $('#view').innerHTML=`<div class='tb'>${tlZoomBar(Z,FIT)}<div class='seg mob-tl-seg' role='group' aria-label='Mode tampilan timeline'>${[['split','Split'],['chart','Grafik'],['list','Daftar']].map(([m,lbl])=>`<button type='button' data-mobtl='${m}' class='${MT===m?'on':''}'>${lbl}</button>`).join('')}</div><button class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri. Batas tabel juga bisa digeser.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button class='btn ghost' id='shiftBtn' title='Geser banyak aktivitas sekaligus'>⇄ Geser jadwal</button><button type='button' class='btn ghost${BK_ON?' on':''}' id='bulkToggle' title='Pilih beberapa aktivitas untuk ubah PIC, status, prioritas, atau fase sekaligus'>☑ Pilih${BK_ON&&BULK_SEL.size?' ('+BULK_SEL.size+')':''}</button><button class='btn ghost' id='colAll'>${tasks().filter(t=>t.type==='phase').some(p=>!S.collapsed[p.id])?'Tutup semua fase':'Buka semua fase'}</button><select id='blSel' title='Bandingkan jadwal dengan baseline'><option value=''>Tanpa baseline</option>${(proj().bls||[]).map(b=>`<option value='${b.id}'${b.id===proj().bsel?' selected':''}>${esc(b.name)} · ${stamp(b.t)}</option>`).join('')}</select><button class='btn ghost' id='blBtn' title='Simpan dan kelola baseline (rencana awal pembanding)'>Baseline</button><span class='hint' title='Seret bar untuk memindah jadwal, tarik tepi kanannya untuk mengubah durasi. Seret ikon titik di kiri untuk menyusun ulang urutan. Seret batas tabel untuk melebarkan atau menyempitkan. Seret area kosong grafik untuk menggeser.'>Persentase selesai: <b>${projProg()}%</b></span><span class='legend'><span>◆ Milestone</span><span><i style='background:#172B4D'></i>Fase</span><span>→ Predecessor</span><span><i style='background:#FFEBE6;border:1px solid #F5C6BE'></i>Hari non-kerja</span></span></div>${bkBarHtml}
+  const blList=proj().bls||[],blSelId=proj().bsel||'',blCur=blList.find(b=>b.id===blSelId);
+  const phAnyOpen=tasks().filter(t=>t.type==='phase').some(p=>!S.collapsed[p.id]);
+  $('#view').innerHTML=`<div class='tb tl-tb'>${tlZoomBar(Z,FIT)}<div class='seg mob-tl-seg' role='group' aria-label='Mode tampilan timeline'>${[['split','Split'],['chart','Grafik'],['list','Daftar']].map(([m,lbl])=>`<button type='button' data-mobtl='${m}' class='${MT===m?'on':''}'>${lbl}</button>`).join('')}</div><div class='tl-tb-acts'><button type='button' class='btn ghost${BK_ON?' on':''}' id='bulkToggle' title='Pilih banyak tugas untuk ubah status, PIC, prioritas, fase, geser jadwal, atau hapus bersamaan'>Pilih banyak${BK_ON&&BULK_SEL.size?' ('+BULK_SEL.size+')':''}</button><div class='tl-pop-wrap' data-tlpop='atur'><button type='button' class='btn ghost tl-pop-btn' data-tlpop-btn='atur' aria-haspopup='true' aria-expanded='false'><span>Atur</span><span aria-hidden='true'>▾</span></button><div class='tl-pop' role='menu' aria-label='Pengaturan tampilan & jadwal'><div class='tl-pop-lbl'>Tampilan tabel</div><button type='button' class='btn ghost' id='lwBtn' title='Ciutkan atau lebarkan tabel di kiri. Batas tabel juga bisa digeser.'>${LW>260?'⇤ Ciutkan tabel':'⇥ Lebarkan tabel'}</button><button type='button' class='btn ghost' id='colAll'>${phAnyOpen?'▸ Tutup semua fase':'▾ Buka semua fase'}</button><div class='tl-pop-sep'></div><div class='tl-pop-lbl'>Jadwal massal</div><button type='button' class='btn ghost' id='shiftBtn' title='Geser banyak aktivitas sekaligus'>⇄ Geser jadwal…</button></div></div><div class='tl-pop-wrap' data-tlpop='bl'><button type='button' class='btn ghost tl-pop-btn${blCur?' has-val':''}' data-tlpop-btn='bl' aria-haspopup='true' aria-expanded='false'>${blCur?`<i class='tl-pop-dot' aria-hidden='true'></i>`:''}<span>${blCur?'Baseline aktif':'Baseline'}</span><span aria-hidden='true'>▾</span></button><div class='tl-pop' role='menu' aria-label='Baseline proyek'><div class='tl-pop-lbl'>Bandingkan dengan baseline</div><select id='blSel' title='Bandingkan jadwal dengan baseline' aria-label='Pilih baseline pembanding'><option value=''>Tanpa baseline</option>${blList.map(b=>`<option value='${b.id}'${b.id===blSelId?' selected':''}>${esc(b.name)} · ${stamp(b.t)}</option>`).join('')}</select><div class='tl-pop-sep'></div><button type='button' class='btn ghost' id='blBtn' title='Simpan dan kelola baseline (rencana awal pembanding)'>Kelola baseline…</button></div></div></div><div class='tl-tb-meta'><span class='tl-prog-chip' title='Persentase selesai proyek'><b>${projProg()}%</b> selesai</span><div class='tl-pop-wrap' data-tlpop='leg'><button type='button' class='btn ghost tl-pop-btn' data-tlpop-btn='leg' aria-haspopup='true' aria-expanded='false' title='Keterangan simbol timeline'><span>Legenda</span><span aria-hidden='true'>▾</span></button><div class='tl-pop align-r tl-pop-leg' role='region' aria-label='Legenda simbol timeline'><div class='tl-pop-lbl' style='padding:0 0 2px'>Keterangan simbol</div><div class='tl-leg-row'><span class='tl-leg-ico'>◆</span><span>Milestone</span></div><div class='tl-leg-row'><i style='background:#172B4D'></i><span>Fase (ringkasan)</span></div><div class='tl-leg-row'><span class='tl-leg-ico'>→</span><span>Predecessor</span></div><div class='tl-leg-row'><i style='background:#FFEBE6;border:1px solid #F5C6BE'></i><span>Hari non-kerja</span></div><div class='tl-pop-sep'></div><small class='mut' style='font-size:11.5px;line-height:1.4'>Seret bar untuk geser jadwal, tarik tepi kanan untuk ubah durasi, atau seret ikon titik di kiri untuk susun ulang.</small></div></div></div></div>${bkBarHtml}
   <div class='tl mob-${MT}${BK_ON?' bulk-on':''}${FIT?' fit-all':''}' id='tl'><div class='tl-in ${lvl(LW)}${hdr==='day'?'':' zc'}${FIT?' fit-all':''}' data-dw='${dw}' style='width:${FIT?LW+W+'px':'calc(var(--lw) + '+W+'px)'};--lw:${LW}px'><div class='tl-head'><div class='tl-corner tl-left hd'>${hdId}<span>Nama aktivitas</span><span class='c-dur'>Durasi</span><span class='c-st'>Mulai</span><span class='c-en'>Selesai</span><span class='c-pc'>%</span><span class='c-pr'>Pred.</span><span class='c-sx'>Status</span></div><div class='tl-days' style='width:${W}px'><div class='mrow'>${topH}</div><div class='drow'>${botH}</div></div></div><div class='rows'><div class='offs' style='left:var(--lw);width:${W}px'>${off}</div>${body}<div class='tl-row addrow'><div class='tl-left addl'><button class='qa-plus' id='qaPlus' aria-label='Tambah aktivitas' title='Tambah aktivitas'>+</button><span class='nm'><input id='qaName' class='ce' maxlength='120' placeholder='${innerWidth<=760&&MT==="split"?"Tambah cepat…":"Tambah aktivitas, lalu tekan Enter"}' aria-label='Nama aktivitas baru'></span><span class='c-dur'><input class='ce' id='qaDur' placeholder='3 hari' aria-label='Durasi'></span><span class='c-st'><input class='ce' id='qaSt' placeholder='dd/mm/yyyy' aria-label='Mulai'></span><span class='c-en'><input class='ce' id='qaEn' placeholder='dd/mm/yyyy' aria-label='Selesai'></span><span class='c-pc'><select id='qaType' aria-label='Jenis'><option value='task'>Aktivitas</option><option value='milestone'>Milestone</option><option value='phase'>Fase</option></select></span><span class='c-pr'><input class='ce' id='qaPred' placeholder='Pred.' aria-label='Pred.'></span><span class='c-sx'><select id='qaStat' aria-label='Status' style='width:100%;font-size:11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--muted)'>${Object.keys(ST).map(o=>`<option value='${o}'>${ST[o]}</option>`).join('')}</select></span></div><div class='tl-track' style='width:${W}px'></div></div><svg class='dep' width='${W}' height='${rows.length*RH}'><defs><marker id='ah' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6z' style='fill:#626F86;stroke:none'/></marker></defs>${arr}</svg><div class='todayline' style='left:calc(var(--lw) + ${Math.min(W-2,Math.max(0,TX-1))}px)'></div></div></div></div>`;
   const box=$('#tl');fitTlHeight();requestAnimationFrame(fitTlHeight);
   if(FIT&&!window.__tlFitRetry){
@@ -7305,7 +7660,7 @@ function addTimelineSlide(pres,P,opts){
     if(now)B(s,'roundRect',GX+i*ww+.02,HY+.29,ww-.04,.2,ACC,{rectRadius:.05});
     if(ww>=.12)T(s,ww>=.22?'W'+wn(i):String(wn(i)),GX+i*ww,HY+.26,ww,.26,{fontSize:ww>=.3?7.5:ww>=.22?6.5:5,bold:now,color:now?'FFFFFF':'7A879B',align:'center'})}
   // ---- grup, warna, WBS
-  const info=list.map(()=>null);{const cnt=new Map();list.forEach((it,i)=>{const gi=G.indexOf(it.g),col=PAL[gi%PAL.length];let w;if(it.ph)w=String(gi+1);else{const k=(cnt.get(it.g)||0)+1;cnt.set(it.g,k);w=(gi+1)+'.'+k}info[i]={col,w}})}
+  const info=list.map(()=>null);{const cnt=new Map();list.forEach((it,i)=>{const gi=Math.max(0,G.indexOf(it.g)),col=PAL[gi%PAL.length];let w;if(it.ph)w=String(gi+1);else{const k=(cnt.get(it.g)||0)+1;cnt.set(it.g,k);w=(gi+1)+'.'+k}info[i]={col,w}})}
   // ---- latar baris
   list.forEach((it,i)=>{const y=LY+i*rh;
     if(it.ph)B(s,'rect',LX,y,TW,rh,'F1F4F9');else if(it.r===lastMs)B(s,'rect',LX,y,TW,rh,'FFF8E1')});
@@ -7513,20 +7868,31 @@ function pptData(opts){
     sum={n:lv.length,late:lv.filter(t=>t.stat!=='done'&&pd(t.end)<today).length,soon:lv.filter(t=>t.stat!=='done'&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY).length,cnt:Object.fromEntries(Object.keys(ST).map(k=>[k,lv.filter(t=>t.stat===k).length])),ms:showMs?[...up,...ps].slice(0,6).map(t=>({title:tr(t.title),date:pd(t.end),stat:t.stat})):[],upcoming};
   return {logo:null,name:target.name,fileBase:safeFile(target.name)+suffix,kicker:isChild(target)?'TIMELINE CHILD PROJECT':'TIMELINE PROYEK',upTitle:'Aktivitas mendekati tenggat',rows:Rw,itemCount:lv.length,a,b:bb,min,max,today,prog,sum,nms:mm.length,crit:!!S.crit,bl:BB&&BB.name,showPhase,showMs,flat:!showPhase,consMode};
 }
+function setExpBtnBusy(busy,label){
+  const b=$('#dlExport');if(!b)return;
+  b.disabled=!!busy;
+  let tn=[...b.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());
+  if(!tn){tn=document.createTextNode('');b.appendChild(tn)}
+  if(busy){if(!b.dataset.origLbl)b.dataset.origLbl=tn.nodeValue;tn.nodeValue=label||'Menyiapkan…'}
+  else{tn.nodeValue=label||b.dataset.origLbl||'Ekspor PPT / PNG…';delete b.dataset.origLbl}
+}
+window.setExpBtnBusy=setExpBtnBusy;
 async function runPpt(mode,expOpts){
-  const b=$('#dlPpt'),o='Unduh PPT ▾',P=pptData(expOpts);
+  const P=pptData(expOpts);
   if(!P){toast('Belum ada aktivitas terjadwal untuk diekspor.');return}
   if(P.empty){toast('Tidak ada aktivitas yang cocok dengan kriteria ekspor.');return}
   if(P.lockedTarget){toast('Proyek "'+P.lockedTarget.name+'" sedang terkunci. Buka kuncinya dulu.');return}
-  b.textContent='Menyiapkan…';b.disabled=true;
+  setExpBtnBusy(true,'Menyiapkan PPT…');
   try{
     await loadPptx();if(typeof PptxGenJS==='undefined')throw 0;
     const pres=buildPPT(P,mode),fn=(mode==='progress'?'Progress - ':'Timeline - ')+(P.fileBase||safeName())+'.pptx',
       dl=window.claude&&claude.use?await claude.use('downloads'):null;
     if(dl)await dl.save({filename:fn,data:await pres.write({outputType:'blob'})});else await pres.writeFile({fileName:fn});
-    b.textContent=o;
-  }catch(e){b.textContent=e&&e.code==='declined'?o:'Gagal, coba lagi';if(b.textContent!==o)setTimeout(()=>b.textContent=o,2500)}
-  b.disabled=false;
+    setExpBtnBusy(false);
+  }catch(e){
+    setExpBtnBusy(false);
+    if(!(e&&e.code==='declined'))toast('Gagal mengekspor PPT. Silakan coba lagi.');
+  }
 }
 const EXP_PREF_KEY='rencala_exp_opts_v2';
 function loadExpPrefs(){
@@ -7653,14 +8019,7 @@ if($('#expGo'))$('#expGo').onclick=()=>{
   if(fmt==='png'){if(typeof window.rcRunPng==='function')window.rcRunPng(opts)}
   else runPpt(fmt==='ppt-progress'?'progress':'timeline',opts);
 };
-{const dd=$('#ddPpt'),bt=$('#dlPpt'),close=()=>{dd.hidden=true;bt.setAttribute('aria-expanded','false')};
-  bt.onclick=e=>{loadPptx().catch(()=>{});e.stopPropagation();const open=dd.hidden;dd.hidden=!open;bt.setAttribute('aria-expanded',String(open))};
-  dd.onclick=e=>{const it=e.target.closest('[data-m]');if(!it)return;close();
-    openExportModal(it.dataset.m==='progress'?'ppt-progress':'ppt-timeline');
-  };
-  document.addEventListener('click',e=>{if(!dd.hidden&&!dd.contains(e.target))close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dd.hidden){close();bt.focus()}});
-}
+if($('#dlExport'))$('#dlExport').onclick=()=>{loadPptx().catch(()=>{});openExportModal('ppt-timeline')};
 
 /* modal aktivitas */
 let editing=null;
@@ -7715,15 +8074,16 @@ function openTask(id,status){
   $('#fPred').dataset.taskId=t?String(t.id):'';
   syncFields();syncTaskModalUI(false);
   if(typeof drawTaskRisks==='function')drawTaskRisks(t);
+  if(typeof window.setTaskTab==='function')window.setTaskTab('detail');
   $("#delTask").style.display=t?"":"none";$('#dupTask').style.display=$('#shiftFrom').style.display=t?'':'none';
   $("#ovTask").classList.add("on");if(!t||innerWidth>760)$("#fTitle").focus();
 }
 $("#saveTask").onclick=()=>{
   if($('#ckNew')&&$('#ckNew').value.trim())addCK();if($('#cmNew')&&$('#cmNew').value.trim())addCM();
   const type=$('#fType').value, title=$("#fTitle").value.trim(), s0=pDMY($("#fStart").value), e0=type==='milestone'?s0:pDMY($("#fEnd").value), s=s0==null?'':fd(s0), e=e0==null?'':fd(e0);
-  if(!title)return $("#tErr").textContent="Isi judul aktivitas dulu.";
-  if(!s||!e)return $("#tErr").textContent="Isi tanggal mulai dan selesai dengan format dd/mm/yyyy.";
-  if(e<s)return $("#tErr").textContent="Tanggal selesai tidak boleh sebelum tanggal mulai.";
+  if(!title){if(typeof window.setTaskTab==='function')window.setTaskTab('detail');$("#tErr").textContent="Isi judul aktivitas dulu.";return $("#fTitle").focus()}
+  if(!s||!e){if(typeof window.setTaskTab==='function')window.setTaskTab('detail');return $("#tErr").textContent="Isi tanggal mulai dan selesai dengan format dd/mm/yyyy."}
+  if(e<s){if(typeof window.setTaskTab==='function')window.setTaskTab('detail');return $("#tErr").textContent="Tanggal selesai tidak boleh sebelum tanggal mulai."}
   const who=$("#fWho")?$("#fWho").value.trim():(editing?(editing.who||""):"");
   const v={type,title,stat:$("#fStatus").value,prio:$("#fPrio").value,start:s,end:e,who,parent:type==='phase'?'':$('#fParent').value,pred:$('#fPred').value.replace(/[^A-Za-z0-9,+\- ]/g,''),prog:Math.max(0,Math.min(100,parseInt($('#fProg').value)||0)),note:$('#fNote').value.trim(),chk:CKL.filter(x=>x.t),cm:CMT};
   if(type==='phase'){v.pred='';v.prog=0}
@@ -8626,8 +8986,11 @@ function drawCK(){const b=$('#ckBox');if(!b)return;const w0=$('#ckW')?$('#ckW').
   const locCm=(Array.isArray(CMT)?CMT:[]).map((x,i)=>({srv:false,i,by:x.by||'',t:x.t||'',at:x.at||0,canDel:true}));
   const allCm=locCm.concat(srvCm).sort((a,b)=>(a.at||0)-(b.at||0));
   const cmHint=window.__rcCloudCmtReady&&typeof editing!=='undefined'&&editing&&editing.id?' <small class="mut" style="font-weight:500">· tersinkron</small>':'';
-  b.innerHTML=`<span>Checklist dokumen${CKL.length?' ('+d+'/'+CKL.length+')':''}</span><small class="mut" style="display:block;margin:-2px 0 6px">Daftar dokumen yang harus lengkap untuk aktivitas ini (mis. FSD, BRD, UAT sign-off). Centang bila sudah tersedia.</small><div>${CKL.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`:esc(x.t)}${x.w?`<small class="ckw"> · ${esc(x.w)}</small>`:''}</span><button type="button" class="ckx" data-cke="${i}" title="Ubah" aria-label="Ubah dokumen"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus dokumen">×</button></label>`).join('')}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Nama dokumen, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">${CKEDIT!=null?'Simpan':'Tambah'}</button></div><div class="ckadd"><input id="ckW" maxlength="40" placeholder="PIC (opsional)"><input id="ckU" maxlength="300" placeholder="Tautan dokumen (opsional)"></div>`
-   +`<span style="margin-top:12px">Komentar${allCm.length?' ('+allCm.length+')':''}${cmHint}</span><div>${allCm.map(x=>`<div class="cmr"><small>${x.by?esc(x.by)+' · ':''}${stamp(x.at)}</small><div>${esc(x.t)}</div>${x.canDel?`<button type="button" class="ckx" ${x.srv?`data-ccmx="${esc(x.id)}"`:`data-cmx="${x.i}"`} aria-label="Hapus komentar">×</button>`:''}</div>`).join('')||'<small class="mut">Belum ada komentar.</small>'}</div><div class="ckadd"><input id="cmBy" maxlength="40" placeholder="Nama Anda" value="${esc(by)}"><input id="cmNew" maxlength="1000" placeholder="Tulis komentar, lalu Enter"><button type="button" class="btn ghost" id="cmAdd">Kirim</button></div>`;
+  b.innerHTML=`<div class="tk-pane tk-ck-pane" data-tk-p="chk"><span>Checklist dokumen${CKL.length?' ('+d+'/'+CKL.length+')':''}</span><small class="mut" style="display:block;margin:-2px 0 8px">Daftar dokumen yang harus lengkap untuk aktivitas ini (mis. FSD, BRD, UAT sign-off). Centang bila sudah tersedia.</small><div>${CKL.map((x,i)=>`<label class="ckr"><input type="checkbox" data-ck="${i}"${x.d?' checked':''}><span class="${x.d?'dn':''}">${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`:esc(x.t)}${x.w?`<small class="ckw"> · ${esc(x.w)}</small>`:''}</span><button type="button" class="ckx" data-cke="${i}" title="Ubah" aria-label="Ubah dokumen"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button type="button" class="ckx" data-ckx="${i}" aria-label="Hapus dokumen">×</button></label>`).join('')||'<small class="mut" style="display:block;margin-bottom:8px">Belum ada item checklist dokumen.</small>'}</div><div class="ckadd"><input id="ckNew" maxlength="120" placeholder="Nama dokumen, lalu Enter"><button type="button" class="btn ghost" id="ckAdd">${CKEDIT!=null?'Simpan':'Tambah'}</button></div><div class="ckadd"><input id="ckW" maxlength="40" placeholder="PIC (opsional)"><input id="ckU" maxlength="300" placeholder="Tautan dokumen (opsional)"></div></div>`
+   +`<div class="tk-pane tk-cm-pane" data-tk-p="cmt"><span>Komentar${allCm.length?' ('+allCm.length+')':''}${cmHint}</span><div>${allCm.map(x=>`<div class="cmr"><small>${x.by?esc(x.by)+' · ':''}${stamp(x.at)}</small><div>${esc(x.t)}</div>${x.canDel?`<button type="button" class="ckx" ${x.srv?`data-ccmx="${esc(x.id)}"`:`data-cmx="${x.i}"`} aria-label="Hapus komentar">×</button>`:''}</div>`).join('')||'<small class="mut" style="display:block;margin-bottom:8px">Belum ada komentar.</small>'}</div><div class="ckadd"><input id="cmBy" maxlength="40" placeholder="Nama Anda" value="${esc(by)}"><input id="cmNew" maxlength="1000" placeholder="Tulis komentar, lalu Enter"><button type="button" class="btn ghost" id="cmAdd">Kirim</button></div></div>`;
+  const ckBadge=$('#tkTabCkN'),cmBadge=$('#tkTabCmN');
+  if(ckBadge)ckBadge.textContent=CKL.length?(d+'/'+CKL.length):'0';
+  if(cmBadge)cmBadge.textContent=String(allCm.length);
   $('#ckNew').value=k0;$('#ckW').value=w0;$('#ckU').value=u0;$('#cmNew').value=m0}
 function addCK(){const v=$('#ckNew').value.trim();if(!v)return;let u=$('#ckU').value.trim();if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^https?:\/\//i.test(u))u='';if(u&&!/^https?:\/\//i.test(u))u='https://'+u;if(u&&!/^https?:\/\/[^\s]+$/i.test(u))u='';const w=$('#ckW').value.trim(),it={id:uid(),t:v,d:false,w,u};if(CKEDIT!=null&&CKL[CKEDIT]){it.id=CKL[CKEDIT].id;it.d=CKL[CKEDIT].d;CKL[CKEDIT]=it}else CKL.push(it);CKEDIT=null;$('#ckNew').value=$('#ckW').value=$('#ckU').value='';drawCK();$('#ckNew').focus()}
 function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(!v)return;try{localStorage.setItem('rencala.me',by)}catch(e){}
@@ -8738,12 +9101,13 @@ function riskBadge(){
     if(isParent(p))childrenOf(p.id).forEach(c=>{const l=LK[c.id];if(!(l&&l.locked&&!l.ok))n+=rkOpen(c).length});
   }
   if(tb)tb.textContent='Risiko & isu'+(n?' ('+n+')':'');
+  if(typeof window.syncMobBotNav==='function')window.syncMobBotNav(n);
   if(S.view==='risk')$('#addTask').hidden=true;
   $('#infoProj').hidden=$('#delProj').hidden;
   $('#dupProj').hidden=$('#infoProj').hidden||(p&&isParent(p));
 }
 function riskView(){
-  const p=proj(),R=p.risks||[],rk={tinggi:0,sedang:1,rendah:2},ft=S.rkT||'',all=!!S.rkAll,tk={};
+  const p=proj(),R=p.risks||[],rk={tinggi:0,sedang:1,rendah:2},ft=S.rkT||'',all=!!S.rkAll,cell=S.rkCell||null,tk={};
   const isPar=isParent(p);
   const childRisks=[];
   if(isPar){
@@ -8753,21 +9117,47 @@ function riskView(){
       (c.risks||[]).forEach(r=>childRisks.push({c,r,t:r.tk?cTk[r.tk]:null}));
     });
   }
+  const allScope=R.concat(childRisks.map(x=>x.r)).filter(r=>!ft||r.k===ft);
+  const mxRows=[['tinggi','Tinggi'],['sedang','Sedang'],['rendah','Rendah']];
+  const mxCols=[['open','Terbuka'],['act','Ditangani'],['done','Selesai']];
+  const mxCounts={};
+  mxRows.forEach(([ri])=>mxCols.forEach(([si])=>{mxCounts[ri+'|'+si]=0}));
+  allScope.forEach(r=>{const k=(r.i||'sedang')+'|'+(r.s||'open');if(mxCounts[k]!=null)mxCounts[k]++});
+  const toneCls=(ri,si)=>si==='done'?'t-done':ri==='tinggi'?'t-high-'+si:ri==='sedang'?'t-med-'+si:'t-low-'+si;
+  const mxHtml=`<div class='rk-mx-card' role='region' aria-label='Matriks risiko 3 kali 3'>
+    <div class='rk-mx-head'>
+      <div class='rk-mx-title'>Matriks Risiko 3×3 <small>${cell?`Filter: ${(RK_I[cell.i]||[''])[0]} · ${RK_S[cell.s]||''}`:'Klik sel untuk menyaring daftar'}</small></div>
+      ${cell?`<button type='button' class='rk-mx-reset' id='rkMxReset'>Reset filter matriks ×</button>`:''}
+    </div>
+    <div class='rk-mx-grid'>
+      <div></div>${mxCols.map(([,sl])=>`<div class='rk-mx-ch'>${sl}</div>`).join('')}
+      ${mxRows.map(([ri,rl])=>`<div class='rk-mx-rh'>${rl}</div>`+mxCols.map(([si,sl])=>{
+        const cnt=mxCounts[ri+'|'+si]||0,on=!!(cell&&cell.i===ri&&cell.s===si);
+        return `<button type='button' class='rk-mx-cell ${toneCls(ri,si)}${cnt===0?' is-zero':''}${on?' on':''}' data-rkmx-i='${ri}' data-rkmx-s='${si}' aria-pressed='${on?'true':'false'}' title='Filter ${rl} · ${sl} (${cnt})'><span>${cnt}</span><small>${sl}</small></button>`;
+      }).join('')).join('')}
+    </div>
+  </div>`;
   const op=rkOpen(p).concat(childRisks.filter(x=>x.r.s!=='done').map(x=>x.r));
   tasks().forEach(t=>tk[t.id]=t);
+  const matchF=r=>{
+    if(ft&&r.k!==ft)return false;
+    if(cell)return (r.i||'sedang')===cell.i&&(r.s||'open')===cell.s;
+    return all||r.s!=='done';
+  };
   const od=op.filter(r=>r.due&&pd(r.due)<today),
-    L=R.filter(r=>(all||r.s!=='done')&&(!ft||r.k===ft)).sort((a,b)=>((a.s==='done')-(b.s==='done'))||rk[a.i]-rk[b.i]||((a.due?pd(a.due):9e15)-(b.due?pd(b.due):9e15)));
+    L=R.filter(matchF).sort((a,b)=>((a.s==='done')-(b.s==='done'))||rk[a.i]-rk[b.i]||((a.due?pd(a.due):9e15)-(b.due?pd(b.due):9e15)));
   const row=r=>{const c=RK_I[r.i]||RK_I.sedang,t=r.tk&&tk[r.tk],late=r.s!=='done'&&r.due&&pd(r.due)<today;
     const tkCell=t?`<button type='button' class='rk-tk-link' data-rk-goto='${t.id}' data-rk-pid='${p.id}' title='Lihat ${qa(t.title)} di Timeline'>${esc(keyOf(t))}</button>`:'–';
     return `<tr data-rk='${r.id}' class='${r.s==='done'?'dim':''}' tabindex='0'><td>${RK_T[r.k]||'Risiko'}</td><td class='rk-t'><b>${esc(r.t)}</b></td><td><span class='rkc' style='color:${c[1]};background:${c[2]}'>${c[0]}</span></td><td class='rk-a'>${esc(r.a||'–')}</td><td>${esc(r.w||'–')}</td><td class='${late?'rk-late':''}'>${r.due?dmy(pd(r.due)):'–'}${late?' · lewat':''}</td><td>${RK_S[r.s]||'Terbuka'}</td><td>${tkCell}</td></tr>`};
-  const childFiltered=childRisks.filter(({r})=>(all||r.s!=='done')&&(!ft||r.k===ft)).sort((a,b)=>((a.r.s==='done')-(b.r.s==='done'))||rk[a.r.i]-rk[b.r.i]||((a.r.due?pd(a.r.due):9e15)-(b.r.due?pd(b.r.due):9e15)));
+  const childFiltered=childRisks.filter(({r})=>matchF(r)).sort((a,b)=>((a.r.s==='done')-(b.r.s==='done'))||rk[a.r.i]-rk[b.r.i]||((a.r.due?pd(a.r.due):9e15)-(b.r.due?pd(b.r.due):9e15)));
   const cRow=({c,r,t})=>{const col=RK_I[r.i]||RK_I.sedang,late=r.s!=='done'&&r.due&&pd(r.due)<today;
     const tkCell=t?`<button type='button' class='rk-tk-link' data-rk-goto='${t.id}' data-rk-pid='${c.id}' title='Lihat ${qa(t.title)} di Timeline ${qa(c.name)}'>${esc(keyOf(t,c))}</button>`:'–';
     return `<tr data-rkc-pid='${c.id}' class='${r.s==='done'?'dim':''}' tabindex='0' title='Klik untuk membuka tab Risiko di Child Project ${esc(c.name)}'><td><span class='badge' style='background:#F3F0FF;color:#5E4DB2'>${esc(c.key)}</span> ${esc(c.name)}</td><td>${RK_T[r.k]||'Risiko'}</td><td class='rk-t'><b>${esc(r.t)}</b></td><td><span class='rkc' style='color:${col[1]};background:${col[2]}'>${col[0]}</span></td><td>${esc(r.w||'–')}</td><td class='${late?'rk-late':''}'>${r.due?dmy(pd(r.due)):'–'}${late?' · lewat':''}</td><td>${RK_S[r.s]||'Terbuka'}</td><td>${tkCell}</td></tr>`};
   $('#view').innerHTML=`<div class='kpis rk'><div class='kpi'><small>Risiko terbuka</small><strong>${op.filter(r=>r.k==='risk').length}</strong></div><div class='kpi'><small>Isu terbuka</small><strong>${op.filter(r=>r.k==='issue').length}</strong></div><div class='kpi${op.some(r=>r.i==='tinggi')?' bad':''}'><small>Dampak tinggi (terbuka)</small><strong>${op.filter(r=>r.i==='tinggi').length}</strong></div><div class='kpi${od.length?' bad':''}'><small>Lewat target</small><strong>${od.length}</strong></div></div>
+  ${mxHtml}
   <div class='tb'><button class='btn' id='rkAdd'>+ Tambah risiko / isu</button><div class='seg'>${[['','Semua'],['risk','Risiko'],['issue','Isu']].map(([k,n])=>`<button data-rkt='${k}' class='${k===ft?'on':''}'>${n}</button>`).join('')}</div><label class='sw' style='margin:0'><input type='checkbox' id='rkAll' ${all?'checked':''}> Tampilkan yang selesai</label><span class='hint'>${isPar?'Klik baris Child untuk membuka detail risikonya di Child Project.':'Klik baris untuk mengubah.'}</span></div>
-  ${L.length?`<div class='rk-wrap'><table class='rk-tb'><thead><tr><th>Jenis</th><th>Uraian</th><th>Dampak</th><th>Tindak lanjut</th><th>PIC</th><th>Target</th><th>Status</th><th>Aktivitas</th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`:`<div class='empty'>${R.length?(ft?'Tidak ada yang cocok dengan filter ini.':'Semua risiko dan isu di proyek ini sudah selesai.'):(isPar?'Belum ada risiko atau isu langsung di level Parent Project.':'Belum ada risiko atau isu. Catat yang menghambat proyek di sini supaya tidak tercecer di chat.')}</div>`}
-  ${isPar?`<div style='margin-top:16px'><h3 style='font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px'>Risiko &amp; Isu dari Child Project (${childFiltered.length})</h3>${childFiltered.length?`<div class='rk-wrap'><table class='rk-tb'><thead><tr><th>Child Project</th><th>Jenis</th><th>Uraian</th><th>Dampak</th><th>PIC</th><th>Target</th><th>Status</th><th>Aktivitas</th></tr></thead><tbody>${childFiltered.map(cRow).join('')}</tbody></table></div>`:`<div class='empty' style='padding:18px'>Tidak ada risiko atau isu terbuka di Child Project.</div>`}</div>`:''}`;
+  ${L.length?`<div class='rk-wrap'><table class='rk-tb'><thead><tr><th>Jenis</th><th>Uraian</th><th>Dampak</th><th>Tindak lanjut</th><th>PIC</th><th>Target</th><th>Status</th><th>Aktivitas</th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`:`<div class='empty'>${R.length?(ft||cell?'Tidak ada yang cocok dengan filter ini.':'Semua risiko dan isu di proyek ini sudah selesai.'):(isPar?'Belum ada risiko atau isu langsung di level Parent Project.':'Belum ada risiko atau isu. Catat yang menghambat proyek di sini supaya tidak tercecer di chat.')}</div>`}
+  ${isPar?`<div style='margin-top:16px'><h3 style='font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px'>Risiko &amp; Isu dari Child Project (${childFiltered.length})</h3>${childFiltered.length?`<div class='rk-wrap'><table class='rk-tb'><thead><tr><th>Child Project</th><th>Jenis</th><th>Uraian</th><th>Dampak</th><th>PIC</th><th>Target</th><th>Status</th><th>Aktivitas</th></tr></thead><tbody>${childFiltered.map(cRow).join('')}</tbody></table></div>`:`<div class='empty' style='padding:18px'>Tidak ada risiko atau isu yang cocok di Child Project.</div>`}</div>`:''}`;
 }
 let rkEd=null,rkRetTask=null;
 function openRisk(id,presetTid,fromTaskOv){
@@ -8795,6 +9185,9 @@ $('#rkDel').onclick=()=>{if(!rkEd)return;const p=proj();p.risks=(p.risks||[]).fi
 $('#view').addEventListener('click',e=>{if(S.view!=='risk')return;
   if(e.target.closest('.rk-tk-link'))return;
   if(e.target.closest('#rkAdd'))return openRisk();
+  if(e.target.closest('#rkMxReset')){S.rkCell=null;return render()}
+  const mx=e.target.closest('[data-rkmx-i]');
+  if(mx){const i=mx.dataset.rkmxI,s=mx.dataset.rkmxS;S.rkCell=(S.rkCell&&S.rkCell.i===i&&S.rkCell.s===s)?null:{i,s};return render()}
   const t=e.target.closest('[data-rkt]');if(t){S.rkT=t.dataset.rkt;return render()}
   const cr=e.target.closest('[data-rkc-pid]');if(cr){S.cur=cr.dataset.rkcPid;RESET=1;S.view='risk';return render()}
   const r=e.target.closest('[data-rk]');if(r)openRisk(r.dataset.rk)});
@@ -9363,7 +9756,7 @@ function syncSidebarBtn(){
     }else{
       sb.setAttribute('aria-expanded',String(!min));
       sb.setAttribute('aria-label',min?'Perluas sidebar':'Kecilkan sidebar');
-      sb.title=min?'Perluas sidebar':'Kecilkan sidebar';
+      sb.title=(min?'Perluas sidebar':'Kecilkan sidebar')+' (Ctrl+B)';
     }
   }
 }
@@ -9371,6 +9764,7 @@ function setDrawer(on){document.body.classList.toggle('drawer',on);syncSidebarBt
 let _sideRelayoutTm=0;
 function setSideMin(min,skipSave){
   document.body.classList.toggle('side-min',!!min);
+  if(!min)document.body.classList.remove('side-peek');
   if(!skipSave)try{localStorage.setItem('rencala.sideMin',min?'1':'0')}catch(_){}
   syncSidebarBtn();
   clearTimeout(_sideRelayoutTm);
@@ -9574,12 +9968,10 @@ function syncToolbar(){
   show('archProj',pj&&!lk&&(typeof isArchAdmin==='function'&&isArchAdmin()));
   show('rcSaveTplBtn',pj&&!lk&&!par);
   show('logBtn',pj&&!lk&&!par);
-  show('dlPng',pj&&!lk);
   show('verBtn',(v==='dash'||v==='timeline')&&!lk&&!par);
   show('delProj',pj&&!lk);
-  show('dlPpt',pj&&!lk);
+  show('dlExport',pj&&!lk);
   if(!pj)['pwBtn','lockNowBtn','lkChip','moreBtn'].forEach(i=>show(i,false));
-  if(!pj||lk){const dd=$('#ddPpt');if(dd)dd.hidden=true}
   syncHeaderSections();
 }
 function syncChrome(){
@@ -9602,6 +9994,7 @@ function syncChrome(){
   $('#scrim').onclick=()=>setDrawer(false);
   $('#moreBtn').onclick=e=>{
     e.stopPropagation();
+    if(typeof window.syncActionMenuIcons==='function')window.syncActionMenuIcons();
     const h=$('#hMore'),o=!h.classList.contains('open');
     h.classList.toggle('open',o);
     h.style.transform='';
@@ -9610,13 +10003,13 @@ function syncChrome(){
       const rect=h.getBoundingClientRect();
       if(rect.left<8)h.style.transform=`translateX(${Math.ceil(8-rect.left)}px)`;
       else if(rect.right>innerWidth-8)h.style.transform=`translateX(${Math.floor(innerWidth-8-rect.right)}px)`;
-      const dl=$('#dlPpt'),dd=$('#ddPpt');
-      if(dl&&dd&&!dl.hidden){dd.hidden=false;dl.setAttribute('aria-expanded','true');loadPptx().catch(()=>{});}
+      const dl=$('#dlExport');
+      if(dl&&!dl.hidden)loadPptx().catch(()=>{});
     }
   };
   $('#hMore').addEventListener('click',e=>{
     const b=e.target.closest('button');
-    if(!b||b.id==='dlPpt')return;
+    if(!b)return;
     if(b.id==='delProj'){
       // Biarkan menu tetap terbuka saat langkah 1 ("Klik lagi untuk hapus")
       setTimeout(()=>{if(armed)return;closeMore()},0);
@@ -10113,7 +10506,7 @@ cloudLoad();
     if(!P){toast('Belum ada aktivitas untuk diunduh');return}
     if(P.empty){toast('Tidak ada aktivitas yang cocok dengan kriteria ekspor.');return}
     if(P.lockedTarget){toast('Proyek "'+P.lockedTarget.name+'" sedang terkunci. Buka kuncinya dulu.');return}
-    const btn=document.getElementById('dlPng'),lab=btn.textContent;btn.textContent='Menyiapkan…';btn.disabled=true;
+    if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(true,'Menyiapkan PNG…');
     try{
       const lyt=calcTimelineLayout(P),pres={sl:null,addSlide(){return this.sl=new Slide()}};
       addTimelineSlide(pres,P,{layout:lyt,pageLabel:'1'});
@@ -10121,19 +10514,13 @@ cloudLoad();
         dl=window.claude&&claude.use?await claude.use('downloads'):null;
       if(dl)await dl.save({filename:fn,data:blob});
       else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-      btn.textContent=lab;
-    }catch(e){btn.textContent=e&&e.code==='declined'?lab:'Gagal, coba lagi';if(btn.textContent!==lab)setTimeout(()=>btn.textContent=lab,2500)}
-    btn.disabled=false;
+      if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(false);
+    }catch(e){
+      if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(false);
+      if(!(e&&e.code==='declined'))toast('Gagal mengekspor PNG. Silakan coba lagi.');
+    }
   }
   window.rcRunPng=runPng;
-  const slot=document.getElementById('expXlsSlot'),b=document.createElement('button');
-  b.type='button';b.id='dlPng';b.className='btn ghost hpop-item';b.textContent='Unduh PNG';b.title='Gambar timeline 1 slide 16:9 (sama dengan PPT Timeline saja), resolusi tinggi';b.hidden=true;
-  if(slot)slot.appendChild(b);
-  b.onclick=()=>{
-    if(typeof window.openExportModal==='function')window.openExportModal('png');
-    else runPng();
-  };
-  const o=render;render=function(){const r=o.apply(this,arguments);try{b.hidden=!(['dash','board','timeline','risk'].includes(S.view)&&!LOCKED());if(typeof syncHeaderSections==='function')syncHeaderSections()}catch(e){warn('render header',e)}return r};
 })();
 
 /* ======================================================================
@@ -10803,7 +11190,7 @@ cloudLoad();
     saveTplBtn.type = 'button';
     saveTplBtn.className = 'btn ghost';
     saveTplBtn.id = 'rcSaveTplBtn';
-    saveTplBtn.textContent = 'Simpan jadi template';
+    saveTplBtn.textContent = 'Simpan sebagai template';
     saveTplBtn.hidden = true;
     saveTplBtn.addEventListener('click', openSaveTplModal);
 
@@ -12711,7 +13098,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* ======================================================================
    [24] Multi-Select Bulk Edit Aktivitas & Tautan Risiko/Isu ↔ Aktivitas
    ====================================================================== */
-const RK_WARN_SVG=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.4 20h19.2L12 3.2Zm0 5.3a1 1 0 0 1 1 1v4.4a1 1 0 1 1-2 0V9.5a1 1 0 0 1 1-1Zm0 9.1a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>`;
+const RK_WARN_SVG=`<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.4 20h19.2L12 3.2Zm0 5.3a1 1 0 0 1 1 1v4.4a1 1 0 1 1-2 0V9.5a1 1 0 0 1 1-1Zm0 9.1a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>`;
 const RK_RANK={tinggi:0,sedang:1,rendah:2};
 
 function rkByTask(p){
@@ -12771,9 +13158,10 @@ function drawTaskRisks(t){
           +(r.due?`<span class="tk-rk-due${late?' late':''}">${dmy(pd(r.due))}${late?' · lewat':''}</span>`:'')
           +`</button>`;
       }).join('')+`</div>`
-    :`<p class="tk-rk-empty">Belum ada risiko/isu terbuka untuk aktivitas ini${doneCnt?` (${doneCnt} sudah selesai)`:''}.</p>`;
+    :`<p class="tk-rk-empty">Belum ada risiko atau isu terbuka pada aktivitas ini${doneCnt?` (${doneCnt} sudah selesai)`:''}.</p>`;
   box.hidden=false;
-  box.innerHTML=`<div class="tk-rk-head"><strong>${RK_WARN_SVG} Risiko &amp; isu terkait (${open.length} terbuka${doneCnt?' · '+doneCnt+' selesai':''})</strong><button type="button" class="tk-rk-add" data-tk-rk-new="${esc(t.id)}">+ Catat risiko</button></div>${rowsHtml}`;
+  const cntTxt=open.length?`${open.length} terbuka${doneCnt?' · '+doneCnt+' selesai':''}`:(doneCnt?`${doneCnt} selesai`:'0 terbuka');
+  box.innerHTML=`<div class="tk-rk-head"><strong><span class="tk-rk-ico" aria-hidden="true">${RK_WARN_SVG}</span><span class="tk-rk-title">Risiko &amp; isu terkait</span><span class="tk-rk-cnt${open.length?' has-open':''}">${cntTxt}</span></strong><button type="button" class="tk-rk-add" data-tk-rk-new="${esc(t.id)}">+ Catat risiko</button></div>${rowsHtml}`;
 }
 
 function gotoTimelineTask(tid,pid){
@@ -12811,46 +13199,77 @@ function toggleBulkMode(){
 function bulkBarHTML(all,visTaskIds){
   const pics=[...new Set(all.map(t=>(t.who||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
   const phases=all.filter(t=>t.type==='phase');
-  return `<div class="bulk-bar" id="bulkBar" role="region" aria-label="Ubah massal aktivitas">
+  const n=BULK_SEL.size;
+  return `<div class="bulk-bar" id="bulkBar" role="region" aria-label="Aksi massal tugas">
     <div class="bulk-meta">
-      <span class="bulk-cnt"><b id="bkCnt">${BULK_SEL.size}</b> dipilih</span>
+      <span class="bulk-cnt"><b id="bkCnt">${n}</b> tugas dipilih</span>
+      <span class="bulk-hint" id="bkHint"${n?' hidden=""':''}>· Centang kotak di kiri tugas</span>
       <button type="button" class="bulk-lnk" id="bkSelAll">Pilih semua (${visTaskIds.length})</button>
-      <button type="button" class="bulk-lnk" id="bkClear">Bersihkan</button>
+      <button type="button" class="bulk-lnk" id="bkClear"${n?'':' hidden=""'}>Reset</button>
     </div>
-    <div class="bulk-fields">
-      <label class="bulk-f">PIC
-        <select id="bkWho" aria-label="Ubah PIC massal">
-          <option value="">– Tetap –</option>
-          <option value="__CLEAR__">(Kosongkan PIC)</option>
-          ${pics.map(n=>`<option value="${qa(n)}">${esc(n)}</option>`).join('')}
-          <option value="__NEW__">+ Nama baru…</option>
-        </select>
-        <input id="bkWhoNew" hidden="" maxLength="60" placeholder="Nama PIC baru" aria-label="Nama PIC baru">
-      </label>
-      <label class="bulk-f">Status
-        <select id="bkStat" aria-label="Ubah status massal">
-          <option value="">– Tetap –</option>
-          ${Object.keys(ST).map(k=>`<option value="${k}">${ST[k]}</option>`).join('')}
-        </select>
-      </label>
-      <label class="bulk-f">Prioritas
-        <select id="bkPrio" aria-label="Ubah prioritas massal">
-          <option value="">– Tetap –</option>
-          <option value="tinggi">Tinggi</option>
-          <option value="sedang">Sedang</option>
-          <option value="rendah">Rendah</option>
-        </select>
-      </label>
-      <label class="bulk-f">Fase
-        <select id="bkPhase" aria-label="Pindah fase massal">
-          <option value="">– Tetap –</option>
-          <option value="__NONE__">(Tanpa fase)</option>
-          ${phases.map(ph=>`<option value="${esc(ph.id)}">${esc(ph.title)}</option>`).join('')}
-        </select>
-      </label>
-    </div>
+    <span class="bulk-sep" aria-hidden="true"></span>
     <div class="bulk-acts">
-      <button type="button" class="btn primary-bk" id="bkApply" disabled="">Terapkan</button>
+      <div class="tl-pop-wrap" data-tlpop="bkedit">
+        <button type="button" class="btn bk-trig" id="bkEditBtn" data-tlpop-btn="bkedit" aria-haspopup="true" aria-expanded="false" disabled=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit massal</span><span aria-hidden="true">▾</span></button>
+        <div class="tl-pop bk-pop" role="dialog" aria-label="Edit properti tugas terpilih">
+          <div class="tl-pop-lbl" style="padding:0">Ubah properti tugas terpilih</div>
+          <p class="bk-pop-sub">Biarkan &ldquo;Tetap&rdquo; untuk kolom yang tidak ingin diubah.</p>
+          <div class="bk-pop-grid">
+            <label class="bk-pf">Status tugas
+              <select id="bkStat" aria-label="Ubah status massal">
+                <option value="">– Tetap –</option>
+                ${Object.keys(ST).map(k=>`<option value="${k}">${ST[k]}</option>`).join('')}
+              </select>
+            </label>
+            <label class="bk-pf">PIC / Penanggung jawab
+              <select id="bkWho" aria-label="Ubah PIC massal">
+                <option value="">– Tetap –</option>
+                <option value="__CLEAR__">(Kosongkan PIC)</option>
+                ${pics.map(nm=>`<option value="${qa(nm)}">${esc(nm)}</option>`).join('')}
+                <option value="__NEW__">+ Tambah nama baru…</option>
+              </select>
+              <input id="bkWhoNew" hidden="" maxLength="60" placeholder="Nama PIC baru" aria-label="Nama PIC baru">
+            </label>
+            <label class="bk-pf">Prioritas
+              <select id="bkPrio" aria-label="Ubah prioritas massal">
+                <option value="">– Tetap –</option>
+                <option value="tinggi">Tinggi</option>
+                <option value="sedang">Sedang</option>
+                <option value="rendah">Rendah</option>
+              </select>
+            </label>
+            <label class="bk-pf">Pindahkan ke fase
+              <select id="bkPhase" aria-label="Pindah fase massal">
+                <option value="">– Tetap –</option>
+                <option value="__NONE__">(Tanpa fase)</option>
+                ${phases.map(ph=>`<option value="${esc(ph.id)}">${esc(ph.title)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <button type="button" class="btn primary-bk" id="bkApply" disabled="" style="width:100%;justify-content:center">Terapkan perubahan</button>
+        </div>
+      </div>
+      <div class="tl-pop-wrap" data-tlpop="bkshift">
+        <button type="button" class="btn bk-trig" id="bkShiftBtn" data-tlpop-btn="bkshift" aria-haspopup="true" aria-expanded="false" disabled=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Geser jadwal</span><span aria-hidden="true">▾</span></button>
+        <div class="tl-pop bk-pop bk-pop-shift" role="dialog" aria-label="Geser jadwal tugas terpilih">
+          <div class="tl-pop-lbl" style="padding:0">Geser tanggal mulai &amp; selesai</div>
+          <p class="bk-pop-sub">Gunakan (−) untuk memundurkan atau (+) untuk memajukan hari kerja.</p>
+          <div class="bk-sh-chips">
+            <button type="button" class="bk-sh-chip" data-bksh="-5">−5 hr</button>
+            <button type="button" class="bk-sh-chip" data-bksh="-1">−1 hr</button>
+            <button type="button" class="bk-sh-chip" data-bksh="1">+1 hr</button>
+            <button type="button" class="bk-sh-chip" data-bksh="5">+5 hr</button>
+          </div>
+          <div class="bk-sh-row">
+            <input id="bkShiftN" type="number" step="1" value="5" aria-label="Jumlah hari kerja untuk menggeser jadwal">
+            <span>hari kerja</span>
+          </div>
+          <button type="button" class="btn primary-bk" id="bkShiftGo" disabled="" style="width:100%;justify-content:center">Geser jadwal</button>
+        </div>
+      </div>
+      <button type="button" class="btn danger-bk" id="bkDel" disabled="" title="Hapus semua tugas terpilih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Hapus</span></button>
+    </div>
+    <div class="bulk-end">
       <button type="button" class="btn ghost-bk" id="bkDone">Selesai</button>
     </div>
   </div>`;
@@ -12858,7 +13277,8 @@ function bulkBarHTML(all,visTaskIds){
 function bulkSyncUI(){
   const n=BULK_SEL.size;
   const cnt=document.getElementById('bkCnt');if(cnt)cnt.textContent=String(n);
-  const tbtn=document.getElementById('bulkToggle');if(tbtn)tbtn.textContent='☑ Pilih'+(n?' ('+n+')':'');
+  const hint=document.getElementById('bkHint');if(hint)hint.hidden=n>0;
+  const tbtn=document.getElementById('bulkToggle');if(tbtn)tbtn.textContent='Pilih banyak'+(n?' ('+n+')':'');
   const clearBtn=document.getElementById('bkClear');if(clearBtn)clearBtn.hidden=n===0;
   const who=document.getElementById('bkWho'),whoNew=document.getElementById('bkWhoNew');
   const stat=document.getElementById('bkStat'),prio=document.getElementById('bkPrio'),phase=document.getElementById('bkPhase');
@@ -12870,7 +13290,26 @@ function bulkSyncUI(){
     (phase&&phase.value)||
     (who&&who.value&&(!isNewWho||(whoNew&&whoNew.value.trim())))
   );
-  const ap=document.getElementById('bkApply');if(ap)ap.disabled=(n===0||!hasChange);
+  const edBtn=document.getElementById('bkEditBtn');
+  if(edBtn){edBtn.disabled=n===0;edBtn.classList.toggle('has-val',n>0&&hasChange)}
+  const shBtn=document.getElementById('bkShiftBtn');if(shBtn)shBtn.disabled=n===0;
+  const ap=document.getElementById('bkApply');
+  if(ap){
+    ap.disabled=(n===0||!hasChange);
+    ap.textContent=n>0?`Terapkan ke ${n} tugas`:'Terapkan perubahan';
+  }
+  const sh=document.getElementById('bkShiftGo');
+  if(sh){
+    sh.disabled=n===0;
+    sh.textContent=n>0?`Geser ${n} tugas`:'Geser jadwal';
+  }
+  const dl=document.getElementById('bkDel');if(dl)dl.disabled=n===0;
+  if(n===0){
+    document.querySelectorAll('#bulkBar .tl-pop-wrap.open').forEach(w=>{
+      w.classList.remove('open');
+      const b=w.querySelector('[data-tlpop-btn]');if(b)b.setAttribute('aria-expanded','false');
+    });
+  }
   const visCbs=Array.from(document.querySelectorAll('#tl input.bk-cb[data-bulk]'));
   const allCb=document.getElementById('bulkAll');
   if(allCb){
@@ -12966,6 +13405,8 @@ document.addEventListener('click',e=>{
     document.querySelectorAll('#tl input.bk-cb[data-bulk]').forEach(c=>{c.checked=false;c.closest('.tl-row')?.classList.remove('bk-sel')});
     return bulkSyncUI();
   }
+  if(t.closest('#bkShiftGo'))return bulkShiftSelected();
+  if(t.closest('#bkDel'))return bulkDeleteSelected();
   if(t.closest('#bkApply'))return applyBulkEdit();
   if(t.closest('#bkDone')){BULK_ON=false;BULK_SEL.clear();BULK_LAST='';return render()}
   // Shift+click range pada checkbox aktivitas
@@ -13490,7 +13931,8 @@ function gsSelectItem(idx){
 /* --- Wiring events Arsip & Pencarian Global --- */
 document.addEventListener('click',e=>{
   const t=e.target;if(!t||!t.closest)return;
-  if(t.closest('#globalSearchBtn')||t.closest('[data-open-gs]')){e.preventDefault();return openGlobalSearch()}
+  const gsTrig=t.closest('#globalSearchBtn,[data-open-gs]');
+  if(gsTrig){e.preventDefault();return openGlobalSearch(gsTrig.dataset.gsQ||'')}
   const gsPill=t.closest('[data-gs-t]');
   if(gsPill){
     GS_TYPE=gsPill.dataset.gsT||'all';
@@ -13773,6 +14215,264 @@ try{
     });
   }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 }catch(_){}
+
+/* ===== [Enhancement Batch] Tabs #ovTask, Mobile Bottom Nav, Timeline Popovers, Smart Sidebar, Focus Trap, Bulk Shift/Delete ===== */
+(function(){
+  /* 1. Task modal tabs (#ovTask) */
+  window.setTaskTab=function(tab){
+    const ov=document.getElementById('ovTask');
+    if(!ov)return;
+    const t=['detail','chk','cmt'].includes(tab)?tab:'detail';
+    ov.dataset.tkTab=t;
+    ov.querySelectorAll('[data-tk-tab-btn]').forEach(b=>{
+      const on=b.dataset.tkTabBtn===t;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-selected',on?'true':'false');
+    });
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target&&e.target.closest&&e.target.closest('#ovTask [data-tk-tab-btn]');
+    if(!b)return;
+    const t=b.dataset.tkTabBtn;
+    window.setTaskTab(t);
+    setTimeout(()=>{
+      if(t==='chk'){const x=document.getElementById('ckNew');if(x)x.focus()}
+      else if(t==='cmt'){const x=document.getElementById('cmNew');if(x)x.focus()}
+    },10);
+  });
+
+  /* 2. Mobile bottom navigation bar */
+  window.syncMobBotNav=function(riskCnt){
+    const nav=document.getElementById('mobBotNav');
+    if(!nav||typeof S==='undefined')return;
+    const pj=['dash','board','timeline','risk'].includes(S.view)&&!(typeof LOCKED==='function'&&LOCKED());
+    document.body.classList.toggle('mob-bnav-on',pj);
+    if(!pj)return;
+    const curP=typeof proj==='function'?proj():null;
+    const par=!!(curP&&typeof isParent==='function'&&isParent(curP));
+    nav.classList.toggle('has-3',par);
+    const bBoard=nav.querySelector('[data-mbv="board"]');
+    if(bBoard)bBoard.hidden=par;
+    const lDash=nav.querySelector('[data-mbv-lbl="dash"]');
+    if(lDash)lDash.textContent=par?'Dashboard':'Overview';
+    const lTl=nav.querySelector('[data-mbv-lbl="timeline"]');
+    if(lTl)lTl.textContent=par?'Gantt':'Timeline';
+    nav.querySelectorAll('[data-mbv]').forEach(btn=>{
+      const on=btn.dataset.mbv===S.view;
+      btn.classList.toggle('on',on);
+      btn.setAttribute('aria-current',on?'page':'false');
+    });
+    const bdg=document.getElementById('mobRkBdg');
+    if(bdg){
+      const n=typeof riskCnt==='number'?riskCnt:0;
+      bdg.textContent=n>99?'99+':String(n);
+      bdg.hidden=n<=0;
+    }
+  };
+  try{
+    const _p=typeof S!=='undefined'&&S.projects?S.projects.find(x=>x.id===S.cur):null;
+    let _rn=0;
+    if(_p&&!(typeof LOCKED==='function'&&LOCKED())&&typeof rkOpen==='function'){
+      _rn=rkOpen(_p).length;
+      if(typeof isParent==='function'&&isParent(_p)&&typeof childrenOf==='function'){
+        childrenOf(_p.id).forEach(c=>{const l=typeof LK!=='undefined'?LK[c.id]:null;if(!(l&&l.locked&&!l.ok))_rn+=rkOpen(c).length});
+      }
+    }
+    window.syncMobBotNav(_rn);
+  }catch(_){}
+  document.addEventListener('click',e=>{
+    const b=e.target&&e.target.closest&&e.target.closest('#mobBotNav [data-mbv]');
+    if(!b)return;
+    const v=b.dataset.mbv;
+    if(S.view!==v){S.view=v;render();window.scrollTo({top:0,behavior:'auto'})}
+  });
+
+  /* 3. Grouped Timeline toolbar popovers */
+  const closeTlPops=()=>{
+    document.querySelectorAll('.tl-pop-wrap.open').forEach(w=>{
+      w.classList.remove('open');
+      const btn=w.querySelector('[data-tlpop-btn]');
+      if(btn)btn.setAttribute('aria-expanded','false');
+    });
+  };
+  document.addEventListener('click',e=>{
+    const btn=e.target&&e.target.closest&&e.target.closest('[data-tlpop-btn]');
+    if(btn){
+      e.preventDefault();e.stopPropagation();
+      const wrap=btn.closest('.tl-pop-wrap');
+      const willOpen=wrap&&!wrap.classList.contains('open');
+      closeTlPops();
+      if(wrap&&willOpen){wrap.classList.add('open');btn.setAttribute('aria-expanded','true')}
+      return;
+    }
+    const inPop=e.target&&e.target.closest&&e.target.closest('.tl-pop');
+    if(inPop){
+      if(e.target.closest('button.btn'))setTimeout(closeTlPops,0);
+      return;
+    }
+    closeTlPops();
+  });
+
+  /* 4. Smart Sidebar: Ctrl+B, auto-collapse <1100px, hover-peek */
+  let _sbAutoMin=false,_sbManualNarrow=false,_sbPeekIn=0,_sbPeekOut=0;
+  const isNarrowDesk=()=>innerWidth>760&&innerWidth<1100;
+  const applySmartSide=()=>{
+    if(isMobDrawer()){document.body.classList.remove('side-peek');return}
+    if(isNarrowDesk()){
+      if(!_sbManualNarrow&&!document.body.classList.contains('side-min')){
+        _sbAutoMin=true;
+        document.body.classList.add('side-min');
+        document.body.classList.remove('side-peek');
+        if(typeof syncSidebarBtn==='function')syncSidebarBtn();
+      }
+    }else{
+      _sbManualNarrow=false;
+      if(_sbAutoMin){
+        _sbAutoMin=false;
+        let saved=false;try{saved=localStorage.getItem('rencala.sideMin')==='1'}catch(_){}
+        document.body.classList.toggle('side-min',saved);
+        if(!saved)document.body.classList.remove('side-peek');
+        if(typeof syncSidebarBtn==='function')syncSidebarBtn();
+      }
+    }
+  };
+  applySmartSide();
+  window.addEventListener('resize',applySmartSide);
+  const markManualSide=()=>{_sbAutoMin=false;if(isNarrowDesk())_sbManualNarrow=true};
+  ['#menuBtn','#sideMinBtn'].forEach(sel=>{
+    const el=document.querySelector(sel);
+    if(el)el.addEventListener('click',()=>{if(!isMobDrawer())markManualSide()},true);
+  });
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&(e.key==='b'||e.key==='B')){
+      const ae=document.activeElement;
+      const typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae&&ae.isContentEditable;
+      const anyDlg=document.querySelector('.ov.on,.rcdlg.on,#rencalaHelpBackdrop.is-open');
+      if(typing||anyDlg||isMobDrawer())return;
+      e.preventDefault();
+      markManualSide();
+      setSideMin(!document.body.classList.contains('side-min'));
+    }
+  });
+  const sideEl=document.getElementById('side');
+  if(sideEl){
+    const canPeek=()=>!isMobDrawer()&&document.body.classList.contains('side-min')&&!document.querySelector('.ov.on,.rcdlg.on,#rencalaHelpBackdrop.is-open')&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+    sideEl.addEventListener('mouseenter',()=>{
+      clearTimeout(_sbPeekOut);
+      if(!canPeek())return;
+      clearTimeout(_sbPeekIn);
+      _sbPeekIn=setTimeout(()=>{if(canPeek())document.body.classList.add('side-peek')},150);
+    });
+    sideEl.addEventListener('mouseleave',()=>{
+      clearTimeout(_sbPeekIn);
+      clearTimeout(_sbPeekOut);
+      _sbPeekOut=setTimeout(()=>document.body.classList.remove('side-peek'),180);
+    });
+    sideEl.addEventListener('click',e=>{
+      if(e.target.closest('#sideMinBtn'))document.body.classList.remove('side-peek');
+    });
+  }
+  document.addEventListener('click',e=>{
+    const chip=e.target&&e.target.closest&&e.target.closest('[data-bksh]');
+    if(!chip)return;
+    const inp=document.getElementById('bkShiftN');
+    if(inp){inp.value=chip.dataset.bksh;inp.focus()}
+  });
+
+  /* 8. Real inline SVG icons for #hMore Actions menu (safe under CSP) */
+  const HM_ICONS={
+    menuPrintBtn:`<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/>`,
+    copyDigestBtn:`<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`,
+    dlExport:`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>`,
+    infoProj:`<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>`,
+    dupProj:`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/>`,
+    rcSaveTplBtn:`<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>`,
+    archProj:`<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>`,
+    logBtn:`<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>`,
+    verBtn:`<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>`,
+    lockNowBtn:`<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+    delProj:`<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>`
+  };
+  window.syncActionMenuIcons=function(){
+    Object.keys(HM_ICONS).forEach(id=>{
+      const b=document.getElementById(id);
+      if(!b||b.querySelector('svg.hm-ico'))return;
+      const svg=`<svg class="hm-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HM_ICONS[id]}</svg>`;
+      b.insertAdjacentHTML('afterbegin',svg);
+    });
+  };
+  window.syncActionMenuIcons();
+
+  /* 5. Focus trap on active modals + Escape closes timeline popovers */
+  const FOCUSABLE='button:not([disabled]),[href],input:not([type="hidden"]):not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
+  const getTopDialog=()=>{
+    const help=document.querySelector('#rencalaHelpBackdrop.is-open .rc-help-modal');
+    if(help)return help;
+    const dlgs=Array.from(document.querySelectorAll('.rcdlg.on .rcdlg-box,.ov.on .modal'));
+    return dlgs.length?dlgs[dlgs.length-1]:null;
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&document.querySelector('.tl-pop-wrap.open')){
+      closeTlPops();
+      e.stopPropagation();
+      return;
+    }
+    if(e.key!=='Tab')return;
+    const dlg=getTopDialog();
+    if(!dlg)return;
+    const els=Array.from(dlg.querySelectorAll(FOCUSABLE)).filter(el=>{
+      if(el.closest('[hidden]')||el.closest('[aria-hidden="true"]'))return false;
+      const r=el.getBoundingClientRect();
+      return r.width>0&&r.height>0;
+    });
+    if(!els.length){e.preventDefault();return}
+    const first=els[0],last=els[els.length-1],ae=document.activeElement;
+    if(!dlg.contains(ae)){e.preventDefault();first.focus();return}
+    if(e.shiftKey&&ae===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&ae===last){e.preventDefault();first.focus()}
+  },true);
+
+  /* 7. Bulk Shift & Bulk Delete in Timeline */
+  window.bulkShiftSelected=function(){
+    try{if(typeof ROLE!=='undefined'&&ROLE.canEdit&&!ROLE.canEdit(S.cur))return toast('Mode lihat saja. Tidak bisa geser massal.')}catch(_){}
+    if(!BULK_SEL.size)return toast('Pilih minimal satu aktivitas dulu.');
+    const inp=document.getElementById('bkShiftN');
+    const n=parseInt(inp?inp.value:'0',10);
+    if(!n)return toast('Isi jumlah hari kerja (bukan nol).');
+    const sel=tasks().filter(t=>t.type!=='phase'&&BULK_SEL.has(t.id));
+    if(!sel.length)return;
+    const K=shiftKinds(sel);let d=0,f=0;
+    K.forEach(({t,k,out,ps})=>{
+      if(k==='start'){t.start=fd(stepWork(nextWork(pd(t.start)),n));d++}
+      else if(k==='lag'){t.pred=predStr(ps.map(([m,l,y])=>out.has(m)?[m,l+n,y]:[m,l,y]));d++}
+      else f++;
+    });
+    render();
+    toast(`${d} aktivitas digeser ${n>0?'+':''}${n} hari kerja${f?', '+f+' ikut lewat predecessor':''}. Tekan Ctrl+Z untuk membatalkan.`);
+  };
+  window.bulkDeleteSelected=async function(){
+    try{if(typeof ROLE!=='undefined'&&ROLE.canEdit&&!ROLE.canEdit(S.cur))return toast('Mode lihat saja. Tidak bisa hapus massal.')}catch(_){}
+    if(!BULK_SEL.size)return toast('Pilih minimal satu aktivitas dulu.');
+    const sel=tasks().filter(t=>t.type!=='phase'&&BULK_SEL.has(t.id));
+    if(!sel.length)return;
+    const ok=typeof rcConfirm==='function'
+      ?await rcConfirm(`Hapus ${sel.length} aktivitas terpilih?`,'Referensi predecessor yang menunjuk ke aktivitas ini akan dibersihkan otomatis. Anda tetap bisa menekan Ctrl+Z untuk membatalkan.','Hapus '+sel.length+' aktivitas',true)
+      :confirm(`Hapus ${sel.length} aktivitas terpilih?`);
+    if(!ok)return;
+    const pid=S.cur,ids=new Set(sel.map(t=>t.id));
+    const rp=window.RencalaPatch;
+    if(rp&&rp.applyTaskDeletion){
+      let pTasks=S.tasks.filter(t=>t.pid===pid);
+      sel.forEach(t=>{pTasks=rp.applyTaskDeletion(pTasks,t.id,{deleteChildren:false})});
+      S.tasks=S.tasks.filter(t=>t.pid!==pid).concat(pTasks);
+    }else{
+      S.tasks=S.tasks.filter(t=>!ids.has(t.id));
+    }
+    BULK_SEL.clear();BULK_LAST='';
+    render();
+    toast(`${sel.length} aktivitas dihapus. Tekan Ctrl+Z untuk membatalkan.`);
+  };
+})();
 </script>
 </body>
 </html>
