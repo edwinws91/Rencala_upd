@@ -580,7 +580,18 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
           <div class="rc-wel-eye">Ruang Kerja Proyek</div>
           <h1 id="rcWelTitle">Kelola proyek lebih terarah. Eksekusi lebih terkendali.</h1>
           <p class="rc-wel-lead">Pantau jadwal, aktivitas, risiko, dan proyek turunan dalam satu workspace yang sinkron.</p>
-          <label class="rc-wel-name">
+          <div class="rc-wel-resume" id="rcWelResume" hidden>
+            <span class="rc-wel-rav" id="rcWelRav" aria-hidden="true">?</span>
+            <div class="rc-wel-rtxt">
+              <b id="rcWelRname">Lanjut sebagai…</b>
+              <small>Pakai nama tersimpan atau ganti ke pengguna lain.</small>
+            </div>
+            <div class="rc-wel-racts">
+              <button type="button" class="btn rc-wel-rgo" id="rcWelContinue">Lanjut →</button>
+              <button type="button" class="btn ghost rc-wel-rsw" id="rcWelSwitch">Ganti nama</button>
+            </div>
+          </div>
+          <label class="rc-wel-name" id="rcWelNameWrap">
             <span>Nama Anda<span class="rc-wel-req" aria-hidden="true">*</span></span>
             <div class="rc-wel-inpwrap">${ICO_USER}<input id="rcWelName" maxlength="30" required autocomplete="name" placeholder="Masukkan nama Anda" value=""></div>
           </label>
@@ -610,22 +621,52 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     renderStage();
   }
 
+  function renderResumeCard(savedName){
+    const box=el.querySelector('#rcWelResume');
+    const nameWrap=el.querySelector('#rcWelNameWrap');
+    const acts=el.querySelector('.rc-wel-acts');
+    if(!box)return;
+    if(!savedName){
+      box.hidden=true;
+      if(nameWrap)nameWrap.hidden=false;
+      if(acts)acts.hidden=false;
+      return;
+    }
+    const ini=savedName.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+    const hue=[...savedName].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7)%360;
+    const av=el.querySelector('#rcWelRav');
+    const nm=el.querySelector('#rcWelRname');
+    const go=el.querySelector('#rcWelContinue');
+    if(av){av.textContent=ini||'?';av.style.background='hsl('+hue+' 55% 42%)'}
+    if(nm)nm.textContent='Lanjut sebagai '+savedName+'?';
+    if(go)go.textContent='Lanjut sebagai '+savedName+' →';
+    box.hidden=false;
+    if(nameWrap)nameWrap.hidden=true;
+    if(acts)acts.hidden=true;
+  }
+
   function openWelcome(manual){
     buildShell();
     window.__rcWelPending=true;
+    let saved='';
+    try{saved=(localStorage.getItem(NAME_KEY)||'').trim()}catch(_){saved=''}
     const inp=el.querySelector('#rcWelName');
-    if(inp){
-      if(manual){
-        try{inp.value=(localStorage.getItem(NAME_KEY)||'').trim()}catch(_){inp.value=''}
-      }else{
-        inp.value='';
-      }
+    if(inp)inp.value=manual?saved:'';
+    if(manual&&saved){
+      renderResumeCard(saved);
+    }else{
+      renderResumeCard('');
     }
     setWelErr('');
     syncWelEnter();
     el.hidden=false;
     requestAnimationFrame(()=>el.classList.add('on'));
-    setTimeout(()=>{if(inp)inp.focus({preventScroll:true})},40);
+    setTimeout(()=>{
+      const cbtn=el.querySelector('#rcWelContinue');
+      const box=el.querySelector('#rcWelResume');
+      if(box&&!box.hidden&&cbtn)cbtn.focus({preventScroll:true});
+      else if(inp)inp.focus({preventScroll:true});
+    },40);
   }
 
   function closeWelcome(openHelpAfter){
@@ -669,6 +710,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     if(kb){const c=st.kb.find(x=>x.id===kb.dataset.wkb);if(c){c.col=(c.col+1)%3;renderStage()}return}
     const ch=e.target.closest('[data-wchild]');
     if(ch){const k=ch.dataset.wchild;st[k]=st[k]>=100?15:Math.min(100,st[k]+15);renderStage();return}
+    if(e.target.closest('#rcWelContinue')){closeWelcome(false);return}
+    if(e.target.closest('#rcWelSwitch')){
+      renderResumeCard('');
+      const inp=el.querySelector('#rcWelName');
+      if(inp){inp.value='';setWelErr('');syncWelEnter();setTimeout(()=>inp.focus({preventScroll:true}),20)}
+      return;
+    }
     if(e.target.closest('#rcWelEnter')){closeWelcome(false);return}
     if(e.target.closest('#rcWelHelp')){const hb=document.getElementById('btnRencalaHelp');if(hb)hb.click();return}
   });

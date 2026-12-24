@@ -240,8 +240,20 @@ const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:
 let retryT=0;const DK='alurkerja.dirty';
 const dirtyGet=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return{}}};
 const dirtySet=d=>{try{localStorage.setItem(DK,JSON.stringify(d))}catch(e){console.warn('dirty tidak tersimpan',e)}};
-const markDirty=id=>{const d=dirtyGet();if(d[id]===undefined){d[id]=REV[id]||0;dirtySet(d)}};   // simpan rev dasar: bentrok tetap terdeteksi
-const clearDirty=id=>{const d=dirtyGet();if(id in d){delete d[id];dirtySet(d)}try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){const left=(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).filter(x=>x!==id);if(left.length)localStorage.setItem('rencala_pending_sync_v1',JSON.stringify({ids:left,savedAt:cur.savedAt||Date.now()}));else localStorage.removeItem('rencala_pending_sync_v1')}}catch(_){}};
+const pendingQueueIds=()=>{const set=new Set(Object.keys(dirtyGet()));try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).forEach(x=>{if(x)set.add(x)})}}catch(_){}return[...set]};
+const emitSyncQueue=()=>{try{const ids=pendingQueueIds();window.dispatchEvent(new CustomEvent('rencala:sync-queue',{detail:{count:ids.length,ids}}))}catch(_){}};
+window.rcPendingSyncCount=()=>pendingQueueIds().length;
+const markDirty=id=>{const d=dirtyGet();if(d[id]===undefined){d[id]=REV[id]||0;dirtySet(d)}emitSyncQueue()};   // simpan rev dasar: bentrok tetap terdeteksi
+const clearDirty=id=>{const d=dirtyGet();if(id in d){delete d[id];dirtySet(d)}try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){const left=(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).filter(x=>x!==id);if(left.length)localStorage.setItem('rencala_pending_sync_v1',JSON.stringify({ids:left,savedAt:cur.savedAt||Date.now()}));else localStorage.removeItem('rencala_pending_sync_v1')}}catch(_){}emitSyncQueue()};
+window.rcSyncNow=async function(){
+  if(!SB_ON)return{ok:true,count:0,disabled:true};
+  if(navigator.onLine===false){emitSyncQueue();return{ok:false,offline:true,count:pendingQueueIds().length}}
+  try{if(!cloudReady)await cloudLoad()}catch(_){}
+  if(cloudReady)await cloudPush();
+  const c=pendingQueueIds().length;
+  emitSyncQueue();
+  return{ok:c===0,count:c};
+};
 async function cloudPush(keep){
   if(!SB_ON||!cloudReady)return;
   if(pushing){pushAgain=true;return}
@@ -265,7 +277,7 @@ async function cloudPush(keep){
       try{const a={p_id:"__settings",p_pw:null,p_name:"",p_meta:{par:S.par},p_tasks:[],p_snaps:[]};const r=await rpc("proj_save2",Object.assign(a,{p_base:0,p_force:true}),keep);
         if(r.ok)SYNCED.__s=sj;else ok=false}catch(e){ok=false;console.warn('simpan pengaturan gagal',e)}
     }
-  }finally{pushing=false}
+  }finally{pushing=false;emitSyncQueue()}
   badge(ok?"tersimpan":"sebagian gagal simpan (data aman di browser)",ok);
   if(!ok&&!retryT)retryT=setTimeout(()=>{retryT=0;cloudPush()},15000);   // coba lagi otomatis
   if(pushAgain){pushAgain=false;cloudPush()}

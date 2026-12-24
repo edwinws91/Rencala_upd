@@ -229,7 +229,66 @@
     renderInstallUI();
   });
 
-  /* ---------- 3. Indikator koneksi Offline / Online ---------- */
+  /* ---------- 3. Indikator koneksi Offline / Antrean Sinkronisasi ---------- */
+  var isSyncingNow = false;
+
+  function getPendingCount() {
+    try {
+      if (typeof window.rcPendingSyncCount === 'function') {
+        return Math.max(0, Number(window.rcPendingSyncCount()) || 0);
+      }
+      var set = {};
+      var dk = JSON.parse(localStorage.getItem('alurkerja.dirty') || '{}');
+      if (dk && typeof dk === 'object') {
+        Object.keys(dk).forEach(function (k) {
+          if (k) set[k] = 1;
+        });
+      }
+      var pend = JSON.parse(localStorage.getItem('rencala_pending_sync_v1') || 'null');
+      if (pend) {
+        var ids = Array.isArray(pend.ids) ? pend.ids : pend.id ? [pend.id] : [];
+        ids.forEach(function (k) {
+          if (k) set[k] = 1;
+        });
+      }
+      return Object.keys(set).length;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function handleSyncNowClick() {
+    if (isSyncingNow) return;
+    if (navigator.onLine === false) {
+      showToast('Masih offline — perubahan aman tersimpan di browser.');
+      return;
+    }
+    if (typeof window.rcSyncNow !== 'function') {
+      showToast('Sinkronisasi belum siap, coba beberapa saat lagi.');
+      return;
+    }
+    isSyncingNow = true;
+    updateOnlineState();
+    Promise.resolve(window.rcSyncNow())
+      .then(function (res) {
+        isSyncingNow = false;
+        var left = res && typeof res.count === 'number' ? res.count : getPendingCount();
+        if (left === 0) {
+          showToast('Semua perubahan berhasil disinkronkan.');
+        } else if (res && res.offline) {
+          showToast('Masih offline — ' + left + ' proyek menunggu sinkronisasi.');
+        } else {
+          showToast(left + ' proyek belum terkirim. Coba lagi saat koneksi stabil.');
+        }
+        updateOnlineState();
+      })
+      .catch(function () {
+        isSyncingNow = false;
+        showToast('Gagal menyinkronkan. Coba lagi sebentar lagi.');
+        updateOnlineState();
+      });
+  }
+
   function ensureOfflineBar() {
     if (offlineBar) return offlineBar;
     offlineBar = document.createElement('div');
@@ -239,7 +298,9 @@
     offlineBar.setAttribute('aria-live', 'polite');
     offlineBar.innerHTML =
       '<span class="rc-pwa-net-dot" aria-hidden="true"></span>' +
-      '<span>Mode offline — menampilkan data tersimpan. Perubahan akan disinkronkan saat koneksi kembali.</span>';
+      '<span class="rc-pwa-net-msg"></span>' +
+      '<button type="button" class="rc-pwa-sync-btn" hidden>Sinkronkan sekarang</button>';
+    offlineBar.querySelector('.rc-pwa-sync-btn').addEventListener('click', handleSyncNowClick);
     offlineBar.hidden = true;
     document.body.appendChild(offlineBar);
     return offlineBar;
@@ -247,24 +308,63 @@
 
   function updateOnlineState() {
     var online = navigator.onLine !== false;
+    var pending = getPendingCount();
     var bar = ensureOfflineBar();
-    bar.hidden = online;
+    var msgEl = bar.querySelector('.rc-pwa-net-msg');
+    var btn = bar.querySelector('.rc-pwa-sync-btn');
+
     if (!online) {
       wasOffline = true;
-    } else if (wasOffline) {
+      bar.classList.remove('is-pending');
+      if (msgEl) {
+        msgEl.textContent =
+          pending > 0
+            ? 'Mode offline · ' + pending + ' proyek menunggu sinkronisasi.'
+            : 'Mode offline — menampilkan data tersimpan.';
+      }
+      if (btn) btn.hidden = true;
+      bar.hidden = false;
+      return;
+    }
+
+    if (wasOffline) {
       wasOffline = false;
       showToast('Kembali online — koneksi pulih.');
       try {
         if (typeof window.rcBroadcast === 'function') window.rcBroadcast('online');
       } catch (_) {}
+      if (pending > 0 && typeof window.rcSyncNow === 'function' && !isSyncingNow) {
+        handleSyncNowClick();
+        return;
+      }
       try {
         if (typeof window.schedule === 'function' && window.__rcDirty) window.schedule();
       } catch (_) {}
+    }
+
+    if (pending > 0 || isSyncingNow) {
+      bar.classList.add('is-pending');
+      if (msgEl) {
+        msgEl.textContent = isSyncingNow
+          ? 'Menyinkronkan perubahan ke Supabase…'
+          : pending + ' proyek belum tersinkron ke Supabase.';
+      }
+      if (btn) {
+        btn.hidden = false;
+        btn.disabled = isSyncingNow;
+        btn.textContent = isSyncingNow ? 'Menyinkronkan…' : 'Sinkronkan sekarang';
+      }
+      bar.hidden = false;
+    } else {
+      bar.hidden = true;
+      bar.classList.remove('is-pending');
+      if (btn) btn.hidden = true;
     }
   }
 
   window.addEventListener('online', updateOnlineState);
   window.addEventListener('offline', updateOnlineState);
+  window.addEventListener('rencala:sync-queue', updateOnlineState);
 
   /* ---------- 4. Notifikasi versi baru dari Service Worker ---------- */
   function showUpdateBanner(worker) {
