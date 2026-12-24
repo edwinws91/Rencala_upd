@@ -56,7 +56,7 @@
     ov.innerHTML =
       '<div class="rc-pwa-ios-card">' +
       '<div class="rc-pwa-ios-head">' +
-      '<img src="assets/icon-192.png" alt="Rencala" width="40" height="40">' +
+      '<img src="icon-192.png" alt="Rencala" width="40" height="40">' +
       '<div><h3 id="rcPwaIosTitle">Pasang Rencala di iPhone / iPad</h3>' +
       '<p>Buka lebih cepat langsung dari layar utama.</p></div>' +
       '</div>' +

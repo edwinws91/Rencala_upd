@@ -573,7 +573,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   function buildShell(){
     if(el.childElementCount)return;
     const logoSrc=(typeof LOGO==='string'&&LOGO)?LOGO:'';
-    el.innerHTML=`<img class="rc-wel-hero-art" src="assets/welcome-hero.webp" alt="" aria-hidden="true"><div class="rc-wel-card">
+    el.innerHTML=`<img class="rc-wel-hero-art" src="welcome-hero.webp" alt="" aria-hidden="true"><div class="rc-wel-card">
       <div class="rc-wel-left">
         <div>
           <div class="rc-wel-head">${logoSrc?`<img class="rc-wel-logo" src="${logoSrc}" alt="Rencala" width="196" height="48">`:'<span style="font-size:24px;font-weight:800;color:#0B1F44">Rencala</span>'}</div>
@@ -720,7 +720,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   window.rcOpenWelcome=()=>openWelcome(true);
 
   const hasShareHash=/^#share=[A-Za-z0-9_-]{16,128}$/.test(String(location.hash||''));
-  if(!hasShareHash&&!window.__rcShareOpening){
+  const hasWelcomed=(()=>{try{return localStorage.getItem(WEL_KEY)==='1'&&!!(localStorage.getItem(NAME_KEY)||'').trim()}catch(_){return false}})();
+  if(!hasShareHash&&!hasWelcomed&&!window.__rcShareOpening){
     window.__rcWelPending=true;
     requestAnimationFrame(()=>{if(!window.__rcShareOpening)openWelcome(false)});
   }
