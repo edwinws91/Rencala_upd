@@ -645,7 +645,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     if(acts)acts.hidden=true;
   }
 
-  function openWelcome(manual){
+  function openWelcome(manual,instant){
     buildShell();
     window.__rcWelPending=true;
     let saved='';
@@ -660,7 +660,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     setWelErr('');
     syncWelEnter();
     el.hidden=false;
-    requestAnimationFrame(()=>el.classList.add('on'));
+    if(instant){
+      el.classList.add('is-instant','on');
+    }else{
+      el.classList.remove('is-instant');
+      requestAnimationFrame(()=>el.classList.add('on'));
+    }
     setTimeout(()=>{
       const cbtn=el.querySelector('#rcWelContinue');
       const box=el.querySelector('#rcWelResume');
@@ -687,7 +692,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     }
     window.__rcWelPending=false;
     window.__rcWelSeenThisLoad=true;
-    el.classList.remove('on');
+    document.body.classList.remove('entry-hold');
+    el.classList.remove('on','is-instant');
     setTimeout(()=>{
       el.hidden=true;
       if(openHelpAfter){
@@ -753,7 +759,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
       if(saved){
         e.preventDefault();
         window.__rcWelPending=false;
-        el.classList.remove('on');
+        document.body.classList.remove('entry-hold');
+        el.classList.remove('on','is-instant');
         setTimeout(()=>{el.hidden=true},210);
         return;
       }
@@ -777,8 +784,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
   const hasShareHash=/^#share=[A-Za-z0-9_-]{16,128}$/.test(String(location.hash||''));
   if(!hasShareHash&&!window.__rcShareOpening){
-    window.__rcWelPending=true;
-    requestAnimationFrame(()=>{if(!window.__rcShareOpening)openWelcome(true)});
+    openWelcome(true,true);
+  }else{
+    document.body.classList.remove('entry-hold');
   }
 })();
 

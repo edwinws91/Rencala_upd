@@ -5454,6 +5454,11 @@ body:not(.side-min) aside#side .grp summary{justify-content:flex-start!important
 .rc-pwa-prev-txt{margin:0 0 16px;font-size:13px;line-height:1.55;color:#334155}
 .rc-pwa-ios-link{display:flex;width:100%;justify-content:center;align-items:center;text-decoration:none;box-sizing:border-box;margin-bottom:8px}
 .rc-pwa-prev-here{width:100%;justify-content:center}
+body.entry-hold aside#side,
+body.entry-hold main,
+body.entry-hold #mobBotNav{visibility:hidden!important}
+body.entry-hold{background:#F4F7FB!important}
+.rc-wel.is-instant{transition:none!important;opacity:1!important}
 
 
 
