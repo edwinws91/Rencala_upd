@@ -25,6 +25,23 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Fallback: if static app files were placed flat in the repo root
+          // (instead of public/), copy them into dist/ so classic <script>
+          // tags, sw.js, manifest.json, styles.css, and icons never 404.
+          if (fs.existsSync(distDir)) {
+            const rootDir = path.resolve(__dirname);
+            for (const entry of fs.readdirSync(rootDir)) {
+              if (
+                /^(\d{2}-.*\.js|sw\.js|styles\.css|manifest\.json|.*\.(png|webp))$/i.test(entry)
+              ) {
+                const srcFile = path.join(rootDir, entry);
+                const destFile = path.join(distDir, entry);
+                if (fs.statSync(srcFile).isFile() && !fs.existsSync(destFile)) {
+                  fs.copyFileSync(srcFile, destFile);
+                }
+              }
+            }
+          }
         },
       },
     ],
