@@ -101,10 +101,15 @@ function seed(){
 }
 let S;
 try{S=JSON.parse(localStorage.getItem("alurkerja.v2"))}catch(e){S=null}
-if(!S||!S.projects)S=seed();
-S.par=S.par||{work:[1,2,3,4,5],cuti:true,off:{},custom:[]};
+if(!S||typeof S!=='object'||!Array.isArray(S.projects))S=seed();
+if(!Array.isArray(S.tasks))S.tasks=[];
+if(!Array.isArray(S.snaps))S.snaps=[];
+if(!S.collapsed||typeof S.collapsed!=='object')S.collapsed={};
+S.par=(S.par&&typeof S.par==='object'&&Array.isArray(S.par.work))?S.par:{work:[1,2,3,4,5],cuti:true,off:{},custom:[]};
+if(!S.par.off||typeof S.par.off!=='object')S.par.off={};
+if(!Array.isArray(S.par.custom))S.par.custom=[];
 S.lang=S.lang||'id';
-(S.tasks||[]).forEach(t=>{if(!t.stat)t.stat={done:'done',doing:'prog',todo:'open'}[t.status]||'open'});
+S.tasks.forEach(t=>{if(t&&!t.stat)t.stat={done:'done',doing:'prog',todo:'open'}[t.status]||'open'});
 /* ===== SUPABASE v2: data per proyek + password per proyek (dicek di server) ===== */
 const SB_URL="https://xythtchplweeikfwzwof.supabase.co";
 const SB_KEY="sb_publishable_ewsZ_M9R4yCmsFQfsw1MbQ_lYsltkET";

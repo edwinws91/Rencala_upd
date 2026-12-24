@@ -1,0 +1,6 @@
+{
+  "name": "Rencala",
+  "description": "Aplikasi manajemen proyek dengan papan kanban, timeline Gantt, risiko & isu, kalender proyek, dan sinkronisasi Supabase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v1';
+const CACHE_NAME = 'rencala-static-v2';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
@@ -34,7 +34,15 @@ const CDN_HOSTS = new Set(['cdn.jsdelivr.net', 'unpkg.com']);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        PRECACHE_URLS.map((u) =>
+          fetch(u, { cache: 'reload' }).then((res) => {
+            if (res && res.ok) return cache.put(u, res);
+          })
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -118,7 +126,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets (JS, CSS, images, manifest): cache-first + background refresh
+  // Same-origin JS, CSS, manifest, sw.js: network-first so deployments never mix old/new bundles
+  if (
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.json')
+  ) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(async () => {
+          const cache = await caches.open(CACHE_NAME);
+          return (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true }));
+        })
+    );
+    return;
+  }
+
+  // Other same-origin static assets (images, icons): cache-first + background refresh
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(req);

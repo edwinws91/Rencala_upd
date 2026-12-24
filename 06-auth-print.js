@@ -694,6 +694,8 @@ function syncChrome(){
   $('#psq').addEventListener('input',e=>{PSQ=e.target.value;$('#projects').innerHTML=sideHTML();syncChrome()});
 }
 
-render();
+try{render()}catch(e){console.warn('[rencala] initial render fallback',e);try{S.view='home';render()}catch(e2){console.error('[rencala] render failed',e2)}}
+if(typeof window.__rcBootDone==='function')window.__rcBootDone();
+else document.body.classList.remove('app-booting');
 cloudLoad();
 

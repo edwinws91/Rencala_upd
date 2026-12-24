@@ -720,7 +720,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   window.rcOpenWelcome=()=>openWelcome(true);
 
   const hasShareHash=/^#share=[A-Za-z0-9_-]{16,128}$/.test(String(location.hash||''));
-  if(!hasShareHash&&!window.__rcShareOpening){
+  const hasWelcomed=(()=>{try{return localStorage.getItem(WEL_KEY)==='1'&&!!(localStorage.getItem(NAME_KEY)||'').trim()}catch(_){return false}})();
+  if(!hasShareHash&&!hasWelcomed&&!window.__rcShareOpening){
     window.__rcWelPending=true;
     requestAnimationFrame(()=>{if(!window.__rcShareOpening)openWelcome(false)});
   }
