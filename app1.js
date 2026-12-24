@@ -56,7 +56,7 @@
 })();
 ;
 /* Logo dan ikon (data URI) dipakai juga oleh ekspor PPT, jadi tetap berupa data URI. */
-const LOGO='assets/img-6ec8e634.png',ICON='assets/img-bb9178de.png';
+const LOGO='img-6ec8e634.png',ICON='img-bb9178de.png';
 ;
 /* Rencala · app.js (gabungan semua blok <script> lama, urutan eksekusi dipertahankan).
    Sengaja BUKAN modul/IIFE: beberapa bagian menimpa fungsi global (schedule, render) lewat window. */
@@ -6416,7 +6416,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   function buildShell(){
     if(el.childElementCount)return;
     const logoSrc=(typeof LOGO==='string'&&LOGO)?LOGO:'';
-    el.innerHTML=`<img class="rc-wel-hero-art" src="assets/img-ed29ba87.webp" alt="" aria-hidden="true"><div class="rc-wel-card">
+    el.innerHTML=`<img class="rc-wel-hero-art" src="img-ed29ba87.webp" alt="" aria-hidden="true"><div class="rc-wel-card">
       <div class="rc-wel-left">
         <div>
           <div class="rc-wel-head">${logoSrc?`<img class="rc-wel-logo" src="${logoSrc}" alt="Rencala" width="196" height="48">`:'<span style="font-size:24px;font-weight:800;color:#0B1F44">Rencala</span>'}</div>
