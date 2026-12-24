@@ -573,7 +573,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   function buildShell(){
     if(el.childElementCount)return;
     const logoSrc=(typeof LOGO==='string'&&LOGO)?LOGO:'';
-    el.innerHTML=`<img class="rc-wel-hero-art" src="welcome-hero.webp" alt="" aria-hidden="true"><div class="rc-wel-card">
+    el.innerHTML=`<img class="rc-wel-hero-art" src="/welcome-hero.webp" alt="" aria-hidden="true"><div class="rc-wel-card">
       <div class="rc-wel-left">
         <div>
           <div class="rc-wel-head">${logoSrc?`<img class="rc-wel-logo" src="${logoSrc}" alt="Rencala" width="196" height="48">`:'<span style="font-size:24px;font-weight:800;color:#0B1F44">Rencala</span>'}</div>
@@ -749,6 +749,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     const hb=document.getElementById('rencalaHelpBackdrop');
     if(hb&&hb.classList.contains('is-open'))return;
     if(e.key==='Escape'&&!e.defaultPrevented&&!el.hidden){
+      let saved='';try{saved=(localStorage.getItem(NAME_KEY)||'').trim()}catch(_){}
+      if(saved){
+        e.preventDefault();
+        window.__rcWelPending=false;
+        el.classList.remove('on');
+        setTimeout(()=>{el.hidden=true},210);
+        return;
+      }
       e.preventDefault();
       setWelErr('Isi nama Anda terlebih dahulu untuk masuk ke Beranda.');
       const inp=el.querySelector('#rcWelName');if(inp)inp.focus({preventScroll:true});

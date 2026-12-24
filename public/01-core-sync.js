@@ -56,7 +56,7 @@
 })();
 ;
 /* Logo dan ikon disimpan terpisah agar di-cache oleh browser dan PWA. */
-const LOGO='logo.png',ICON='logo-icon.png';
+const LOGO='/logo.png',ICON='/logo-icon.png';
 ;
 /* Rencala · app.js (gabungan semua blok <script> lama, urutan eksekusi dipertahankan).
    Sengaja BUKAN modul/IIFE: beberapa bagian menimpa fungsi global (schedule, render) lewat window. */
@@ -240,7 +240,37 @@ const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:
 let retryT=0;const DK='alurkerja.dirty';
 const dirtyGet=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return{}}};
 const dirtySet=d=>{try{localStorage.setItem(DK,JSON.stringify(d))}catch(e){console.warn('dirty tidak tersimpan',e)}};
-const pendingQueueIds=()=>{const set=new Set(Object.keys(dirtyGet()));try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).forEach(x=>{if(x)set.add(x)})}}catch(_){}return[...set]};
+const pendingQueueIds=()=>{
+  const set=new Set(Object.keys(dirtyGet()));
+  try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).forEach(x=>{if(x)set.add(x)})}}catch(_){}
+  if(!set.size)return[];
+  if(!S||!Array.isArray(S.projects)||!S.projects.length)return[];
+  return [...set].filter(id=>{
+    const p=S.projects.find(x=>x&&x.id===id&&!x.ph);
+    if(!p)return false;
+    const l=LK[id];if(l&&((l.locked&&!l.ok)||l.stale))return false;
+    if(typeof ROLE!=='undefined'&&!ROLE.canEdit(id))return false;
+    return true;
+  });
+};
+const prunePhantomDirty=()=>{
+  try{
+    if(!S||!Array.isArray(S.projects))return;
+    const valid=new Set(S.projects.filter(p=>p&&!p.ph).map(p=>p.id));
+    const d=dirtyGet();let changed=false;
+    Object.keys(d).forEach(k=>{if(!valid.has(k)){delete d[k];changed=true}});
+    if(changed)dirtySet(d);
+    const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');
+    if(cur){
+      const arr=Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[];
+      const left=arr.filter(k=>valid.has(k));
+      if(left.length!==arr.length){
+        if(left.length)localStorage.setItem('rencala_pending_sync_v1',JSON.stringify({ids:left,savedAt:cur.savedAt||Date.now()}));
+        else localStorage.removeItem('rencala_pending_sync_v1');
+      }
+    }
+  }catch(_){}
+};
 const emitSyncQueue=()=>{try{const ids=pendingQueueIds();window.dispatchEvent(new CustomEvent('rencala:sync-queue',{detail:{count:ids.length,ids}}))}catch(_){}};
 window.rcPendingSyncCount=()=>pendingQueueIds().length;
 const markDirty=id=>{const d=dirtyGet();if(d[id]===undefined){d[id]=REV[id]||0;dirtySet(d)}emitSyncQueue()};   // simpan rev dasar: bentrok tetap terdeteksi
@@ -249,7 +279,7 @@ window.rcSyncNow=async function(){
   if(!SB_ON)return{ok:true,count:0,disabled:true};
   if(navigator.onLine===false){emitSyncQueue();return{ok:false,offline:true,count:pendingQueueIds().length}}
   try{if(!cloudReady)await cloudLoad()}catch(_){}
-  if(cloudReady)await cloudPush();
+  if(cloudReady){prunePhantomDirty();await cloudPush()}
   const c=pendingQueueIds().length;
   emitSyncQueue();
   return{ok:c===0,count:c};

@@ -125,7 +125,50 @@
     document.body.appendChild(ov);
   }
 
-  function triggerInstall() {
+  var PROD_ORIGIN = 'https://rencala.vercel.app';
+  var isVercelPreview =
+    /^rencala-.+\.vercel\.app$/i.test(window.location.hostname || '') &&
+    (window.location.hostname || '').toLowerCase() !== 'rencala.vercel.app';
+
+  function openPreviewWarningModal(onContinueHere) {
+    var existing = document.getElementById('rcPwaIosOv');
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    var ov = document.createElement('div');
+    ov.id = 'rcPwaIosOv';
+    ov.className = 'rc-pwa-ios-ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-labelledby', 'rcPwaPrevTitle');
+    ov.innerHTML =
+      '<div class="rc-pwa-ios-card">' +
+      '<div class="rc-pwa-ios-head">' +
+      '<img src="/icon-192.png" alt="Rencala" width="40" height="40">' +
+      '<div><h3 id="rcPwaPrevTitle">Anda membuka link preview</h3>' +
+      '<p>Sebaiknya pasang dari alamat utama supaya selalu aktif &amp; terbaru.</p></div>' +
+      '</div>' +
+      '<p class="rc-pwa-prev-txt">Alamat saat ini: <strong>' +
+      String(window.location.hostname || '').replace(/[&<>"]/g, '') +
+      '</strong>.<br>Browser akan menginstal alamat yang sedang dibuka. Untuk alamat utama, gunakan <strong>rencala.vercel.app</strong>.</p>' +
+      '<a class="rc-btn-primary rc-pwa-ios-link" href="' + PROD_ORIGIN + '">Buka rencana.vercel.app</a>' +
+      '<button type="button" class="btn ghost rc-pwa-prev-here">Tetap pasang dari link ini</button>' +
+      '</div>';
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov) ov.hidden = true;
+    });
+    var hereBtn = ov.querySelector('.rc-pwa-prev-here');
+    if (hereBtn) {
+      hereBtn.addEventListener('click', function () {
+        ov.hidden = true;
+        if (typeof onContinueHere === 'function') onContinueHere();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !ov.hidden) ov.hidden = true;
+    });
+    document.body.appendChild(ov);
+  }
+
+  function runInstallPrompt() {
     if (deferredPrompt && typeof deferredPrompt.prompt === 'function') {
       var p = deferredPrompt;
       deferredPrompt = null;
@@ -146,7 +189,15 @@
     openInstallGuide();
   }
 
-  /* ---------- 2. Tombol pasang di sidebar & bar ringkas di HP ---------- */
+  function triggerInstall() {
+    if (isVercelPreview) {
+      openPreviewWarningModal(runInstallPrompt);
+      return;
+    }
+    runInstallPrompt();
+  }
+
+  /* ---------- 2. Tombol pasang di dalam menu Pengaturan & bar ringkas di HP ---------- */
   function renderInstallUI() {
     if (isInstalled) {
       if (installBtn && installBtn.parentNode) installBtn.parentNode.removeChild(installBtn);
@@ -161,24 +212,30 @@
       if (installBtn) installBtn.hidden = true;
     } else {
       if (!installBtn) {
-        var anchor = document.getElementById('btnRencalaHelp');
-        if (anchor && anchor.parentNode) {
-          installBtn = document.createElement('button');
-          installBtn.type = 'button';
-          installBtn.id = 'btnRencalaInstall';
-          installBtn.className = 'proj rc-pwa-install-btn';
-          installBtn.title = isIOS ? 'Cara pasang di iPhone / iPad' : 'Pasang aplikasi Rencala';
-          installBtn.innerHTML =
-            '<span class="pic" style="background:#0F766E" aria-hidden="true">' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path>' +
-            '<path d="M5 21h14"></path></svg>' +
-            '</span>' +
-            '<span class="side-txt">' +
-            (isIOS ? 'Pasang di iOS' : 'Pasang aplikasi') +
-            '</span>';
-          installBtn.addEventListener('click', triggerInstall);
-          anchor.parentNode.insertBefore(installBtn, anchor.nextSibling);
+        var grp = document.getElementById('grpSet');
+        var adminBtn = document.getElementById('goAdmin');
+        var fallbackAnchor = document.getElementById('btnRencalaHelp');
+        installBtn = document.createElement('button');
+        installBtn.type = 'button';
+        installBtn.id = 'btnRencalaInstall';
+        installBtn.className = 'proj rc-pwa-install-btn';
+        installBtn.title = isIOS ? 'Cara pasang di iPhone / iPad' : 'Pasang aplikasi Rencala';
+        installBtn.innerHTML =
+          '<span class="pic" style="background:#0F766E" aria-hidden="true">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path>' +
+          '<path d="M5 21h14"></path></svg>' +
+          '</span>' +
+          '<span class="side-txt">' +
+          (isIOS ? 'Pasang di iOS' : 'Pasang aplikasi') +
+          '</span>';
+        installBtn.addEventListener('click', triggerInstall);
+        if (grp && adminBtn && adminBtn.parentNode === grp) {
+          grp.insertBefore(installBtn, adminBtn);
+        } else if (grp) {
+          grp.appendChild(installBtn);
+        } else if (fallbackAnchor && fallbackAnchor.parentNode) {
+          fallbackAnchor.parentNode.insertBefore(installBtn, fallbackAnchor.nextSibling);
         }
       }
       if (installBtn) installBtn.hidden = false;
@@ -201,10 +258,12 @@
         '<div class="rc-pwa-mob-txt"><b>Pasang Rencala</b><span>' +
         (isInApp
           ? 'Buka di Chrome/Safari untuk pasang'
-          : 'Akses cepat dari layar utama') +
+          : isVercelPreview
+            ? 'Buka dari rencana.vercel.app'
+            : 'Akses cepat dari layar utama') +
         '</span></div>' +
         '<button type="button" class="rc-pwa-mob-go">' +
-        (deferredPrompt ? 'Pasang' : 'Cara pasang') +
+        (isVercelPreview ? 'Buka utama' : deferredPrompt ? 'Pasang' : 'Cara pasang') +
         '</button>' +
         '<button type="button" class="rc-pwa-mob-x" aria-label="Tutup">×</button>';
       mobBar.querySelector('.rc-pwa-mob-go').addEventListener('click', triggerInstall);
@@ -212,7 +271,9 @@
       document.body.appendChild(mobBar);
     } else {
       var goBtn = mobBar.querySelector('.rc-pwa-mob-go');
-      if (goBtn) goBtn.textContent = deferredPrompt ? 'Pasang' : 'Cara pasang';
+      if (goBtn) {
+        goBtn.textContent = isVercelPreview ? 'Buka utama' : deferredPrompt ? 'Pasang' : 'Cara pasang';
+      }
     }
     mobBar.hidden = false;
   }

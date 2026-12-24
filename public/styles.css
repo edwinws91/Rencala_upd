@@ -5457,5 +5457,9 @@ body.side-min .side-me-btn{border-color:transparent;background:transparent;paddi
   .rc-wel-racts{flex-direction:column;align-items:stretch}
   .rc-wel-rgo,.rc-wel-rsw{width:100%;justify-content:center}
 }
+.rc-pwa-prev-txt{margin:0 0 16px;font-size:13px;line-height:1.55;color:#334155}
+.rc-pwa-ios-link{display:flex;width:100%;justify-content:center;align-items:center;text-decoration:none;box-sizing:border-box;margin-bottom:8px}
+.rc-pwa-prev-here{width:100%;justify-content:center}
+
 
 
