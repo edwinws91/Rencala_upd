@@ -5383,8 +5383,27 @@ body.side-min aside#side .gs-kbd{display:none!important}
 .rc-pwa-ios-steps{margin:0 0 16px;padding-left:18px;font-size:13px;line-height:1.55;color:#334155}
 .rc-pwa-ios-steps li{margin-bottom:6px}
 .rc-pwa-ios-close{width:100%;justify-content:center}
+.rc-pwa-mob-bar{display:none}
+@media (max-width:768px){
+  body:not(.app-booting):not(.drawer):not(.kb-open) .rc-pwa-mob-bar{
+    position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:71;
+    display:flex;align-items:center;gap:10px;padding:9px 10px 9px 11px;border-radius:12px;
+    background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;
+    box-shadow:0 10px 28px rgba(15,23,42,.16)
+  }
+  body.mob-bnav-on:not(.app-booting):not(.drawer):not(.kb-open) .rc-pwa-mob-bar{
+    bottom:calc(72px + env(safe-area-inset-bottom,0px))
+  }
+  .rc-pwa-mob-bar[hidden]{display:none!important}
+  .rc-pwa-mob-bar img{width:30px;height:30px;border-radius:8px;flex:0 0 auto;border:1px solid #E2E8F0}
+  .rc-pwa-mob-txt{flex:1 1 auto;min-width:0;line-height:1.25}
+  .rc-pwa-mob-txt b{display:block;font-size:12.5px;font-weight:700;color:#0F172A}
+  .rc-pwa-mob-txt span{display:block;font-size:11.5px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rc-pwa-mob-go{border:0;border-radius:8px;background:#0C66E4;color:#FFFFFF;font-size:12px;font-weight:700;padding:7px 11px;cursor:pointer;flex:0 0 auto}
+  .rc-pwa-mob-x{border:0;background:transparent;color:#64748B;font-size:19px;line-height:1;padding:2px 4px;cursor:pointer;flex:0 0 auto}
+}
 @media (max-width:640px){.rc-pwa-net{left:10px;right:10px;bottom:10px;max-width:none}.rc-pwa-update{left:10px;right:10px;bottom:10px;justify-content:space-between}}
-@media print{.rc-pwa-net,.rc-pwa-update,.rc-pwa-ios-ov,.rc-pwa-install-btn{display:none!important}}
+@media print{.rc-pwa-net,.rc-pwa-update,.rc-pwa-ios-ov,.rc-pwa-install-btn,.rc-pwa-mob-bar{display:none!important}}
 
 /* ===== [28] Booting state & pemulihan saat skrip gagal/lambat dimuat ===== */
 body.app-booting main>header .crumb,
