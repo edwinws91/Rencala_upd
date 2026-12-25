@@ -338,6 +338,14 @@ function bnGreeting(){
 function bnTodayLabel(){
   try{return new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(_){return dmy(today)}
 }
+function bnHeroLine(sc){
+  if(sc==='arch')return 'Arsip proyek tersimpan rapi untuk referensi kapan saja.';
+  const h=new Date().getHours();
+  if(h<11)return 'Siap memulai hari dan menuntaskan target bersama tim.';
+  if(h<15)return 'Semoga progres hari ini berjalan lancar dan terukur.';
+  if(h<18)return 'Waktunya meninjau capaian sebelum menutup jam kerja.';
+  return 'Ringkasan proyek tersimpan rapi untuk dilanjutkan esok.';
+}
 let bnHeroPick=null;
 let bnTrFilter='';
 function bnPickHero(nLate,soon,sc,forceOther){
@@ -355,7 +363,7 @@ function bnHeroMascot(nLate,soon,sc){
   const {who,pose}=bnHeroPick;
   const name=who==='renca'?'Renca':'Cala';
   const alt=sc==='arch'?`${name} memeriksa arsip proyek`:pose==='semangat'?`${name} memberi semangat`:pose==='tunjuk'?`${name} mengajak cek proyek`:pose==='kopi'?`${name} menyapa santai`:`${name} menyapa`;
-  return `<button type="button" class="bn-mk-sprite" data-bnmkswap="1" title="${name} · klik untuk ganti maskot" aria-label="${alt}"><img class="bn-hero-mk is-base" src="/${who}-${pose}.webp" alt="" width="102" height="136" loading="eager"><img class="bn-hero-mk is-shut" src="/${who}-${pose}-shut.webp" alt="" width="102" height="136" loading="eager"><img class="bn-hero-mk is-blink" src="/${who}-${pose}-blink.webp" alt="" width="102" height="136" loading="eager"></button>`;
+  return `<button type="button" class="bn-mk-sprite" data-bnmkswap="1" title="${name} · klik untuk ganti maskot" aria-label="${alt}"><img class="bn-hero-mk is-base" src="/${who}-${pose}.webp" alt="" width="112" height="149" loading="eager"><img class="bn-hero-mk is-shut" src="/${who}-${pose}-shut.webp" alt="" width="112" height="149" loading="eager"><img class="bn-hero-mk is-blink" src="/${who}-${pose}-blink.webp" alt="" width="112" height="149" loading="eager"></button>`;
 }
 function home(){
   const hp=bnP(),had=document.activeElement&&document.activeElement.id==='bnq',ss=had?document.activeElement.selectionStart:0;
@@ -396,18 +404,7 @@ function home(){
   const chips=sc==='arch'?'':bnF.filter(([k])=>!['late','soon','risk'].includes(k)).filter(([k])=>k==='all'||k===hp.f||n(k)).map(([k,l])=>`<button class="bn-chip${hp.f===k?' on':''}" data-bnf="${k}" aria-pressed="${hp.f===k}">${l}<b>${n(k)}</b></button>`).join('');
   const sortO=[['prod','Target rilis terdekat'],['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Tenggat terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
   const scopeBtn=archList.length?`<div class="bn-scope" role="tablist" aria-label="Cakupan proyek"><button type="button" data-bnscope="active" class="${sc==='active'?'on':''}">Aktif <b>${actList.length}</b></button><button type="button" data-bnscope="arch" class="${sc==='arch'?'on':''}">Arsip <b>${archList.length}</b></button></div>`:'';
-  let sumLine='';
-  if(sc==='arch'){
-    sumLine=`${archList.length} proyek tersimpan di arsip.`;
-  }else if(nLate>0){
-    sumLine=`Ada ${nLate} proyek (${od} aktivitas) melewati tenggat — yuk cek panel Perlu perhatian.`;
-  }else if(soon>0){
-    sumLine=`${soon} aktivitas jatuh tempo dalam 7 hari di ${sp} proyek.`;
-  }else if(rkL.length){
-    sumLine=`Semua jadwal aman · ${rkL.length} risiko & isu terbuka perlu dipantau.`;
-  }else{
-    sumLine=`${n('run')} proyek aktif berjalan · seluruh jadwal terkendali hari ini.`;
-  }
+  const sumLine=bnHeroLine(sc);
   const attCols=(od?1:0)+(soon?1:0)+(rkL.length?1:0);
   const hasAtt=sc==='active'&&(od||soon||lk||rkL.length);
   const attOkIco='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>';
@@ -548,6 +545,7 @@ function home(){
     }
   }
   const setNameBtn=!bnUserName()&&typeof window.rcAskName==='function'?`<button type="button" class="bn-setname" data-bnaskname="1">Atur namamu</button>`:'';
+  const heroArt=`<svg class="bn-hero-art" viewBox="0 0 340 146" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><line x1="20" y1="0" x2="20" y2="146" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 5"/><line x1="100" y1="0" x2="100" y2="146" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 5"/><line x1="180" y1="0" x2="180" y2="146" stroke="#fff" stroke-opacity=".09" stroke-dasharray="3 5"/><line x1="260" y1="0" x2="260" y2="146" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 5"/><rect x="44" y="28" width="112" height="14" rx="7" fill="#fff" fill-opacity=".10"/><rect x="112" y="54" width="148" height="14" rx="7" fill="#93C5FD" fill-opacity=".18"/><rect x="72" y="80" width="96" height="14" rx="7" fill="#fff" fill-opacity=".09"/><rect x="196" y="80" width="118" height="14" rx="7" fill="#fff" fill-opacity=".14"/><rect x="148" y="106" width="132" height="14" rx="7" fill="#7DD3FC" fill-opacity=".14"/><path d="M180 18 L188 26 L180 34 L172 26 Z" fill="#BAE6FD" fill-opacity=".28"/><circle cx="282" cy="61" r="4" fill="#E0F2FE" fill-opacity=".35"/></svg>`;
   const heroHTML=`<section class="bn-hero">
     <div class="bn-hero-left">
       <div class="bn-hero-mk-wrap">${bnHeroMascot(nLate,soon,sc)}</div>
@@ -557,6 +555,7 @@ function home(){
         <p class="bn-hero-sub">${sumLine}</p>
       </div>
     </div>
+    ${heroArt}
   </section>`;
   const kpiHTML=sc==='active'?`<div class="kpis" role="region" aria-label="Ringkasan proyek">
     <div class="kpi click t-blue${hp.f==='all'?' on':''}" data-bnf="all" data-kpi="1" role="button" tabindex="0" title="Tampilkan semua proyek">
