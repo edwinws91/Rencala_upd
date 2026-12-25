@@ -323,7 +323,7 @@
 <div class="rc-help-backdrop" id="rencalaHelpBackdrop" role="dialog" aria-modal="true" aria-labelledby="rencalaHelpTitle"><div class="rc-help-modal"><div class="rc-help-header"><div><h2 id="rencalaHelpTitle"><svg class="ov-hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Panduan Penggunaan Rencala</span></h2>
 </div>
 <button type="button" class="rc-help-close" id="btnCloseRencalaHelp" aria-label="Tutup panduan">×</button></div>
-<div class="rc-help-tabbar"><div class="rc-help-tabs" id="rcHelpTabs" role="tablist" aria-label="Topik panduan"><button type="button" class="rc-help-tab is-active" role="tab" data-tab="mulai" aria-selected="true">Mulai Cepat</button><button type="button" class="rc-help-tab" role="tab" data-tab="alur" aria-selected="false">Alur 10 Tahap</button><button type="button" class="rc-help-tab" role="tab" data-tab="proyek" aria-selected="false">Proyek &amp; Hierarki</button><button type="button" class="rc-help-tab" role="tab" data-tab="timeline" aria-selected="false">Jadwal &amp; Laporan</button><button type="button" class="rc-help-tab" role="tab" data-tab="akses" aria-selected="false">Akses &amp; Berbagi</button><button type="button" class="rc-help-tab" role="tab" data-tab="versi" aria-selected="false">Cadangan &amp; Pintasan</button></div>
+<div class="rc-help-tabbar"><div class="rc-help-tabs" id="rcHelpTabs" role="tablist" aria-label="Topik panduan"><button type="button" class="rc-help-tab is-active" role="tab" data-tab="mulai" aria-selected="true">Mulai Cepat</button><button type="button" class="rc-help-tab" role="tab" data-tab="alur" aria-selected="false">Alur 10 Tahap</button><button type="button" class="rc-help-tab" role="tab" data-tab="proyek" aria-selected="false">Proyek &amp; Hierarki</button><button type="button" class="rc-help-tab" role="tab" data-tab="timeline" aria-selected="false">Jadwal &amp; Laporan</button><button type="button" class="rc-help-tab" role="tab" data-tab="pintasan" aria-selected="false">Pintasan</button></div>
 </div>
 <div class="rc-help-body" id="rcHelpBody"></div><template id="rcHelpBodyTpl"><section class="rc-help-panel rc-manual-section is-active" data-panel="mulai"><h2 class="rc-manual-heading">Mulai Cepat</h2>
 <div class="rc-mini-shot wide" aria-label="Peta navigasi utama Rencala"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Peta Navigasi Cepat Rencala</b></div>
@@ -573,7 +573,7 @@
 <article class="rc-card rc-searchable"><h3>Status, Predecessor, Baseline &amp; Risiko</h3>
 <ul><li><strong>Status vs. Persentase:</strong> Status (<em>Open</em>, <em>On Progress</em>, <em>Pending</em>, <em>Done</em>) diisi terpisah dari persentase selesai.</li>
 <li><strong>Pilih &amp; Geser Semua Jadwal:</strong> Klik <strong>Pilih</strong> untuk <em>Edit</em> atau <em>Geser tanggal</em> tugas terpilih; buka <strong>Atur → Geser semua jadwal…</strong> untuk menggeser seluruh jadwal proyek (keduanya mengikuti Kalender proyek). Proyek rapi bisa disimpan lewat <strong>Aksi → Pengaturan proyek → Simpan sebagai template</strong>.</li>
-<li><strong>Baseline &amp; Versi:</strong> Simpan beberapa baseline lewat <strong>Baseline ▾ → Kelola baseline…</strong> (ringkasan deviasi tampil di Overview), atau simpan snapshot manual lewat <strong>Aksi → Riwayat &amp; Versi → Simpan versi manual</strong>.</li>
+<li><strong>Baseline:</strong> Simpan beberapa baseline lewat <strong>Baseline ▾ → Kelola baseline…</strong> agar ringkasan deviasi jadwal tampil di Overview.</li>
 <li><strong>Checklist, Komentar &amp; Risiko:</strong> Catat checklist dokumen dan komentar per aktivitas, serta catat hambatan di tab <strong>Risiko &amp; isu</strong>.</li>
 </ul>
 </article>
@@ -671,71 +671,30 @@
 <li>Berkas hasil unduhan/cetak <strong>tidak menyertakan logo Rencala</strong>, sehingga siap dipakai langsung dalam laporan.</li>
 </ul></article>
 </section>
-<section class="rc-help-panel rc-manual-section" data-panel="akses"><h2 class="rc-manual-heading">Akses, Visibilitas &amp; Berbagi Proyek</h2>
-<div class="rc-group-hd">3 Level Visibilitas Proyek <span class="rc-enh-tag">Baru</span></div>
-<div class="rc-mini-shot wide" aria-label="Ilustrasi 3 level visibilitas proyek Rencala"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Level Visibilitas Proyek</b></div>
-<svg viewBox="0 0 540 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">
-<rect x="12" y="12" width="164" height="94" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-<rect x="24" y="24" width="18" height="18" rx="5" fill="#E2E8F0"/>
-<path d="M29 33s2-4 4-4 4 4 4 4-2 4-4 4-4-4-4-4Z" fill="none" stroke="#475569" stroke-width="1.3"/><line x1="28" y1="28" x2="38" y2="38" stroke="#475569" stroke-width="1.3"/>
-<text x="48" y="36.5" font-size="9" fill="#0F172A" font-weight="700">Privat</text>
-<text x="24" y="56" font-size="7.6" fill="#475569">• Tersembunyi dari Cari cepat</text>
-<text x="24" y="70" font-size="7.6" fill="#475569">• Khusus pemilik akses,</text>
-<text x="24" y="81" font-size="7.6" fill="#475569">  pemegang kode, atau Admin</text>
-<text x="24" y="96" font-size="7" fill="#64748B">Opsional: cabut akses lihat lama</text>
-<rect x="188" y="12" width="164" height="94" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
-<rect x="200" y="24" width="18" height="18" rx="5" fill="#DBEAFE"/>
-<circle cx="209" cy="30" r="2.6" fill="none" stroke="#1D4ED8" stroke-width="1.3"/><path d="M204.5 37.5c.8-2.3 2.5-3.2 4.5-3.2s3.7.9 4.5 3.2" fill="none" stroke="#1D4ED8" stroke-width="1.3" stroke-linecap="round"/>
-<text x="224" y="36.5" font-size="9" fill="#1E3A8A" font-weight="700">Terdaftar</text>
-<text x="200" y="56" font-size="7.6" fill="#1E40AF">• Nama &amp; key tampil di Cari cepat</text>
-<text x="200" y="70" font-size="7.6" fill="#1E40AF">• Isi proyek tetap terlindungi</text>
-<text x="200" y="81" font-size="7.6" fill="#1E40AF">  (bisa kirim Minta akses lihat)</text>
-<text x="200" y="96" font-size="7" fill="#2563EB">Opsional: alasan maks. 160 karakter</text>
-<rect x="364" y="12" width="164" height="94" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
-<rect x="376" y="24" width="18" height="18" rx="5" fill="#DCFCE7"/>
-<circle cx="385" cy="33" r="5" fill="none" stroke="#15803D" stroke-width="1.3"/><path d="M380 33h10M385 28c1.6 1.5 1.6 8.5 0 10M385 28c-1.6 1.5-1.6 8.5 0 10" fill="none" stroke="#15803D" stroke-width="1"/>
-<text x="400" y="36.5" font-size="9" fill="#14532D" font-weight="700">Publik</text>
-<text x="376" y="56" font-size="7.6" fill="#166534">• Langsung dapat dibuka siapa</text>
-<text x="376" y="67" font-size="7.6" fill="#166534">  saja dalam mode baca saja</text>
-<text x="376" y="81" font-size="7.6" fill="#166534">• Cocok untuk proyek contoh</text>
-<text x="376" y="96" font-size="7" fill="#15803D">Edit tetap butuh izin Admin</text>
+<section class="rc-help-panel rc-manual-section" data-panel="pintasan"><h2 class="rc-manual-heading">Pintasan &amp; Indikator Simpan</h2>
+<div class="rc-mini-shot wide" aria-label="Ilustrasi Pintasan Keyboard dan Status Simpan"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Tombol Cepat &amp; Status Simpan</b></div>
+<svg viewBox="0 0 540 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">
+<rect x="12" y="12" width="256" height="88" rx="8" fill="#F7FAFF" stroke="#B8D8FF"/>
+<text x="26" y="30" font-size="9.5" fill="#0055CC" font-weight="700">Pintasan Utama</text>
+<text x="26" y="47" font-size="8" fill="#172B4D" font-weight="600">Ctrl+⇧+F  Cari cepat proyek &amp; aktivitas</text>
+<text x="26" y="61" font-size="8" fill="#172B4D" font-weight="600">Ctrl+B    Buka / ciutkan sidebar</text>
+<text x="26" y="75" font-size="8" fill="#172B4D" font-weight="600">Ctrl+Z/Y  Batal / ulangi perubahan</text>
+<text x="26" y="89" font-size="8" fill="#172B4D" font-weight="600">? / Esc   Buka Bantuan / tutup pop-up</text>
+<rect x="284" y="12" width="244" height="88" rx="8" fill="#F8FAFD" stroke="#DCE3ED"/>
+<text x="298" y="30" font-size="9.5" fill="#172B4D" font-weight="700">Arti Titik Status Simpan</text>
+<circle cx="304" cy="46" r="4" fill="#15803D"/><text x="315" y="49" font-size="8" fill="#334155">Hijau — Tersimpan aman di server</text>
+<circle cx="304" cy="64" r="4" fill="#D97706"/><text x="315" y="67" font-size="8" fill="#334155">Oranye — Sedang mengirim perubahan…</text>
+<circle cx="304" cy="82" r="4" fill="#DC2626"/><text x="315" y="85" font-size="8" fill="#334155">Merah — Gagal simpan, cek koneksi</text>
 </svg>
-<div class="rc-shot-cap">Saat Admin mengembalikan proyek ke <strong>Privat</strong>, tersedia pilihan <strong>Cabut juga akses lihat yang sudah disetujui sebelumnya</strong> agar izin lama bisa langsung dihentikan atau tetap dipertahankan.</div>
 </div>
-<article class="rc-card rc-searchable"><h3>Minta Akses Lihat &amp; Status di Beranda</h3>
-<ul><li>Cari nama proyek <strong>Terdaftar</strong> lewat <strong>Cari cepat</strong> (<code class="rc-code">Ctrl + Shift + F</code>) pada kelompok <strong>Proyek lain (perlu izin)</strong>, lalu klik <strong>Minta akses</strong>.</li>
-<li>Isi nama Anda dan (opsional) <strong>Alasan / catatan</strong> singkat (maks. 160 karakter) agar Admin lebih mudah memvalidasi permintaan.</li>
-<li>Status permintaan (<strong>Menunggu</strong> / <strong>Disetujui</strong> / <strong>Ditolak</strong>) langsung tampil sebagai strip ringkas di <strong>Beranda</strong> sehingga Anda tidak perlu membuka Cari cepat berulang kali.</li>
-</ul></article>
-<article class="rc-card rc-searchable"><h3>Beda Kode Akses vs. Password Proyek</h3>
-<ul><li><strong>Kode akses (5–6 karakter)</strong> — diberikan pemilik/Admin untuk membuka proyek dalam mode <strong>lihat saja</strong> lewat menu <strong>Masukkan kode akses</strong> di sidebar.</li>
-<li><strong>Password proyek</strong> — mengunci <strong>isi proyek di server</strong> agar tidak dimuat di perangkat mana pun sebelum password dimasukkan. Seluruh kolom password (<em>Password proyek</em>, <em>Kunci ulang proyek</em>, dan <em>Masuk Admin</em>) dilengkapi ikon mata untuk menampilkan atau menyembunyikan teks.</li>
-<li><strong>Pengingat:</strong> proyek <em>Terdaftar (minta akses)</em> berarti perlu izin Admin untuk melihat daftar isinya; berbeda dengan proyek <em>Terkunci</em> yang dilindungi password.</li>
-</ul></article>
-<article class="rc-card rc-searchable"><h3>Berbagi Link, Arsip &amp; Panel Admin</h3>
-<ul><li><strong>Link Share Proyek (Admin):</strong> dari menu <strong>⋯ → Kelola link share</strong> di Admin, buat tautan berbagi dengan <strong>label</strong> khusus, <strong>tab awal</strong> (Timeline, Overview, Kanban, atau Risiko &amp; isu), dan <strong>masa berlaku</strong> (7 hari hingga tanpa batas).</li>
-<li><strong>Arsip Proyek (Admin):</strong> pindahkan proyek selesai ke tab <strong>Arsip</strong> lewat menu <strong>Aksi → Arsipkan proyek</strong> atau panel Admin. Proyek terarsip tetap dapat dipulihkan kapan saja.</li>
-<li><strong>Masuk Admin:</strong> buka <strong>Pengaturan → Admin</strong> untuk mengelola visibilitas, kode akses, persetujuan Editor, permintaan akses lihat, ubah Key proyek, log aktivitas, dan penghapusan permanen.</li>
-</ul></article>
-</section>
-<section class="rc-help-panel rc-manual-section" data-panel="versi"><h2 class="rc-manual-heading">Cadangan, Riwayat &amp; Pintasan</h2>
-<div class="rc-mini-shot wide" aria-label="Ilustrasi Riwayat Server, Cadangkan JSON, dan Pintasan Keyboard"><div class="rc-mini-top"><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><span class="rc-mini-dot"></span><b>Penunjuk Cara · Pengamanan Data &amp; Tombol Cepat</b></div>
-<svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" font-family="Segoe UI,Roboto,Arial,sans-serif"><rect x="12" y="12" width="166" height="96" rx="8" fill="#F8FAFD" stroke="#DCE3ED"></rect><text x="22" y="29" font-size="9" fill="#172B4D" font-weight="700">Riwayat &amp; Versi</text><text x="22" y="45" font-size="7.5" fill="#44546F">Aksi → Riwayat &amp; Versi:</text><text x="22" y="60" font-size="7.6" fill="#44546F">• Catatan perubahan (log)</text><text x="22" y="74" font-size="7.6" fill="#44546F">• Autosave server (30 versi)</text><text x="22" y="88" font-size="7.6" fill="#44546F">• Simpan versi manual</text><text x="22" y="101" font-size="7" fill="#0C66E4">Pulihkan tetap bisa di-Undo</text><rect x="188" y="12" width="166" height="96" rx="8" fill="#EFFAF5" stroke="#A8DCCB"></rect><text x="198" y="29" font-size="9" fill="#14463A" font-weight="700">Cadangkan JSON</text><text x="198" y="46" font-size="8" fill="#44546F">Pengaturan → Cadangkan data</text><text x="198" y="62" font-size="8" fill="#44546F">• Unduh semua proyek ke file</text><text x="198" y="77" font-size="8" fill="#44546F">• Pulihkan data untuk muat ulang</text><text x="198" y="93" font-size="7.5" fill="#1F845A">Disarankan sebelum ubah massal</text><rect x="364" y="12" width="164" height="96" rx="8" fill="#F7FAFF" stroke="#B8D8FF"></rect><text x="374" y="29" font-size="9" fill="#0055CC" font-weight="700">Pintasan Utama</text><text x="374" y="46" font-size="7.6" fill="#172B4D" font-weight="650">Ctrl+⇧+F Cari cepat</text><text x="374" y="59" font-size="7.6" fill="#172B4D" font-weight="650">Ctrl+B   Buka/ciut sidebar</text><text x="374" y="72" font-size="7.6" fill="#172B4D" font-weight="650">Ctrl+Z/Y Batal / Ulangi</text><text x="374" y="85" font-size="7.6" fill="#172B4D" font-weight="650">?        Buka Bantuan</text><text x="374" y="98" font-size="7.6" fill="#172B4D" font-weight="650">Esc      Tutup pop-up</text></svg>
-</div>
-<article class="rc-card rc-searchable"><h3>Riwayat &amp; Cadangan Data</h3>
-<ul><li><strong>Aksi → Riwayat &amp; Versi</strong> kini membedakan tiga menu dengan jelas: <strong>Catatan perubahan</strong> (log siapa mengubah apa), <strong>Autosave server</strong> (30 simpanan otomatis terakhir — klik <strong>Pulihkan</strong> dua kali untuk balik), dan <strong>Simpan versi manual</strong> (snapshot manual proyek).</li>
-<li><strong>Pengaturan → Cadangkan data</strong> mengunduh semua proyek sebagai file JSON, dan <strong>Pulihkan data</strong> memuatnya kembali.</li>
-<li><strong>Pengaturan → Cadangan otomatis</strong>: Rencala menyimpan salinan harian di browser (7 hari terakhir, diperbarui tiap 20 menit dan saat aplikasi ditinggalkan). Pilih tanggalnya, tekan <strong>Unduh</strong>, lalu pulihkan lewat <strong>Pulihkan data</strong>. Salinan ini hanya ada di browser dan perangkat yang sama, jadi tetap unduh JSON secara berkala.</li>
-</ul>
-</article>
 <article class="rc-card rc-searchable"><h3>Indikator Simpan &amp; Sinkronisasi</h3>
 <ul><li>Indikator kecil di samping judul proyek menunjukkan status: <strong>hijau</strong> = tersimpan di server (teks menciut jadi titik setelah beberapa detik), <strong>oranye berdenyut</strong> = <em>Menyimpan…</em> (belum sampai ke server), <strong>merah</strong> = gagal dan perlu perhatian.</li>
-<li>Setiap perubahan disimpan ke browser seketika dan dikirim ke server sekitar 1 detik kemudian. Sebagai pengaman, Rencala juga mengirim ulang tiap 60 detik, saat Anda pindah tab/mengunci layar, dan saat koneksi kembali online.</li>
-<li><strong>Sebelum deploy versi baru atau menutup aplikasi, pastikan indikator hijau.</strong> Jika masih oranye atau merah, tunggu atau unduh <em>Cadangkan data</em> dulu. Menyentuh indikator menampilkan teks statusnya.</li>
+<li>Setiap perubahan disimpan otomatis dan dikirim ke server sekitar 1 detik kemudian. Saat koneksi kembali online, perubahan tertunda dikirim ulang otomatis.</li>
+<li><strong>Sebelum menutup aplikasi, pastikan indikator berwarna hijau.</strong> Jika masih oranye atau merah, tunggu sebentar atau cek koneksi internet. Menyentuh indikator menampilkan teks statusnya.</li>
 </ul></article>
 <article class="rc-card rc-searchable"><h3>Pintasan Papan Ketik Lengkap</h3>
 <ul><li><code class="rc-code">Ctrl + Shift + F</code> membuka <strong>Cari cepat</strong> dari halaman mana pun. Di dalamnya, gunakan <code class="rc-code">↑</code> / <code class="rc-code">↓</code> untuk memilih hasil dan <code class="rc-code">Enter</code> untuk membuka.</li>
-<li><code class="rc-code">Ctrl + Z</code> membatalkan perubahan terakhir dan <code class="rc-code">Ctrl + Y</code> mengulanginya pada proyek yang sedang aktif. Di HP, setelah menghapus aktivitas atau proyek muncul pita kecil di bawah dengan tombol <strong>Urungkan</strong> (hilang sendiri setelah beberapa detik).</li>
+<li><code class="rc-code">Ctrl + Z</code> membatalkan perubahan terakhir dan <code class="rc-code">Ctrl + Y</code> mengulanginya pada proyek yang sedang aktif. Di HP, setelah menghapus aktivitas muncul pita kecil di bawah dengan tombol <strong>Urungkan</strong> (hilang sendiri setelah beberapa detik).</li>
 <li><code class="rc-code">?</code> membuka panduan <strong>Bantuan</strong> saat tidak sedang mengetik, dan <code class="rc-code">Esc</code> menutup pop-up atau dialog mana pun.</li>
 <li><code class="rc-code">Alt + ↓</code> pada kolom tanggal membuka kalender, dan <code class="rc-code">↑</code> / <code class="rc-code">↓</code> pada ikon titik <code class="rc-code">⋮⋮</code> di Timeline memindahkan urutan aktivitas.</li>
 <li>Pada proyek mode <strong>hanya lihat</strong>, pintasan ubah data tidak aktif.</li>
