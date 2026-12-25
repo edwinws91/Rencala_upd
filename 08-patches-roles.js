@@ -936,7 +936,7 @@
       ico=ICO_EYE;txt='Hanya lihat · kalender hanya bisa diubah admin';
     }else if(!R.loaded){
       if(!R.err){c.hidden=true;return}
-      ico=ICO_WARN;txt='Izin belum termuat';cls='warn';tip=R.err;
+      ico=ICO_WARN;txt='Hak akses belum bisa dicek';cls='warn';tip='Periksa koneksi internet, lalu muat ulang halaman.';
     }else{
       const s=stOf(id);
       if(s==='admin'){ico=ICO_KEY;txt='Admin';cls='ok'}
