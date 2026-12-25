@@ -5462,3 +5462,9 @@ body.entry-hold{background:#F4F7FB!important}
 
 
 
+
+/* Chip kunci di HP: patuhi atribut hidden; saat terkunci tampil sebagai keterangan kecil di bawah judul */
+@media(max-width:760px){
+  .title-row .lkchip[hidden],.title-row .rochip[hidden]{display:none!important}
+  .title-row .lkchip{background:transparent!important;border:0!important;color:var(--muted)!important;padding:0 0 4px 42px!important;gap:5px!important}
+}
