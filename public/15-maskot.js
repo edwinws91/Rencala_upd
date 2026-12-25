@@ -36,6 +36,7 @@ const css=document.createElement('style');css.textContent=`
 .mk-hi-txt{flex:1;min-width:0;background:none;border:0;padding:0;font:inherit;font-size:14px;text-align:left;color:var(--text,#0f172a);cursor:pointer}
 .mk-hi-txt b{display:block;font-size:12px;color:var(--accent,#1d4ed8)}.mk-hi-txt:hover span{text-decoration:underline}
 .mk-hi-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:none;color:var(--muted,#64748b);font-size:20px;cursor:pointer;border-radius:8px}
+.mk-hi .mk-face img{animation:none;opacity:0}.mk-hi .mk-face img.on{opacity:1}
 @media print{.mk-hi{display:none}}
 .mk-guide{display:flex;align-items:center;gap:10px;padding:6px 18px;cursor:pointer;background:none;border:0;width:100%;font:inherit;color:inherit}`;
 document.head.appendChild(css);
@@ -81,23 +82,41 @@ function empties(){
 }
 
 /* Sapaan mengintip di Beranda: satu pesan sesuai kondisi, bisa ditutup untuk hari ini */
-let sapaLama='';
+let siapa='';
+/* gerak acak: kedip, bicara, atau senyum sambil merem */
+function gerak(el){
+  const [buka,diam,merem]=el.querySelectorAll('img'),tampil=g=>[buka,diam,merem].forEach(i=>i.classList.toggle('on',i===g));
+  tampil(diam);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const tunggu=ms=>new Promise(r=>setTimeout(r,ms));
+  (async()=>{
+    await tunggu(600);
+    while(el.isConnected){
+      const acak=Math.random();
+      if(acak<.45){tampil(merem);await tunggu(160)}
+      else if(acak<.8){for(let n=3+Math.floor(Math.random()*5);n&&el.isConnected;n--){tampil(n%2?buka:diam);await tunggu(170)}}
+      else{tampil(merem);await tunggu(900)}
+      tampil(diam);await tunggu(900+Math.random()*2200);
+    }
+  })();
+}
 function greet(){
   const kpis=$q('#view .bn .kpis'),hari=new Date().toDateString();
+  if(!$q('#view .bn'))siapa='';
   if(!kpis||$q('#view .mk-hi')||get('rencala.mk.hi')===hari)return;
   const angka=k=>parseInt((kpis.querySelector(`[data-bnf="${k}"] strong`)||{}).textContent,10)||0;
   const late=angka('late'),soon=angka('soon');
-  const [f,who,text,filter]=late?['cala-intip','Cala',`Ada ${late} proyek terlambat. Cek dulu, yuk.`,'late']
-    :soon?['renca-intip','Renca',`${soon} aktivitas jatuh tempo dalam 7 hari.`,'soon']
-    :new Date().getDate()%2?['cala-intip','Cala','Semua sesuai jadwal. Mantap!','all']:['renca-intip','Renca','Semua sesuai jadwal. Mantap!','all'];
+  if(!siapa)siapa=Math.random()<.5?'Cala':'Renca';
+  const who=siapa,f=who.toLowerCase()+'-intip';
+  const [text,filter]=late?[`Ada ${late} proyek terlambat. Cek dulu, yuk.`,'late']
+    :soon?[`${soon} aktivitas jatuh tempo dalam 7 hari.`,'soon']:['Semua sesuai jadwal. Mantap!','all'];
   const box=document.createElement('div');box.className='mk-hi';
-  /* terlambat: wajah tenang tanpa animasi bicara */
-  box.innerHTML=(late?`<img src="/${f}-shut.webp" alt="">`:face(f,80))+`<button type="button" class="mk-hi-txt"><b>${who}</b><span></span></button><button type="button" class="mk-hi-x" aria-label="Sembunyikan untuk hari ini" title="Sembunyikan untuk hari ini">×</button>`;
-  box.querySelector('span').textContent=text;
-  if(sapaLama===text)box.querySelector('.mk-face')?.classList.remove('talk');sapaLama=text;
+  box.innerHTML=face(f,80).replace(' talk','')+`<button type="button" class="mk-hi-txt"><b>${who}</b><span></span></button><button type="button" class="mk-hi-x" aria-label="Sembunyikan untuk hari ini" title="Sembunyikan untuk hari ini">×</button>`;
+  box.querySelector('.mk-hi-txt span').textContent=text;
   box.querySelector('.mk-hi-txt').onclick=()=>{const k=$q(`#view .kpi[data-bnf="${filter}"]`);if(k&&!k.classList.contains('on'))k.click();setTimeout(()=>$q('#bnres')?.scrollIntoView({behavior:'smooth',block:'start'}),50)};
   box.querySelector('.mk-hi-x').onclick=()=>{try{localStorage.setItem('rencala.mk.hi',hari)}catch(e){}box.remove()};
   kpis.before(box);
+  gerak(box.querySelector('.mk-face'));
 }
 
 /* 2. Tur singkat: 3 langkah, sekali saja */
