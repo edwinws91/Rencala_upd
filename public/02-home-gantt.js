@@ -348,6 +348,14 @@ function bnHeroLine(sc){
 }
 let bnHeroPick=null;
 let bnTrFilter='';
+let bnAttWho='',bnAttOpen=null;
+if(!window.__bnAttTogBound){
+  window.__bnAttTogBound=true;
+  document.addEventListener('toggle',e=>{
+    const t=e.target;
+    if(t&&t.isConnected&&t.matches&&t.matches('#view .bn details.bn-att'))bnAttOpen=t.open;
+  },true);
+}
 function bnPickHero(nLate,soon,sc,forceOther){
   const prevWho=bnHeroPick&&bnHeroPick.who;
   const whos=forceOther&&prevWho?[prevWho==='renca'?'cala':'renca']:['renca','cala'];
@@ -406,11 +414,22 @@ function home(){
   const scopeBtn=archList.length?`<div class="bn-scope" role="tablist" aria-label="Cakupan proyek"><button type="button" data-bnscope="active" class="${sc==='active'?'on':''}">Aktif <b>${actList.length}</b></button><button type="button" data-bnscope="arch" class="${sc==='arch'?'on':''}">Arsip <b>${archList.length}</b></button></div>`:'';
   const sumLine=bnHeroLine(sc);
   const attCols=(od?1:0)+(soon?1:0)+(rkL.length?1:0);
+  const hasAttItems=sc==='active'&&(od||soon||rkL.length);
   const hasAtt=sc==='active'&&(od||soon||lk||rkL.length);
+  if(!bnWas)bnAttWho='';
   const attOkIco='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>';
   const attBellIco='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+  let attPeekTone='',attPeekSub='',attPeekHTML='';
+  if(hasAttItems){
+    if(!bnAttWho)bnAttWho=Math.random()<.5?'cala':'renca';
+    attPeekTone=od?'is-late':soon?'is-soon':'is-risk';
+    attPeekSub=od?'Cek yang terlambat dulu, yuk':soon?'Ada tenggat minggu ini':'Pantau risiko yang terbuka';
+    const af=bnAttWho+'-intip';
+    attPeekHTML=`<div class="mk-att-peek" aria-hidden="true"><span class="mk-face" style="width:68px"><img class="base on" src="/${af}.webp" alt="" loading="eager" decoding="sync"><img class="shut on" src="/${af}-shut.webp" alt="" loading="eager" decoding="sync"><img class="blink" src="/${af}-blink.webp" alt="" loading="eager" decoding="sync"></span></div>`;
+  }
+  const attOpenAttr=(bnAttOpen!==null?bnAttOpen:innerWidth>760)?' open':'';
   const attHTML=sc==='active'?(hasAtt
-    ?`<details class="bn-att"${innerWidth>760?' open':''}><summary><span class="bn-att-title"><span class="bn-att-ico">${attBellIco}</span>Perlu perhatian</span><span class="bn-att-sum">${od+soon+rkL.length} item</span></summary><div class="grid2 cols-${Math.max(1,attCols)}">${od?`<section class="att-late"><h3><i class="att-dot"></i>Terlambat <small>${od}</small></h3><ul>${li(lateL,'att-li-late')}</ul></section>`:''}${soon?`<section class="att-soon"><h3><i class="att-dot"></i>Jatuh tempo 7 hari <small>${soon}</small></h3><ul>${li(soonL,'att-li-soon')}</ul></section>`:''}${rkL.length?`<section class="att-risk"><h3><i class="att-dot"></i>Risiko &amp; isu <small>${rkL.length}</small></h3><ul>${rli}</ul></section>`:''}</div>${lk?`<p class="mut bn-att-lk">${ICO_LOCK} ${lk} proyek terkunci, tenggatnya disembunyikan.</p>`:''}</details>`
+    ?`<details class="bn-att"${attOpenAttr}><summary><span class="bn-att-title"><span class="bn-att-ico">${attBellIco}</span>Perlu perhatian${attPeekSub?`<small class="mk-att-sub">${attPeekSub}</small>`:''}</span><span class="bn-att-sum">${od+soon+rkL.length} item</span></summary><div class="grid2 cols-${Math.max(1,attCols)}">${od?`<section class="att-late"><h3><i class="att-dot"></i>Terlambat <small>${od}</small></h3><ul>${li(lateL,'att-li-late')}</ul></section>`:''}${soon?`<section class="att-soon"><h3><i class="att-dot"></i>Jatuh tempo 7 hari <small>${soon}</small></h3><ul>${li(soonL,'att-li-soon')}</ul></section>`:''}${rkL.length?`<section class="att-risk"><h3><i class="att-dot"></i>Risiko &amp; isu <small>${rkL.length}</small></h3><ul>${rli}</ul></section>`:''}</div>${lk?`<p class="mut bn-att-lk">${ICO_LOCK} ${lk} proyek terkunci, tenggatnya disembunyikan.</p>`:''}</details>`
     :`<aside class="bn-att bn-att-clear" aria-label="Status perhatian"><div class="bn-att-ok-ico">${attOkIco}</div><div><h3>Semua terkendali</h3><p>Tidak ada aktivitas terlambat, tenggat dekat, atau risiko terbuka saat ini.</p></div></aside>`):'';
   const searchIco='<svg class="bn-qico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   const icAll='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>';
@@ -545,7 +564,7 @@ function home(){
     }
   }
   const setNameBtn=!bnUserName()&&typeof window.rcAskName==='function'?`<button type="button" class="bn-setname" data-bnaskname="1">Atur namamu</button>`:'';
-  const heroArt=`<svg class="bn-hero-art" viewBox="0 0 340 146" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><line x1="20" y1="0" x2="20" y2="146" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 5"/><line x1="100" y1="0" x2="100" y2="146" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 5"/><line x1="180" y1="0" x2="180" y2="146" stroke="#fff" stroke-opacity=".09" stroke-dasharray="3 5"/><line x1="260" y1="0" x2="260" y2="146" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 5"/><rect x="44" y="28" width="112" height="14" rx="7" fill="#fff" fill-opacity=".10"/><rect x="112" y="54" width="148" height="14" rx="7" fill="#93C5FD" fill-opacity=".18"/><rect x="72" y="80" width="96" height="14" rx="7" fill="#fff" fill-opacity=".09"/><rect x="196" y="80" width="118" height="14" rx="7" fill="#fff" fill-opacity=".14"/><rect x="148" y="106" width="132" height="14" rx="7" fill="#7DD3FC" fill-opacity=".14"/><path d="M180 18 L188 26 L180 34 L172 26 Z" fill="#BAE6FD" fill-opacity=".28"/><circle cx="282" cy="61" r="4" fill="#E0F2FE" fill-opacity=".35"/></svg>`;
+  const heroArt=`<svg class="bn-hero-art" viewBox="0 0 380 146" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><line x1="40" y1="0" x2="40" y2="146" stroke="#1D4ED8" stroke-opacity=".09" stroke-dasharray="3 5"/><line x1="120" y1="0" x2="120" y2="146" stroke="#1D4ED8" stroke-opacity=".09" stroke-dasharray="3 5"/><line x1="200" y1="0" x2="200" y2="146" stroke="#1D4ED8" stroke-opacity=".22"/><line x1="280" y1="0" x2="280" y2="146" stroke="#1D4ED8" stroke-opacity=".09" stroke-dasharray="3 5"/><line x1="340" y1="0" x2="340" y2="146" stroke="#1D4ED8" stroke-opacity=".07" stroke-dasharray="3 5"/><rect x="64" y="24" width="118" height="14" rx="7" fill="#3B82F6" fill-opacity=".22"/><rect x="64" y="24" width="66" height="14" rx="7" fill="#2563EB" fill-opacity=".34"/><rect x="134" y="50" width="152" height="14" rx="7" fill="#10B981" fill-opacity=".22"/><rect x="134" y="50" width="84" height="14" rx="7" fill="#059669" fill-opacity=".32"/><rect x="88" y="76" width="96" height="14" rx="7" fill="#F59E0B" fill-opacity=".24"/><rect x="214" y="76" width="124" height="14" rx="7" fill="#6366F1" fill-opacity=".22"/><rect x="214" y="76" width="54" height="14" rx="7" fill="#4F46E5" fill-opacity=".28"/><rect x="176" y="102" width="136" height="14" rx="7" fill="#0EA5E9" fill-opacity=".20"/><circle cx="200" cy="20" r="3.5" fill="#1D4ED8" fill-opacity=".55"/><path d="M200 116 L207 123 L200 130 L193 123 Z" fill="#F59E0B" fill-opacity=".68"/><path d="M312 49 L318 55 L312 61 L306 55 Z" fill="#10B981" fill-opacity=".62"/><circle cx="326" cy="109" r="4" fill="#6366F1" fill-opacity=".42"/></svg>`;
   const heroHTML=`<section class="bn-hero">
     <div class="bn-hero-left">
       <div class="bn-hero-mk-wrap">${bnHeroMascot(nLate,soon,sc)}</div>
@@ -583,7 +602,8 @@ function home(){
     <div class="bn-tool">${scopeBtn}<div class="bn-qwrap">${searchIco}<input id="bnq" type="search" placeholder="Cari proyek, ID, atau CR…" aria-label="Filter proyek" value="${esc(bnQ)}" autocomplete="off"></div><label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>${chips?`<div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div>`:''}</div>
     <div id="bnres">${bnRes()}</div>
   </div>`;
-  $('#view').innerHTML=`<div class="bn"><div class="bn-print">Daftar proyek <small>dicetak ${dmy(today)}</small></div><div id="vrHomeBar" class="vr-hbar" hidden></div>${heroHTML}${kpiHTML}${trackerHTML}<div class="bn-body${sc==='active'?' has-att':''}">${mainHTML}${attHTML}</div></div>`;
+  const attRail=attHTML?`<div class="bn-att-rail${attPeekHTML?' has-mk '+attPeekTone:''}">${attPeekHTML}${attHTML}</div>`:'';
+  $('#view').innerHTML=`<div class="bn"><div class="bn-print">Daftar proyek <small>dicetak ${dmy(today)}</small></div><div id="vrHomeBar" class="vr-hbar" hidden></div>${heroHTML}${kpiHTML}${trackerHTML}<div class="bn-body${sc==='active'?' has-att':''}">${mainHTML}${attRail}</div></div>`;
   if(typeof window.rcRenderVrHome==='function')window.rcRenderVrHome();
   if(!bnWas)$('#view').scrollTop=0;bnWas=true;
   if(had){const i=$('#bnq');if(i){i.focus();try{i.setSelectionRange(ss,ss)}catch(_){}}}

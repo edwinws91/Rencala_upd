@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v34';
+const CACHE_NAME = 'rencala-static-v42';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
@@ -103,6 +103,20 @@ const PRECACHE_URLS = [
   '/renca-tunjuk.webp',
   '/renca.webp',
   '/maskot-sukses.webp',
+  '/cala-panduan-blink.webp',
+  '/cala-panduan-shut.webp',
+  '/cala-panduan.webp',
+  '/cala-unduh-blink.webp',
+  '/cala-unduh-shut.webp',
+  '/cala-unduh.webp',
+  '/renca-hapus-blink.webp',
+  '/renca-hapus.webp',
+  '/renca-kunci-blink.webp',
+  '/renca-kunci-shut.webp',
+  '/renca-kunci.webp',
+  '/renca-tunggu-blink.webp',
+  '/renca-tunggu-shut.webp',
+  '/renca-tunggu.webp',
 ];
 
 const CDN_HOSTS = new Set(['cdn.jsdelivr.net', 'unpkg.com']);
