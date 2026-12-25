@@ -522,8 +522,12 @@ function confirmDel(p){
     return false;
   }
   const b=$("#delProj");
-  if(armed!==p.id){armed=p.id;b.textContent=delRq()?"Klik lagi untuk ajukan":"Klik lagi untuk hapus";b.classList.add("danger");setTimeout(()=>{armed=null;b.textContent=delLabel();b.classList.remove("danger")},3000);return false}
-  armed=null;b.textContent=delLabel();b.classList.remove("danger");
+  if(armed!==p.id){
+    if(typeof closeMore==='function')closeMore();
+    const n=S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase').length,rq=delRq()&&SYNCED[p.id]!==undefined;
+    rcConfirm(rq?'Ajukan penghapusan?':'Hapus proyek ini?',rq?`Permintaan hapus “${p.name}” akan dikirim ke Admin.`:`“${p.name}” dan ${n} aktivitasnya akan dihapus. Tindakan ini tidak bisa dibatalkan.`,rq?'Ajukan':'Hapus proyek',true).then(ok=>{if(ok){armed=p.id;b.click()}});
+    return false}
+  armed=null;
   if(delRq()&&SYNCED[p.id]!==undefined){ROLE.requestDelete(p);return false}   // sudah ada di server: kirim permintaan ke admin
   executeDeleteProject(p,false);
   return true;

@@ -156,21 +156,39 @@ function trouble(){
     :'Sebagian perubahan gagal disimpan ke server. Data masih ada di browser ini. Jangan hapus data browser; cek koneksi lalu coba lagi.',100),[['Mengerti',close]]);
 }
 
-/* 5. Maskot di dialog hapus, kode akses, unduhan, dan Bantuan */
-const pasang=(el,f,w,cara='prepend')=>el.insertAdjacentHTML(cara==='prepend'?'afterbegin':'afterend',`<div class="mk-row mk-mini mk-ex">${face(f,w)}</div>`);
+/* 5. Kartu maskot: hapus, kode akses, dan semua unduhan */
 function extras(){
-  const d=$q('.rcdlg.on .btn.danger')?.closest('.rcdlg-box');
-  if(d&&!d.querySelector('.mk-ex'))pasang(d,'renca-hapus',96);
+  const box=$q('.rcdlg.on .btn.danger')?.closest('.rcdlg-box');
+  if(box&&!box.dataset.mk){box.dataset.mk=1;
+    const panel=document.createElement('div'),teks=document.createElement('div');panel.className='mk-panel mk-danger';
+    panel.innerHTML=face('renca-hapus',84);teks.append(box.querySelector('h3'),box.querySelector('p'));panel.appendChild(teks);box.prepend(panel)}
   const e=$q('#acErr');
-  if(e){const salah=/tidak dikenali|tidak sesuai|Kode terdiri/.test(e.textContent),ada=e.nextElementSibling?.classList.contains('mk-ex');
-    if(salah&&!ada)pasang(e,'renca-kunci',96,'after');else if(!salah&&ada)e.nextElementSibling.remove()}
-  document.querySelectorAll('.toast:not([data-mk])').forEach(t=>{t.dataset.mk=1;
-    const f=/Menyiapkan PPT/.test(t.textContent)?'renca-tunggu':/berhasil diunduh|Cadangan data dibuat/.test(t.textContent)?'cala-unduh':'';
-    if(f){t.insertAdjacentHTML('afterbegin',face(f,44));t.classList.add('mk-toast')}});
-  const h=$q('#rencalaHelpBackdrop.is-open .rc-help-body');
-  if(h&&!h.querySelector('.mk-ex'))pasang(h,'cala-panduan',96);
+  if(e){const salah=/tidak dikenali|tidak sesuai|Kode terdiri/.test(e.textContent),next=e.nextElementSibling,ada=next?.classList.contains('mk-panel');
+    if(ada&&(!salah||next.dataset.t!==e.textContent))next.remove();
+    if(salah&&!e.nextElementSibling?.classList.contains('mk-panel')){
+      e.insertAdjacentHTML('afterend',`<div class="mk-panel mk-danger">${face('renca-kunci',84)}<div><b>Kodenya belum cocok</b><p></p></div></div>`);
+      e.nextElementSibling.dataset.t=e.textContent;e.nextElementSibling.querySelector('p').textContent=e.textContent}
+    e.classList.toggle('mk-hide',salah)}
 }
-css.textContent+='.mk-toast{display:flex!important;align-items:center;gap:10px}';
+let kartu,kartuT;
+function unduhan(nama){
+  kartu?.remove();clearTimeout(kartuT);
+  kartu=document.createElement('div');kartu.className='mk-panel mk-dl';kartu.setAttribute('role','status');
+  kartu.innerHTML=face('cala-unduh',76)+'<div><b>Unduhan dimulai</b><p></p></div>';
+  kartu.querySelector('p').textContent=nama;document.body.appendChild(kartu);
+  kartuT=setTimeout(()=>kartu.remove(),4500);
+}
+/* semua unduhan (PPT, cadangan, CSV, dll.) lewat <a download>.click() */
+const klik=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){if(this.download)unduhan(this.download);return klik.apply(this,arguments)};
+css.textContent+=`
+.mk-panel{display:flex;align-items:flex-end;gap:14px;text-align:left;padding:10px 16px 0 12px;background:var(--surface,#fff);border:1px solid var(--line,#e4e7ec);border-radius:14px;overflow:hidden}
+.mk-panel>div{align-self:center;min-width:0;padding:6px 0 14px}.mk-panel b,.mk-panel h3{display:block;margin:0 0 4px!important;padding:0!important;border:0!important;font-size:15px;color:var(--text,#0f172a)}
+.mk-panel p{margin:0!important;padding:0!important;font-size:13px;line-height:1.5;color:var(--muted,#64748b);overflow-wrap:anywhere}
+.mk-danger{background:color-mix(in srgb,#dc2626 7%,var(--surface,#fff));border-color:color-mix(in srgb,#dc2626 22%,transparent);margin-top:10px}
+.rcdlg-box>.mk-danger{margin:14px 14px 12px}.mk-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mk-dl{position:fixed;z-index:10060;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));box-shadow:0 12px 32px rgba(15,23,42,.18)}
+@media(max-width:700px){.mk-dl{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}`;
 new MutationObserver(extras).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 
 function tick(){

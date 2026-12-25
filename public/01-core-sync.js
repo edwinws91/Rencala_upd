@@ -387,7 +387,7 @@ async function cloudLoad(){
     SYNCED.__s=JSON.stringify({par:S.par});
     bootGate(false);cloudReady=true;badge("terhubung",true);render();
     if(Object.keys(keepLocal).length){badge("Ada perubahan lokal belum terkirim, mengirim ulang…",false);cloudPush()}
-  }catch(e){badge(e.message==="404"?"jalankan SQL v2 di Supabase dulu":"offline ("+e.message+"), pakai data browser",false)}finally{bootGate(false)}
+  }catch(e){badge(e.message==="404"?"jalankan SQL v2 di Supabase dulu":"Offline, pakai data lokal",false)}finally{bootGate(false)}
 }
 const save=()=>{
   if(gateEl)return;
@@ -614,7 +614,7 @@ let QT=0,NOSAVE=false;const renderLite=()=>{NOSAVE=true;try{render()}finally{NOS
 $('#q').oninput=e=>{Q=e.target.value.trim().toLowerCase();clearTimeout(QT);QT=setTimeout(renderLite,150)};
 $('#fs').onchange=e=>{FS=e.target.value;renderLite()};
 $('#bkp').onclick=async()=>{const blob=new Blob([JSON.stringify(S)],{type:'application/json'}),fn='Cadangan Rencala '+fd(today)+'.json';
-  try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;if(dl)await dl.save({filename:fn,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}toast('Cadangan data dibuat')}catch(x){if(!x||x.code!=='declined')toast('Gagal membuat cadangan')}};
+  try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;if(dl)await dl.save({filename:fn,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}}catch(x){if(!x||x.code!=='declined')toast('Gagal membuat cadangan')}};
 $('#rst').onclick=()=>$('#impFile').click();
 const IMP_MAX=15*1024*1024;
 const impStr=v=>typeof v==='string'&&v.length>0&&v.length<=64;
