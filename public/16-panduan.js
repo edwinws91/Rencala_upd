@@ -10,7 +10,7 @@
     timeline:['cala',['Jadwal mundur? Jangan panik dulu. Seret aja bar-nya di Timeline.','Isi Predecessor juga, biar aktivitas turunannya ikut geser. Nggak perlu ubah satu-satu!','Oh iya, status sama persentase itu diisi terpisah. Cek dua-duanya, ya.','Kalau ada hambatan, jangan dipendam. Tulis di tab Risiko & isu biar tim ikut tahu.']],
     pintasan:['cala',['Intip titik dekat judul: hijau aman, oranye lagi nyimpan, merah berarti perlu dicek.','Mau cepat? Tekan Ctrl+Shift+F untuk cari proyek atau aktivitas dari mana aja.','Salah ubah? Ctrl+Z untuk membatalkan, Ctrl+Y untuk mengulangi. Praktis kan!']]
   };
-  const POSE={'cala-tunjuk':'/cala-tunjuk.webp','cala-tunjuk-shut':'/cala-tunjuk-shut.webp','cala-tunjuk-blink':'/cala-tunjuk-blink.webp','renca-rayakan':'/renca-rayakan.webp','renca-rayakan-shut':'/renca-rayakan-shut.webp','renca-rayakan-blink':'/renca-rayakan-blink.webp','renca-catat':'/renca-catat.webp','renca-catat-shut':'/renca-catat-shut.webp','renca-catat-blink':'/renca-catat-blink.webp','cala-cari':'/cala-cari.webp','cala-cari-shut':'/cala-cari-shut.webp','cala-cari-blink':'/cala-cari-blink.webp','cala-serius':'/cala-serius.webp','cala-serius-shut':'/cala-serius.webp','cala-serius-blink':'/cala-serius-blink.webp','renca-sapa':'/renca-sapa.webp','renca-sapa-shut':'/renca-sapa-shut.webp','renca-sapa-blink':'/renca-sapa-blink.webp','renca-diskusi':'/renca-diskusi.webp','renca-diskusi-shut':'/renca-diskusi-shut.webp','renca-diskusi-blink':'/renca-diskusi-blink.webp','renca-semangat':'/renca-semangat.webp','renca-semangat-shut':'/renca-semangat-shut.webp','renca-semangat-blink':'/renca-semangat-blink.webp','renca-presentasi':'/renca.webp','renca-presentasi-shut':'/renca-shut.webp','renca-presentasi-blink':'/renca-blink.webp','renca-tunjuk':'/renca-tunjuk.webp','renca-tunjuk-shut':'/renca-tunjuk-shut.webp','renca-tunjuk-blink':'/renca-tunjuk-blink.webp','renca-kopi':'/renca-kopi.webp','renca-kopi-shut':'/renca-kopi-shut.webp','renca-kopi-blink':'/renca-kopi-blink.webp','renca-cari':'/renca-cari.webp','renca-cari-shut':'/renca-cari-shut.webp','renca-cari-blink':'/renca-cari-blink.webp','cala-sapa':'/cala-sapa.webp','cala-sapa-shut':'/cala-sapa-shut.webp','cala-sapa-blink':'/cala-sapa-blink.webp','cala-diskusi':'/cala-diskusi.webp','cala-diskusi-shut':'/cala-diskusi-shut.webp','cala-diskusi-blink':'/cala-diskusi-blink.webp','cala-semangat':'/cala-semangat.webp','cala-semangat-shut':'/cala-semangat-shut.webp','cala-semangat-blink':'/cala-semangat-blink.webp','cala-presentasi':'/cala.webp','cala-presentasi-shut':'/cala-shut.webp','cala-presentasi-blink':'/cala-blink.webp','cala-kopi':'/cala-kopi.webp','cala-kopi-shut':'/cala-kopi-shut.webp','cala-kopi-blink':'/cala-kopi-blink.webp','cala-catat':'/cala-catat.webp','cala-catat-shut':'/cala-catat-shut.webp','cala-catat-blink':'/cala-catat-blink.webp','cala-tablet':'/cala-tablet.webp','cala-tablet-shut':'/cala-tablet.webp','cala-tablet-blink':'/cala-tablet-blink.webp'};
+  const POSE={'cala-tunjuk':'/cala-tunjuk.webp','cala-tunjuk-shut':'/cala-tunjuk-shut.webp','cala-tunjuk-blink':'/cala-tunjuk-blink.webp','renca-rayakan':'/renca-rayakan.webp','renca-rayakan-shut':'/renca-rayakan-shut.webp','renca-rayakan-blink':'/renca-rayakan-blink.webp','renca-catat':'/renca-catat.webp','renca-catat-shut':'/renca-catat-shut.webp','renca-catat-blink':'/renca-catat-blink.webp','cala-cari':'/cala-cari.webp','cala-cari-shut':'/cala-cari-shut.webp','cala-cari-blink':'/cala-cari-blink.webp','cala-serius':'/cala-serius.webp','cala-serius-shut':'/cala-serius.webp','cala-serius-blink':'/cala-serius-blink.webp','renca-sapa':'/renca-sapa.webp','renca-sapa-shut':'/renca-sapa-shut.webp','renca-sapa-blink':'/renca-sapa-blink.webp','renca-diskusi':'/renca-diskusi.webp','renca-diskusi-shut':'/renca-diskusi-shut.webp','renca-diskusi-blink':'/renca-diskusi-blink.webp','renca-semangat':'/renca-semangat.webp','renca-semangat-shut':'/renca-semangat-shut.webp','renca-semangat-blink':'/renca-semangat-blink.webp','renca-presentasi':'/renca.webp','renca-presentasi-shut':'/renca-shut.webp','renca-presentasi-blink':'/renca-blink.webp','renca-tunjuk':'/renca-tunjuk.webp','renca-tunjuk-shut':'/renca-tunjuk-shut.webp','renca-tunjuk-blink':'/renca-tunjuk-blink.webp','renca-kopi':'/renca-kopi.webp','renca-kopi-shut':'/renca-kopi-shut.webp','renca-kopi-blink':'/renca-kopi-blink.webp','renca-cari':'/renca-cari.webp','renca-cari-shut':'/renca-cari-shut.webp','renca-cari-blink':'/renca-cari-blink.webp','renca-kunci':'/renca-kunci.webp','renca-kunci-shut':'/renca-kunci-shut.webp','renca-kunci-blink':'/renca-kunci-blink.webp','cala-sapa':'/cala-sapa.webp','cala-sapa-shut':'/cala-sapa-shut.webp','cala-sapa-blink':'/cala-sapa-blink.webp','cala-diskusi':'/cala-diskusi.webp','cala-diskusi-shut':'/cala-diskusi-shut.webp','cala-diskusi-blink':'/cala-diskusi-blink.webp','cala-semangat':'/cala-semangat.webp','cala-semangat-shut':'/cala-semangat-shut.webp','cala-semangat-blink':'/cala-semangat-blink.webp','cala-presentasi':'/cala.webp','cala-presentasi-shut':'/cala-shut.webp','cala-presentasi-blink':'/cala-blink.webp','cala-kopi':'/cala-kopi.webp','cala-kopi-shut':'/cala-kopi-shut.webp','cala-kopi-blink':'/cala-kopi-blink.webp','cala-catat':'/cala-catat.webp','cala-catat-shut':'/cala-catat-shut.webp','cala-catat-blink':'/cala-catat-blink.webp','cala-tablet':'/cala-tablet.webp','cala-tablet-shut':'/cala-tablet.webp','cala-tablet-blink':'/cala-tablet-blink.webp','cala-panduan':'/cala-panduan.webp','cala-panduan-shut':'/cala-panduan-shut.webp','cala-panduan-blink':'/cala-panduan-blink.webp','cala-unduh':'/cala-unduh.webp','cala-unduh-shut':'/cala-unduh-shut.webp','cala-unduh-blink':'/cala-unduh-blink.webp'};
   const css=document.createElement('style');
   css.textContent=`.rcg{display:flex;gap:12px;align-items:flex-end;margin:0 0 16px;padding:14px 10px 0;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--line,#e4e7ec);color:var(--text,#0f172a)}
 .rcg-face{flex:none;width:130px;height:180px;border:0;background:none;padding:0;cursor:pointer;opacity:.6;transform:scale(.9);transform-origin:bottom;transition:.3s}
@@ -48,7 +48,26 @@
 .rcg-tip b,.rcg-end b{display:block;color:var(--tc);font-size:13px}
 .rcg-end button{margin-top:8px}
 @media(max-width:520px){.rcg{flex-wrap:wrap;justify-content:center}.rcg-main{order:-1;flex-basis:100%}.rcg-face{height:140px;width:104px}}
-@media(prefers-reduced-motion:reduce){.rcg-face,.rcg-face img{animation:none!important;transition:none}}`;
+@media(prefers-reduced-motion:reduce){.rcg-face,.rcg-face img{animation:none!important;transition:none}}
+.adm-guide>summary{gap:10px}.adm-sum-av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#eef2ff 0%,#e0f2fe 100%);border:1px solid #c7d2fe;display:inline-flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none}.adm-sum-av img{width:32px;height:36px;object-fit:contain;object-position:bottom}
+.adm-sum-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0}.adm-sum-tx small{margin-top:2px;font-weight:500;color:var(--muted);font-size:12px}
+.adm-rcg{margin:2px 20px 14px;background:linear-gradient(125deg,#f4f7ff 0%,#eef2ff 52%,#f0f9ff 100%);border-color:#c7d2fe;--tc:#3730a3;--tline:#c7d2fe}.adm-rcg .rcg-face{width:118px;height:158px}.adm-rcg .rcg-say{min-height:58px}
+.adm-gc{position:relative;border-color:var(--ac-b,var(--line));background:linear-gradient(180deg,var(--ac-bg,var(--surface-2)) 0%,var(--surface,#fff) 54%)}
+.adm-gc-hd{display:flex;align-items:flex-end;gap:10px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--ac-b,var(--line))}
+.adm-gc-hd img{width:44px;height:52px;object-fit:contain;object-position:bottom;flex:none;margin:-4px 0 -6px}
+.adm-gc-hd h4{margin:0!important;font-size:13.5px;color:var(--ac-t,var(--text));line-height:1.3}
+.adm-gc[data-mk="0"]{--ac-t:#1d4ed8;--ac-bg:#eff6ff;--ac-b:#bfdbfe}
+.adm-gc[data-mk="1"]{--ac-t:#4338ca;--ac-bg:#eef2ff;--ac-b:#c7d2fe}
+.adm-gc[data-mk="2"]{--ac-t:#6d28d9;--ac-bg:#f5f3ff;--ac-b:#ddd6fe}
+.adm-gc[data-mk="3"]{--ac-t:#047857;--ac-bg:#ecfdf5;--ac-b:#a7f3d0}
+.adm-gc[data-mk="4"]{--ac-t:#0369a1;--ac-bg:#f0f9ff;--ac-b:#bae6fd}
+.adm-gc[data-mk="5"]{--ac-t:#b45309;--ac-bg:#fffbeb;--ac-b:#fde68a}
+.adm-gc[data-mk="6"]{--ac-t:#334155;--ac-bg:#f8fafc;--ac-b:#cbd5e1}
+.adm-gc-tip{display:flex;align-items:flex-end;gap:12px;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px 0;background:linear-gradient(135deg,#ecfdf5 0%,#eff6ff 100%);overflow:hidden}
+.adm-gc-tip img{width:76px;height:96px;object-fit:contain;object-position:bottom;flex:none}
+.adm-gc-tip>div{align-self:center;padding-bottom:12px;min-width:0;flex:1;font-size:12.5px;line-height:1.55;color:var(--text-2)}
+.adm-gc-tip b{display:block;font-size:13px;color:#047857;margin-bottom:3px}
+@media(max-width:700px){.adm-rcg{margin:2px 14px 12px}.adm-rcg .rcg-face{width:96px;height:132px}}`;
   document.head.appendChild(css);
   const box=document.createElement('div');box.className='rcg';
   box.innerHTML='<button type="button" class="rcg-face" data-who="renca" aria-label="Renca, penjelasan berikutnya"><span><img class="base" alt=""><img class="shut" alt=""><img class="blink" alt=""></span></button><div class="rcg-main"><b></b><p class="rcg-say" aria-live="polite"></p><div class="rcg-nav"><button type="button" data-d="-1">Kembali</button><button type="button" data-d="1">Lanjut</button><span class="rcg-count"></span></div></div><button type="button" class="rcg-face" data-who="cala" aria-label="Cala, penjelasan berikutnya"><span><img class="base" alt=""><img class="shut" alt=""><img class="blink" alt=""></span></button>';
@@ -103,4 +122,95 @@
   }
   new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
   sync();
+  const ADM_LINES=[
+    ['renca','sapa','Halo Admin! Di sini pusat kontrol semua proyek, izin akses, dan keamanan data tim.'],
+    ['cala','serius','Atur visibilitas dengan teliti. Kode akses untuk lihat saja, sedangkan Password mengunci isi proyek di server.'],
+    ['renca','kunci','Jangan lupa cek Persetujuan rutin—mulai dari editor baru, akses lihat, sampai pengajuan hapus proyek.'],
+    ['cala','unduh','Sebelum ubah massal atau deploy, pastikan titik simpan hijau lalu unduh Cadangkan data JSON. Aman terus!']
+  ];
+  const ADM_CARDS=[
+    ['renca-sapa','Masuk & sesi'],
+    ['cala-serius','Visibilitas'],
+    ['renca-kunci','Kode & password'],
+    ['renca-tunjuk','Kelola & arsip'],
+    ['cala-tablet','Persetujuan'],
+    ['cala-unduh','Riwayat & cadangan'],
+    ['cala-catat','Log aktivitas']
+  ];
+  let admTimer;
+  function decorateAdminGuide(){
+    const g=document.querySelector('.adm-guide');
+    if(!g||g.dataset.admMk)return;
+    g.dataset.admMk='1';
+    const sum=g.querySelector(':scope > summary');
+    if(sum){
+      const label=(sum.textContent||'Panduan Admin').trim();
+      sum.innerHTML=`<span class="adm-sum-av" aria-hidden="true">${pic('cala-panduan')}</span><span class="adm-sum-tx"><span>${label}</span><small>Ringkasan kontrol &amp; keamanan bareng Renca &amp; Cala</small></span>`;
+    }
+    const gd=g.querySelector('.adm-gd');
+    if(!gd)return;
+    gd.querySelectorAll('.adm-gc').forEach((card,idx)=>{
+      card.dataset.mk=String(idx);
+      const h4=card.querySelector('h4');
+      const info=ADM_CARDS[idx];
+      if(h4&&info&&!card.querySelector('.adm-gc-hd')){
+        const hd=document.createElement('div');
+        hd.className='adm-gc-hd';
+        const img=document.createElement('img');
+        img.src=POSE[info[0]]||`${info[0]}.webp`;
+        img.alt='';
+        img.loading='eager';
+        img.decoding='sync';
+        hd.appendChild(img);
+        h4.before(hd);
+        hd.appendChild(h4);
+      }
+    });
+    if(!gd.querySelector('.adm-gc-tip')){
+      gd.insertAdjacentHTML('beforeend',`<div class="adm-gc-tip">${pic('renca-rayakan')}<div><b>Tips keamanan dari Renca &amp; Cala</b>Sebelum ubah massal, cabut akses, atau deploy versi baru, pastikan indikator simpan berwarna hijau dan unduh <em>Cadangkan data</em> JSON dari Pengaturan.</div></div>`);
+    }
+    const abox=document.createElement('div');
+    abox.className='rcg adm-rcg';
+    abox.innerHTML='<button type="button" class="rcg-face" data-who="renca" aria-label="Renca, penjelasan berikutnya"><span><img class="base" alt="" loading="eager" decoding="sync"><img class="shut" alt="" loading="eager" decoding="sync"><img class="blink" alt="" loading="eager" decoding="sync"></span></button><div class="rcg-main"><b></b><p class="rcg-say" aria-live="polite"></p><div class="rcg-nav"><button type="button" data-d="-1">Kembali</button><button type="button" data-d="1">Lanjut</button><span class="rcg-count"></span></div></div><button type="button" class="rcg-face" data-who="cala" aria-label="Cala, penjelasan berikutnya"><span><img class="base" alt="" loading="eager" decoding="sync"><img class="shut" alt="" loading="eager" decoding="sync"><img class="blink" alt="" loading="eager" decoding="sync"></span></button>';
+    gd.before(abox);
+    let ai=0;
+    function drawAdm(animate){
+      const [w,pName,t]=ADM_LINES[ai];
+      abox.querySelectorAll('.rcg-face').forEach(f=>{
+        f.classList.remove('talk');
+        const active=f.dataset.who===w;
+        const n=active?`${w}-${pName}`:`${f.dataset.who}-sapa`;
+        f.querySelector('.base').src=POSE[n];
+        f.querySelector('.shut').src=POSE[n+'-shut']||POSE[n];
+        const bl=f.querySelector('.blink');
+        bl.hidden=!POSE[n+'-blink'];
+        if(!bl.hidden)bl.src=POSE[n+'-blink'];
+        f.classList.toggle('on',active);
+      });
+      abox.querySelector('b').textContent=WHO[w];
+      abox.dataset.side=w;
+      const p=abox.querySelector('.rcg-say'),sp=abox.querySelector('.rcg-face.on');
+      clearInterval(admTimer);
+      if(still||!animate){p.textContent=t;}else{
+        let n=0;p.textContent='';sp.classList.add('talk');
+        admTimer=setInterval(()=>{p.textContent=t.slice(0,n+=2);if(n>=t.length){clearInterval(admTimer);sp.classList.remove('talk')}},40);
+      }
+      abox.querySelector('[data-d="-1"]').disabled=!ai;
+      abox.querySelector('[data-d="1"]').textContent=ai===ADM_LINES.length-1?'Ulangi':'Lanjut';
+      abox.querySelector('.rcg-count').textContent=(ai+1)+' dari '+ADM_LINES.length;
+    }
+    abox.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      const n=ADM_LINES.length;
+      ai=(ai+(+b.dataset.d||1)+n)%n;
+      drawAdm(true);
+    });
+    g.addEventListener('toggle',()=>{
+      if(g.open){drawAdm(true);}else{clearInterval(admTimer);abox.querySelectorAll('.rcg-face').forEach(f=>f.classList.remove('talk'));}
+    });
+    drawAdm(g.open);
+  }
+  const viewRoot=document.getElementById('view');
+  if(viewRoot)new MutationObserver(decorateAdminGuide).observe(viewRoot,{childList:true});
+  decorateAdminGuide();
 })();
