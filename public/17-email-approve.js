@@ -1,9 +1,9 @@
 /* ======================================================================
-   [23] Halaman Konfirmasi Persetujuan via Email (#approve=<token>)
+   [23] Eksekusi Persetujuan via Email (#approve=<token>&d=approved|rejected)
         - Token langsung dihapus dari URL bar & tidak disimpan di storage
-        - GET / load hanya memanggil preview (read-only), aman dari scanner email
-        - Keputusan Setujui / Tolak dikirim lewat POST (email_action_consume)
-        - Sekali pakai (langsung hangus setelah digunakan)
+        - Wajib akun Admin (diverifikasi di server oleh rc_is_admin())
+        - Jika Admin sudah login & tombol di email sudah dipilih -> langsung eksekusi
+        - Jika belum login Admin -> tampilkan form login Admin 1-langkah
    ====================================================================== */
 (function () {
   'use strict';
@@ -38,13 +38,22 @@
     );
   }
 
+  function hasAdminSession() {
+    return (
+      typeof AUTH !== 'undefined' &&
+      AUTH.admin &&
+      !!AUTH.admin() &&
+      !(AUTH.adminExpired && AUTH.adminExpired())
+    );
+  }
+
   function ensureStyles() {
     if (document.getElementById('rcMailAppCss')) return;
     var st = document.createElement('style');
     st.id = 'rcMailAppCss';
     st.textContent = [
       '.rc-ma-ov{position:fixed;inset:0;z-index:10100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}',
-      '.rc-ma-box{width:min(460px,100%);background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--line,#e4e7ec);border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);overflow:hidden}',
+      '.rc-ma-box{width:min(450px,100%);background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--line,#e4e7ec);border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);overflow:hidden}',
       '.rc-ma-head{padding:18px 20px 14px;border-bottom:1px solid var(--line,#e4e7ec);display:flex;align-items:center;justify-content:space-between;gap:12px}',
       '.rc-ma-head h3{margin:0;font-size:16px;font-weight:750;letter-spacing:-.015em}',
       '.rc-ma-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;white-space:nowrap}',
@@ -52,10 +61,17 @@
       '.rc-ma-badge.is-ok{background:#ecfdf5;color:#15803d;border-color:#a7f3d0}',
       '.rc-ma-body{padding:18px 20px;font-size:13.5px;line-height:1.55}',
       '.rc-ma-lead{margin:0 0 14px;color:var(--muted,#475569)}',
-      '.rc-ma-grid{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0}',
+      '.rc-ma-grid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0}',
       '.rc-ma-k{font-size:12px;font-weight:600;color:#64748b}',
       '.rc-ma-v{font-size:13px;font-weight:600;color:#0f172a;overflow-wrap:anywhere}',
-      '.rc-ma-note{margin:12px 0 0;font-size:11.5px;color:#64748b}',
+      '.rc-ma-form{margin-top:14px;display:flex;flex-direction:column;gap:10px}',
+      '.rc-ma-fld{display:flex;flex-direction:column;gap:4px}',
+      '.rc-ma-fld span{font-size:12px;font-weight:600;color:#334155}',
+      '.rc-ma-fld input{height:38px;padding:0 11px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:inherit;font-size:13.5px}',
+      '.rc-ma-fld input:focus{outline:0;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.14)}',
+      '.rc-ma-ferr{margin:0;font-size:12px;font-weight:600;color:#b91c1c}',
+      '.rc-ma-ferr[hidden]{display:none}',
+      '.rc-ma-note{margin:10px 0 0;font-size:11.5px;color:#64748b}',
       '.rc-ma-err{margin:0;padding:12px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px;line-height:1.5}',
       '.rc-ma-ok{margin:0;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#166534;font-size:13px;line-height:1.5}',
       '.rc-ma-foot{padding:14px 20px;border-top:1px solid var(--line,#e4e7ec);display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}',
@@ -117,7 +133,7 @@
     };
     document.addEventListener('keydown', onKey);
 
-    return { body: body, foot: foot, head: head };
+    return { body: body, foot: foot };
   }
 
   function addRow(grid, label, value) {
@@ -126,7 +142,7 @@
   }
 
   function renderStatus(title, msg, isOk) {
-    var ui = mountShell(title, isOk ? 'Selesai' : 'Tidak Aktif', isOk ? 'is-ok' : 'is-del');
+    var ui = mountShell(title, isOk ? 'Selesai' : 'Ditolak', isOk ? 'is-ok' : 'is-del');
     ui.body.appendChild(el('p', isOk ? 'rc-ma-ok' : 'rc-ma-err', msg));
     var btn = el('button', 'btn ghost', 'Tutup');
     btn.type = 'button';
@@ -135,14 +151,17 @@
   }
 
   function errorText(errCode) {
+    if (errCode === 'not_admin') {
+      return 'Hanya akun Admin yang dapat menyetujui atau menolak permintaan ini.';
+    }
     if (errCode === 'expired') {
-      return 'Link persetujuan ini sudah melewati batas waktu berlaku (48 jam). Silakan proses langsung di Panel Admin.';
+      return 'Link ini sudah melewati batas waktu (48 jam). Silakan proses langsung di Panel Admin.';
     }
     if (errCode === 'used') {
-      return 'Link persetujuan ini sudah pernah digunakan dan tidak berlaku lagi.';
+      return 'Link ini sudah pernah digunakan dan tidak berlaku lagi.';
     }
     if (errCode === 'already_decided') {
-      return 'Permintaan ini sudah pernah diputuskan sebelumnya melalui Panel Admin.';
+      return 'Permintaan ini sudah pernah diputuskan sebelumnya.';
     }
     if (errCode === 'bad_decision') {
       return 'Keputusan tidak valid.';
@@ -150,64 +169,72 @@
     return 'Link persetujuan tidak valid atau sudah dihapus.';
   }
 
-  async function handleConsume(tok, decision, buttons) {
-    buttons.forEach(function (b) { b.disabled = true; });
+  async function executeDecision(tok, decision) {
+    var isApprove = decision === 'approved';
+    var loadingUi = mountShell(
+      isApprove ? 'Menyetujui Permintaan…' : 'Menolak Permintaan…',
+      'Memproses',
+      isApprove ? '' : 'is-del'
+    );
+    loadingUi.body.appendChild(el('p', 'rc-ma-lead', 'Mohon tunggu sebentar…'));
+
     try {
       var res = await rpc('email_action_consume', {
         p_token: tok,
         p_decision: decision,
       });
       if (!res || !res.ok) {
-        renderStatus('Link Tidak Dapat Diproses', errorText(res && res.err), false);
+        renderStatus('Tidak Dapat Diproses', errorText(res && res.err), false);
         return;
       }
-      var isApprove = decision === 'approved';
       var kindLbl = KIND_LABEL[res.kind] || 'Permintaan';
       var extra =
         res.kind === 'delete' && isApprove
-          ? ' Status permintaan penghapusan sudah ditandai disetujui. Untuk keamanan, penghapusan permanen data proyek tetap dapat Anda selesaikan dari Panel Admin.'
+          ? ' Untuk keamanan, penghapusan permanen data proyek dapat diselesaikan dari Panel Admin.'
           : '';
       renderStatus(
         isApprove ? 'Permintaan Disetujui' : 'Permintaan Ditolak',
         kindLbl +
           ' untuk proyek “' +
           (res.project_name || res.project_id || 'Proyek') +
-          '” telah ' +
+          '” sudah ' +
           (isApprove ? 'disetujui' : 'ditolak') +
-          '. Token sekali pakai ini sudah hangus.' +
+          '.' +
           extra,
         true
       );
       if (typeof toast === 'function') {
         toast(isApprove ? 'Permintaan disetujui' : 'Permintaan ditolak');
       }
-      if (typeof cloudLoad === 'function' && window.ROLE && AUTH && AUTH.admin && AUTH.admin()) {
+      if (typeof cloudLoad === 'function' && hasAdminSession()) {
         try { await cloudLoad(); } catch (_) {}
       }
     } catch (e) {
       if (isMissingRpc(e)) {
-        renderStatus('Migrasi SQL Belum Aktif', 'Jalankan supabase-email-approval.sql di Supabase SQL Editor terlebih dulu.', false);
+        renderStatus('Migrasi SQL Belum Aktif', 'Jalankan supabase-email-approval.sql terbaru di Supabase SQL Editor.', false);
       } else {
-        buttons.forEach(function (b) { b.disabled = false; });
-        if (typeof toast === 'function') toast('Gagal mengirim keputusan. Periksa koneksi Anda.');
+        renderStatus('Gagal Memproses', 'Tidak dapat terhubung ke server. Periksa koneksi Anda lalu coba lagi.', false);
       }
     }
   }
 
-  function renderPreview(tok, data) {
+  function renderAdminLoginAndDecide(tok, data, presetDecision) {
     var kind = data.kind || 'view';
-    var isDel = kind === 'delete';
-    var ui = mountShell(
-      KIND_LABEL[kind] || 'Konfirmasi Permintaan',
-      isDel ? 'Sensitif' : 'Sekali Pakai',
-      isDel ? 'is-del' : ''
-    );
+    var isPresetApp = presetDecision === 'approved';
+    var isPresetRej = presetDecision === 'rejected';
+    var title = isPresetApp
+      ? 'Masuk Admin & Setujui'
+      : isPresetRej
+      ? 'Masuk Admin & Tolak'
+      : KIND_LABEL[kind] || 'Konfirmasi Permintaan';
+
+    var ui = mountShell(title, 'Khusus Admin', isPresetRej || kind === 'delete' ? 'is-del' : '');
 
     ui.body.appendChild(
       el(
         'p',
         'rc-ma-lead',
-        'Periksa detail permintaan di bawah sebelum memutuskan. Link ini tidak mengubah apa pun sebelum Anda menekan tombol Setujui atau Tolak.'
+        'Demi keamanan, masuk dengan akun Admin Anda untuk memproses permintaan ini.'
       )
     );
 
@@ -219,28 +246,117 @@
     addRow(grid, 'Berlaku s/d', fmtExpiry(data.expires_at));
     ui.body.appendChild(grid);
 
-    ui.body.appendChild(
-      el(
-        'p',
-        'rc-ma-note',
-        'Demi keamanan, token otomatis hangus begitu salah satu tombol diklik.'
-      )
-    );
+    var form = el('form', 'rc-ma-form');
+    var emailLbl = el('label', 'rc-ma-fld');
+    emailLbl.appendChild(el('span', '', 'Email Admin'));
+    var emailInp = el('input');
+    emailInp.type = 'email';
+    emailInp.autocomplete = 'username';
+    emailInp.placeholder = 'nama@email.com';
+    emailLbl.appendChild(emailInp);
+
+    var pwLbl = el('label', 'rc-ma-fld');
+    pwLbl.appendChild(el('span', '', 'Password Admin'));
+    var pwInp = el('input');
+    pwInp.type = 'password';
+    pwInp.autocomplete = 'current-password';
+    pwInp.placeholder = 'Password akun Admin';
+    pwLbl.appendChild(pwInp);
+
+    var ferr = el('p', 'rc-ma-ferr');
+    ferr.hidden = true;
+
+    form.appendChild(emailLbl);
+    form.appendChild(pwLbl);
+    form.appendChild(ferr);
+    ui.body.appendChild(form);
 
     var closeBtn = el('button', 'btn ghost', 'Batal');
     closeBtn.type = 'button';
     closeBtn.onclick = closeModal;
 
+    var submitWith = async function (dec, btns) {
+      var em = emailInp.value.trim();
+      var pw = pwInp.value;
+      if (!em || !pw) {
+        ferr.textContent = 'Isi email dan password Admin dulu.';
+        ferr.hidden = false;
+        return;
+      }
+      if (typeof adminSignIn !== 'function') {
+        ferr.textContent = 'Modul login Admin belum siap.';
+        ferr.hidden = false;
+        return;
+      }
+      ferr.hidden = true;
+      btns.forEach(function (b) { b.disabled = true; });
+      try {
+        await adminSignIn(em, pw);
+        pwInp.value = '';
+        await executeDecision(tok, dec);
+      } catch (err) {
+        btns.forEach(function (b) { b.disabled = false; });
+        ferr.textContent = (err && err.message) || 'Login Admin gagal.';
+        ferr.hidden = false;
+      }
+    };
+
+    var actionBtns = [closeBtn];
+    if (isPresetApp || isPresetRej) {
+      var goBtn = el(
+        'button',
+        'btn ' + (isPresetApp ? 'is-approve' : 'danger'),
+        isPresetApp ? 'Masuk & Setujui' : 'Masuk & Tolak'
+      );
+      goBtn.type = 'button';
+      actionBtns.push(goBtn);
+      goBtn.onclick = function () { submitWith(presetDecision, actionBtns); };
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitWith(presetDecision, actionBtns);
+      });
+      ui.foot.appendChild(closeBtn);
+      ui.foot.appendChild(goBtn);
+    } else {
+      var rejBtn = el('button', 'btn danger', 'Masuk & Tolak');
+      rejBtn.type = 'button';
+      var appBtn = el('button', 'btn is-approve', 'Masuk & Setujui');
+      appBtn.type = 'button';
+      actionBtns.push(rejBtn, appBtn);
+      rejBtn.onclick = function () { submitWith('rejected', actionBtns); };
+      appBtn.onclick = function () { submitWith('approved', actionBtns); };
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitWith('approved', actionBtns);
+      });
+      ui.foot.appendChild(closeBtn);
+      ui.foot.appendChild(rejBtn);
+      ui.foot.appendChild(appBtn);
+    }
+
+    setTimeout(function () { emailInp.focus(); }, 40);
+  }
+
+  function renderAdminChoice(tok, data) {
+    var kind = data.kind || 'view';
+    var ui = mountShell(KIND_LABEL[kind] || 'Konfirmasi Permintaan', 'Admin', kind === 'delete' ? 'is-del' : '');
+    var grid = el('div', 'rc-ma-grid');
+    addRow(grid, 'Jenis', KIND_LABEL[kind] || kind);
+    addRow(grid, 'Proyek', data.project_name || data.project_id);
+    addRow(grid, 'Pemohon', data.requester_name || 'Pengguna');
+    if (data.note) addRow(grid, 'Catatan', data.note);
+    addRow(grid, 'Berlaku s/d', fmtExpiry(data.expires_at));
+    ui.body.appendChild(grid);
+
+    var closeBtn = el('button', 'btn ghost', 'Batal');
+    closeBtn.type = 'button';
+    closeBtn.onclick = closeModal;
     var rejBtn = el('button', 'btn danger', 'Tolak');
     rejBtn.type = 'button';
-
     var appBtn = el('button', 'btn is-approve', 'Setujui');
     appBtn.type = 'button';
-
-    var allBtns = [closeBtn, rejBtn, appBtn];
-    rejBtn.onclick = function () { handleConsume(tok, 'rejected', allBtns); };
-    appBtn.onclick = function () { handleConsume(tok, 'approved', allBtns); };
-
+    rejBtn.onclick = function () { executeDecision(tok, 'rejected'); };
+    appBtn.onclick = function () { executeDecision(tok, 'approved'); };
     ui.foot.appendChild(closeBtn);
     ui.foot.appendChild(rejBtn);
     ui.foot.appendChild(appBtn);
@@ -248,11 +364,12 @@
 
   async function processHash() {
     var raw = String(location.hash || '');
-    var m = /^#approve=([^&]+)$/.exec(raw);
+    var m = /^#approve=([^&]+)(?:&d=(approved|rejected))?$/.exec(raw);
     if (!m) return;
 
     var tok = '';
     try { tok = decodeURIComponent(m[1]).trim(); } catch (_) { tok = ''; }
+    var presetDecision = m[2] || '';
 
     // Hapus token dari address bar secepatnya agar tidak tertinggal di riwayat / referrer
     try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
@@ -267,8 +384,14 @@
       return;
     }
 
+    // Jika Admin sudah login DAN tombol dari email sudah memilih Setujui/Tolak -> langsung eksekusi
+    if (hasAdminSession() && (presetDecision === 'approved' || presetDecision === 'rejected')) {
+      await executeDecision(tok, presetDecision);
+      return;
+    }
+
     var loadingUi = mountShell('Memeriksa Permintaan…', 'Aman', '');
-    loadingUi.body.appendChild(el('p', 'rc-ma-lead', 'Mohon tunggu, sedang memverifikasi token sekali pakai…'));
+    loadingUi.body.appendChild(el('p', 'rc-ma-lead', 'Mohon tunggu, sedang memverifikasi link…'));
 
     try {
       var res = await rpc('email_action_preview', { p_token: tok });
@@ -276,10 +399,14 @@
         renderStatus('Link Tidak Aktif', errorText(res && res.err), false);
         return;
       }
-      renderPreview(tok, res);
+      if (hasAdminSession()) {
+        renderAdminChoice(tok, res);
+      } else {
+        renderAdminLoginAndDecide(tok, res, presetDecision);
+      }
     } catch (e) {
       if (isMissingRpc(e)) {
-        renderStatus('Migrasi SQL Belum Aktif', 'Server belum menjalankan file supabase-email-approval.sql di Supabase SQL Editor.', false);
+        renderStatus('Migrasi SQL Belum Aktif', 'Server belum menjalankan supabase-email-approval.sql di Supabase SQL Editor.', false);
       } else {
         renderStatus('Gagal Memuat', 'Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.', false);
       }
