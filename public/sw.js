@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v21';
+const CACHE_NAME = 'rencala-static-v22';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
@@ -50,6 +50,7 @@ const PRECACHE_URLS = [
   '/cala-serius.webp',
   '/cala-serius-blink.webp',
   '/16-panduan.js',
+  '/17-email-approve.js',
   '/cala-bingung-blink.webp',
   '/cala-bingung-shut.webp',
   '/cala-bingung.webp',

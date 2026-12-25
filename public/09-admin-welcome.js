@@ -782,7 +782,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
   window.rcOpenWelcome=()=>openWelcome(true);
 
-  const hasShareHash=/^#share=[A-Za-z0-9_-]{16,128}$/.test(String(location.hash||''));
+  const hasShareHash=/^#(share|approve)=[A-Za-z0-9_-]{16,128}$/.test(String(location.hash||''));
   if(!hasShareHash&&!window.__rcShareOpening){
     openWelcome(true,true);
   }else{
