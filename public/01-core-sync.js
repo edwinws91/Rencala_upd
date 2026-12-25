@@ -221,9 +221,8 @@ const FIRST=(()=>{if(!SB_ON)return false;try{return !localStorage.getItem("alurk
 let gateEl=null;
 function bootGate(on){
   if(on&&!gateEl){
-    gateEl=document.createElement("div");gateEl.id="bootGate";gateEl.setAttribute("role","status");
-    const logoImg=(typeof LOGO==="string"&&LOGO)?'<img class="bglogo" src="'+LOGO+'" alt="Rencala">':'';
-    gateEl.innerHTML='<div class="bgbox">'+logoImg+'<div class="bgbar" aria-hidden="true"><i></i></div><p>Menyiapkan workspace &amp; menyinkronkan data…</p></div>';
+    gateEl=document.createElement("div");gateEl.id="bootGate";gateEl.setAttribute("role","status");gateEl.setAttribute("aria-live","polite");
+    gateEl.innerHTML='<div class="rc-sk-gate"><div class="rc-sk-wrap" aria-hidden="true"><div class="rc-sk-hero"><div class="rc-sk-av"></div><div class="rc-sk-hlines"><i style="width:140px;height:12px"></i><i style="width:230px;height:28px"></i><i style="width:300px;height:13px"></i></div></div><div class="rc-sk-kpis"><div class="rc-sk-kpi"><i></i><b></b><span></span></div><div class="rc-sk-kpi"><i></i><b></b><span></span></div><div class="rc-sk-kpi"><i></i><b></b><span></span></div><div class="rc-sk-kpi"><i></i><b></b><span></span></div></div><div class="rc-sk-tr"><div class="rc-sk-card"><div class="rc-sk-ch"></div><div class="rc-sk-tb"><div class="rc-sk-ring"></div><div class="rc-sk-bars"><i></i><i></i><i></i><i></i></div></div></div><div class="rc-sk-card"><div class="rc-sk-ch"></div><div class="rc-sk-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="rc-sk-list"><div class="rc-sk-rh"></div><div class="rc-sk-row"><div class="rc-sk-sq"></div><i></i><i></i><i></i></div><div class="rc-sk-row"><div class="rc-sk-sq"></div><i></i><i></i><i></i></div><div class="rc-sk-row"><div class="rc-sk-sq"></div><i></i><i></i><i></i></div></div></div><div class="rc-sk-status"><i aria-hidden="true"></i><span>Menyinkronkan data proyek…</span></div></div>';
     document.body.appendChild(gateEl);
   }else if(!on&&gateEl){
     const g=gateEl;gateEl=null;

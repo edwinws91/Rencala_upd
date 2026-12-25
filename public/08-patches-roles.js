@@ -955,7 +955,7 @@
   function openReq(){
     const p=proj();if(!p)return;
     if(!R.loaded){toast('Belum terhubung ke server. Coba lagi sebentar.');return}
-    document.getElementById('edReqInfo').textContent='Proyek: '+p.name+'. Admin akan menerima permintaan ini dan menyetujuinya dari menu Admin.';
+    document.getElementById('edReqInfo').textContent='Proyek: '+p.name+'. Admin akan menerima notifikasi email & dapat menyetujui permintaan ini dari menu Admin.';
     document.getElementById('edReqName').value=myName();
     document.getElementById('edReqErr').textContent='';
     document.getElementById('ovEdReq').classList.add('on');
@@ -986,7 +986,10 @@
   }
 
   /* ---------- panel persetujuan di menu Admin ---------- */
-  function badge0(){const b=document.getElementById('goAdmin');const s=b&&b.querySelector('.edbadge');if(s)s.remove()}
+  function badge0(){
+    const b=document.getElementById('goAdmin');const s=b&&b.querySelector('.edbadge');if(s)s.remove();
+    const sm=document.querySelector('#grpSet > summary .set-edbadge');if(sm)sm.remove();
+  }
   async function pend(){
     const before=R.pending;
     /* Panggil RPC admin hanya dengan token ADMIN yang masih aktif. Kalau sesi admin sudah
@@ -1008,6 +1011,12 @@
       let s=b.querySelector('.edbadge');
       if(R.pending>0){if(!s){s=document.createElement('span');s.className='edbadge';b.appendChild(s)}s.textContent=R.pending;s.title=R.pending+' permintaan menunggu (akses lihat / edit / hapus proyek)'}
       else if(s)s.remove();
+    }
+    const sm=document.querySelector('#grpSet > summary');
+    if(sm){
+      let sb=sm.querySelector('.set-edbadge');
+      if(R.pending>0){if(!sb){sb=document.createElement('span');sb.className='edbadge set-edbadge';sm.appendChild(sb)}sb.textContent=R.pending;sb.title=R.pending+' permintaan menunggu di menu Admin'}
+      else if(sb)sb.remove();
     }
     if(R.pending!==before&&S.view==='admin'){if(document.getElementById('rcEd'))adminList();if(document.getElementById('rcDel'))delList();if(document.getElementById('rcViewReq'))vrList();}
   }
@@ -1278,7 +1287,7 @@
   };
   window.addEventListener('storage',e=>{if(e.key===NAME&&typeof window.rcRefreshMe==='function')window.rcRefreshMe()});
   AUTH.onChange(()=>{if(R.loaded||R.err)load()});
-  const hasPending=()=>Object.values(R.map||{}).some(x=>x&&x.status==='pending')||Object.values(R.del||{}).some(v=>v==='pending');
+  const hasPending=()=>R.pending>0||Object.values(R.map||{}).some(x=>x&&x.status==='pending')||Object.values(R.del||{}).some(v=>v==='pending');
   const schedulePoll=()=>setTimeout(()=>{if(!document.hidden&&typeof SB_ON!=='undefined'&&SB_ON)load();schedulePoll()},hasPending()?5000:12000);
   schedulePoll();
   window.addEventListener('focus',()=>{if(typeof SB_ON!=='undefined'&&SB_ON)load()});

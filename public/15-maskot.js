@@ -101,6 +101,7 @@ function gerak(el){
   })();
 }
 function greet(){
+  if($q('#view .bn .bn-hero-mk'))return;
   const kpis=$q('#view .bn .kpis'),hari=new Date().toDateString();
   if(!$q('#view .bn'))siapa='';
   if(!kpis||$q('#view .mk-hi')||get('rencala.mk.hi')===hari)return;
