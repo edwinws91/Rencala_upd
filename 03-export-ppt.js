@@ -277,9 +277,11 @@ async function runPpt(mode,expOpts){
   setExpBtnBusy(true,'Menyiapkan PPT…');
   try{
     await loadPptx();if(typeof PptxGenJS==='undefined')throw 0;
+    toast('Menyiapkan PPT…');
     const pres=buildPPT(P,mode),fn=(mode==='progress'?'Progress - ':'Timeline - ')+(P.fileBase||safeName())+'.pptx',
       dl=window.claude&&claude.use?await claude.use('downloads'):null;
     if(dl)await dl.save({filename:fn,data:await pres.write({outputType:'blob'})});else await pres.writeFile({fileName:fn});
+    toast('PPT berhasil diunduh');
     setExpBtnBusy(false);
   }catch(e){
     setExpBtnBusy(false);
