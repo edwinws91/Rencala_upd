@@ -1,32 +1,36 @@
 /* Maskot Rencala: Renca & Cala. Muncul hanya saat pengguna bingung atau baru berhasil. */
 (()=>{
 const $q=s=>document.querySelector(s),img=(n,w)=>face(n,w);
-const TUTUP=['renca-serius','cala-tablet'],MELEK=['cala-rayakan'];
-const face=(f,w)=>{const serius=f==='renca-serius',diam=TUTUP.includes(f),src=(s,c)=>`<img class="${c}" src="/${f}${s}.webp" alt="">`;
+const TUTUP=['renca-serius','cala-serius','cala-tablet'],MELEK=['cala-rayakan'];
+const face=(f,w)=>{const serius=f.endsWith('-serius'),diam=TUTUP.includes(f),src=(s,c)=>`<img class="${c}" src="/${f}${s}.webp" alt="">`;
   return `<span class="mk-face${serius||diam?'':' talk'}" style="width:${w}px">${src('','base')}${diam?'':src('-shut','shut')}${MELEK.includes(f)?'':src('-blink','blink')}</span>`};
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=k=>{try{localStorage.setItem(k,'1')}catch(e){}};
 const vis=e=>e&&e.getClientRects().length>0;
 const nav=v=>[...document.querySelectorAll(`.tab[data-v="${v}"],[data-mbv="${v}"]`)].find(vis);
 const css=document.createElement('style');css.textContent=`
-.mk-say{background:var(--card,#fff);color:var(--ink,#16241d);border:1.5px solid #3f7d5c;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.45;text-align:left}
-.mk-say b{display:block;font-size:12px;color:#3f7d5c}
+.mk-say{color:var(--text,#0f172a);font-size:14px;line-height:1.55;text-align:left;min-width:0}
+.mk-say b{display:block;font-size:12px;font-weight:700;color:var(--accent,#1d4ed8);margin-bottom:2px}
+.mk-say small{display:block;margin-top:6px;font-size:12px;color:var(--muted,#64748b)}
 .mk-row{display:flex;align-items:center;gap:10px;justify-content:center}.mk-face{position:relative;flex:none;aspect-ratio:3/4;display:block}
 .mk-face img{position:absolute;inset:0;width:100%;height:100%}.mk-face .shut,.mk-face .blink{opacity:0}
 .mk-face .blink{animation:mk-blink 3.5s infinite}.mk-face.talk .shut{animation:mk-talk .32s 8}
 @keyframes mk-blink{0%,93%,100%{opacity:0}94%,98%{opacity:1}}@keyframes mk-talk{0%,49%{opacity:0}50%,100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mk-face img{animation:none!important}}
 .mk-mini{margin:10px auto;max-width:360px}
-.mk-pop{position:fixed;z-index:10050;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 32px));background:var(--card,#fff);color:var(--ink,#16241d);border-radius:18px;padding:12px;box-shadow:0 12px 36px #0004}
-.mk-pop>img{width:100%;height:auto;border-radius:12px}
-.mk-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
-.mk-target{outline:3px solid #e8a33d!important;outline-offset:3px;border-radius:8px}
-.mk-card{display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:center;gap:24px;max-width:640px;width:auto;margin:24px auto!important;padding:20px 28px 0!important;background:linear-gradient(90deg,#DDEBFB,#F8F0E4)!important;border:0!important;border-radius:20px;text-align:left!important;overflow:hidden;min-height:0}
-.mk-card .mk-col{flex:1;min-width:0;align-self:center;padding-bottom:20px;color:#172b4d;font-size:14px;line-height:1.55}
-.mk-card .mk-col *{color:#172b4d;text-align:left;margin-left:0}.mk-card .mk-col>div{justify-content:flex-start!important}
-.mk-card .mk-col .btn:not(.ghost){color:#fff;background:#1d4ed8;border-color:#1d4ed8}.mk-card .mk-col .btn{margin-top:4px}
-.mk-card .mk-title{display:block;font-size:18px;line-height:1.35;margin-bottom:6px}
-@media(max-width:560px){.mk-card{flex-direction:column!important;align-items:center!important;gap:12px;padding:18px 18px 0!important}.mk-card .mk-col{order:-1;padding-bottom:0;align-self:stretch}}
+.mk-pop{position:fixed;z-index:10050;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 32px));background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--line,#e4e7ec);border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,.14)}
+.mk-pop>img{display:block;width:100%;height:auto}.mk-pop>.mk-say{padding:12px 16px 0}
+.mk-pop .mk-row{align-items:flex-end;justify-content:flex-start;gap:14px;padding:16px 16px 0}
+.mk-pop .mk-row .mk-say{flex:1;align-self:center;padding-bottom:16px}
+.mk-btns{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line,#e4e7ec)}
+.mk-target{outline:2px solid var(--accent,#1d4ed8)!important;outline-offset:3px;border-radius:8px}
+.mk-card{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:flex-start!important;gap:24px!important;box-sizing:border-box;width:auto;max-width:600px!important;min-height:0;margin:24px auto!important;padding:20px 28px 0!important;background:var(--surface,#fff)!important;border:1px solid var(--line,#e4e7ec)!important;border-radius:16px!important;text-align:left!important;overflow:hidden}
+.mk-card .mk-col{flex:1;min-width:0;align-self:center;padding:4px 0 24px;text-align:left}
+.mk-card .mk-who{display:block;font-size:12px;font-weight:700;color:var(--accent,#1d4ed8);margin-bottom:4px}
+.mk-card .mk-title{display:block;font-size:17px;font-weight:700;line-height:1.35;color:var(--text,#0f172a)}
+.mk-card .mk-col p{margin:6px 0 0!important;font-size:13.5px;line-height:1.55;color:var(--muted,#64748b);text-align:left}
+.mk-card .mk-acts{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:16px}
 @media(max-width:700px){.mk-pop{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:560px){.mk-card{flex-direction:column!important;align-items:center!important;gap:12px!important;padding:18px 18px 0!important}.mk-card .mk-col{order:-1;padding-bottom:0;align-self:stretch}}
 .mk-guide{display:flex;align-items:center;gap:10px;padding:6px 18px;cursor:pointer;background:none;border:0;width:100%;font:inherit;color:inherit}`;
 document.head.appendChild(css);
 const say=(who,text)=>`<div class="mk-say" role="status"><b>${who}</b>${text}</div>`;
@@ -40,10 +44,10 @@ function open(kind,html,buttons){close();popKind=kind;pop=document.createElement
 
 /* 1. Keadaan kosong: satu kartu berisi karakter, judul, teks asli aplikasi, dan tombolnya */
 const KOSONG={
- cari:[['renca-cari','Sudah kucari, belum ketemu'],['cala-bingung','Hmm, yang cocok belum ada'],['renca-bingung','Lho, kok kosong?']],
- risiko:[['cala-catat','Aman, belum ada hambatan'],['renca-kopi','Santai dulu, daftarnya bersih'],['cala-semangat','Belum ada yang perlu dicemaskan'],['renca-diskusi','Kalau ada kendala, catat di sini']],
- proyek:[['cala-sapa','Yuk bikin proyek pertama!'],['renca-tunjuk','Mulai dari sini, yuk!'],['renca-sapa','Halo! Siap mulai?']],
- aktivitas:[['renca-tunjuk','Lembar baru!'],['cala-catat','Apa yang mau dikerjakan dulu?'],['cala-kopi','Rencanakan pelan-pelan saja']]};
+ cari:['renca-cari','cala-cari','cala-bingung','renca-bingung'],
+ risiko:['cala-catat','renca-catat','renca-kopi','cala-semangat','renca-diskusi'],
+ proyek:['cala-sapa','renca-tunjuk','renca-sapa'],
+ aktivitas:['renca-tunjuk','cala-catat','cala-kopi']};
 let urut=new Date().getDate(),kunciLama='',pilihan;
 function ambil(k){const id=k+'|'+((document.getElementById('ptitle')||{}).textContent||'');
   if(id!==kunciLama){kunciLama=id;pilihan=KOSONG[k][urut++%KOSONG[k].length]}return pilihan}
@@ -54,26 +58,30 @@ function empties(){
     const k=/cocok|ditemukan/i.test(t)?'cari':/risiko/i.test(t)&&!/Belum ada proyek|proyek yang terlihat/i.test(t)?'risiko':/Belum ada proyek/i.test(t)?'proyek':/Belum ada aktivitas/i.test(t)?'aktivitas':'';
     if(!k)return;el.dataset.mk=1;
     if(el.classList.contains('side-empty')){el.insertAdjacentHTML('afterbegin',`<div class="mk-row mk-mini">${face('renca-bingung',52)}</div>`);return}
-    const [pose,judul]=ambil(k),col=document.createElement('div');col.className='mk-col';
-    el.querySelectorAll(':scope > svg').forEach(s=>s.remove());
-    while(el.firstChild)col.appendChild(el.firstChild);
-    col.querySelectorAll(':scope > h3').forEach(h=>h.remove());
-    col.insertAdjacentHTML('afterbegin',`<b class="mk-title">${judul}</b>`);
+    const pose=ambil(k),col=document.createElement('div'),acts=document.createElement('div');
+    col.className='mk-col';acts.className='mk-acts';
+    const h=el.querySelector('h3'),p=el.querySelector('p');
+    let judul=(h?h.textContent:el.textContent).trim(),isi=h&&p?p.textContent.trim():'';
+    if(!h){const m=judul.match(/^(.+?)\.\s+(.+)$/);if(m){judul=m[1];isi=m[2]}else judul=judul.replace(/\.$/,'')}
+    el.querySelectorAll('button').forEach(x=>acts.appendChild(x));
     const add=document.getElementById('rkAdd'),tl=nav('timeline');
-    if(k==='risiko'&&vis(add))col.append(document.createElement('br'),tombol('Tambah risiko / isu',()=>add.click()));
-    if(k==='aktivitas'&&vis(tl)&&!/\b(active|on|is-active)\b/.test(tl.className))col.append(document.createElement('br'),tombol('Buka Timeline',()=>tl.click()));
-    el.classList.add('mk-card');el.insertAdjacentHTML('afterbegin',face(pose,170));el.appendChild(col);
+    if(k==='risiko'&&vis(add))acts.append(tombol('Tambah risiko / isu',()=>add.click()));
+    if(k==='aktivitas'&&vis(tl)&&!/\b(active|on|is-active)\b/.test(tl.className))acts.append(tombol('Buka Timeline',()=>tl.click()));
+    for(const [tag,cls,teks] of [['span','mk-who',pose.startsWith('cala')?'Cala':'Renca'],['b','mk-title',judul],['p','',isi]]){
+      if(!teks)continue;const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=teks;col.appendChild(n)}
+    if(acts.children.length)col.appendChild(acts);
+    el.textContent='';el.classList.add('mk-card');el.insertAdjacentHTML('afterbegin',face(pose,150));el.appendChild(col);
   });
 }
 
 /* 2. Tur singkat: 3 langkah, sekali saja */
 const steps=[
   [()=>[...document.querySelectorAll('button')].find(b=>vis(b)&&/^\s*\+.*aktivitas/i.test(b.textContent))||nav('timeline'),'renca-tunjuk','Renca','Mulai dari sini: buka Timeline, lalu tambahkan aktivitas.'],
-  [()=>nav('timeline'),'cala-catat','Cala','Di Timeline kamu bisa lihat jadwal dan progresnya.'],
-  [()=>nav('risk'),'renca-diskusi','Renca','Catat kendala di Risiko & isu supaya tidak terlewat.']];
+  [()=>nav('timeline'),'cala-tunjuk','Cala','Di Timeline kamu bisa lihat jadwal dan progresnya.'],
+  [()=>nav('risk'),'renca-catat','Renca','Catat kendala di Risiko & isu supaya tidak terlewat.']];
 function tour(i){
   const [find,pic,who,text]=steps[i],done=()=>{set('rencala.mk.tour');close()},last=i===steps.length-1;
-  open('tour',row(pic,who,`${text}<br><small>${i+1} dari ${steps.length}</small>`,100),
+  open('tour',row(pic,who,`${text}<small>${i+1} dari ${steps.length}</small>`,100),
     [['Lewati',done,true],[last?'Selesai':'Lanjut',()=>last?done():tour(i+1)]]);
   const t=find();if(t)t.classList.add('mk-target');
 }
@@ -98,7 +106,7 @@ function trouble(){
   const kind=!navigator.onLine||/offline/i.test(t)?'off':/gagal/i.test(t)?'save':'';
   if(kind===lastErr)return;lastErr=kind;
   if(!kind){if(popKind==='err')close();return}
-  open('err',row('renca-serius','Renca',kind==='off'
+  open('err',row(kind==='off'?'renca-serius':'cala-serius',kind==='off'?'Renca':'Cala',kind==='off'
     ?'Koneksi ke server terputus. Sambungkan internet, lalu muat ulang dan cek perubahan terakhirmu sudah tersimpan.'
     :'Sebagian perubahan gagal disimpan ke server. Data masih ada di browser ini. Jangan hapus data browser; cek koneksi lalu coba lagi.',100),[['Mengerti',close]]);
 }
