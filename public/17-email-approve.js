@@ -269,6 +269,10 @@
     form.appendChild(emailLbl);
     form.appendChild(pwLbl);
     form.appendChild(ferr);
+    var hiddenSubmit = el('button');
+    hiddenSubmit.type = 'submit';
+    hiddenSubmit.hidden = true;
+    form.appendChild(hiddenSubmit);
     ui.body.appendChild(form);
 
     var closeBtn = el('button', 'btn ghost', 'Batal');
@@ -276,6 +280,7 @@
     closeBtn.onclick = closeModal;
 
     var submitWith = async function (dec, btns) {
+      if (btns[0].disabled) return; // cegah kirim dobel
       var em = emailInp.value.trim();
       var pw = pwInp.value;
       if (!em || !pw) {
