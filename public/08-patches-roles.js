@@ -707,7 +707,6 @@
     popProjectUndo,
     wireAdminSessionAutoRefresh,
     evaluateScheduleRhythm,
-    renderScheduleRhythmPanel,
     loadCustomTemplates,
     loadLocalTemplates,
     deleteLocalTemplate,

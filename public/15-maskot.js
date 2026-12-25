@@ -1,7 +1,7 @@
 /* Maskot Rencala: Renca & Cala. Muncul hanya saat pengguna bingung atau baru berhasil. */
 (()=>{
 const $q=s=>document.querySelector(s),img=(n,w)=>face(n,w);
-const TUTUP=['renca-serius','cala-serius','cala-tablet'],MELEK=['cala-rayakan'];
+const TUTUP=['renca-serius','cala-serius','cala-tablet','renca-hapus'],MELEK=['cala-rayakan'];
 const face=(f,w)=>{const serius=f.endsWith('-serius'),diam=TUTUP.includes(f),src=(s,c)=>`<img class="${c}" src="/${f}${s}.webp" alt="">`;
   return `<span class="mk-face${serius||diam?'':' talk'}" style="width:${w}px">${src('','base')}${diam?'':src('-shut','shut')}${MELEK.includes(f)?'':src('-blink','blink')}</span>`};
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=k=>{try{localStorage.setItem(k,'1')}catch(e){}};
@@ -155,6 +155,23 @@ function trouble(){
     ?'Koneksi ke server terputus. Sambungkan internet, lalu muat ulang dan cek perubahan terakhirmu sudah tersimpan.'
     :'Sebagian perubahan gagal disimpan ke server. Data masih ada di browser ini. Jangan hapus data browser; cek koneksi lalu coba lagi.',100),[['Mengerti',close]]);
 }
+
+/* 5. Maskot di dialog hapus, kode akses, unduhan, dan Bantuan */
+const pasang=(el,f,w,cara='prepend')=>el.insertAdjacentHTML(cara==='prepend'?'afterbegin':'afterend',`<div class="mk-row mk-mini mk-ex">${face(f,w)}</div>`);
+function extras(){
+  const d=$q('.rcdlg.on .btn.danger')?.closest('.rcdlg-box');
+  if(d&&!d.querySelector('.mk-ex'))pasang(d,'renca-hapus',96);
+  const e=$q('#acErr');
+  if(e){const salah=/tidak dikenali|tidak sesuai|Kode terdiri/.test(e.textContent),ada=e.nextElementSibling?.classList.contains('mk-ex');
+    if(salah&&!ada)pasang(e,'renca-kunci',96,'after');else if(!salah&&ada)e.nextElementSibling.remove()}
+  document.querySelectorAll('.toast:not([data-mk])').forEach(t=>{t.dataset.mk=1;
+    const f=/Menyiapkan PPT/.test(t.textContent)?'renca-tunggu':/berhasil diunduh|Cadangan data dibuat/.test(t.textContent)?'cala-unduh':'';
+    if(f){t.insertAdjacentHTML('afterbegin',face(f,44));t.classList.add('mk-toast')}});
+  const h=$q('#rencalaHelpBackdrop.is-open .rc-help-body');
+  if(h&&!h.querySelector('.mk-ex'))pasang(h,'cala-panduan',96);
+}
+css.textContent+='.mk-toast{display:flex!important;align-items:center;gap:10px}';
+new MutationObserver(extras).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 
 function tick(){
   empties();greet();trouble();celebrate();
