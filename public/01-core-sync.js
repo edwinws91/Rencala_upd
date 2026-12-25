@@ -352,6 +352,7 @@ async function cloudLoad(){
       }
       return {id,it,l,g:g&&g.ok?g:null};
     }));
+    if(!AUTH.admin()){try{localStorage.removeItem('rencala.adm.codes')}catch(_){}}
     const projects=[],tasks=[],snaps=[];LK={};VIS={};list.forEach(it=>{
       VIS[it.id]={vis:it.vis||'private',grant:!!it.grant,code:!!it.code};
       if(typeof it.code==='string'&&it.code.trim())setAdminCode(it.id,it.code.trim());

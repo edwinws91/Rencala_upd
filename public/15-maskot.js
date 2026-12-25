@@ -161,7 +161,7 @@ function extras(){
   const box=$q('.rcdlg.on .btn.danger')?.closest('.rcdlg-box');
   if(box&&!box.dataset.mk){box.dataset.mk=1;
     const panel=document.createElement('div'),teks=document.createElement('div');panel.className='mk-panel mk-danger';
-    panel.innerHTML=face('renca-hapus',84);teks.append(box.querySelector('h3'),box.querySelector('p'));panel.appendChild(teks);box.prepend(panel)}
+    panel.innerHTML=face('renca-hapus',84);const h3=box.querySelector('h3'),p=box.querySelector('p');if(h3)teks.append(h3);if(p)teks.append(p);panel.appendChild(teks);box.prepend(panel)}
   const e=$q('#acErr');
   if(e){const salah=/tidak dikenali|tidak sesuai|Kode terdiri/.test(e.textContent),next=e.nextElementSibling,ada=next?.classList.contains('mk-panel');
     if(ada&&(!salah||next.dataset.t!==e.textContent))next.remove();
@@ -196,5 +196,5 @@ function tick(){
   const w=$q('#rcWelcome'),busy=$q('#rencalaHelpBackdrop.is-open')||(w&&getComputedStyle(w).display!=='none'&&getComputedStyle(w).visibility!=='hidden');
   if(!pop&&!busy&&!get('rencala.mk.tour')&&nav('timeline'))tour(0);
 }
-new MutationObserver(()=>{empties();greet()}).observe(document.getElementById('view'),{childList:true,subtree:true});setInterval(tick,1200);
+const viewEl=document.getElementById('view');if(viewEl)new MutationObserver(()=>{empties();greet()}).observe(viewEl,{childList:true,subtree:true});setInterval(tick,1200);
 })();

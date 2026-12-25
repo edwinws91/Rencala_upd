@@ -162,9 +162,14 @@
         if (typeof onContinueHere === 'function') onContinueHere();
       });
     }
-    document.addEventListener('keydown', function (e) {
+    var onKey = function (e) {
+      if (!ov.isConnected) {
+        document.removeEventListener('keydown', onKey);
+        return;
+      }
       if (e.key === 'Escape' && !ov.hidden) ov.hidden = true;
-    });
+    };
+    document.addEventListener('keydown', onKey);
     document.body.appendChild(ov);
   }
 

@@ -104,4 +104,5 @@
     draw();
   }
   new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
+  sync();
 })();
