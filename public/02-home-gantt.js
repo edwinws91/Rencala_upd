@@ -364,6 +364,7 @@ function home(){
   const actList=ALL_P.filter(p=>!p.archived),archList=ALL_P.filter(p=>!!p.archived);
   if(window.bnScope==='arch'&&!archList.length)window.bnScope='active';
   const sc=window.bnScope==='arch'?'arch':'active';
+  if(sc==='arch')bnTrFilter='';
   const baseList=sc==='arch'?archList:actList;
   BA=baseList.map(p=>{
     const s=pstats(p);
@@ -372,6 +373,7 @@ function home(){
     return{p,s};
   });
   if(!ALL_P.length){
+    bnTrFilter='';
     const RR=window.ROLE&&ROLE.state,canNew=!RR||(RR.legacy||RR.admin||RR.canCreate);
     $('#view').innerHTML=`<div id="vrHomeBar" class="vr-hbar" hidden></div><div class="rc-empty">${bnEmptySVG()}<h3>${canNew?'Belum ada proyek':'Belum ada proyek yang terlihat'}</h3><p>Buat proyek baru atau masukkan kode akses untuk mulai bekerja.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="bnEmptyNew" type="button">+ Proyek baru</button><button class="btn ghost" id="openCode" type="button">Masukkan kode akses</button></div></div>`;
     if(typeof window.rcRenderVrHome==='function')window.rcRenderVrHome();
@@ -462,7 +464,7 @@ function home(){
     const activeSt=trF.startsWith('stat:')?trF.slice(5):'';
     const centerNum=activeSt?(stCnt[activeSt]||0):tTot;
     const centerLbl=activeSt?((segOrder.find(x=>x[0]===activeSt)||[])[1]||'aktivitas'):'aktivitas';
-    const donutSVG=`<div class="bn-tr-donut"><svg viewBox="0 0 108 108" width="112" height="112" role="img" aria-label="Diagram sebaran status aktivitas">${segs?`<circle cx="54" cy="54" r="${r}" fill="none" stroke="#E8EEF6" stroke-width="11"/>`:'<circle cx="54" cy="54" r="'+r+'" fill="none" stroke="#E8EEF6" stroke-width="11"/>'}<g transform="rotate(-90 54 54)">${segs}</g></svg><div class="bn-tr-center"><strong>${centerNum}</strong><span>${esc(centerLbl)}</span></div></div>`;
+    const donutSVG=`<div class="bn-tr-donut"><svg viewBox="0 0 108 108" width="112" height="112" role="img" aria-label="Diagram sebaran status aktivitas"><circle cx="54" cy="54" r="${r}" fill="none" stroke="#E8EEF6" stroke-width="11"/><g transform="rotate(-90 54 54)">${segs}</g></svg><div class="bn-tr-center"><strong>${centerNum}</strong><span>${esc(centerLbl)}</span></div></div>`;
     const legendHTML=segOrder.map(([k,lbl,col])=>{
       const v=stCnt[k];
       const pct=tTot?Math.round((v/tTot)*100):0;

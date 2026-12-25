@@ -531,7 +531,7 @@ function render(){
     if(acb)acb.hidden=HT||isChild(curP)||LOCKED();
     if(HT)['addTask','infoProj','dupProj','archProj','delProj','verBtn','dlExport','pwBtn','lockNowBtn','lkChip','q','fs','backParentBtn','addChildBtn','rcSaveTplBtn','logBtn','moreBtn'].forEach(i=>{const e=$('#'+i);if(e)e.hidden=true});if(!H)bnWas=false;
     if(['dash','board','timeline','risk'].includes(S.view))S.pview=S.view;
-    if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur)S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}
+    if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur){S.rkCell=null;S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}}
   document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.view);b.setAttribute("aria-selected",b.dataset.v===S.view)});
   S.view==='admin'?adminView():S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='risk'?riskView():S.view==='params'?params():timeline();
   if(NEXT){const n=NEXT;NEXT=null;const el=document.querySelector(`[data-id='${n.id}'] [data-f='${n.f}']`);if(el){el.focus();el.select&&el.select()}}

@@ -22,7 +22,7 @@ const css=document.createElement('style');css.textContent=`
 .mk-pop .mk-row{align-items:flex-end;justify-content:flex-start;gap:14px;padding:16px 16px 0}
 .mk-pop .mk-row .mk-say{flex:1;align-self:center;padding-bottom:16px}
 .mk-btns{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line,#e4e7ec)}
-.mk-target{outline:2px solid var(--accent,#1d4ed8)!important;outline-offset:3px;border-radius:8px}
+.mk-target{box-shadow:0 0 0 2px #1d4ed8,0 0 0 5px rgba(29,78,216,.14)!important;outline:0!important;border-radius:8px;position:relative;z-index:2}
 .mk-card{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:flex-start!important;gap:24px!important;box-sizing:border-box;width:auto;max-width:600px!important;min-height:0;margin:24px auto!important;padding:20px 28px 0!important;background:var(--surface,#fff)!important;border:1px solid var(--line,#e4e7ec)!important;border-radius:16px!important;text-align:left!important;overflow:hidden}
 .mk-card .mk-col{flex:1;min-width:0;align-self:center;padding:4px 0 24px;text-align:left}
 .mk-card .mk-who{display:block;font-size:12px;font-weight:700;color:var(--accent,#1d4ed8);margin-bottom:4px}
@@ -131,6 +131,7 @@ function tour(i){
     [['Lewati',done,true],[last?'Selesai':'Lanjut',()=>last?done():tour(i+1)]]);
   const t=find();if(t)t.classList.add('mk-target');
 }
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('.tab,[data-mbv]')){document.querySelectorAll('.mk-target').forEach(x=>x.classList.remove('mk-target'))}},true);
 
 /* 3. Progres 100% */
 const prev={};
@@ -194,8 +195,10 @@ new MutationObserver(extras).observe(document.body,{childList:true,subtree:true,
 
 function tick(){
   empties();greet();trouble();celebrate();
+  const isRo=document.body.classList.contains('ro')||(typeof S!=='undefined'&&typeof ROLE!=='undefined'&&ROLE.canEdit&&S.cur&&!ROLE.canEdit(S.cur));
+  if(popKind==='tour'&&isRo)close();
   const w=$q('#rcWelcome'),busy=$q('#rencalaHelpBackdrop.is-open')||(w&&getComputedStyle(w).display!=='none'&&getComputedStyle(w).visibility!=='hidden');
-  if(!pop&&!busy&&!get('rencala.mk.tour')&&nav('timeline'))tour(0);
+  if(!pop&&!busy&&!isRo&&!get('rencala.mk.tour')&&nav('timeline'))tour(0);
 }
 const viewEl=document.getElementById('view');if(viewEl)new MutationObserver(()=>{empties();greet()}).observe(viewEl,{childList:true,subtree:true});setInterval(tick,1200);
 })();

@@ -6953,12 +6953,22 @@ body.entry-hold{background:#F4F7FB!important}
     #F4F7FC;
 }
 .dash .ov-strip{
+  position:relative!important;
+  overflow:hidden!important;
   background:#FFFFFF!important;
   border:1px solid #DCE5F2!important;
-  border-top:3px solid #1D4ED8!important;
   border-radius:16px!important;
-  padding:16px 20px!important;
+  padding:18px 20px 16px!important;
   box-shadow:0 4px 16px rgba(15,39,68,.045)!important;
+}
+.dash .ov-strip::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:linear-gradient(90deg,#0F2744 0%,#1D4ED8 58%,#38BDF8 100%);
 }
 .dash .ov-strip-h h3{
   font-size:15.5px!important;
@@ -6975,6 +6985,7 @@ body.entry-hold{background:#F4F7FB!important}
   padding:2px 9px!important;
   border-radius:999px!important;
 }
+.dash .ov-tag+.ov-tag::before{content:none!important;display:none!important}
 .dash .ov-tag.ov-induk{background:#EEF2FF!important;border-color:#C7D2FE!important;color:#3730A3!important}
 .dash .ov-grid{gap:10px!important;margin-top:12px!important}
 .dash .ov-item{
@@ -6986,20 +6997,65 @@ body.entry-hold{background:#F4F7FB!important}
 .dash .ov-item small{color:#64748B!important;font-size:11px!important;font-weight:650!important}
 .dash .ov-item b{color:#0F2744!important;font-size:13px!important;font-weight:700!important;font-variant-numeric:tabular-nums}
 .dash .kpis>.kpi,.kpis.rk>.kpi{
+  position:relative!important;
+  overflow:hidden!important;
   background:#FFFFFF!important;
   border:1px solid #DCE5F2!important;
-  border-top:3px solid #3B82F6!important;
   border-radius:14px!important;
-  padding:14px 16px!important;
+  padding:16px 16px 14px!important;
   box-shadow:0 3px 12px rgba(15,39,68,.04)!important;
 }
-.dash .kpis>.kpi.bad,.kpis.rk>.kpi.bad{
-  border-top-color:#DC2626!important;
-  background:linear-gradient(180deg,#FEF2F2 0%,#FFFFFF 58%)!important;
+.dash .kpis>.kpi::before,.kpis.rk>.kpi::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:#3B82F6;
 }
+.dash .kpis>.kpi.bad,.kpis.rk>.kpi.bad{
+  background:linear-gradient(180deg,#FEF2F2 0%,#FFFFFF 62%)!important;
+}
+.dash .kpis>.kpi.bad::before,.kpis.rk>.kpi.bad::before{background:#DC2626}
 .dash .kpis>.kpi small,.kpis.rk>.kpi small{color:#475569!important;font-weight:650!important;font-size:12px!important}
 .dash .kpis>.kpi strong,.kpis.rk>.kpi strong{color:#0F2744!important;font-variant-numeric:tabular-nums}
 .dash .kpis>.kpi.bad strong,.kpis.rk>.kpi.bad strong{color:#B91C1C!important}
+
+/* --- 31.6 Polish Tabs, Timeline sticky seam & resize grip, Read-only select --- */
+.tabs{padding-top:4px;padding-bottom:1px}
+.tab{border-radius:8px 8px 0 0;transition:color .14s ease,background-color .14s ease}
+.tab:hover:not(.on){background:#F4F7FC;color:#0F2744}
+.tab:focus-visible{outline:0;box-shadow:inset 0 0 0 2px rgba(29,78,216,.38)}
+.tl{border:1px solid #DCE5F2!important;border-radius:12px!important;box-shadow:0 3px 12px rgba(15,39,68,.04)!important}
+.tl-head{background:#F8FAFD!important}
+.tl-corner.tl-left.hd{
+  background:#F4F7FC!important;
+  border-right:1px solid #D3DFEF!important;
+  border-bottom:1px solid #DCE5F2!important;
+  box-shadow:4px 0 10px -4px rgba(15,39,68,.14);
+  color:#475569!important;
+}
+.mcell{background:#F4F7FC!important;color:#0F2744!important;border-right-color:#E2E8F0!important;border-bottom-color:#E2E8F0!important}
+.dcell{background:#F8FAFD;color:#64748B}
+.dcell.we{background:#EEF2F7!important}
+.dcell.today{background:#1D4ED8!important;color:#FFFFFF!important}
+@media (min-width:761px){
+  .tl-left.hd::before{
+    right:-1px!important;
+    width:2px!important;
+    height:20px!important;
+    margin-top:-10px!important;
+    background:#CBD5E1!important;
+    opacity:.55;
+    transition:opacity .14s ease,background-color .14s ease;
+  }
+  .tl-left.hd:hover::before,.tl.rsz .tl-left.hd::before{
+    opacity:1;
+    background:#1D4ED8!important;
+  }
+}
+body.ro .tl-left select.sx:disabled{opacity:.9;cursor:default}
 .dash .bl-card,.dash .grid2>section,.dash .pd-card{
   background:#FFFFFF!important;
   border:1px solid #DCE5F2!important;
