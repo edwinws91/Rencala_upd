@@ -87,7 +87,9 @@ function empties(){
     el.querySelectorAll('button').forEach(x=>acts.appendChild(x));
     const add=document.getElementById('rkAdd'),tl=nav('timeline');
     if(k==='risiko'&&vis(add))acts.append(tombol('Tambah risiko / isu',()=>add.click()));
-    if(k==='aktivitas'&&vis(tl)&&!/\b(active|on|is-active)\b/.test(tl.className))acts.append(tombol('Buka Timeline',()=>tl.click()));
+    const boleh=typeof S!=='undefined'&&S.view==='dash'&&typeof openTask==='function'&&!!(window.ROLE&&window.ROLE.canEdit&&window.ROLE.canEdit(S.cur));
+    if(k==='aktivitas'&&boleh){acts.append(tombol('+ Buat aktivitas pertama',()=>openTask(null)));isi='Ringkasan dan grafik progres akan terisi otomatis.'}
+    if(k==='aktivitas'&&vis(tl)&&!/\b(active|on|is-active)\b/.test(tl.className)){const b=tombol('Buka Timeline',()=>tl.click());if(boleh)b.classList.add('ghost');acts.append(b)}
     for(const [tag,cls,teks] of [['span','mk-who',pose.startsWith('cala')?'Cala':'Renca'],['b','mk-title',judul],['p','',isi]]){
       if(!teks)continue;const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=teks;col.appendChild(n)}
     if(acts.children.length)col.appendChild(acts);
@@ -444,6 +446,8 @@ function overviewBuddy(){
   const progVal=par?(st.prog||0):(allT.length&&typeof projProg==='function'?projProg():(st.prog||0));
   const odCount=par?(st.od||0):odList.length;
   const nTotal=par?(st.n||0):allT.length;
+  /* Proyek masih kosong: cukup satu kartu (empty state), tanpa pendamping ganda */
+  if(!isLock&&!par&&nTotal===0){const x=$q('#mkOvBuddy')||$q('#mkOvPill');if(x)x.remove();return}
   const slides=[];
   const nm=ovWho==='cala'?'Cala':'Renca';
   if(isLock){
@@ -829,11 +833,11 @@ function timelineStarterBuddy(){
   const nm=tlStartWho==='cala'?'Cala':'Renca';
   const slides=[
     {tone:'info',tag:'Mulai Timeline',mood:'guide',
-      title:'Timeline ini masih kosong — yuk buat baris pertamamu',
-      sub:'Mulai dari satu Fase (mis. Persiapan / Development) lalu tambahkan aktivitas di bawahnya. Begitu aktivitas pertama masuk, aku langsung minggir supaya area kerjamu tetap lega.'},
+      title:'Timeline masih kosong',
+      sub:'Mulai dari satu Fase, lalu tambahkan aktivitas di bawahnya.'},
     {tone:'indigo',tag:'Tips tambah cepat',mood:'note',
-      title:'Pilih tipe langsung di sebelah nama aktivitas',
-      sub:'Di baris bawah tabel, pilih Aktivitas / Milestone / Fase di kanan kolom Nama aktivitas, lalu isi Durasi atau % awal. Nomor ID dipakai di kolom Pred. supaya jadwal terhubung otomatis.'}
+      title:'Pilih tipe di baris bawah',
+      sub:'Pilih Aktivitas, Milestone, atau Fase di samping nama. Nomor ID dipakai di kolom Pred.'}
   ];
   const idx=((tlStartSlide%slides.length)+slides.length)%slides.length;
   const cur=slides[idx];
@@ -876,7 +880,7 @@ function tick(){
   const isRo=document.body.classList.contains('ro')||(typeof S!=='undefined'&&typeof ROLE!=='undefined'&&ROLE.canEdit&&S.cur&&!ROLE.canEdit(S.cur));
   if(popKind==='tour'&&(isRo||onWorkCanvas))close();
   const w=$q('#rcWelcome'),busy=$q('#rencalaHelpBackdrop.is-open')||(w&&getComputedStyle(w).display!=='none'&&getComputedStyle(w).visibility!=='hidden');
-  if(!pop&&!busy&&!isRo&&!onWorkCanvas&&!get('rencala.mk.tour')&&S.view==='dash')tour(0);
+  if(!pop&&!busy&&!isRo&&!onWorkCanvas&&!get('rencala.mk.tour')&&S.view==='dash'&&typeof tasks==='function'&&tasks().length)tour(0);
 }
 const viewEl=document.getElementById('view');if(viewEl)new MutationObserver(()=>{empties();greet();overviewBuddy();riskBuddy();paramsBuddy();adminBuddy();timelineStarterBuddy()}).observe(viewEl,{childList:true,subtree:true});
 const gsEl=document.getElementById('gsRes');if(gsEl)new MutationObserver(searchEmpty).observe(gsEl,{childList:true,subtree:true});

@@ -599,6 +599,7 @@ $("#view").onclick=e=>{if(DRAG||e.target.closest('input,select,.gr,.bk-cb,#bulkB
   const tg=e.target.closest('[data-tog]'); if(tg){S.collapsed[tg.dataset.tog]=!S.collapsed[tg.dataset.tog];return render()}
   const z=e.target.closest('[data-z]'); if(z){S.zoom=z.dataset.z;S.fitAll=false;RESET=1;return render()}
   if(e.target.closest('#fitAll')){S.fitAll=!S.fitAll;RESET=1;return render()}
+  if(e.target.closest('[data-tlopts]')){document.body.classList.toggle('tl-opts');return}
   const mt=e.target.closest('[data-mobtl]'); if(mt){S.mobTl=mt.dataset.mobtl;RESET=0;return render()}
   if(e.target.closest('#lwBtn')){const c=curLW();if(c>260){S.lw0=c;S.lw=220}else S.lw=S.lw0>260?S.lw0:defLW();RESET=0;return render()}
   if(e.target.closest('#goToday')){if(S.fitAll){S.fitAll=false;RESET=1;render();return}const bx=$('#tl');bx.scrollLeft=Math.max(0,TX-Math.max(60,bx.clientWidth-curLW())/3);return}

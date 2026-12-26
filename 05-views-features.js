@@ -6,7 +6,7 @@ const defLW=()=>{const b=(S.zoom||'day')==='day'?680:550;return innerWidth<=1100
 function ROWH(){return innerWidth<=760||(innerHeight<=520&&innerWidth<=1000&&innerWidth>innerHeight)?54:32}
 const isMobLS=()=>innerHeight<=520&&innerWidth<=1000&&innerWidth>innerHeight;
 const curLW=()=>{
-  const mt=['split','chart','list'].includes(S.mobTl)?S.mobTl:'split';
+  const mt=['split','chart','list'].includes(S.mobTl)?S.mobTl:(innerWidth<=760?'list':'split');
   const parMode=(typeof isParent==='function'&&typeof proj==='function'&&isParent(proj()));
   const chW=parMode?62:38;
   if(isMobLS())return mt==='chart'?chW:mt==='list'?Math.max(300,($('#view')?.clientWidth||innerWidth)-24):Math.round(Math.max(parMode?220:200,Math.min(parMode?296:280,innerWidth*.36)));

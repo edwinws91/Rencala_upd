@@ -824,6 +824,7 @@
   function stOf(id){if(R.admin)return'admin';const e=R.map[id];return e?e.status:'none'}
   function canEdit(id){
     if(typeof LK!=='undefined'&&LK[id]&&LK[id].stale)return false;   // data belum termuat penuh (server lama): jangan pernah kirim perubahan
+    if(!R.admin&&typeof isSmp==='function'&&isSmp(S.projects.find(p=>p.id===id)))return false;   // proyek contoh dibekukan
     if(R.legacy)return true;
     if(!R.loaded)return false;
     if(R.admin)return true;
