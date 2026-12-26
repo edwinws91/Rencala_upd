@@ -100,7 +100,7 @@ function seed(){
     mk('b',7,'milestone','Rilis ke toko aplikasi','todo',21,21,'Andi','tinggi',0,'6',4)]};
 }
 let S;
-try{S=JSON.parse(localStorage.getItem("alurkerja.v2"))}catch(e){S=null}
+try{S=rcClean(JSON.parse(localStorage.getItem("alurkerja.v2")))}catch(e){S=null}
 if(!S||typeof S!=='object'||!Array.isArray(S.projects))S=seed();
 if(!Array.isArray(S.tasks))S.tasks=[];
 if(!Array.isArray(S.snaps))S.snaps=[];
@@ -188,13 +188,13 @@ const AUTH=(()=>{
     async rpcWith(token,fn,args){
       const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
       if(!r.ok){const e=new Error(String(r.status));e.status=r.status;throw e}
-      return r.json();
+      return r.json().then(rcClean);
     }
   };
 })();
 const rpc=(fn,args,keep)=>{
   const go=()=>fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:!!keep,headers:AUTH.headers(),body:JSON.stringify(args||{})})
-    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json().then(rcClean)});
   return AUTH.fresh()?go():AUTH.ensure().catch(()=>null).then(go);
 };
 /* Pesan saat server mengunci percobaan password (respons membawa locked:true) */
@@ -652,7 +652,7 @@ $('#impFile').onchange=e=>{const fl=e.target.files[0];e.target.value='';if(!fl)r
   const r=new FileReader();
   r.onload=()=>{try{
     const d=JSON.parse(r.result,(k,v)=>(k==='__proto__'||k==='constructor'||k==='prototype')?undefined:v);
-    const o=importBackup(d);
+    const o=importBackup(rcClean(d));
     if(!o.n){toast(o.skip.length?'Tidak ada proyek yang boleh dipulihkan: Anda hanya bisa memulihkan proyek yang boleh Anda ubah':'File cadangan tidak valid');return}
     S.view='timeline';RESET=1;render();
     toast('Data dipulihkan: '+o.n+' proyek'+(o.skip.length?'; '+o.skip.length+' dilewati karena Anda tidak punya hak ubah':''))
