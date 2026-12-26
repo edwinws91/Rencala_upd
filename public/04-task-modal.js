@@ -36,6 +36,7 @@ $('#fProg').addEventListener('input',()=>{
   syncTaskModalUI(false);
 });
 function openTask(id,status){
+  if(!id&&window.ROLE&&!window.ROLE.canEdit(S.cur)){if(typeof toast==="function")toast("Mode lihat saja: kamu belum punya hak edit proyek ini.");return}
   const t=id&&S.tasks.find(x=>x.id===id); editing=t||null;
   $("#mt").textContent=t?keyOf(t):"Buat aktivitas";
   $("#fTitle").value=t?tr(t.title):""; $("#fStatus").value=t?t.stat:(status||"open");
