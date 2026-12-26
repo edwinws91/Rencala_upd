@@ -1,11 +1,12 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v65';
+const CACHE_NAME = 'rencala-static-v66';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/styles.css',
+  '/plus-jakarta-sans.woff2',
   '/manifest.json',
   '/logo.png',
   '/logo-icon.png',

@@ -71,7 +71,7 @@
       return `<div class="sh-card is-${st}" data-sh-card="${escHtml(l.id)}">
         <div class="sh-top">
           <div class="sh-ttl"><b>${escHtml(l.label||'Link share')}</b><span class="sh-st ${st}">${escHtml(ST_LABEL[st])}</span></div>
-          <small style="color:#64748B;font-size:11px">${escHtml(tabLbl)}</small>
+          <small style="color:#64748B;font-size:12px">${escHtml(tabLbl)}</small>
         </div>
         <div class="sh-meta">
           <span>Masa berlaku: <b>${escHtml(fmtDate(l.expires_at))}</b></span>
