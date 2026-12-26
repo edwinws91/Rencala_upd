@@ -41,6 +41,10 @@
 .rcg-tip.putih{background:var(--surface)}
 .rcg-tip.tengah{flex-direction:column-reverse;align-items:center;gap:4px;text-align:center}.rcg-tip.tengah>div{align-self:stretch;flex:none;padding:4px 0 0}.rcg-tip.tengah>img{width:120px;height:150px}
 .rcg-end.ringkas{align-items:center;padding:12px 16px}.rcg-end.ringkas>div{padding:0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.rcg-end.ringkas button{margin:0}.rcg-end.ringkas br{display:none}
+.rcg-isi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;flex:none}
+.rcg-isi button{display:flex;align-items:flex-end;gap:10px;min-height:64px;padding:6px 12px 0;border:1px solid var(--tline);border-radius:12px;background:var(--tint);font:600 13px/1.35 inherit;font-family:inherit;color:var(--text);text-align:left;cursor:pointer;overflow:hidden}
+.rcg-isi img{width:40px;height:56px;object-fit:contain;object-position:bottom;flex:none}.rcg-isi span{align-self:center;padding-bottom:6px}
+.rcg-isi button:hover{border-color:var(--tc)}
 .rcg-peek{width:48px;height:64px;object-fit:contain;object-position:bottom;flex:none}
 .rcg-tip,.rcg-end{display:flex;align-items:flex-end;gap:14px;flex:none;background:var(--tint);border:1px solid var(--tline);border-radius:16px;padding:12px 16px 0;overflow:hidden}
 .rcg-tip>img,.rcg-end>img{width:84px;height:112px;object-fit:contain;object-position:bottom;flex:none}
@@ -119,9 +123,22 @@
     const keys=Object.keys(G);
     body.querySelectorAll('.rc-help-panel').forEach(p=>{
       const k=p.dataset.panel;if(p.dataset.rcg||!TIP[k])return;p.dataset.rcg=1;
-      p.querySelectorAll('.rc-group-hd').forEach((h,n)=>h.insertAdjacentHTML('afterbegin',pic(['renca-catat','cala-tunjuk','cala-cari','renca-semangat','cala-catat','renca-tunjuk'][(n+keys.indexOf(k))%6],'rcg-peek')));
+      const judul=(sel,n,t)=>{const el=p.querySelectorAll(':scope > '+sel)[n];if(el)el.insertAdjacentHTML('beforebegin',`<div class="rc-group-hd">${t}</div>`)};
+      if(k==='mulai'){judul('.rc-mini-shot',0,'Kenali tampilan');judul('.rc-step-grid',0,'Langkah pertama');judul('.rc-callout',0,'Biar makin cepat')}
+      if(k==='pintasan'){judul('.rc-card',0,'Simpan &amp; sinkronisasi');judul('.rc-card',1,'Pintasan keyboard')}
+      const grup=[...p.querySelectorAll('.rc-group-hd')],head=p.querySelector('.rc-manual-heading');
+      if(head&&grup.length>1){
+        const nav=document.createElement('nav');nav.className='rcg-isi';nav.setAttribute('aria-label','Isi bab ini');
+        grup.forEach((g,n)=>{const b=document.createElement('button');b.type='button';
+          b.innerHTML=pic(['cala-tunjuk','renca-catat','cala-cari','renca-semangat'][n%4])+'<span></span>';
+          b.lastChild.textContent=g.textContent.replace(/\(.*?\)|Baru/g,'').replace(/^Tahap \d+ · /,'').trim();
+          b.onclick=()=>g.scrollIntoView({behavior:'smooth',block:'start'});nav.appendChild(b)});
+        head.after(nav);
+      }
+      grup.forEach((h,n)=>h.insertAdjacentHTML('afterbegin',pic(['renca-catat','cala-tunjuk','cala-cari','renca-semangat','cala-catat','renca-tunjuk'][(n+keys.indexOf(k))%6],'rcg-peek')));
       const [f,who,x,gaya]=TIP[k],kids=p.children;
-      kids[Math.min(2,kids.length-1)].insertAdjacentHTML('afterend',`<div class="rcg-tip ${gaya}">${pic(f)}<div><b>Tips dari ${who}</b>${x}</div></div>`);
+      const tipHtml=`<div class="rcg-tip ${gaya}">${pic(f)}<div><b>Tips dari ${who}</b>${x}</div></div>`;
+      if(grup[1])grup[1].insertAdjacentHTML('beforebegin',tipHtml);else kids[Math.min(2,kids.length-1)].insertAdjacentHTML('afterend',tipHtml);
       const next=keys[keys.indexOf(k)+1];
       p.insertAdjacentHTML('beforeend',`<div class="rcg-end${next?' ringkas':''}">${next?'':pic('renca-rayakan')}<div><b>${next?'Satu bab beres!':'Semua bab sudah dibaca!'}</b>${next?'':'Selamat merencanakan bersama Rencala.'}<br><button type="button" class="btn" data-next="${next||keys[0]}">${next?'Bab berikutnya':'Ke Mulai Cepat'}</button></div></div>`);
     });

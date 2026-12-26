@@ -7497,3 +7497,15 @@ body,button,input,select,textarea{font-family:'Inter',-apple-system,BlinkMacSyst
 @media (max-width:760px){
   .modal .adm-code-btn,.modal #adminPwEye,#ovDigest .modal button,#ovExport .modal button{min-height:40px}
 }
+
+/* Ringkasan status: donat dan legenda mengisi kartu secara proporsional */
+.bn-tr-body:has(.bn-tr-donut){flex-wrap:wrap;justify-content:center;align-content:center;gap:20px 36px}
+.bn-tr-body .bn-tr-donut,.bn-tr-body .bn-tr-donut svg{width:172px;height:172px}
+.bn-tr-body .bn-tr-center strong{font-size:38px}.bn-tr-body .bn-tr-center span{font-size:14px}
+.bn-tr-body:has(.bn-tr-donut) .bn-tr-legend{flex:1 1 280px;gap:8px}
+.bn-tr-body .bn-lg-row{grid-template-columns:112px minmax(48px,1fr) 32px 42px;font-size:14px;min-height:30px}
+.bn-tr-body .bn-lg-pct{font-size:13px}.bn-tr-body .bn-lg-track{height:9px}
+.bn-tr-body .bn-tr-legend .bn-lg-row>.bn-lg-track{display:block!important}
+
+/* Ilustrasi halaman awal utuh di sisi kiri kartu */
+@media(min-width:1025px){.rc-wel-hero-art{left:16px;width:min(1000px,calc(100vw - 660px))}}
