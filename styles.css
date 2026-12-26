@@ -7387,3 +7387,19 @@ aside#side .set-edbadge{margin-left:auto;font-size:10.5px;line-height:16px;heigh
   .ov-card-more,.ov-card-lnk,.ov-st-hint{display:none!important}
   .ov-ph-track b.ov-ph-seg,.ov-st-track b,.ov-due-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ===== perbaikan mobile & mode lihat saja ===== */
+body.ro .addcard{display:none!important}
+.board .col,.board .card{min-width:0;overflow-wrap:anywhere}
+@media (max-width:760px),(pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.ce),select:not(.sx),textarea{font-size:16px!important}
+}
+@media (max-width:760px){
+  #view .mk-buddy{height:auto!important;min-height:136px}
+  #view .mk-buddy .mk-buddy-body{padding-top:12px;padding-bottom:12px}
+  #view .mk-buddy .mk-buddy-title{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+  #view .mk-buddy .mk-buddy-sub{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+  #view .mk-buddy .mk-buddy-acts{flex-wrap:wrap!important}
+  #view .bn .kpis *{white-space:normal!important;text-overflow:clip!important}
+  .title-row>#cloudBadge>span{left:auto!important;right:-6px!important;transform:none!important}
+}
