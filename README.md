@@ -1,20 +1,27 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Rencala
 
-# Run and deploy your AI Studio app
+Aplikasi perencanaan proyek dan timeline (Gantt, Kanban, risiko & isu, kalender) berbasis web, dengan sinkronisasi Supabase dan dukungan PWA.
 
-This contains everything you need to run your app locally.
+Dikelola lewat Google AI Studio: https://ai.studio/apps/238a5134-f9ec-4f52-93e2-afbb72cfbd57
 
-View your app in AI Studio: https://ai.studio/apps/238a5134-f9ec-4f52-93e2-afbb72cfbd57
+## Menjalankan di lokal
 
-## Run Locally
+Butuh Node.js.
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # hasil di dist/
+```
 
+## Struktur
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- `index.html`: kerangka halaman
+- `public/00-sanitize.js`: pembersih data masuk (anti-XSS), harus dimuat paling awal
+- `public/01-*.js` s.d. `17-*.js`: logika aplikasi, urutan muat penting
+- `public/styles.css`: tampilan
+- `public/sw.js`: service worker (naikkan `CACHE_NAME` saat file statis berubah)
+
+## Deploy
+
+Konfigurasi Vercel ada di `vercel.json`.
