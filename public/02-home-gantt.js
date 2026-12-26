@@ -379,7 +379,7 @@ function bnHeroMascot(nLate,soon,sc){
   const {who,pose}=bnHeroPick;
   const name=who==='renca'?'Renca':'Cala';
   const alt=sc==='arch'?`${name} memeriksa arsip proyek`:pose==='semangat'?`${name} memberi semangat`:pose==='tunjuk'?`${name} mengajak cek proyek`:pose==='kopi'?`${name} menyapa santai`:`${name} menyapa`;
-  return `<button type="button" class="bn-mk-sprite" data-bnmkswap="1" title="${name} · klik untuk ganti maskot" aria-label="${alt}"><img class="bn-hero-mk is-base" src="/${who}-${pose}.webp" alt="" width="112" height="149" loading="eager"><img class="bn-hero-mk is-shut" src="/${who}-${pose}-shut.webp" alt="" width="112" height="149" loading="eager"><img class="bn-hero-mk is-blink" src="/${who}-${pose}-blink.webp" alt="" width="112" height="149" loading="eager"></button>`;
+  return `<button type="button" class="bn-mk-sprite" data-bnmkswap="1" title="${name} · klik untuk ganti maskot" aria-label="${alt}"><img class="bn-hero-mk is-base" src="${who}-${pose}.webp" alt="" width="112" height="149" loading="eager"><img class="bn-hero-mk is-shut" src="${who}-${pose}-shut.webp" alt="" width="112" height="149" loading="eager"><img class="bn-hero-mk is-blink" src="${who}-${pose}-blink.webp" alt="" width="112" height="149" loading="eager"></button>`;
 }
 function home(){
   const hp=bnP(),had=document.activeElement&&document.activeElement.id==='bnq',ss=had?document.activeElement.selectionStart:0;
@@ -434,7 +434,7 @@ function home(){
     attPeekTone=od?'is-late':soon?'is-soon':'is-risk';
     attPeekSub=od?'Cek yang terlambat dulu, yuk':soon?'Ada tenggat minggu ini':'Pantau risiko yang terbuka';
     const af=bnAttWho+'-intip';
-    attPeekHTML=`<div class="mk-att-peek" aria-hidden="true"><span class="mk-face" style="width:68px"><img class="base on" src="/${af}.webp" alt="" loading="eager" decoding="sync"><img class="shut on" src="/${af}-shut.webp" alt="" loading="eager" decoding="sync"><img class="blink" src="/${af}-blink.webp" alt="" loading="eager" decoding="sync"></span></div>`;
+    attPeekHTML=`<div class="mk-att-peek" aria-hidden="true"><span class="mk-face" style="width:68px"><img class="base on" src="${af}.webp" alt="" loading="eager" decoding="sync"><img class="shut on" src="${af}-shut.webp" alt="" loading="eager" decoding="sync"><img class="blink" src="${af}-blink.webp" alt="" loading="eager" decoding="sync"></span></div>`;
   }
   const attOpenAttr=(bnAttOpen!==null?bnAttOpen:innerWidth>760)?' open':'';
   const attHTML=sc==='active'?(hasAtt
@@ -662,10 +662,18 @@ function home(){
         </div>`
       :'';
     if(tTot>0){
+      const stLateCnt=allTasks.filter(t=>t.stat!=='done'&&t.end&&pd(t.end)<today).length;
+      const stSoonCnt=allTasks.filter(t=>t.stat!=='done'&&t.end&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY).length;
+      const sumFootHTML=`<div class="bn-tr-sumfoot">
+        <div class="bn-tr-sf"><small>Selesai</small><b class="${stCnt.done?'is-ok':''}">${stCnt.done}/${tTot}</b></div>
+        <div class="bn-tr-sf"><small>Terlambat</small><b class="${stLateCnt?'is-bad':''}">${stLateCnt}</b></div>
+        <div class="bn-tr-sf"><small>Tenggat ≤ 7 hr</small><b class="${stSoonCnt?'is-warn':''}">${stSoonCnt}</b></div>
+      </div>`;
       trackerHTML=`<section class="bn-tracker${whoShow.length?' has-who':''}" aria-label="Pelacak ringkasan proyek">
         <div class="bn-tr-card">
           <div class="bn-tr-head"><span class="bn-tr-title"><span class="bn-tr-ico is-blue">${icChart}</span>Ringkasan status</span><span class="bn-tr-meta">${donePct}% selesai</span></div>
           <div class="bn-tr-body">${donutSVG}<div class="bn-tr-legend">${legendHTML}</div></div>
+          ${sumFootHTML}
         </div>
         <div class="bn-tr-card">
           <div class="bn-tr-head"><span class="bn-tr-title"><span class="bn-tr-ico is-indigo">${icFlag}</span>Prioritas &amp; target</span><span class="bn-tr-meta">${openTot} terbuka</span></div>

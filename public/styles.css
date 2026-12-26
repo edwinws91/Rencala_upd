@@ -1,4 +1,4 @@
-@font-face{font-family:'Inter';src:url('/inter.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('inter.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
 
 /* ======================================================================
    Rencala · styles.css (gabungan semua blok <style> lama, urutan cascade dipertahankan)
@@ -7396,20 +7396,33 @@ body.ro .addcard{display:none!important}
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.ce),select:not(.sx),textarea{font-size:16px!important}
 }
 @media (max-width:760px){
-  /* kartu pendamping: ringkas dan proporsional di HP */
-  #view .mk-buddy{height:auto!important;min-height:0;gap:10px;padding:0 10px 0 8px;align-items:stretch}
-  #view .mk-buddy .mk-buddy-ava{width:92px;height:auto;min-height:132px;padding:0;align-self:stretch}
-  #view .mk-buddy .mk-buddy-ava::before{width:88px;height:88px}
-  #view .mk-buddy .mk-face{width:94px!important}
-  #view .mk-buddy .mk-buddy-body{padding:12px 0;gap:4px}
-  #view .mk-buddy .mk-buddy-top{padding-right:28px}
+  /* kartu pendamping: teks penuh di atas, tombol pill di kiri bawah, maskot 3:4 utuh di kanan bawah */
+  #view .mk-buddy{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 124px;
+    grid-template-areas:
+      "top top"
+      "title title"
+      "sub sub"
+      "foot ava";
+    align-items:end;
+    column-gap:8px;
+    row-gap:0;
+    height:auto!important;
+    min-height:0!important;
+    padding:14px 12px 0 16px!important;
+    border-radius:18px!important;
+  }
+  #view .mk-buddy .mk-buddy-body{display:contents!important}
+  #view .mk-buddy .mk-buddy-top{grid-area:top;padding-right:34px;margin-bottom:4px}
   #view .mk-buddy .mk-buddy-tag{display:none}
-  #view .mk-buddy .mk-buddy-title{font-size:14px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
-  #view .mk-buddy .mk-buddy-sub{font-size:12px;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
-  #view .mk-buddy .mk-buddy-foot{margin-top:6px}
-  #view .mk-buddy .mk-buddy-acts{flex-wrap:wrap!important}
-  #view .mk-buddy .mk-bact{padding:6px 8px}
-  #view .mk-buddy .mk-buddy-close{top:8px;right:8px}
+  #view .mk-buddy .mk-buddy-title{grid-area:title;font-size:16px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.28}
+  #view .mk-buddy .mk-buddy-sub{grid-area:sub;font-size:13px!important;margin:4px 0 10px!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;line-height:1.42}
+  #view .mk-buddy .mk-buddy-foot{grid-area:foot;align-self:end;padding-bottom:14px;margin:0!important;flex-direction:column;align-items:flex-start;min-height:0}
+  #view .mk-buddy .mk-buddy-acts{flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;width:100%;max-width:176px;gap:7px!important;overflow:visible!important}
+  #view .mk-buddy .mk-bact{width:100%;justify-content:center;border-radius:999px!important;padding:9px 14px!important;font-size:12.5px!important;min-height:38px}
+  #view .mk-buddy .mk-buddy-dots{display:none!important}
+  #view .mk-buddy .mk-buddy-close{top:8px!important;right:8px!important;width:32px!important;height:32px!important;background:transparent}
   #view .bn .kpis *{white-space:normal!important;text-overflow:clip!important}
   .title-row>#cloudBadge>span{position:fixed!important;left:50%!important;right:auto!important;top:calc(58px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%)!important}
 }
@@ -7448,13 +7461,15 @@ body.ro .addcard{display:none!important}
 /* popup sukses: gambar tidak memenuhi popup */
 .mk-pop>img[src*="maskot-sukses"]{width:auto!important;height:150px!important;margin:12px auto 0}
 
-/* proporsi maskot: besar dan dekat, kepala hampir menyentuh atas, badan terpotong di bawah */
-#view .mk-buddy .mk-buddy-ava{align-self:stretch;height:auto;width:120px;align-items:flex-end}
-#view .mk-buddy .mk-buddy-ava .mk-face{width:auto!important;height:100%!important}
+/* proporsi maskot: utuh rasio 3:4, tidak gepeng atau terpotong di desktop maupun HP */
+#view .mk-buddy .mk-buddy-ava{width:112px;height:146px;align-self:flex-end;align-items:flex-end;justify-content:center;padding:4px 0 0;overflow:visible}
+#view .mk-buddy .mk-buddy-ava .mk-face{width:108px!important;height:auto!important;aspect-ratio:3/4}
+#view .mk-buddy .mk-buddy-ava .mk-face img{object-fit:contain;object-position:bottom center}
 @media (max-width:760px){
-  #view .mk-buddy .mk-buddy-ava{width:104px;overflow:hidden}
-  #view .mk-buddy .mk-buddy-ava .mk-face{width:100%!important}
-  #view .mk-buddy .mk-buddy-ava .mk-face img{object-fit:cover;object-position:top center}
+  #view .mk-buddy .mk-buddy-ava{grid-area:ava;width:124px!important;height:165px!important;align-self:end!important;justify-self:end!important;padding:0!important;overflow:visible!important}
+  #view .mk-buddy .mk-buddy-ava::before{width:110px!important;height:110px!important;bottom:6px!important;left:7px!important}
+  #view .mk-buddy .mk-buddy-ava .mk-face{width:124px!important;height:165px!important;aspect-ratio:3/4!important}
+  #view .mk-buddy .mk-buddy-ava .mk-face img{object-fit:contain!important;object-position:bottom center!important}
   .mk-pop .mk-row .mk-face{width:108px!important}
 }
 .mk-mhead{min-height:100px}
@@ -7471,8 +7486,8 @@ body,button,input,select,textarea{font-family:'Inter',-apple-system,BlinkMacSyst
 
 /* ===== area sentuh di HP ===== */
 @media (max-width:760px),(pointer:coarse){
-  .mk-bact{min-height:40px;padding:0 10px!important}
-  #view .mk-buddy .mk-buddy-close{width:40px;height:40px;top:2px;right:2px;background:transparent}
+  .mk-bact{min-height:38px;padding:8px 14px!important}
+  #view .mk-buddy .mk-buddy-close{width:36px;height:36px;top:4px;right:4px;background:transparent}
   #view .mk-buddy .mk-buddy-top{padding-right:36px}
   .btn,.mk-pop .btn{min-height:40px}
   input[type=checkbox],input[type=radio]{width:20px;height:20px}
@@ -7498,14 +7513,64 @@ body,button,input,select,textarea{font-family:'Inter',-apple-system,BlinkMacSyst
   .modal .adm-code-btn,.modal #adminPwEye,#ovDigest .modal button,#ovExport .modal button{min-height:40px}
 }
 
-/* Ringkasan status: donat dan legenda mengisi kartu secara proporsional */
-.bn-tr-body:has(.bn-tr-donut){flex-wrap:wrap;justify-content:center;align-content:center;gap:20px 36px}
-.bn-tr-body .bn-tr-donut,.bn-tr-body .bn-tr-donut svg{width:172px;height:172px}
-.bn-tr-body .bn-tr-center strong{font-size:38px}.bn-tr-body .bn-tr-center span{font-size:14px}
-.bn-tr-body:has(.bn-tr-donut) .bn-tr-legend{flex:1 1 280px;gap:8px}
-.bn-tr-body .bn-lg-row{grid-template-columns:112px minmax(48px,1fr) 32px 42px;font-size:14px;min-height:30px}
-.bn-tr-body .bn-lg-pct{font-size:13px}.bn-tr-body .bn-lg-track{height:9px}
+/* Ringkasan status: donat, legenda, dan ringkasan bawah seimbang di web maupun mobile */
+.bn-tr-body:has(.bn-tr-donut){
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  align-content:center;
+  flex-wrap:nowrap;
+  gap:26px;
+  flex:1;
+  padding:2px 0;
+}
+.bn-tr-body .bn-tr-donut,.bn-tr-body .bn-tr-donut svg{width:146px;height:146px;flex:0 0 146px}
+.bn-tr-body .bn-tr-center strong{font-size:32px;line-height:1}
+.bn-tr-body .bn-tr-center span{font-size:13px}
+.bn-tr-body:has(.bn-tr-donut) .bn-tr-legend{flex:1 1 auto;min-width:0;width:100%;gap:10px}
+.bn-tr-body .bn-lg-row{grid-template-columns:104px minmax(52px,1fr) 26px 38px;font-size:13px;min-height:30px;gap:10px}
+.bn-tr-body .bn-lg-pct{font-size:12.5px}
+.bn-tr-body .bn-lg-track{height:9px}
 .bn-tr-body .bn-tr-legend .bn-lg-row>.bn-lg-track{display:block!important}
+.bn-tr-sumfoot{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  padding-top:12px;
+  border-top:1px dashed #E2E8F0;
+}
+.bn-tr-sf{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:#F8FAFC;
+  border:1px solid #EEF2F7;
+  min-width:0;
+}
+.bn-tr-sf small{font-size:11.5px;font-weight:600;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn-tr-sf b{font-size:16px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;line-height:1.2}
+.bn-tr-sf b.is-ok{color:#15803D}
+.bn-tr-sf b.is-warn{color:#B45309}
+.bn-tr-sf b.is-bad{color:#DC2626}
+@container (max-width:410px){
+  .bn-tr-body:has(.bn-tr-donut){flex-direction:column;flex-wrap:nowrap;gap:14px;padding:2px 0 0}
+  .bn-tr-body .bn-tr-donut,.bn-tr-body .bn-tr-donut svg{width:124px;height:124px;flex:0 0 124px}
+  .bn-tr-body .bn-tr-center strong{font-size:28px}
+  .bn-tr-body:has(.bn-tr-donut) .bn-tr-legend{width:100%;gap:8px}
+  .bn-tr-body .bn-lg-row{grid-template-columns:96px minmax(48px,1fr) 24px 36px;font-size:12.5px}
+}
+@media (max-width:760px){
+  .bn-tr-body:has(.bn-tr-donut){flex-direction:column;flex-wrap:nowrap;gap:14px;padding:2px 0 0;flex:0 0 auto}
+  .bn-tr-body .bn-tr-donut,.bn-tr-body .bn-tr-donut svg{width:120px;height:120px;flex:0 0 120px}
+  .bn-tr-body .bn-tr-center strong{font-size:26px}
+  .bn-tr-body:has(.bn-tr-donut) .bn-tr-legend{width:100%;gap:8px}
+  .bn-tr-body .bn-lg-row{grid-template-columns:92px minmax(52px,1fr) 24px 36px;font-size:12.5px;min-height:26px}
+  .bn-tr-sf{padding:7px 8px}
+  .bn-tr-sf small{font-size:11px}
+  .bn-tr-sf b{font-size:14.5px}
+}
 
 /* Ilustrasi halaman awal utuh di sisi kiri kartu */
 @media(min-width:1025px){.rc-wel-hero-art{left:16px;width:min(1000px,calc(100vw - 660px))}}
