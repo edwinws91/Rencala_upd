@@ -7401,5 +7401,33 @@ body.ro .addcard{display:none!important}
   #view .mk-buddy .mk-buddy-sub{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
   #view .mk-buddy .mk-buddy-acts{flex-wrap:wrap!important}
   #view .bn .kpis *{white-space:normal!important;text-overflow:clip!important}
-  .title-row>#cloudBadge>span{left:auto!important;right:-6px!important;transform:none!important}
+  .title-row>#cloudBadge>span{position:fixed!important;left:50%!important;right:auto!important;top:calc(58px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%)!important}
+}
+
+/* ===== urutan overview, kanban ringkas, opsi timeline ===== */
+.dash{display:flex;flex-direction:column}
+.dash>.kpis{order:-1}
+.tl-opt-btn{display:none!important}
+@media (min-width:761px){body:not(.ro) .kc-empty::after{content:" · tarik kartu ke sini"}}
+@media (max-width:760px){
+  .dash>.kpis{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+  .dash>.kpis>*{min-width:0;margin:0;padding:10px 12px}
+  #view .mk-buddy{min-height:172px;gap:8px}
+  #view .mk-buddy .mk-buddy-ava{width:108px;height:168px;align-self:flex-end}
+  #view .mk-buddy .mk-face{width:122px!important}
+  .tl-opt-btn{display:inline-flex!important}
+  body:not(.tl-opts) .tb:has(>.tl-opt-btn)>:not(.mob-tl-seg):not(.tl-opt-btn){display:none!important}
+  .board .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px;padding:10px}
+  .board .card>*{grid-column:1/-1;margin-top:0;margin-bottom:4px}
+  .board .card>.kc-pr-btn{grid-column:1;align-self:center}
+  .board .card>.kc-mob-stat{grid-column:2;grid-row:span 1;align-self:center;border:0;padding:0}
+  .board .card>.kc-ft{order:2}
+}
+
+@media (min-width:761px){.bn-tr-body{container-type:inline-size;min-width:0}.bn-tr-legend{min-width:0}}
+@container (max-width:380px){.bn-tr-legend>*>*:nth-child(2){display:none!important}}
+
+@media (max-width:560px){
+  #view .empty.mk-card .mk-face{width:min(210px,68vw)!important}
+  #view .empty.mk-card .mk-acts{display:flex;flex-direction:column;align-items:stretch;gap:8px}
 }

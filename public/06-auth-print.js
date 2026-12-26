@@ -646,7 +646,7 @@ function syncChrome(){
   $('#psq').hidden=S.projects.length<=5&&!PSQ;
 }
 {
-  try{document.body.classList.toggle('side-min',localStorage.getItem('rencala.sideMin')!=='0')}catch(_){}
+  try{document.body.classList.toggle('side-min',(localStorage.getItem('rencala.sideMin')||(innerWidth<1440?'1':'0'))!=='0')}catch(_){}
   syncSidebarBtn();
   $('#menuBtn').onclick=()=>{if(isMobDrawer())setDrawer(!document.body.classList.contains('drawer'));else setSideMin(!document.body.classList.contains('side-min'))};
   if($('#sideMinBtn'))$('#sideMinBtn').onclick=()=>{if(isMobDrawer())setDrawer(!document.body.classList.contains('drawer'));else setSideMin(!document.body.classList.contains('side-min'))};

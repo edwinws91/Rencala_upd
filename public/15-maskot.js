@@ -833,11 +833,11 @@ function timelineStarterBuddy(){
   const nm=tlStartWho==='cala'?'Cala':'Renca';
   const slides=[
     {tone:'info',tag:'Mulai Timeline',mood:'guide',
-      title:'Timeline ini masih kosong — yuk buat baris pertamamu',
-      sub:'Mulai dari satu Fase (mis. Persiapan / Development) lalu tambahkan aktivitas di bawahnya. Begitu aktivitas pertama masuk, aku langsung minggir supaya area kerjamu tetap lega.'},
+      title:'Timeline masih kosong',
+      sub:'Mulai dari satu Fase, lalu tambahkan aktivitas di bawahnya.'},
     {tone:'indigo',tag:'Tips tambah cepat',mood:'note',
-      title:'Pilih tipe langsung di sebelah nama aktivitas',
-      sub:'Di baris bawah tabel, pilih Aktivitas / Milestone / Fase di kanan kolom Nama aktivitas, lalu isi Durasi atau % awal. Nomor ID dipakai di kolom Pred. supaya jadwal terhubung otomatis.'}
+      title:'Pilih tipe di baris bawah',
+      sub:'Pilih Aktivitas, Milestone, atau Fase di samping nama. Nomor ID dipakai di kolom Pred.'}
   ];
   const idx=((tlStartSlide%slides.length)+slides.length)%slides.length;
   const cur=slides[idx];
