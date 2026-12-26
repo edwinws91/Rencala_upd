@@ -6,7 +6,7 @@ const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/styles.css',
-  '/plus-jakarta-sans.woff2',
+  '/inter.woff2',
   '/manifest.json',
   '/logo.png',
   '/logo-icon.png',

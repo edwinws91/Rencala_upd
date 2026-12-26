@@ -1,4 +1,4 @@
-@font-face{font-family:'Plus Jakarta Sans';src:url('/plus-jakarta-sans.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('/inter.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
 
 /* ======================================================================
    Rencala · styles.css (gabungan semua blok <style> lama, urutan cascade dipertahankan)
@@ -148,7 +148,7 @@
 :root{color-scheme:light;--bg:#F8F9FB;--surface:#FFFFFF;--surface-2:#F8FAFC;--surface-3:#F1F5F9;--line:#E4E7EC;--line-strong:#CBD5E1;--text:#0F172A;--text-2:#334155;--muted:#475569;--subtle:#64748B;--ink:#0F172A;--ink-hover:#1E293B;--accent:#1D4ED8;--accent-hover:#1E40AF;--accent-bg:#EFF6FF;--accent-border:#BFDBFE;--accent-ring:rgba(29,78,216,0.14);--indigo:#4338CA;--indigo-bg:#EEF2FF;--indigo-border:#C7D2FE;--todo:#64748B;--doing:#1D4ED8;--done:#15803D;--ok:#15803D;--ok-solid:#16A34A;--ok-bg:#ECFDF5;--ok-border:#A7F3D0;--warn:#B45309;--warn-solid:#D97706;--warn-bg:#FFFBEB;--warn-border:#FDE68A;--bad:#B91C1C;--bad-solid:#DC2626;--bad-bg:#FEF2F2;--bad-border:#FECACA;--col:#F3F5F8;box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;background:var(--bg)}
 *{box-sizing:border-box}
-body{margin:0;height:100%;height:100dvh;background:var(--bg);color:var(--text);font:14px/1.45 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;display:flex}
+body{margin:0;height:100%;height:100dvh;background:var(--bg);color:var(--text);font:14px/1.45 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;display:flex}
 #root{display:flex;flex:1 1 auto;width:100%;min-width:0;height:100%}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -344,7 +344,7 @@ header{padding:10px 12px 0}.view{padding:12px}
 .c-dur,.c-st,.c-en,.c-pc,.c-pr,.c-sx{display:none}
 .tl-left{grid-template-columns:48px 1fr}
 }
-body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
 aside{background:linear-gradient(180deg,#0B2A5B,#143C7A);color:#DCE6F7;border-right:0}
 aside h1{color:#fff;font-size:16px;letter-spacing:.2px}
 .side-label{color:#8FA6CC;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
@@ -2552,7 +2552,7 @@ header{padding-top:4px}#ptitle{font-size:16px}
 .tl .tl-track,.tl .tl-days,.tl .rows{touch-action:pan-x pan-y}
 
 /* badge sinkronisasi: pil ringkas, hilang otomatis saat sukses */
-#cloudBadge{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:6px;max-width:min(78vw,320px);padding:5px 11px 5px 9px;border-radius:999px;font:600 12px/1.2 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:#fff;background:#1F845A;box-shadow:0 2px 10px #091E4238;opacity:.96;pointer-events:none;transition:opacity .4s ease,transform .4s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cloudBadge{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:6px;max-width:min(78vw,320px);padding:5px 11px 5px 9px;border-radius:999px;font:600 12px/1.2 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:#fff;background:#1F845A;box-shadow:0 2px 10px #091E4238;opacity:.96;pointer-events:none;transition:opacity .4s ease,transform .4s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cloudBadge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
 #cloudBadge.err{background:#C9372C}
 #cloudBadge.err::before{background:#FFE2DE}
@@ -2597,20 +2597,20 @@ body.drawer #cloudBadge{visibility:hidden}
 .qe-sheet h4{margin:0 0 2px;font-size:16px;line-height:1.3}.qe-sheet small{color:var(--muted,#626F86);font-size:12px}
 .qe-lab{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#626F86)}.qe-lab b{font-size:20px;color:var(--accent,#0C66E4);letter-spacing:0;text-transform:none}
 .qe-chips{display:flex;gap:8px;flex-wrap:wrap}
-.qe-chips button{flex:1 1 auto;min-width:52px;min-height:44px;border:1px solid var(--line,#DFE1E6);background:#F7F8F9;border-radius:12px;font:600 14px 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:inherit;cursor:pointer}
+.qe-chips button{flex:1 1 auto;min-width:52px;min-height:44px;border:1px solid var(--line,#DFE1E6);background:#F7F8F9;border-radius:12px;font:600 14px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:inherit;cursor:pointer}
 .qe-chips button.on{background:var(--accent,#0C66E4);border-color:var(--accent,#0C66E4);color:#fff}
 .qe-sheet input[type=range]{width:100%;height:36px;margin:6px 0 0;accent-color:var(--accent,#0C66E4)}
-.qe-act{display:flex;gap:8px;margin-top:18px}.qe-act button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line,#DFE1E6);background:#fff;font:600 14px 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;cursor:pointer;color:inherit}.qe-act .pri{background:var(--accent,#0C66E4);border-color:var(--accent,#0C66E4);color:#fff}
+.qe-act{display:flex;gap:8px;margin-top:18px}.qe-act button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line,#DFE1E6);background:#fff;font:600 14px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;cursor:pointer;color:inherit}.qe-act .pri{background:var(--accent,#0C66E4);border-color:var(--accent,#0C66E4);color:#fff}
 .ab-box{width:min(440px,92vw);background:#fff;color:#172B4D;border-radius:16px;padding:18px;box-shadow:0 18px 50px #091E4255;max-height:86dvh;overflow:auto}
 .ab-box h4{margin:0 0 4px;font-size:16px}.ab-box p{margin:0 0 12px;font-size:12px;color:#626F86;line-height:1.5}
 .ab-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #EBECF0}.ab-row div{flex:1;min-width:0;font-size:14px;font-weight:600}.ab-row small{display:block;font-weight:400;color:#626F86;font-size:12px}
-.ab-row button,.ab-x{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #DFE1E6;background:#F7F8F9;font:600 12px 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;cursor:pointer;color:inherit}
+.ab-row button,.ab-x{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #DFE1E6;background:#F7F8F9;font:600 12px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;cursor:pointer;color:inherit}
 .ab-x{width:100%;margin-top:12px;background:#fff}
 
-#undoBar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:10070;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 96px);padding:8px 8px 8px 16px;border-radius:14px;background:var(--ink);color:#fff;font:500 14px 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;box-shadow:0 10px 30px rgba(15,23,42,.28);transition:opacity .22s ease,transform .22s ease}
+#undoBar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:10070;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 96px);padding:8px 8px 8px 16px;border-radius:14px;background:var(--ink);color:#fff;font:500 14px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;box-shadow:0 10px 30px rgba(15,23,42,.28);transition:opacity .22s ease,transform .22s ease}
 #undoBar.on{opacity:1;transform:translate(-50%,0)}
 #undoBar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#undoBar button{flex:none;min-height:34px;padding:0 14px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#93C5FD;font:700 14px 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;cursor:pointer}
+#undoBar button{flex:none;min-height:34px;padding:0 14px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#93C5FD;font:700 14px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;cursor:pointer}
 #undoBar button:active{background:rgba(255,255,255,.24)}
 
 /* indikator simpan: ikon bulat tetap di sebelah judul; teks tampil sebagai tooltip sesaat */
@@ -7448,22 +7448,24 @@ body.ro .addcard{display:none!important}
 /* popup sukses: gambar tidak memenuhi popup */
 .mk-pop>img[src*="maskot-sukses"]{width:auto!important;height:150px!important;margin:12px auto 0}
 
-/* proporsi maskot: tinggi badan sekitar 83% tinggi kartu (gambar punya ruang kosong 6% di atas) */
-#view .mk-buddy .mk-buddy-ava{align-self:stretch;height:auto;align-items:flex-end}
-#view .mk-buddy .mk-buddy-ava .mk-face{width:auto!important;height:88%!important}
+/* proporsi maskot: besar dan dekat, kepala hampir menyentuh atas, badan terpotong di bawah */
+#view .mk-buddy .mk-buddy-ava{align-self:stretch;height:auto;width:120px;align-items:flex-end}
+#view .mk-buddy .mk-buddy-ava .mk-face{width:auto!important;height:100%!important}
 @media (max-width:760px){
-  #view .mk-buddy .mk-buddy-ava{width:100px}
-  .mk-pop .mk-row .mk-face{width:92px!important}
+  #view .mk-buddy .mk-buddy-ava{width:104px;overflow:hidden}
+  #view .mk-buddy .mk-buddy-ava .mk-face{width:100%!important}
+  #view .mk-buddy .mk-buddy-ava .mk-face img{object-fit:cover;object-position:top center}
+  .mk-pop .mk-row .mk-face{width:108px!important}
 }
 .mk-mhead{min-height:100px}
-.mk-mhead .mk-face{width:66px!important;align-self:flex-end}
+.mk-mhead .mk-face{width:75px!important;align-self:flex-end}
 .mk-gs-empty{min-height:120px}
-.mk-gs-empty .mk-face{width:79px!important;align-self:flex-end}
+.mk-gs-empty .mk-face{width:90px!important;align-self:flex-end}
 .mk-panel{min-height:116px}
-.mk-panel .mk-face{width:77px!important}
+.mk-panel .mk-face{width:87px!important}
 
 /* ===== hierarki huruf: 24 judul halaman, 20 judul bagian, 16 judul kartu, 14 isi, 12 keterangan ===== */
-body,button,input,select,textarea{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+body,button,input,select,textarea{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
 #view .mk-buddy .mk-buddy-title{font-size:16px}
 #view .mk-buddy .mk-buddy-sub,.mk-mhead .mk-mhtx,.mk-panel p,.mk-gs-empty span{font-size:14px}
 
@@ -7491,4 +7493,7 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans',-apple-system,
   #view .tl-left small.mm,#view .tl-left small.mm *:not(.pred){opacity:1;color:#475569}
   #view .board .card{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
   #view .board .card select{padding-left:8px!important;padding-right:22px!important;letter-spacing:-.02em}
+}
+@media (max-width:760px){
+  .modal .adm-code-btn,.modal #adminPwEye,#ovDigest .modal button,#ovExport .modal button{min-height:40px}
 }
