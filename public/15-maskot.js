@@ -72,6 +72,8 @@ function ambil(k){const id=k+'|'+((document.getElementById('ptitle')||{}).textCo
   if(id!==kunciLama){kunciLama=id;const pool=KOSONG[k];pilihan=pool[Math.floor(Math.random()*pool.length)]}return pilihan}
 const tombol=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=fn;return b};
 function empties(){
+  const onWorkCanvas=typeof S!=='undefined'&&(S.view==='timeline'||S.view==='board');
+  if(onWorkCanvas)return;
   document.querySelectorAll('#view .rc-empty,#view .bn-yours-empty,#view .empty,.side-empty').forEach(el=>{
     if(el.dataset.mk)return;const t=el.textContent;
     const k=/cocok|ditemukan/i.test(t)?'cari':/risiko/i.test(t)&&!/Belum ada proyek|proyek yang terlihat/i.test(t)?'risiko':/Belum ada proyek/i.test(t)?'proyek':/Belum ada aktivitas/i.test(t)?'aktivitas':'';
@@ -198,7 +200,7 @@ function extras(){
   if(e){const salah=/tidak dikenali|tidak sesuai|Kode terdiri/.test(e.textContent),next=e.nextElementSibling,ada=next?.classList.contains('mk-panel');
     if(ada&&(!salah||next.dataset.t!==e.textContent))next.remove();
     if(salah&&!e.nextElementSibling?.classList.contains('mk-panel')){
-      e.insertAdjacentHTML('afterend',`<div class="mk-panel mk-danger">${face('renca-kunci',84)}<div><b>Kodenya belum cocok</b><p></p></div></div>`);
+      e.insertAdjacentHTML('afterend',`<div class="mk-panel mk-danger">${face('renca-kunci',84)}<div><b>Renca · Kodenya belum cocok</b><p></p></div></div>`);
       e.nextElementSibling.dataset.t=e.textContent;e.nextElementSibling.querySelector('p').textContent=e.textContent}
     e.classList.toggle('mk-hide',salah)}
 }
@@ -206,7 +208,7 @@ let kartu,kartuT;
 function unduhan(nama){
   kartu?.remove();clearTimeout(kartuT);
   kartu=document.createElement('div');kartu.className='mk-panel mk-dl';kartu.setAttribute('role','status');
-  kartu.innerHTML=face('cala-unduh',76)+'<div><b>Unduhan dimulai</b><p></p></div>';
+  kartu.innerHTML=face('cala-unduh',76)+'<div><b>Cala · Unduhan dimulai</b><p></p></div>';
   kartu.querySelector('p').textContent=nama;document.body.appendChild(kartu);
   kartuT=setTimeout(()=>kartu.remove(),4500);
 }
@@ -453,7 +455,7 @@ function overviewBuddy(){
       title:'Yuk mulai isi aktivitas pertamamu!',
       sub:'Buka tab Timeline lalu tambahkan fase atau tugas. Grafik progres dan ringkasan di sini akan terisi otomatis.'});
   }else if(progVal>=100){
-    slides.push({tone:'ok',tag:'Tuntas 100%',mood:'yay',
+    slides.push({tone:'ok',tag:'Selesai 100%',mood:'yay',
       title:`Keren! “${p.name}” sudah selesai 100%`,
       sub:rOpenCount?`Tinggal tutup ${rOpenCount} risiko/isu yang masih terbuka supaya laporan benar-benar bersih.`:'Semua aktivitas beres dan tidak ada tenggat tertinggal. Siap dibagikan ke tim!'});
   }else{
@@ -481,7 +483,7 @@ function overviewBuddy(){
     if(!odCount&&!soonList.length&&!rHighCount){
       slides.push({tone:'ok',tag:'Sesuai jalur',mood:'cheer',
         title:`Mantap! Progres ${progVal}% berjalan lancar`,
-        sub:par?`${st.childCount} Child Project terpantau aman tanpa tenggat terlambat.`:'Tidak ada aktivitas yang terlambat saat ini. Pertahankan ritme kerja tim!'});
+        sub:par?`${st.childCount} Child Project terpantau aman tanpa tenggat terlambat.`:'Tidak ada aktivitas yang terlambat saat ini. Pertahankan progres kerja tim!'});
     }
     slides.push({tone:'info',tag:'Tips cepat',mood:'coffee',
       title:progVal<50?'Bagikan update singkat ke tim tanpa repot':'Jaga fokus sampai garis finis',
@@ -510,7 +512,7 @@ function overviewBuddy(){
     if(slides.length>1)acts.push({label:`Info lain (${idx+1}/${slides.length})`,fn:()=>{ovSlide=(idx+1)%slides.length;ovPop=true;overviewBuddy()}});
   }
   const el=buildBuddyDOM({
-    id:'mkOvBuddy',who:ovWho,tone:cur.tone,tag:cur.tag,mood:cur.mood,
+    id:'mkOvBuddy',who:cur.mood==='lock'?'renca':ovWho,tone:cur.tone,tag:cur.tag,mood:cur.mood,
     title:cur.title,sub:cur.sub,acts,count:slides.length,activeIdx:idx,pop:ovPop,
     onAva:slides.length>1?()=>{ovSlide=(idx+1)%slides.length;ovPop=true;overviewBuddy()}:null,
     onDot:i=>{ovSlide=i;ovPop=true;overviewBuddy()},
@@ -579,7 +581,7 @@ function riskBuddy(){
       sub:cnt===0?'Sel ini kosong! Mantap, tidak ada item pada kategori ini.':(isHov?'Klik sel ini untuk langsung menyaring daftar risiko di bawah.':`Daftar di bawah sedang menampilkan khusus ${cnt} item ${impLbl.toLowerCase()} (${stLbl.toLowerCase()}).`)});
   }else{
     if(!openR.length){
-      slides.push({tone:'ok',tag:'Semua tuntas',mood:'yay',
+      slides.push({tone:'ok',tag:'Semua selesai',mood:'yay',
         title:`Semua ${doneCnt} risiko & isu sudah selesai!`,
         sub:'Catatan ini masih tersimpan rapi sebagai pelajaran proyek berikutnya. Klik “Tampilkan yang selesai” untuk melihat riwayatnya.'});
     }else if(highOpen.length>0){
@@ -652,12 +654,232 @@ function riskBuddy(){
   mx.insertAdjacentElement('beforebegin',el);
 }
 
-function tick(){
-  empties();greet();overviewBuddy();riskBuddy();trouble();celebrate();
-  const isRo=document.body.classList.contains('ro')||(typeof S!=='undefined'&&typeof ROLE!=='undefined'&&ROLE.canEdit&&S.cur&&!ROLE.canEdit(S.cur));
-  if(popKind==='tour'&&isRo)close();
-  const w=$q('#rcWelcome'),busy=$q('#rencalaHelpBackdrop.is-open')||(w&&getComputedStyle(w).display!=='none'&&getComputedStyle(w).visibility!=='hidden');
-  if(!pop&&!busy&&!isRo&&!get('rencala.mk.tour')&&nav('timeline'))tour(0);
+/* 7. Pendamping Renca & Cala di Kalender Proyek, Admin Panel, Global Search & dialog pendukung */
+css.textContent+=`
+.mk-mhead{
+  display:flex;align-items:flex-end;gap:12px;margin:0 0 12px;padding:6px 14px 0 10px;
+  border-radius:12px;border:1px solid #DBEAFE;
+  background:linear-gradient(125deg,#F8FAFC 0%,#EFF6FF 62%,#E0EEFF 100%);
+  overflow:hidden;
 }
-const viewEl=document.getElementById('view');if(viewEl)new MutationObserver(()=>{empties();greet();overviewBuddy();riskBuddy()}).observe(viewEl,{childList:true,subtree:true});setInterval(tick,1200);
+.mk-mhead.is-cala{
+  border-color:#A7F3D0;
+  background:linear-gradient(125deg,#F8FAFC 0%,#ECFDF5 62%,#D1FAE5 100%);
+}
+.mk-mhead .mk-face{flex:none;margin-bottom:0}
+.mk-mhead .mk-mhtx{align-self:center;padding:8px 0;min-width:0;flex:1;font-size:12.5px;line-height:1.4;color:#334155}
+.mk-mhead .mk-mhtx b{display:block;font-size:11.5px;font-weight:800;color:#1D4ED8;margin-bottom:1px;letter-spacing:.01em}
+.mk-mhead.is-cala .mk-mhtx b{color:#047857}
+#ovDigest .mk-mhead{margin:10px 14px 0}
+.mk-gs-empty{
+  display:flex;align-items:flex-end;justify-content:center;gap:12px;
+  padding:14px 16px 0;margin:8px 12px;border-radius:12px;
+  border:1px solid #E2E8F0;background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);
+  overflow:hidden;
+}
+.mk-gs-empty>div{align-self:center;padding-bottom:14px;text-align:left;min-width:0}
+.mk-gs-empty b{display:block;font-size:12px;font-weight:800;color:#1D4ED8;margin-bottom:2px}
+.mk-gs-empty span{display:block;font-size:12.5px;color:#475569;line-height:1.45}
+@media print{.mk-mhead,.mk-gs-empty,#mkTlStartBuddy,#mkTlStartPill{display:none!important}}
+#mkTlStartBuddy,#mkTlStartPill{margin:0 0 10px}`;
+
+let parWho=randWho(),parSlide=0,parPop=false;
+function paramsBuddy(){
+  if(typeof S==='undefined'||S.view!=='params')return;
+  const bar=$q('#view .calbar');if(!bar)return;
+  const hidden=getVal('rencala.mk.parHide')==='1';
+  const ed=typeof PD!=='undefined'&&!!PD;
+  const P=ed?PD:((typeof S!=='undefined'&&S.par)||{work:[1,2,3,4,5],cuti:true});
+  const wdCount=Array.isArray(P.work)?P.work.length:5;
+  const yr=String(S.hy||new Date().getFullYear());
+  const nm=parWho==='cala'?'Cala':'Renca';
+  const slides=[
+    {tone:ed?'warn':'info',tag:ed?'Mode edit aktif':'Kalender terkunci',mood:ed?'note':'point',
+      title:ed?'Jangan lupa simpan perubahan kalender':'Atur hari kerja & libur agar jadwal akurat',
+      sub:`Saat ini ${wdCount} hari kerja/minggu (${yr}) · Cuti bersama ${P.cuti?'aktif sebagai libur':'tetap dihitung kerja'}.`},
+    {tone:'ok',tag:'Tips jadwal',mood:'coffee',
+      title:'Perubahan kalender langsung dipakai proyek',
+      sub:'Hari non-kerja otomatis dilewati saat menghitung durasi aktivitas dan menandai kolom akhir pekan/libur.'}
+  ];
+  const idx=((parSlide%slides.length)+slides.length)%slides.length;
+  const cur=slides[idx];
+  const sig=['par',parWho,idx,hidden?1:0,ed?1:0,wdCount,yr,P.cuti?1:0].join('|');
+  const existing=$q('#mkParBuddy')||$q('#mkParPill');
+  if(existing&&existing.dataset.mkSig===sig)return;
+  if(existing)existing.remove();
+  if(hidden){
+    const pill=buildPillDOM('mkParPill',parWho,`Tips ${nm}`,()=>{setVal('rencala.mk.parHide','0');parPop=true;paramsBuddy()});
+    pill.dataset.mkSig=sig;
+    bar.insertAdjacentElement('beforebegin',pill);
+    return;
+  }
+  const acts=[];
+  const edBtn=document.getElementById('parEdit');
+  if(!ed&&vis(edBtn))acts.push({label:'Ubah kalender',pri:true,fn:()=>edBtn.click()});
+  if(slides.length>1)acts.push({label:`Tips lain (${idx+1}/${slides.length})`,fn:()=>{parSlide=(idx+1)%slides.length;parPop=true;paramsBuddy()}});
+  const el=buildBuddyDOM({
+    id:'mkParBuddy',who:parWho,tone:cur.tone,tag:cur.tag,mood:cur.mood,
+    title:cur.title,sub:cur.sub,acts,count:slides.length,activeIdx:idx,pop:parPop,
+    onAva:()=>{parSlide=(idx+1)%slides.length;parPop=true;paramsBuddy()},
+    onDot:i=>{parSlide=i;parPop=true;paramsBuddy()},
+    onHide:()=>{setVal('rencala.mk.parHide','1');paramsBuddy()}
+  });
+  parPop=false;
+  el.dataset.mkSig=sig;
+  bar.insertAdjacentElement('beforebegin',el);
+}
+
+let admWho=randWho(),admSlide=0,admPop=false;
+function adminBuddy(){
+  if(typeof S==='undefined'||S.view!=='admin')return;
+  const head=$q('#view .admin-wrap .admin-head');if(!head)return;
+  const hidden=getVal('rencala.mk.admHide')==='1';
+  const pend=(typeof ROLE!=='undefined'&&ROLE.state&&ROLE.state.pending)||0;
+  const totP=typeof S!=='undefined'&&Array.isArray(S.projects)?S.projects.filter(p=>!p.ph).length:0;
+  const nm=admWho==='cala'?'Cala':'Renca';
+  const slides=[];
+  if(pend>0){
+    slides.push({tone:'warn',tag:'Perlu tinjauan',mood:'note',
+      title:`Ada ${pend} permintaan akses menunggu persetujuan`,
+      sub:'Cek tab Persetujuan di bawah supaya tim bisa segera bekerja sesuai izinnya.'});
+  }
+  slides.push({tone:'indigo',tag:'Pusat kontrol',mood:'guide',
+    title:`${totP} proyek terpantau di Admin Control Center`,
+    sub:'Kelola visibilitas, kode akses, password proyek, dan cadangan data JSON dari satu tempat.'});
+  slides.push({tone:'ok',tag:'Tips keamanan',mood:'serious',
+    title:'Unduh cadangan JSON sebelum ubah massal',
+    sub:'Pastikan titik simpan berwarna hijau di header sebelum mencabut akses atau menghapus proyek.'});
+  const idx=((admSlide%slides.length)+slides.length)%slides.length;
+  const cur=slides[idx];
+  const sig=['adm',admWho,idx,hidden?1:0,pend,totP].join('|');
+  const existing=$q('#mkAdmBuddy')||$q('#mkAdmPill');
+  if(existing&&existing.dataset.mkSig===sig)return;
+  if(existing)existing.remove();
+  if(hidden){
+    const pill=buildPillDOM('mkAdmPill',admWho,`Tanya ${nm}`,()=>{setVal('rencala.mk.admHide','0');admPop=true;adminBuddy()});
+    pill.dataset.mkSig=sig;
+    head.insertAdjacentElement('afterend',pill);
+    return;
+  }
+  const acts=[];
+  const guideEl=$q('#view .adm-guide');
+  if(guideEl)acts.push({label:'Panduan Admin',pri:pend===0,fn:()=>{guideEl.open=true;pulseEl(guideEl)}});
+  if(slides.length>1)acts.push({label:`Info lain (${idx+1}/${slides.length})`,fn:()=>{admSlide=(idx+1)%slides.length;admPop=true;adminBuddy()}});
+  const el=buildBuddyDOM({
+    id:'mkAdmBuddy',who:admWho,tone:cur.tone,tag:cur.tag,mood:cur.mood,
+    title:cur.title,sub:cur.sub,acts,count:slides.length,activeIdx:idx,pop:admPop,
+    onAva:()=>{admSlide=(idx+1)%slides.length;admPop=true;adminBuddy()},
+    onDot:i=>{admSlide=i;admPop=true;adminBuddy()},
+    onHide:()=>{setVal('rencala.mk.admHide','1');adminBuddy()}
+  });
+  admPop=false;
+  el.dataset.mkSig=sig;
+  head.insertAdjacentElement('afterend',el);
+}
+
+const MODAL_TIPS=[
+  ['#ovProj','renca','renca-semangat','Renca','Beri Project ID & CR ID yang unik supaya proyek mudah dicari dan dipantau.','h3'],
+  ['#ovEdReq','cala','cala-tablet','Cala','Isi nama dan alasan singkat agar Admin lebih cepat menyetujui permintaan editmu.','h3'],
+  ['#ovViewReq','cala','cala-panduan','Cala','Cantumkan nama yang dikenali tim supaya akses lihat proyek bisa segera dibuka.','h3'],
+  ['#ovAdminLogin','renca','renca-kunci','Renca','Area khusus Admin untuk mengatur visibilitas, kode akses, dan keamanan proyek.','h3'],
+  ['#ovExport','cala','cala-unduh','Cala','Pilih format laporan dan opsi tampilan yang paling pas sebelum dibagikan.','h3'],
+  ['#ovPrint','renca','renca-catat','Renca','Cek pratinjau agar orientasi halaman dan kolom tabel sudah rapi saat dicetak.','h3'],
+  ['#ovDigest','cala','cala-diskusi','Cala','Ringkasan mingguan siap ditempel ke WhatsApp, Email, atau Teams.','.gs-bar'],
+  ['#ovName','renca','renca-sapa','Renca','Pakai nama panggilan yang jelas supaya riwayat perubahan tim mudah dilacak.','h3']
+];
+function modalDecor(){
+  for(const [sel,who,pose,name,msg,anchorSel] of MODAL_TIPS){
+    const ov=$q(sel);if(!ov||!ov.classList.contains('on'))continue;
+    const modal=ov.querySelector('.modal');if(!modal||modal.dataset.mkHead)continue;
+    const anchor=modal.querySelector(anchorSel);if(!anchor)continue;
+    modal.dataset.mkHead='1';
+    const strip=document.createElement('div');
+    strip.className='mk-mhead'+(who==='cala'?' is-cala':'');
+    strip.innerHTML=`${face(pose,48)}<div class="mk-mhtx"><b>${name}</b><span>${msg}</span></div>`;
+    anchor.insertAdjacentElement('afterend',strip);
+    gerak(strip.querySelector('.mk-face'));
+  }
+}
+
+function searchEmpty(){
+  const box=$q('#gsRes .gs-empty');
+  if(!box||box.dataset.mkGs)return;
+  box.dataset.mkGs='1';
+  const html=(box.innerHTML||'').trim()||'Tidak ada hasil yang cocok.';
+  const who=Math.random()<.5?'cala':'renca';
+  const nm=who==='cala'?'Cala':'Renca';
+  box.className='mk-gs-empty';
+  box.innerHTML=`${face(who+'-cari',68)}<div><b>${nm}</b><span>${html}</span></div>`;
+  gerak(box.querySelector('.mk-face'));
+}
+
+let tlStartPid='',tlStartWho=randWho(),tlStartSlide=0,tlStartPop=false;
+function timelineStarterBuddy(){
+  const ex=$q('#mkTlStartBuddy')||$q('#mkTlStartPill');
+  if(typeof S==='undefined'||S.view!=='timeline'||typeof proj!=='function'||typeof tasks!=='function'){if(ex)ex.remove();return}
+  const p=proj();
+  const isRo=document.body.classList.contains('ro')||(typeof ROLE!=='undefined'&&ROLE.canEdit&&p&&!ROLE.canEdit(p.id));
+  const isLk=typeof LOCKED==='function'&&LOCKED();
+  const isPar=p&&typeof isParent==='function'&&isParent(p);
+  const cnt=p?tasks().length:0;
+  if(!p||isPar||isLk||isRo||cnt>0){if(ex){ex.remove();if(typeof fitTlHeight==='function')requestAnimationFrame(fitTlHeight)}return}
+  const tb=$q('#view .tl-tb');if(!tb)return;
+  if(tlStartPid!==p.id){tlStartPid=p.id;tlStartSlide=0;tlStartWho=randWho()}
+  const hidden=getVal('rencala.mk.tlStartHide')==='1';
+  const nm=tlStartWho==='cala'?'Cala':'Renca';
+  const slides=[
+    {tone:'info',tag:'Mulai Timeline',mood:'guide',
+      title:'Timeline ini masih kosong — yuk buat baris pertamamu',
+      sub:'Mulai dari satu Fase (mis. Persiapan / Development) lalu tambahkan aktivitas di bawahnya. Begitu aktivitas pertama masuk, aku langsung minggir supaya area kerjamu tetap lega.'},
+    {tone:'indigo',tag:'Tips tambah cepat',mood:'note',
+      title:'Pilih tipe langsung di sebelah nama aktivitas',
+      sub:'Di baris bawah tabel, pilih Aktivitas / Milestone / Fase di kanan kolom Nama aktivitas, lalu isi Durasi atau % awal. Nomor ID dipakai di kolom Pred. supaya jadwal terhubung otomatis.'}
+  ];
+  const idx=((tlStartSlide%slides.length)+slides.length)%slides.length;
+  const cur=slides[idx];
+  const sig=['tlStart',p.id,tlStartWho,idx,hidden?1:0].join('|');
+  if(ex&&ex.dataset.mkSig===sig)return;
+  if(ex)ex.remove();
+  if(hidden){
+    const pill=buildPillDOM('mkTlStartPill',tlStartWho,`Bantuan awal ${nm}`,()=>{setVal('rencala.mk.tlStartHide','0');tlStartPop=true;timelineStarterBuddy()});
+    pill.dataset.mkSig=sig;
+    tb.insertAdjacentElement('afterend',pill);
+    if(typeof fitTlHeight==='function')requestAnimationFrame(fitTlHeight);
+    return;
+  }
+  const focusQa=typeVal=>{
+    const sel=$q('#qaType'),nmEl=$q('#qaName');
+    if(sel&&typeVal){sel.value=typeVal;sel.dispatchEvent(new Event('change',{bubbles:true}))}
+    if(nmEl){nmEl.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>nmEl.focus(),120)}
+  };
+  const acts=[
+    {label:'+ Buat fase pertama',pri:true,fn:()=>focusQa('phase')},
+    {label:'+ Tambah aktivitas',fn:()=>focusQa('task')}
+  ];
+  if(slides.length>1)acts.push({label:`Tips (${idx+1}/${slides.length})`,fn:()=>{tlStartSlide=(idx+1)%slides.length;tlStartPop=true;timelineStarterBuddy()}});
+  const el=buildBuddyDOM({
+    id:'mkTlStartBuddy',who:tlStartWho,tone:cur.tone,tag:cur.tag,mood:cur.mood,
+    title:cur.title,sub:cur.sub,acts,count:slides.length,activeIdx:idx,pop:tlStartPop,
+    onAva:()=>{tlStartSlide=(idx+1)%slides.length;tlStartPop=true;timelineStarterBuddy()},
+    onDot:i=>{tlStartSlide=i;tlStartPop=true;timelineStarterBuddy()},
+    onHide:()=>{setVal('rencala.mk.tlStartHide','1');timelineStarterBuddy()}
+  });
+  tlStartPop=false;
+  el.dataset.mkSig=sig;
+  tb.insertAdjacentElement('afterend',el);
+  if(typeof fitTlHeight==='function')requestAnimationFrame(fitTlHeight);
+}
+
+function tick(){
+  const onWorkCanvas=typeof S!=='undefined'&&(S.view==='timeline'||S.view==='board');
+  empties();greet();overviewBuddy();riskBuddy();paramsBuddy();adminBuddy();timelineStarterBuddy();modalDecor();searchEmpty();trouble();celebrate();
+  const isRo=document.body.classList.contains('ro')||(typeof S!=='undefined'&&typeof ROLE!=='undefined'&&ROLE.canEdit&&S.cur&&!ROLE.canEdit(S.cur));
+  if(popKind==='tour'&&(isRo||onWorkCanvas))close();
+  const w=$q('#rcWelcome'),busy=$q('#rencalaHelpBackdrop.is-open')||(w&&getComputedStyle(w).display!=='none'&&getComputedStyle(w).visibility!=='hidden');
+  if(!pop&&!busy&&!isRo&&!onWorkCanvas&&!get('rencala.mk.tour')&&S.view==='dash')tour(0);
+}
+const viewEl=document.getElementById('view');if(viewEl)new MutationObserver(()=>{empties();greet();overviewBuddy();riskBuddy();paramsBuddy();adminBuddy();timelineStarterBuddy()}).observe(viewEl,{childList:true,subtree:true});
+const gsEl=document.getElementById('gsRes');if(gsEl)new MutationObserver(searchEmpty).observe(gsEl,{childList:true,subtree:true});
+new MutationObserver(modalDecor).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+setInterval(tick,1200);
 })();

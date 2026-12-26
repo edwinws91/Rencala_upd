@@ -518,7 +518,7 @@ function render(){
   HM=holMap();schedule();document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   $("#ptitle").textContent=S.view==='home'?'Beranda':S.view==='admin'?'Admin':S.view==='params'?'Kalender proyek':curP.name;
   $('#goPar').classList.toggle('on',S.view==='params');$('#goAdmin').classList.toggle('on',S.view==='admin');$('#goAdmin').hidden=false;if(S.view==='params'||S.view==='admin')$('#grpSet').open=true;
-  {const LKD=LOCKED(),PJ=S.view==='dash'||S.view==='board'||S.view==='timeline'||S.view==='risk';$('#addTask').hidden=S.view==='params'||LKD||curPar;$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;if($('#dlExport'))$('#dlExport').hidden=!PJ||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;{const ap=$('#archProj'),canArch=typeof isArchAdmin==='function'&&isArchAdmin();if(ap){ap.hidden=S.view==='params'||LKD||!PJ||!canArch;ap.textContent=curP&&curP.archived?'Pulihkan dari arsip':'Arsipkan proyek';}}{const pb=$('#pwBtn'),l=LK[curP.id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.innerHTML=l&&l.locked?ICO_LOCK+' <span>Password</span>':ICO_UNLOCK+' <span>Beri password</span>';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.innerHTML=ICO_LOCK+' '+(l&&l.ok?'Dikunci · terbuka di perangkat ini':'Dikunci')}}
+  {const LKD=LOCKED(),PJ=S.view==='dash'||S.view==='board'||S.view==='timeline'||S.view==='risk';$('#addTask').hidden=S.view==='params'||LKD||curPar;$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;if($('#dlExport'))$('#dlExport').hidden=!PJ||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;if($('#fs'))$('#fs').value=FS;{const ap=$('#archProj'),canArch=typeof isArchAdmin==='function'&&isArchAdmin();if(ap){ap.hidden=S.view==='params'||LKD||!PJ||!canArch;ap.textContent=curP&&curP.archived?'Pulihkan dari arsip':'Arsipkan proyek';}}{const pb=$('#pwBtn'),l=LK[curP.id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.innerHTML=l&&l.locked?ICO_LOCK+' <span>Password</span>':ICO_UNLOCK+' <span>Beri password</span>';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.innerHTML=ICO_LOCK+' '+(l&&l.ok?'Dikunci · terbuka di perangkat ini':'Dikunci')}}
   {const H=S.view==='home'||S.view==='admin',HT=H||S.view==='params';if(PD&&S.view!=='params'){const dd=parDirty();PD=null;if(dd)toast('Perubahan kalender yang belum disimpan dibuang')}document.querySelector('.tabs').hidden=HT;$('#addProjHome').hidden=S.view!=='home';document.querySelector('.crumb').innerHTML=crumbHTML(curP);$('#goHome').classList.toggle('on',H);
     {const ab=$('#archBanner'),at=$('#archBannerTxt'),arb=$('#archRestoreBtn');if(ab){const show=!HT&&!LOCKED()&&!!(curP&&curP.archived),canArch=typeof isArchAdmin==='function'&&isArchAdmin();ab.hidden=!show;if(arb)arb.hidden=!canArch;if(show&&at)at.innerHTML=`Proyek ini berada di <strong>Arsip</strong>${curP.archAt?' (diarsipkan '+dmy(curP.archAt)+')':''}.${canArch?' Tidak dihitung di ringkasan proyek aktif.':' Hubungi Admin untuk memulihkan.'}`}}
     const tDash=document.querySelector('.tab[data-v="dash"]'),tBoard=document.querySelector('.tab[data-v="board"]'),tTl=document.querySelector('.tab[data-v="timeline"]');
@@ -750,22 +750,38 @@ $('#view').addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();const L=[...document.querySelectorAll(`.tl-row [data-f='${el.dataset.f}']:not([readonly])`)],nx=L[L.indexOf(el)+1],r=nx&&nx.closest('[data-id]');ENT=r?{id:r.dataset.id,f:nx.dataset.f}:null;DID=0;el.blur();if(!DID&&nx)nx.focus()}
 });
 function quickAdd(){
-  const g=i=>$('#'+i).value.trim(),name=g('qaName'),bad=i=>{$('#'+i).style.borderColor='#C9372C';$('#'+i).focus()};
+  const g=i=>($('#'+i)?$('#'+i).value:'').trim(),name=g('qaName'),bad=i=>{$('#'+i).style.borderColor='#C9372C';$('#'+i).focus()};
   if(!name){$('#qaName').focus();return}
   const type=$('#qaType').value,p=proj(),ts=tasks().sort(byOrd),last=ts[ts.length-1];
   let s=g('qaSt')?pDMY(g('qaSt')):today,e=g('qaEn')?pDMY(g('qaEn')):null;
   if(s==null)return bad('qaSt');if(g('qaEn')&&e==null)return bad('qaEn');
   s=nextWork(s);if(e!=null&&e<s)return bad('qaEn');
   const dur=type==='milestone'?0:e!=null?Math.max(1,workdays(s,e)):(parseInt(g('qaDur'))||3);
+  const rawStat=($('#qaStat')||{}).value||'open';
+  const rawProg=g('qaProg')===''?null:Math.max(0,Math.min(100,parseInt(g('qaProg'),10)||0));
+  const prog=type==='phase'||type==='milestone'?0:(rawProg!=null?rawProg:(rawStat==='done'?100:0));
+  const stat=type==='phase'?'open':rawStat;
   const par=type==='phase'?'':last?(last.type==='phase'?last.id:last.parent||''):'';
   if(par)S.collapsed[par]=false;
   p.n=(p.n||0)+1;
-  S.tasks.push({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1,type,title:name,status:'todo',stat:($('#qaStat')||{}).value||'open',prio:'sedang',start:fd(s),end:fd(dur>0?stepWork(s,dur-1):s),dur,who:'',prog:0,pred:g('qaPred').replace(/[^A-Za-z0-9,+\- ]/g,''),parent:par});
+  S.tasks.push({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1,type,title:name,status:prog>=100?'done':prog>0?'doing':'todo',stat,prio:'sedang',start:fd(s),end:fd(dur>0?stepWork(s,dur-1):s),dur,who:'',prog,pred:type==='phase'?'':g('qaPred').replace(/[^A-Za-z0-9,+\- ]/g,''),parent:par});
   {const nt=S.tasks[S.tasks.length-1];if(nt&&nt.stat!=='open')nt.sm=true}
   BOT=1;render();$('#qaName').focus();
 }
+function syncQaTypeUI(){
+  const sel=$('#qaType');if(!sel)return;
+  const t=sel.value,nm=$('#qaName'),du=$('#qaDur'),en=$('#qaEn'),pgEl=$('#qaProg'),pr=$('#qaPred'),st=$('#qaStat');
+  const dis=(el,off)=>{if(!el)return;el.disabled=off;el.classList.toggle('ro',off);if(off)el.value=''};
+  if(nm)nm.placeholder=t==='phase'?'Tambah fase, lalu tekan Enter':t==='milestone'?'Tambah milestone, lalu tekan Enter':'Tambah aktivitas, lalu tekan Enter';
+  dis(du,t==='milestone'||t==='phase');
+  dis(en,t==='milestone'||t==='phase');
+  dis(pgEl,t==='milestone'||t==='phase');
+  dis(pr,t==='phase');
+  if(st){st.disabled=t==='phase';if(t==='phase')st.value='open'}
+}
 const tr=s=>s;
-$('#view').addEventListener('keydown',e=>{if(/^qa(Name|Dur|St|En|Pred)$/.test(e.target.id)){if(e.key==='Enter'){e.preventDefault();quickAdd()}if(e.key==='Escape')e.target.value=''}});
+$('#view').addEventListener('keydown',e=>{if(/^qa(Name|Dur|St|En|Prog|Pred)$/.test(e.target.id)){if(e.key==='Enter'){e.preventDefault();quickAdd()}if(e.key==='Escape')e.target.value=''}});
+$('#view').addEventListener('change',e=>{if(e.target&&e.target.id==='qaType')syncQaTypeUI()});
 $('#view').addEventListener('click',e=>{if(e.target.closest('#qaPlus'))quickAdd()});
 $('#view').addEventListener('pointerdown',e=>{
   const el=e.target.closest('.bar,.ms');if(!el||e.button)return;
