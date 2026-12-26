@@ -414,7 +414,7 @@ function gsItemHTML(it,idx,q){
   const tags=[];
   if(it.arch)tags.push(`<span class="arch-tag">Arsip</span>`);
   if(it.locked)tags.push(`<span class="rkc" style="color:#475569;background:#F1F5F9">Terkunci</span>`);
-  if(it.kind==='task'&&it.stat)tags.push(`<span class="sx" data-st="${esc(it.stat)}" style="font-size:10.5px">${esc(ST[it.stat]||it.stat)}</span>`);
+  if(it.kind==='task'&&it.stat)tags.push(`<span class="sx" data-st="${esc(it.stat)}" style="font-size:12px">${esc(ST[it.stat]||it.stat)}</span>`);
   if(isR)tags.push(`<span class="rkc" style="color:${rc[1]};background:${rc[2]}">${esc(it.done?'Selesai':rc[0])}</span>`);
   return `<button type="button" class="gs-item" role="option" data-gs-idx="${idx}">
     <span class="gs-ico${isP?'':' soft'}" style="${icoStyle}">${esc(ico)}</span>

@@ -26,8 +26,8 @@ const css=document.createElement('style');css.textContent=`
 .mk-card{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:flex-start!important;gap:24px!important;box-sizing:border-box;width:auto;max-width:600px!important;min-height:0;margin:24px auto!important;padding:20px 28px 0!important;background:var(--surface,#fff)!important;border:1px solid var(--line,#e4e7ec)!important;border-radius:16px!important;text-align:left!important;overflow:hidden}
 .mk-card .mk-col{flex:1;min-width:0;align-self:center;padding:4px 0 24px;text-align:left}
 .mk-card .mk-who{display:block;font-size:12px;font-weight:700;color:var(--accent,#1d4ed8);margin-bottom:4px}
-.mk-card .mk-title{display:block;font-size:17px;font-weight:700;line-height:1.35;color:var(--text,#0f172a)}
-.mk-card .mk-col p{margin:6px 0 0!important;font-size:13.5px;line-height:1.55;color:var(--muted,#64748b);text-align:left}
+.mk-card .mk-title{display:block;font-size:16px;font-weight:700;line-height:1.35;color:var(--text,#0f172a)}
+.mk-card .mk-col p{margin:6px 0 0!important;font-size:14px;line-height:1.55;color:var(--muted,#64748b);text-align:left}
 .mk-card .mk-acts{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:16px}
 @media(max-width:700px){.mk-pop{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:560px){.mk-card{flex-direction:column!important;align-items:center!important;gap:12px!important;padding:18px 18px 0!important}.mk-card .mk-col{order:-1;padding-bottom:0;align-self:stretch}}
@@ -186,7 +186,7 @@ function trouble(){
   const b=$q('#cloudBadge'),t=b&&b.classList.contains('err')?b.textContent:'';
   const kind=!navigator.onLine||/offline/i.test(t)?'off':/gagal/i.test(t)?'save':'';
   if(kind===lastErr)return;lastErr=kind;
-  if(!kind){if(popKind==='err')close();return}
+  if(!kind||kind==='off'){if(popKind==='err')close();return} /* offline cukup lewat notifikasi kecil */
   open('err',row(kind==='off'?'renca-serius':'cala-serius',kind==='off'?'Renca':'Cala',kind==='off'
     ?'Koneksi ke server terputus. Sambungkan internet, lalu muat ulang dan cek perubahan terakhirmu sudah tersimpan.'
     :'Sebagian perubahan gagal disimpan ke server. Data masih ada di browser ini. Jangan hapus data browser; cek koneksi lalu coba lagi.',100),[['Mengerti',close]]);
@@ -219,8 +219,8 @@ const klik=HTMLAnchorElement.prototype.click;
 HTMLAnchorElement.prototype.click=function(){if(this.download)unduhan(this.download);return klik.apply(this,arguments)};
 css.textContent+=`
 .mk-panel{display:flex;align-items:flex-end;gap:14px;text-align:left;padding:10px 16px 0 12px;background:var(--surface,#fff);border:1px solid var(--line,#e4e7ec);border-radius:14px;overflow:hidden}
-.mk-panel>div{align-self:center;min-width:0;padding:6px 0 14px}.mk-panel b,.mk-panel h3{display:block;margin:0 0 4px!important;padding:0!important;border:0!important;font-size:15px;color:var(--text,#0f172a)}
-.mk-panel p{margin:0!important;padding:0!important;font-size:13px;line-height:1.5;color:var(--muted,#64748b);overflow-wrap:anywhere}
+.mk-panel>div{align-self:center;min-width:0;padding:6px 0 14px}.mk-panel b,.mk-panel h3{display:block;margin:0 0 4px!important;padding:0!important;border:0!important;font-size:16px;color:var(--text,#0f172a)}
+.mk-panel p{margin:0!important;padding:0!important;font-size:14px;line-height:1.5;color:var(--muted,#64748b);overflow-wrap:anywhere}
 .mk-danger{background:color-mix(in srgb,#dc2626 7%,var(--surface,#fff));border-color:color-mix(in srgb,#dc2626 22%,transparent);margin-top:10px}
 .rcdlg-box>.mk-danger{margin:14px 14px 12px}.mk-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mk-dl{position:fixed;z-index:10060;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));box-shadow:0 12px 32px rgba(15,23,42,.18)}
@@ -305,7 +305,7 @@ css.textContent+=`
 .mk-buddy.is-indigo .mk-buddy-name{color:#4338CA}
 .mk-buddy.is-lock .mk-buddy-name{color:#475569}
 .mk-buddy-tag{
-  font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;
+  font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;
   background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.08);color:#334155;
 }
 .mk-buddy-title{
@@ -313,14 +313,14 @@ css.textContent+=`
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .mk-buddy-sub{
-  margin:0;font-size:13px;line-height:1.4;color:#475569;max-width:72ch;
+  margin:0;font-size:14px;line-height:1.4;color:#475569;max-width:72ch;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .mk-buddy-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;min-height:26px}
 .mk-buddy-acts{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;overflow:hidden}
 .mk-bact{
   appearance:none;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.9);
-  color:#1E293B;font:inherit;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap;
+  color:#1E293B;font:inherit;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;
   padding:6px 10px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
   transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
 }
@@ -372,11 +372,11 @@ css.textContent+=`
   .mk-buddy-ava::before{width:92px;height:92px;bottom:6px}
   .mk-buddy-ava .mk-face{width:96px!important}
   .mk-buddy-body{padding:10px 18px 10px 0;gap:3px}
-  .mk-buddy-title{font-size:13.5px}
-  .mk-buddy-sub{font-size:11.5px;-webkit-line-clamp:2}
+  .mk-buddy-title{font-size:14px}
+  .mk-buddy-sub{font-size:12px;-webkit-line-clamp:2}
   .mk-buddy-acts{overflow-x:auto;scrollbar-width:none}
   .mk-buddy-acts::-webkit-scrollbar{display:none}
-  .mk-bact{font-size:11px;padding:5px 8px}
+  .mk-bact{font-size:12px;padding:5px 8px}
   .mk-buddy-dots{display:none}
 }
 @media(prefers-reduced-motion:reduce){.mk-buddy-ava .mk-face,.mk-buddy-ava.pop .mk-face,.mk-pulse{animation:none!important;transition:none!important}}
@@ -452,16 +452,16 @@ function overviewBuddy(){
   const nm=ovWho==='cala'?'Cala':'Renca';
   if(isLock){
     slides.push({tone:'lock',tag:'Proyek terkunci',mood:'lock',
-      title:'Detail proyek ini sedang dilindungi',
-      sub:'Masukkan kode akses bila ingin melihat aktivitas, jadwal, atau catatan risiko secara penuh.'});
+      title:'Proyek ini terkunci',
+      sub:'Masukkan kode akses untuk melihat detailnya.'});
   }else if(nTotal===0&&!par){
     slides.push({tone:'info',tag:'Baru mulai',mood:'point',
-      title:'Yuk mulai isi aktivitas pertamamu!',
-      sub:'Buka tab Timeline lalu tambahkan fase atau tugas. Grafik progres dan ringkasan di sini akan terisi otomatis.'});
+      title:'Isi aktivitas pertamamu',
+      sub:'Tambahkan di Timeline, ringkasan terisi otomatis.'});
   }else if(progVal>=100){
     slides.push({tone:'ok',tag:'Selesai 100%',mood:'yay',
       title:`Keren! “${p.name}” sudah selesai 100%`,
-      sub:rOpenCount?`Tinggal tutup ${rOpenCount} risiko/isu yang masih terbuka supaya laporan benar-benar bersih.`:'Semua aktivitas beres dan tidak ada tenggat tertinggal. Siap dibagikan ke tim!'});
+      sub:rOpenCount?`Tinggal tutup ${rOpenCount} risiko/isu terbuka.`:'Semua beres, siap dibagikan ke tim.'});
   }else{
     if(odCount>0){
       const sample=par?(st.lateChildren&&st.lateChildren[0]?st.lateChildren[0].p.name:''):(odList[0]?odList[0].title:'');
@@ -472,26 +472,26 @@ function overviewBuddy(){
     if(rHighCount>0){
       slides.push({tone:'indigo',tag:'Waspada risiko',mood:'discuss',
         title:`${rHighCount} risiko dampak tinggi masih terbuka`,
-        sub:'Pastikan PIC dan tindak lanjutnya sudah jelas di tab Risiko & isu agar target proyek tetap aman.'});
+        sub:'Pastikan PIC dan tindak lanjutnya jelas.'});
     }else if(rOpenCount>0){
       slides.push({tone:'indigo',tag:'Pantauan risiko',mood:'note',
         title:`Ada ${rOpenCount} risiko / isu yang sedang dipantau`,
-        sub:'Bagus sudah tercatat rapi. Perbarui statusnya begitu mitigasi selesai.'});
+        sub:'Perbarui status setelah mitigasi selesai.'});
     }
     if(soonList.length>0){
       const nx=soonList.slice().sort((a,b)=>pd(a.end)-pd(b.end))[0];
       slides.push({tone:'warn',tag:'7 hari ke depan',mood:'point',
         title:`${soonList.length} target jatuh tempo minggu ini`,
-        sub:nx&&typeof dmy==='function'?`Terdekat: “${nx.title}” (${dmy(pd(nx.end))}). Cek progresnya biar tidak mepet.`:'Pastikan aktivitas minggu ini berjalan sesuai rencana.'});
+        sub:nx&&typeof dmy==='function'?`Terdekat: “${nx.title}” (${dmy(pd(nx.end))}).`:'Pastikan aktivitas minggu ini berjalan sesuai rencana.'});
     }
     if(!odCount&&!soonList.length&&!rHighCount){
       slides.push({tone:'ok',tag:'Sesuai jalur',mood:'cheer',
         title:`Mantap! Progres ${progVal}% berjalan lancar`,
-        sub:par?`${st.childCount} Child Project terpantau aman tanpa tenggat terlambat.`:'Tidak ada aktivitas yang terlambat saat ini. Pertahankan progres kerja tim!'});
+        sub:par?`${st.childCount} Child Project terpantau aman tanpa tenggat terlambat.`:'Tidak ada yang terlambat. Pertahankan!'});
     }
     slides.push({tone:'info',tag:'Tips cepat',mood:'coffee',
-      title:progVal<50?'Bagikan update singkat ke tim tanpa repot':'Jaga fokus sampai garis finis',
-      sub:'Klik “Salin ringkasan” di atas untuk format siap tempel ke WhatsApp atau Email.'});
+      title:progVal<50?'Bagikan update ke tim':'Jaga fokus sampai garis finis',
+      sub:'Klik “Salin ringkasan” untuk WhatsApp atau Email.'});
   }
   const idx=((ovSlide%slides.length)+slides.length)%slides.length;
   const cur=slides[idx];
@@ -587,7 +587,7 @@ function riskBuddy(){
     if(!openR.length){
       slides.push({tone:'ok',tag:'Semua selesai',mood:'yay',
         title:`Semua ${doneCnt} risiko & isu sudah selesai!`,
-        sub:'Catatan ini masih tersimpan rapi sebagai pelajaran proyek berikutnya. Klik “Tampilkan yang selesai” untuk melihat riwayatnya.'});
+        sub:'Lihat riwayat lewat “Tampilkan yang selesai”.'});
     }else if(highOpen.length>0){
       const top=highOpen[0].r;
       slides.push({tone:'bad',tag:'Prioritas utama',mood:'serious',
@@ -601,22 +601,22 @@ function riskBuddy(){
     }else{
       slides.push({tone:'indigo',tag:'Terkendali',mood:'note',
         title:`${openR.length} risiko & isu aktif dalam pantauan`,
-        sub:'Belum ada yang berdampak tinggi. Arahkan kursor atau klik sel di Matriks Risiko 3×3 untuk melihat reaksi cepat.'});
+        sub:'Belum ada dampak tinggi. Klik sel matriks untuk menyaring.'});
     }
     if(noPic.length>0){
       slides.push({tone:'warn',tag:'Lengkapi PIC',mood:'discuss',
         title:`${noPic.length} item terbuka belum punya PIC`,
-        sub:'Menentukan penanggung jawab membuat tindak lanjut jauh lebih cepat dieksekusi.'});
+        sub:'Tentukan PIC agar cepat ditindaklanjuti.'});
     }
     if(noTask.length>0){
       slides.push({tone:'info',tag:'Hubungkan aktivitas',mood:'point',
         title:`${noTask.length} item belum dikaitkan ke aktivitas Timeline`,
-        sub:'Kaitkan risiko ke tugas terkait supaya langsung terlihat saat membuka detail jadwal.'});
+        sub:'Kaitkan agar terlihat di detail jadwal.'});
     }
     if(doneCnt>0&&openR.length>0){
       slides.push({tone:'ok',tag:'Progres bagus',mood:'cheer',
         title:`${doneCnt} item sudah berhasil diselesaikan`,
-        sub:`Tinggal ${openR.length} lagi. Klik sel di Matriks 3×3 untuk menyaring berdasarkan dampak & status.`});
+        sub:`Tinggal ${openR.length} lagi.`});
     }
   }
   const idx=((rkSlide%slides.length)+slides.length)%slides.length;
@@ -671,8 +671,8 @@ css.textContent+=`
   background:linear-gradient(125deg,#F8FAFC 0%,#ECFDF5 62%,#D1FAE5 100%);
 }
 .mk-mhead .mk-face{flex:none;margin-bottom:0}
-.mk-mhead .mk-mhtx{align-self:center;padding:8px 0;min-width:0;flex:1;font-size:12.5px;line-height:1.4;color:#334155}
-.mk-mhead .mk-mhtx b{display:block;font-size:11.5px;font-weight:800;color:#1D4ED8;margin-bottom:1px;letter-spacing:.01em}
+.mk-mhead .mk-mhtx{align-self:center;padding:8px 0;min-width:0;flex:1;font-size:12px;line-height:1.4;color:#334155}
+.mk-mhead .mk-mhtx b{display:block;font-size:12px;font-weight:800;color:#1D4ED8;margin-bottom:1px;letter-spacing:.01em}
 .mk-mhead.is-cala .mk-mhtx b{color:#047857}
 #ovDigest .mk-mhead{margin:10px 14px 0}
 .mk-gs-empty{
@@ -683,7 +683,7 @@ css.textContent+=`
 }
 .mk-gs-empty>div{align-self:center;padding-bottom:14px;text-align:left;min-width:0}
 .mk-gs-empty b{display:block;font-size:12px;font-weight:800;color:#1D4ED8;margin-bottom:2px}
-.mk-gs-empty span{display:block;font-size:12.5px;color:#475569;line-height:1.45}
+.mk-gs-empty span{display:block;font-size:12px;color:#475569;line-height:1.45}
 @media print{.mk-mhead,.mk-gs-empty,#mkTlStartBuddy,#mkTlStartPill{display:none!important}}
 #mkTlStartBuddy,#mkTlStartPill{margin:0 0 10px}`;
 
@@ -703,7 +703,7 @@ function paramsBuddy(){
       sub:`Saat ini ${wdCount} hari kerja/minggu (${yr}) · Cuti bersama ${P.cuti?'aktif sebagai libur':'tetap dihitung kerja'}.`},
     {tone:'ok',tag:'Tips jadwal',mood:'coffee',
       title:'Perubahan kalender langsung dipakai proyek',
-      sub:'Hari non-kerja otomatis dilewati saat menghitung durasi aktivitas dan menandai kolom akhir pekan/libur.'}
+      sub:'Hari libur otomatis dilewati saat menghitung durasi.'}
   ];
   const idx=((parSlide%slides.length)+slides.length)%slides.length;
   const cur=slides[idx];
@@ -745,14 +745,14 @@ function adminBuddy(){
   if(pend>0){
     slides.push({tone:'warn',tag:'Perlu tinjauan',mood:'note',
       title:`Ada ${pend} permintaan akses menunggu persetujuan`,
-      sub:'Cek tab Persetujuan di bawah supaya tim bisa segera bekerja sesuai izinnya.'});
+      sub:'Cek tab Persetujuan di bawah.'});
   }
   slides.push({tone:'indigo',tag:'Pusat kontrol',mood:'guide',
     title:`${totP} proyek terpantau di Admin Control Center`,
-    sub:'Kelola visibilitas, kode akses, password proyek, dan cadangan data JSON dari satu tempat.'});
+    sub:'Kelola akses dan cadangan data di satu tempat.'});
   slides.push({tone:'ok',tag:'Tips keamanan',mood:'serious',
     title:'Unduh cadangan JSON sebelum ubah massal',
-    sub:'Pastikan titik simpan berwarna hijau di header sebelum mencabut akses atau menghapus proyek.'});
+    sub:'Pastikan titik simpan di header sudah hijau.'});
   const idx=((admSlide%slides.length)+slides.length)%slides.length;
   const cur=slides[idx];
   const sig=['adm',admWho,idx,hidden?1:0,pend,totP].join('|');
@@ -834,10 +834,10 @@ function timelineStarterBuddy(){
   const slides=[
     {tone:'info',tag:'Mulai Timeline',mood:'guide',
       title:'Timeline masih kosong',
-      sub:'Mulai dari satu Fase, lalu tambahkan aktivitas di bawahnya.'},
-    {tone:'indigo',tag:'Tips tambah cepat',mood:'note',
-      title:'Pilih tipe di baris bawah',
-      sub:'Pilih Aktivitas, Milestone, atau Fase di samping nama. Nomor ID dipakai di kolom Pred.'}
+      sub:'Buat fase dulu, lalu isi aktivitasnya.'},
+    {tone:'indigo',tag:'Tips',mood:'note',
+      title:'Tambah lebih cepat',
+      sub:'Pilih tipe di samping nama. ID dipakai di kolom Pred.'}
   ];
   const idx=((tlStartSlide%slides.length)+slides.length)%slides.length;
   const cur=slides[idx];
@@ -857,10 +857,10 @@ function timelineStarterBuddy(){
     if(nmEl){nmEl.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>nmEl.focus(),120)}
   };
   const acts=[
-    {label:'+ Buat fase pertama',pri:true,fn:()=>focusQa('phase')},
-    {label:'+ Tambah aktivitas',fn:()=>focusQa('task')}
+    {label:'+ Fase',pri:true,fn:()=>focusQa('phase')},
+    {label:'+ Aktivitas',fn:()=>focusQa('task')}
   ];
-  if(slides.length>1)acts.push({label:`Tips (${idx+1}/${slides.length})`,fn:()=>{tlStartSlide=(idx+1)%slides.length;tlStartPop=true;timelineStarterBuddy()}});
+  if(slides.length>1)acts.push({label:`Tips ${idx+1}/${slides.length}`,fn:()=>{tlStartSlide=(idx+1)%slides.length;tlStartPop=true;timelineStarterBuddy()}});
   const el=buildBuddyDOM({
     id:'mkTlStartBuddy',who:tlStartWho,tone:cur.tone,tag:cur.tag,mood:cur.mood,
     title:cur.title,sub:cur.sub,acts,count:slides.length,activeIdx:idx,pop:tlStartPop,

@@ -411,7 +411,7 @@
           '<div class="qe-step-row"><button type="button" data-step="-10">-10%</button><button type="button" data-step="-5">-5%</button><button type="button" data-step="5">+5%</button><button type="button" data-step="10">+10%</button></div>'+
           '<div class="qe-chips" style="margin-top:8px">'+[0,25,50,75,100].map(v=>'<button type="button" data-p="'+v+'" class="'+(v===p?'on':'')+'">'+v+'%</button>').join('')+'</div>':'')+
         (t.type!=='phase'?'<div class="qe-lab"><span>Status</span></div><div class="qe-chips">'+statKeys.map(k=>'<button type="button" data-s="'+esc(k)+'" class="'+(k===cur?'on':'')+'">'+esc(ST[k])+'</button>').join('')+'</div>':'')+
-        (t.type==='phase'?'<p style="font-size:13px;color:#64748B;margin:14px 0 0">Progres fase dihitung otomatis dari seluruh aktivitas di dalamnya.</p>':'')+
+        (t.type==='phase'?'<p style="font-size:14px;color:#64748B;margin:14px 0 0">Progres fase dihitung otomatis dari seluruh aktivitas di dalamnya.</p>':'')+
         '<div class="qe-act"><button type="button" data-a="d">Edit lengkap</button><button type="button" class="pri" data-a="x">Selesai</button></div></div>';
     }
     draw();
