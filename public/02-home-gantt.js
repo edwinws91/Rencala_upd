@@ -323,8 +323,10 @@ function bnRes(){
   const L=bnSort(BA.filter(x=>(sc==='arch'?true:bnIn(x.s,hp.f))&&(!q||bnHay(x).includes(q))),hp.sort);
   if(!L.length)return `<div class="bn-empty-res empty">${sc==='arch'?'Belum ada proyek di Arsip atau tidak ada yang cocok dengan pencarian.':'Tidak ada proyek yang cocok dengan pencarian atau filter ini.'}<br><br><div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn ghost" data-bnclear>Hapus filter</button>${sc==='active'?`<button type="button" class="btn ghost" data-open-gs="1"${q?` data-gs-q="${qa(bnQ.trim())}"`:''}>Cari di aktivitas &amp; risiko…</button>`:''}</div></div>`;
   const countTxt=sc==='arch'?`${L.length} proyek di Arsip`:(realCount===0?`${L.length} proyek contoh · belum ada proyek Anda`:`${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · disematkan di atas':''}`);
+  const hasFilter=sc==='active'&&(hp.f!=='all'||!!q);
+  const resetLink=hasFilter?` <button type="button" class="bn-reset-link" data-bnclear>Reset filter</button>`:'';
   const yourBox=(sc==='active'&&realCount===0&&!q&&hp.f==='all')?bnYourEmptyBox():'';
-  return `<div class="bn-count">${countTxt}</div>`+(hp.mode==='card'?`<div class="pcs">${L.map(bnCard).join('')}</div>`:bnCrTable(L))+yourBox;
+  return `<div class="bn-count"><span>${countTxt}</span>${resetLink}</div>`+(hp.mode==='card'?`<div class="pcs">${L.map(bnCard).join('')}</div>`:bnCrTable(L))+yourBox;
 }
 function bnUserName(){
   try{return (localStorage.getItem('rencala.me')||'').trim().split(/\s+/)[0]||''}catch(_){return ''}
@@ -497,19 +499,47 @@ function home(){
       const isOn=trF==='prio:'+k;
       return `<div class="bn-pr-row is-click ${cls}${isOn?' is-on':''}" data-trfilter="prio:${k}" role="button" tabindex="0" aria-pressed="${isOn}" title="Tampilkan aktivitas belum selesai berprioritas ${lbl}"><span class="bn-pr-lbl"><i></i>${lbl}</span><div class="bn-pr-track"><b style="width:${pct}%;background:${col}"></b></div><span class="bn-pr-val">${v}</span><span class="bn-pr-pct">${pct}%</span></div>`;
     }).join('');
+    /* Beban tim (Asana Workload / Jira Assignee Statistics) */
+    const whoMap=new Map();
+    let unassignedOpen=0;
+    allTasks.forEach(t=>{
+      const raw=(t.who||'').trim();
+      const sk=stCnt[t.stat]!==undefined?t.stat:'open';
+      if(!raw){if(sk!=='done')unassignedOpen++;return}
+      const key=raw.toLowerCase();
+      if(!whoMap.has(key))whoMap.set(key,{name:raw,done:0,prog:0,pend:0,open:0,late:0,tot:0});
+      const o=whoMap.get(key);
+      o[sk]++;o.tot++;
+      if(sk!=='done'&&t.end&&pd(t.end)<today)o.late++;
+    });
+    const whoList=[...whoMap.values()].sort((a,b)=>((b.tot-b.done)-(a.tot-a.done))||(b.late-a.late)||a.name.localeCompare(b.name,'id'));
+    const whoMaxOpen=Math.max(1,...whoList.map(o=>o.tot-o.done),...whoList.map(o=>o.tot));
+    const whoIni=nm=>nm.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?';
+    const avCols=['#1D4ED8','#0F766E','#4338CA','#B45309','#BE123C','#0369A1'];
+    const whoAvCol=nm=>{let h=0;for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))>>>0;return avCols[h%avCols.length]};
+    const whoOpenCnt=o=>o.tot-o.done;
     let trDrawerHTML='';
     if(trF){
-      const [fk,fv]=trF.split(':');
+      const sepIdx=trF.indexOf(':');
+      const fk=sepIdx>-1?trF.slice(0,sepIdx):trF;
+      const fv=sepIdx>-1?trF.slice(sepIdx+1):'';
       const taskPrio=t=>{const pr=String(t.prio||'sedang').toLowerCase();return pr==='tinggi'||pr==='high'?'tinggi':pr==='rendah'||pr==='low'?'rendah':'sedang'};
       const stMeta=Object.fromEntries(segOrder.map(([k,l,c])=>[k,[l,c]]));
       const prMeta={tinggi:['Tinggi','#DC2626'],sedang:['Sedang','#D97706'],rendah:['Rendah','#15803D']};
+      const whoTarget=fk==='who'?decodeURIComponent(fv):'';
+      const whoEntry=fk==='who'&&whoTarget!=='__none'?whoMap.get(whoTarget.toLowerCase()):null;
       const matches=allTasks.filter(t=>{
-        if(fk==='stat'){const sk=stCnt[t.stat]!==undefined?t.stat:'open';return sk===fv}
-        if(fk==='prio'){const sk=stCnt[t.stat]!==undefined?t.stat:'open';return sk!=='done'&&taskPrio(t)===fv}
+        const sk=stCnt[t.stat]!==undefined?t.stat:'open';
+        if(fk==='stat')return sk===fv;
+        if(fk==='prio')return sk!=='done'&&taskPrio(t)===fv;
+        if(fk==='who'){
+          const raw=(t.who||'').trim().toLowerCase();
+          return whoTarget==='__none'?(sk!=='done'&&!raw):(raw===whoTarget.toLowerCase());
+        }
         return false;
-      }).sort((a,b)=>((a.end?pd(a.end):9e15)-(b.end?pd(b.end):9e15))||String(a.title||'').localeCompare(String(b.title||'')));
-      const dTitle=fk==='stat'?`Status: ${(stMeta[fv]||[fv])[0]}`:`Prioritas ${(prMeta[fv]||[fv])[0]} (belum selesai)`;
-      const dCol=fk==='stat'?(stMeta[fv]||['','#1D4ED8'])[1]:(prMeta[fv]||['','#1D4ED8'])[1];
+      }).sort((a,b)=>((a.stat==='done')-(b.stat==='done'))||((a.end?pd(a.end):9e15)-(b.end?pd(b.end):9e15))||String(a.title||'').localeCompare(String(b.title||'')));
+      const dTitle=fk==='stat'?`Status: ${(stMeta[fv]||[fv])[0]}`:fk==='who'?(whoTarget==='__none'?'Belum ada PIC (terbuka)':`Tugas: ${whoEntry?whoEntry.name:whoTarget}`):`Prioritas ${(prMeta[fv]||[fv])[0]} (belum selesai)`;
+      const dCol=fk==='stat'?(stMeta[fv]||['','#1D4ED8'])[1]:fk==='who'?(whoTarget==='__none'?'#64748B':whoAvCol(whoEntry?whoEntry.name:whoTarget)):(prMeta[fv]||['','#1D4ED8'])[1];
       const rowsHTML=matches.length?matches.slice(0,15).map(t=>{
         const p=pById[t.pid];if(!p)return '';
         const sk=stCnt[t.stat]!==undefined?t.stat:'open';
@@ -535,6 +565,24 @@ function home(){
         <div class="bn-td-list">${rowsHTML}</div>${moreTxt}
       </div>`;
     }
+    const whoShow=whoList.slice(0,4);
+    const whoRowsHTML=whoShow.length?whoShow.map(o=>{
+      const enc=encodeURIComponent(o.name.toLowerCase());
+      const isOn=trF==='who:'+enc;
+      const openN=whoOpenCnt(o);
+      const wScale=Math.max(12,Math.round((o.tot/whoMaxOpen)*100));
+      const segsW=[['prog','#1D4ED8',o.prog],['pend','#D97706',o.pend],['open','#94A3B8',o.open],['done','#15803D',o.done]]
+        .filter(x=>x[2]>0).map(([k,c,v])=>`<i style="flex:${v};background:${c}" title="${k}: ${v}"></i>`).join('');
+      const metaSub=o.late?`${openN} aktif · <em class="is-late">${o.late} lewat</em>`:`${openN} aktif · ${o.done} selesai`;
+      return `<button type="button" class="bn-who-row${isOn?' is-on':''}" data-trfilter="who:${enc}" aria-pressed="${isOn}" title="Lihat semua aktivitas ${qa(o.name)}">
+        <span class="bn-who-av" style="background:${whoAvCol(o.name)}" aria-hidden="true">${esc(whoIni(o.name))}</span>
+        <span class="bn-who-main">
+          <span class="bn-who-top"><b class="bn-who-nm">${esc(o.name)}</b><span class="bn-who-meta">${metaSub}</span></span>
+          <span class="bn-who-bar"><span class="bn-who-fill" style="width:${wScale}%">${segsW}</span></span>
+        </span>
+      </button>`;
+    }).join(''):'';
+    const whoUnassignedHTML=unassignedOpen>0?`<button type="button" class="bn-who-un${trF==='who:__none'?' is-on':''}" data-trfilter="who:__none" aria-pressed="${trF==='who:__none'}"><span>${unassignedOpen} tugas terbuka belum ada PIC</span><span aria-hidden="true">Lihat →</span></button>`:'';
     const openTasks=allTasks.filter(t=>t.stat!=='done'&&t.end);
     const msUp=openTasks.filter(t=>t.type==='milestone'&&pd(t.end)>=today).sort((a,b)=>pd(a.end)-pd(b.end));
     const tkUp=openTasks.filter(t=>t.type!=='milestone'&&pd(t.end)>=today).sort((a,b)=>pd(a.end)-pd(b.end));
@@ -546,21 +594,78 @@ function home(){
       const dLbl=dDiff===0?'Hari ini':dDiff===1?'Besok':dmy(pd(t.end)).slice(0,5);
       return `<div class="bn-up-item" data-bnp="${p.id}" data-bnt="${t.id}" role="button" tabindex="0" title="${qa(p.name+' · '+t.title)}"><span class="bn-up-ico${isMs?' is-ms':''}" aria-hidden="true">${isMs?'◆':'•'}</span><b class="bn-up-key">${esc(p.key+'-'+t.num)}</b><span class="bn-up-t">${esc(t.title)}</span><em class="bn-up-d${dDiff<=3?' is-soon':''}">${dLbl}</em></div>`;
     }).join(''):`<div class="bn-up-empty">Belum ada jadwal mendatang.</div>`;
+    /* Portfolio Mini-Timeline (Jira Plans / Linear Initiatives style) */
+    const rmItems=BA.filter(x=>!x.s.locked&&x.s.n>0&&isFinite(x.s.s0)&&isFinite(x.s.e0))
+      .sort((a,b)=>((a.s.prodDate||a.s.e0)-(b.s.prodDate||b.s.e0))).slice(0,6);
+    let roadmapHTML='';
+    if(rmItems.length){
+      const minT=Math.min(today,...rmItems.map(x=>x.s.s0))-3*DAY;
+      const maxT=Math.max(today+14*DAY,...rmItems.map(x=>Math.max(x.s.e0,x.s.prodDate||x.s.e0)))+5*DAY;
+      const span=Math.max(14*DAY,maxT-minT);
+      const pctOf=t=>Math.max(0,Math.min(100,((t-minT)/span)*100));
+      const todayPct=pctOf(today);
+      const mTicks=[];
+      const tdStart=new Date(minT);tdStart.setDate(1);
+      if(tdStart.getTime()<minT)tdStart.setMonth(tdStart.getMonth()+1);
+      const mNames=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      while(tdStart.getTime()<=maxT&&mTicks.length<7){
+        const mp=pctOf(tdStart.getTime());
+        if(mp>4&&mp<96)mTicks.push(`<span class="bn-rm-tick" style="left:${mp.toFixed(1)}%">${mNames[tdStart.getMonth()]}</span>`);
+        tdStart.setMonth(tdStart.getMonth()+1);
+      }
+      const rmRows=rmItems.map(({p,s})=>{
+        const lPct=pctOf(s.s0);
+        const endRef=Math.max(s.e0,s.prodDate||s.e0);
+        const rPct=pctOf(endRef);
+        const wPct=Math.max(4,rPct-lPct);
+        const barCol=s.st==='late'?'#DC2626':s.st==='done'?'#15803D':p.color||'#1D4ED8';
+        const dTxt=s.prodDate?dmy(s.prodDate).slice(0,5):dmy(s.e0).slice(0,5);
+        const stTxt=s.st==='late'?`${s.od} telat`:s.st==='done'?'Selesai':`${s.prog}%`;
+        return `<button type="button" class="bn-rm-row" data-bnopen="${p.id}" title="Buka ${qa(p.name)} (${s.prog}%)">
+          <span class="bn-rm-proj"><i class="bn-rm-dot" style="background:${p.color||'#1D4ED8'}"></i><span class="bn-rm-nm">${esc(p.name)}</span></span>
+          <span class="bn-rm-lane">
+            <span class="bn-rm-today" style="left:${todayPct.toFixed(1)}%" aria-hidden="true"></span>
+            <span class="bn-rm-bar" style="left:${lPct.toFixed(1)}%;width:${wPct.toFixed(1)}%;background:color-mix(in srgb,${barCol} 20%,#F1F5F9);border-color:color-mix(in srgb,${barCol} 45%,transparent)">
+              <i style="width:${Math.max(0,Math.min(100,s.prog||0))}%;background:${barCol}"></i>
+            </span>
+          </span>
+          <span class="bn-rm-end"><b class="${s.st==='late'?'is-late':s.st==='done'?'is-done':''}">${stTxt}</b> · ${dTxt}</span>
+        </button>`;
+      }).join('');
+      const rmCountExtra=BA.filter(x=>!x.s.locked&&x.s.n>0&&isFinite(x.s.s0)&&isFinite(x.s.e0)).length-rmItems.length;
+      const icMap='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7"/><path d="M8 12h10"/><path d="M13 17h8"/></svg>';
+      roadmapHTML=`<section class="bn-roadmap" aria-label="Peta jadwal proyek">
+        <div class="bn-rm-head">
+          <span class="bn-tr-title"><span class="bn-tr-ico is-teal">${icMap}</span>Peta jadwal proyek</span>
+          <span class="bn-rm-legend"><i class="bn-rm-tline" aria-hidden="true"></i>Hari ini (${dmy(today).slice(0,5)})${rmCountExtra>0?` · +${rmCountExtra} proyek lain`:''}</span>
+        </div>
+        <div class="bn-rm-scale"><span></span><div class="bn-rm-axis">${mTicks.join('')}<span class="bn-rm-today-lbl" style="left:${todayPct.toFixed(1)}%">Hari ini</span></div><span></span></div>
+        <div class="bn-rm-list">${rmRows}</div>
+      </section>`;
+    }
     const icChart='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10Z"/></svg>';
     const icFlag='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>';
+    const icUsers='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+    const whoCardHTML=whoShow.length
+      ?`<div class="bn-tr-card bn-tr-who">
+          <div class="bn-tr-head"><span class="bn-tr-title"><span class="bn-tr-ico is-teal">${icUsers}</span>Beban tim</span><span class="bn-tr-meta">${whoList.length} PIC</span></div>
+          <div class="bn-who-list">${whoRowsHTML}</div>${whoUnassignedHTML}
+        </div>`
+      :'';
     if(tTot>0){
-      trackerHTML=`<section class="bn-tracker" aria-label="Pelacak ringkasan proyek">
+      trackerHTML=`<section class="bn-tracker${whoShow.length?' has-who':''}" aria-label="Pelacak ringkasan proyek">
         <div class="bn-tr-card">
-          <div class="bn-tr-head"><span class="bn-tr-title"><span class="bn-tr-ico is-blue">${icChart}</span>Ringkasan status</span><span class="bn-tr-chip">${donePct}% selesai</span></div>
+          <div class="bn-tr-head"><span class="bn-tr-title"><span class="bn-tr-ico is-blue">${icChart}</span>Ringkasan status</span><span class="bn-tr-meta">${donePct}% selesai</span></div>
           <div class="bn-tr-body">${donutSVG}<div class="bn-tr-legend">${legendHTML}</div></div>
         </div>
         <div class="bn-tr-card">
-          <div class="bn-tr-head"><span class="bn-tr-title"><span class="bn-tr-ico is-indigo">${icFlag}</span>Prioritas &amp; target terdekat</span><span class="bn-tr-chip">${openTot} belum selesai</span></div>
+          <div class="bn-tr-head"><span class="bn-tr-title"><span class="bn-tr-ico is-indigo">${icFlag}</span>Prioritas &amp; target</span><span class="bn-tr-meta">${openTot} terbuka</span></div>
           <div class="bn-tr-prio">${prioRows}</div>
           <div class="bn-tr-up"><div class="bn-tr-uplbl">Target berikutnya</div>${upHTML}</div>
         </div>
+        ${whoCardHTML}
         ${trDrawerHTML}
-      </section>`;
+      </section>${roadmapHTML}`;
     }
   }
   const setNameBtn=!bnUserName()&&typeof window.rcAskName==='function'?`<button type="button" class="bn-setname" data-bnaskname="1">Atur namamu</button>`:'';
