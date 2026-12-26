@@ -573,7 +573,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   function buildShell(){
     if(el.childElementCount)return;
     const logoSrc=(typeof LOGO==='string'&&LOGO)?LOGO:'';
-    el.innerHTML=`<img class="rc-wel-hero-art" src="/welcome-hero.webp" alt="" aria-hidden="true"><div class="rc-wel-card">
+    el.innerHTML=`<img class="rc-wel-hero-art" src="/welcome-hero.webp" alt="Renca dan Cala berkolaborasi mengelola jadwal proyek dan papan Kanban"><div class="rc-wel-card">
       <div class="rc-wel-left">
         <div>
           <div class="rc-wel-head">${logoSrc?`<img class="rc-wel-logo" src="${logoSrc}" alt="Rencala" width="196" height="48">`:'<span style="font-size:24px;font-weight:800;color:#0B1F44">Rencala</span>'}</div>
@@ -600,7 +600,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
         <div>
           <div class="rc-wel-acts">
             <button type="button" class="btn rc-wel-go" id="rcWelEnter" disabled>Masuk ke Beranda <span aria-hidden="true">→</span></button>
-            <button type="button" class="btn ghost" id="rcWelHelp">Panduan singkat</button>
+            <button type="button" class="btn ghost" id="rcWelHelp" title="Buka panduan bersama Renca &amp; Cala">Panduan singkat</button>
           </div>
           <div class="rc-wel-trust">${ICO_SHIELD}<span>Perubahan tersimpan otomatis dan sinkron antar perangkat.</span></div>
         </div>

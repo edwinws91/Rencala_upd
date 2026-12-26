@@ -468,8 +468,9 @@
       return;
     }
     navigator.serviceWorker
-      .register('/sw.js', { scope: '/' })
+      .register('/sw.js', { scope: '/', updateViaCache: 'none' })
       .then(function (reg) {
+        if (typeof reg.update === 'function') reg.update().catch(function () {});
         if (reg.waiting) {
           showUpdateBanner(reg.waiting);
         }

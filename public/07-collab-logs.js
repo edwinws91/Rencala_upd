@@ -101,9 +101,10 @@
   let warnEl=null,by=null;
   function popupEls(){
     if(warnEl)return;const mt=document.getElementById('mt');if(!mt)return;
+    const hd=mt.closest('h3')||mt;
     by=document.createElement('small');by.className='rc-by';by.hidden=true;
     warnEl=document.createElement('div');warnEl.className='rc-warn';warnEl.hidden=true;
-    mt.insertAdjacentElement('afterend',by);by.insertAdjacentElement('afterend',warnEl);
+    hd.insertAdjacentElement('afterend',by);by.insertAdjacentElement('afterend',warnEl);
   }
   function showWarn(){
     popupEls();if(!warnEl)return;
@@ -197,7 +198,7 @@
 /* ===== Admin: log aktivitas + kunci ulang ===== */
 (function(){
   const xe=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const iso=()=>new Date().toISOString().slice(0,10);
+  const iso=()=>typeof fd==='function'&&typeof wibTodayMs==='function'?fd(wibTodayMs()):new Date().toISOString().slice(0,10);
   const slug=n=>String(n||'rencala').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'rencala';
 
   {const ov=document.getElementById('ovTask');let was=false;new MutationObserver(()=>{const on=ov.classList.contains('on');if(on&&!was)CKEDIT=null;was=on}).observe(ov,{attributes:true,attributeFilter:['class']})}
@@ -395,14 +396,24 @@
     }
   }
 
-  /* --- timeline: ID berwarna sesuai fase (satu nomor saja, dipakai kolom Pred.) --- */
+  /* --- timeline: ID rapi & bebas salah paham warna status (satu nomor unik, dipakai kolom Pred.) --- */
+  const PHASE_COLS=['#3B5BDB','#0E7490','#6D28D9','#475569','#0369A1','#86198F'];
   function wbs(){
-    const all=S.tasks.filter(t=>t.pid===S.cur).sort(byOrd),m={};let k=-1;
-    all.forEach(t=>{if(t.type==='phase'){k++;m[t.id]=COLS[k%COLS.length]}else if(t.parent&&m[t.parent])m[t.id]=m[t.parent]});
+    const all=S.tasks.filter(t=>t.pid===S.cur).sort(byOrd),m={},byId={},nm={};let k=-1;
+    all.forEach(t=>{byId[t.id]=t;if(t.type==='phase'){k++;m[t.id]=PHASE_COLS[k%PHASE_COLS.length];nm[t.id]=tr(t.title)}else if(t.parent&&m[t.parent])m[t.id]=m[t.parent]});
     document.querySelectorAll('.tl-left[data-id]').forEach(r=>{
-      const c=m[r.dataset.id],i=r.querySelector('.idc i');if(!i)return;
+      const t=byId[r.dataset.id],c=m[r.dataset.id],i=r.querySelector('.idc i');if(!i||!t)return;
+      const isPh=t.type==='phase';
       r.style.boxShadow='';
-      i.style.cssText=c?'background:'+c+'1A;color:'+c+';font-weight:700;border-radius:6px;padding:0 6px;font-style:normal':'';
+      i.style.cssText='';
+      i.classList.toggle('is-phase',isPh&&!!c);
+      i.classList.toggle('is-child',!isPh&&!!c);
+      i.classList.toggle('is-plain',!c);
+      if(c)i.style.setProperty('--ph-c',c);
+      else i.style.removeProperty('--ph-c');
+      const full=keyOf(t);
+      const pName=!isPh&&t.parent?nm[t.parent]:'';
+      i.title=isPh?`Fase · ID ${t.num} (${full})`:`ID ${t.num} (${full})${pName?' · Fase: '+pName:''}`;
     });
   }
 

@@ -425,7 +425,7 @@
   }
 
   /* -------------------------------------------------------------------------
-   * Enhancement 1: Panel "Ritme & Kesiapan Jadwal"
+   * Enhancement 1: Panel "Status Jadwal"
    * ------------------------------------------------------------------------- */
   function normalizeToIso(value) {
     if (value == null || value === '') return '';
@@ -482,16 +482,22 @@
     }
 
     let tone = 'calm';
-    let label = 'Ritme Terjaga';
-    let narrative = 'Alur kerja bergerak selaras dengan rencana tanpa hambatan tenggat yang mendesak.';
+    let label = 'Sesuai jadwal';
+    let narrative = 'Semua aktivitas berjalan sesuai jadwal dan belum ada yang melewati tenggat.';
     if (overdue > 0) {
       tone = overdue >= 3 ? 'alert' : 'watch';
-      label = overdue >= 3 ? 'Perlu Perhatian Segera' : 'Perlu Penyesuaian Halus';
-      narrative = `${overdue} aktivitas melewati tanggal rencana (acuan ${wibTodayDMY()} WIB). Pertimbangkan penyesuaian urutan atau geser jadwal bertahap.`;
+      label = overdue >= 3 ? 'Perlu tindakan segera' : 'Ada keterlambatan';
+      narrative = `${overdue} aktivitas sudah lewat tenggat (per ${wibTodayDMY()} WIB). Sebaiknya cek prioritas atau perbarui jadwalnya.`;
     } else if (dueSoon > 0 || unlinked > 2) {
       tone = 'watch';
-      label = 'Menjelang Titik Pantau';
-      narrative = `${dueSoon} aktivitas mendekati tenggat dalam 3 hari ke depan dan ${unlinked} aktivitas berdiri tanpa predecessor.`;
+      label = 'Perlu dicek';
+      if (dueSoon > 0 && unlinked > 2) {
+        narrative = `${dueSoon} aktivitas jatuh tempo dalam 3 hari ke depan dan ${unlinked} aktivitas belum memiliki keterkaitan (predecessor).`;
+      } else if (dueSoon > 0) {
+        narrative = `${dueSoon} aktivitas jatuh tempo dalam 3 hari ke depan. Pastikan progresnya tetap aman.`;
+      } else {
+        narrative = `${unlinked} aktivitas belum memiliki keterkaitan (predecessor) dengan aktivitas lain.`;
+      }
     }
 
     return { tone, label, narrative, overdue, dueSoon, unlinked, completed, total: items.length };
@@ -503,15 +509,15 @@
     wrap.className = 'rc-pulse-card';
     wrap.innerHTML = `
       <div class="rc-pulse-head">
-        <h3>Ritme &amp; Kesiapan Jadwal</h3>
+        <h3>Status Jadwal</h3>
         <span class="rc-pulse-pill ${r.tone}">${r.label}</span>
       </div>
       <p class="rc-pulse-lead">${r.narrative}</p>
       <div class="rc-pulse-grid">
-        <div class="rc-pulse-item"><small>Melewati tenggat</small><b>${r.overdue} aktivitas</b></div>
-        <div class="rc-pulse-item"><small>Tenggat ≤ 3 hari</small><b>${r.dueSoon} aktivitas</b></div>
-        <div class="rc-pulse-item"><small>Belum tertaut rantai</small><b>${r.unlinked} aktivitas</b></div>
-        <div class="rc-pulse-item"><small>Tuntas</small><b>${r.completed} / ${r.total}</b></div>
+        <div class="rc-pulse-item"><small>Terlambat</small><b>${r.overdue} aktivitas</b></div>
+        <div class="rc-pulse-item"><small>Jatuh tempo ≤ 3 hari</small><b>${r.dueSoon} aktivitas</b></div>
+        <div class="rc-pulse-item" title="Aktivitas tanpa predecessor maupun successor"><small>Tanpa keterkaitan</small><b>${r.unlinked} aktivitas</b></div>
+        <div class="rc-pulse-item"><small>Selesai</small><b>${r.completed} / ${r.total}</b></div>
       </div>
     `;
     return wrap;
