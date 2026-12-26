@@ -56,7 +56,7 @@
 })();
 ;
 /* Logo dan ikon disimpan terpisah agar di-cache oleh browser dan PWA. */
-const LOGO='logo.png',ICON='logo-icon.png';
+const LOGO='/logo.png',ICON='/logo-icon.png';
 ;
 /* Rencala · app.js (gabungan semua blok <script> lama, urutan eksekusi dipertahankan).
    Sengaja BUKAN modul/IIFE: beberapa bagian menimpa fungsi global (schedule, render) lewat window. */
@@ -221,9 +221,8 @@ const FIRST=(()=>{if(!SB_ON)return false;try{return !localStorage.getItem("alurk
 let gateEl=null;
 function bootGate(on){
   if(on&&!gateEl){
-    gateEl=document.createElement("div");gateEl.id="bootGate";gateEl.setAttribute("role","status");
-    const logoImg=(typeof LOGO==="string"&&LOGO)?'<img class="bglogo" src="'+LOGO+'" alt="Rencala">':'';
-    gateEl.innerHTML='<div class="bgbox">'+logoImg+'<div class="bgbar" aria-hidden="true"><i></i></div><p>Menyiapkan workspace &amp; menyinkronkan data…</p></div>';
+    gateEl=document.createElement("div");gateEl.id="bootGate";gateEl.setAttribute("role","status");gateEl.setAttribute("aria-live","polite");
+    gateEl.innerHTML='<div class="rc-sk-gate"><div class="rc-sk-wrap" aria-hidden="true"><div class="rc-sk-hero"><div class="rc-sk-av"></div><div class="rc-sk-hlines"><i style="width:140px;height:12px"></i><i style="width:230px;height:28px"></i><i style="width:300px;height:13px"></i></div></div><div class="rc-sk-kpis"><div class="rc-sk-kpi"><i></i><b></b><span></span></div><div class="rc-sk-kpi"><i></i><b></b><span></span></div><div class="rc-sk-kpi"><i></i><b></b><span></span></div><div class="rc-sk-kpi"><i></i><b></b><span></span></div></div><div class="rc-sk-tr"><div class="rc-sk-card"><div class="rc-sk-ch"></div><div class="rc-sk-tb"><div class="rc-sk-ring"></div><div class="rc-sk-bars"><i></i><i></i><i></i><i></i></div></div></div><div class="rc-sk-card"><div class="rc-sk-ch"></div><div class="rc-sk-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="rc-sk-list"><div class="rc-sk-rh"></div><div class="rc-sk-row"><div class="rc-sk-sq"></div><i></i><i></i><i></i></div><div class="rc-sk-row"><div class="rc-sk-sq"></div><i></i><i></i><i></i></div><div class="rc-sk-row"><div class="rc-sk-sq"></div><i></i><i></i><i></i></div></div></div><div class="rc-sk-status"><i aria-hidden="true"></i><span>Menyinkronkan data proyek…</span></div></div>';
     document.body.appendChild(gateEl);
   }else if(!on&&gateEl){
     const g=gateEl;gateEl=null;
@@ -240,8 +239,50 @@ const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:
 let retryT=0;const DK='alurkerja.dirty';
 const dirtyGet=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return{}}};
 const dirtySet=d=>{try{localStorage.setItem(DK,JSON.stringify(d))}catch(e){console.warn('dirty tidak tersimpan',e)}};
-const markDirty=id=>{const d=dirtyGet();if(d[id]===undefined){d[id]=REV[id]||0;dirtySet(d)}};   // simpan rev dasar: bentrok tetap terdeteksi
-const clearDirty=id=>{const d=dirtyGet();if(id in d){delete d[id];dirtySet(d)}try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){const left=(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).filter(x=>x!==id);if(left.length)localStorage.setItem('rencala_pending_sync_v1',JSON.stringify({ids:left,savedAt:cur.savedAt||Date.now()}));else localStorage.removeItem('rencala_pending_sync_v1')}}catch(_){}};
+const pendingQueueIds=()=>{
+  const set=new Set(Object.keys(dirtyGet()));
+  try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).forEach(x=>{if(x)set.add(x)})}}catch(_){}
+  if(!set.size)return[];
+  if(!S||!Array.isArray(S.projects)||!S.projects.length)return[];
+  return [...set].filter(id=>{
+    const p=S.projects.find(x=>x&&x.id===id&&!x.ph);
+    if(!p)return false;
+    const l=LK[id];if(l&&((l.locked&&!l.ok)||l.stale))return false;
+    if(typeof ROLE!=='undefined'&&!ROLE.canEdit(id))return false;
+    return true;
+  });
+};
+const prunePhantomDirty=()=>{
+  try{
+    if(!S||!Array.isArray(S.projects))return;
+    const valid=new Set(S.projects.filter(p=>p&&!p.ph).map(p=>p.id));
+    const d=dirtyGet();let changed=false;
+    Object.keys(d).forEach(k=>{if(!valid.has(k)){delete d[k];changed=true}});
+    if(changed)dirtySet(d);
+    const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');
+    if(cur){
+      const arr=Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[];
+      const left=arr.filter(k=>valid.has(k));
+      if(left.length!==arr.length){
+        if(left.length)localStorage.setItem('rencala_pending_sync_v1',JSON.stringify({ids:left,savedAt:cur.savedAt||Date.now()}));
+        else localStorage.removeItem('rencala_pending_sync_v1');
+      }
+    }
+  }catch(_){}
+};
+const emitSyncQueue=()=>{try{const ids=pendingQueueIds();window.dispatchEvent(new CustomEvent('rencala:sync-queue',{detail:{count:ids.length,ids}}))}catch(_){}};
+window.rcPendingSyncCount=()=>pendingQueueIds().length;
+const markDirty=id=>{const d=dirtyGet();if(d[id]===undefined){d[id]=REV[id]||0;dirtySet(d)}emitSyncQueue()};   // simpan rev dasar: bentrok tetap terdeteksi
+const clearDirty=id=>{const d=dirtyGet();if(id in d){delete d[id];dirtySet(d)}try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){const left=(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).filter(x=>x!==id);if(left.length)localStorage.setItem('rencala_pending_sync_v1',JSON.stringify({ids:left,savedAt:cur.savedAt||Date.now()}));else localStorage.removeItem('rencala_pending_sync_v1')}}catch(_){}emitSyncQueue()};
+window.rcSyncNow=async function(){
+  if(!SB_ON)return{ok:true,count:0,disabled:true};
+  if(navigator.onLine===false){emitSyncQueue();return{ok:false,offline:true,count:pendingQueueIds().length}}
+  try{if(!cloudReady)await cloudLoad()}catch(_){}
+  if(cloudReady){prunePhantomDirty();await cloudPush()}
+  const c=pendingQueueIds().length;
+  emitSyncQueue();
+  return{ok:c===0,count:c};
+};
 async function cloudPush(keep){
   if(!SB_ON||!cloudReady)return;
   if(pushing){pushAgain=true;return}
@@ -265,7 +306,7 @@ async function cloudPush(keep){
       try{const a={p_id:"__settings",p_pw:null,p_name:"",p_meta:{par:S.par},p_tasks:[],p_snaps:[]};const r=await rpc("proj_save2",Object.assign(a,{p_base:0,p_force:true}),keep);
         if(r.ok)SYNCED.__s=sj;else ok=false}catch(e){ok=false;console.warn('simpan pengaturan gagal',e)}
     }
-  }finally{pushing=false}
+  }finally{pushing=false;emitSyncQueue()}
   badge(ok?"tersimpan":"sebagian gagal simpan (data aman di browser)",ok);
   if(!ok&&!retryT)retryT=setTimeout(()=>{retryT=0;cloudPush()},15000);   // coba lagi otomatis
   if(pushAgain){pushAgain=false;cloudPush()}
@@ -310,6 +351,7 @@ async function cloudLoad(){
       }
       return {id,it,l,g:g&&g.ok?g:null};
     }));
+    if(!AUTH.admin()){try{localStorage.removeItem('rencala.adm.codes')}catch(_){}}
     const projects=[],tasks=[],snaps=[];LK={};VIS={};list.forEach(it=>{
       VIS[it.id]={vis:it.vis||'private',grant:!!it.grant,code:!!it.code};
       if(typeof it.code==='string'&&it.code.trim())setAdminCode(it.id,it.code.trim());
@@ -476,7 +518,7 @@ function render(){
   HM=holMap();schedule();document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   $("#ptitle").textContent=S.view==='home'?'Beranda':S.view==='admin'?'Admin':S.view==='params'?'Kalender proyek':curP.name;
   $('#goPar').classList.toggle('on',S.view==='params');$('#goAdmin').classList.toggle('on',S.view==='admin');$('#goAdmin').hidden=false;if(S.view==='params'||S.view==='admin')$('#grpSet').open=true;
-  {const LKD=LOCKED(),PJ=S.view==='dash'||S.view==='board'||S.view==='timeline'||S.view==='risk';$('#addTask').hidden=S.view==='params'||LKD||curPar;$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;if($('#dlExport'))$('#dlExport').hidden=!PJ||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;{const ap=$('#archProj'),canArch=typeof isArchAdmin==='function'&&isArchAdmin();if(ap){ap.hidden=S.view==='params'||LKD||!PJ||!canArch;ap.textContent=curP&&curP.archived?'Pulihkan dari arsip':'Arsipkan proyek';}}{const pb=$('#pwBtn'),l=LK[curP.id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.innerHTML=l&&l.locked?ICO_LOCK+' <span>Password</span>':ICO_UNLOCK+' <span>Beri password</span>';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.innerHTML=ICO_LOCK+' '+(l&&l.ok?'Dikunci · terbuka di perangkat ini':'Dikunci')}}
+  {const LKD=LOCKED(),PJ=S.view==='dash'||S.view==='board'||S.view==='timeline'||S.view==='risk';$('#addTask').hidden=S.view==='params'||LKD||curPar;$('#delProj').hidden=$('#verBtn').hidden=S.view==='params'||LKD;if($('#dlExport'))$('#dlExport').hidden=!PJ||LKD;$('#q').hidden=$('#fs').hidden=!(S.view==='board'||S.view==='timeline')||LKD;if($('#fs'))$('#fs').value=FS;{const ap=$('#archProj'),canArch=typeof isArchAdmin==='function'&&isArchAdmin();if(ap){ap.hidden=S.view==='params'||LKD||!PJ||!canArch;ap.textContent=curP&&curP.archived?'Pulihkan dari arsip':'Arsipkan proyek';}}{const pb=$('#pwBtn'),l=LK[curP.id];pb.hidden=!SB_ON||S.view==='params'||LKD;pb.innerHTML=l&&l.locked?ICO_LOCK+' <span>Password</span>':ICO_UNLOCK+' <span>Beri password</span>';const nb=$('#lockNowBtn');nb.hidden=!SB_ON||S.view==='params'||!(l&&l.locked&&l.ok);const ch=$('#lkChip');ch.hidden=S.view==='params'||!(l&&l.locked);ch.innerHTML=ICO_LOCK+' '+(l&&l.ok?'Dikunci · terbuka di perangkat ini':'Dikunci')}}
   {const H=S.view==='home'||S.view==='admin',HT=H||S.view==='params';if(PD&&S.view!=='params'){const dd=parDirty();PD=null;if(dd)toast('Perubahan kalender yang belum disimpan dibuang')}document.querySelector('.tabs').hidden=HT;$('#addProjHome').hidden=S.view!=='home';document.querySelector('.crumb').innerHTML=crumbHTML(curP);$('#goHome').classList.toggle('on',H);
     {const ab=$('#archBanner'),at=$('#archBannerTxt'),arb=$('#archRestoreBtn');if(ab){const show=!HT&&!LOCKED()&&!!(curP&&curP.archived),canArch=typeof isArchAdmin==='function'&&isArchAdmin();ab.hidden=!show;if(arb)arb.hidden=!canArch;if(show&&at)at.innerHTML=`Proyek ini berada di <strong>Arsip</strong>${curP.archAt?' (diarsipkan '+dmy(curP.archAt)+')':''}.${canArch?' Tidak dihitung di ringkasan proyek aktif.':' Hubungi Admin untuk memulihkan.'}`}}
     const tDash=document.querySelector('.tab[data-v="dash"]'),tBoard=document.querySelector('.tab[data-v="board"]'),tTl=document.querySelector('.tab[data-v="timeline"]');
@@ -489,7 +531,7 @@ function render(){
     if(acb)acb.hidden=HT||isChild(curP)||LOCKED();
     if(HT)['addTask','infoProj','dupProj','archProj','delProj','verBtn','dlExport','pwBtn','lockNowBtn','lkChip','q','fs','backParentBtn','addChildBtn','rcSaveTplBtn','logBtn','moreBtn'].forEach(i=>{const e=$('#'+i);if(e)e.hidden=true});if(!H)bnWas=false;
     if(['dash','board','timeline','risk'].includes(S.view))S.pview=S.view;
-    if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur)S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}
+    if(S.view!=='home'&&S.view!=='params'&&S.cur&&(S.recent||[])[0]!==S.cur){S.rkCell=null;S.recent=[S.cur].concat((S.recent||[]).filter(x=>x!==S.cur)).slice(0,30)}}
   document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.view);b.setAttribute("aria-selected",b.dataset.v===S.view)});
   S.view==='admin'?adminView():S.view==='home'?home():LOCKED()&&S.view!=='params'?lockView():S.view==="board"?board():S.view==='dash'?dash():S.view==='risk'?riskView():S.view==='params'?params():timeline();
   if(NEXT){const n=NEXT;NEXT=null;const el=document.querySelector(`[data-id='${n.id}'] [data-f='${n.f}']`);if(el){el.focus();el.select&&el.select()}}
@@ -708,22 +750,38 @@ $('#view').addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();const L=[...document.querySelectorAll(`.tl-row [data-f='${el.dataset.f}']:not([readonly])`)],nx=L[L.indexOf(el)+1],r=nx&&nx.closest('[data-id]');ENT=r?{id:r.dataset.id,f:nx.dataset.f}:null;DID=0;el.blur();if(!DID&&nx)nx.focus()}
 });
 function quickAdd(){
-  const g=i=>$('#'+i).value.trim(),name=g('qaName'),bad=i=>{$('#'+i).style.borderColor='#C9372C';$('#'+i).focus()};
+  const g=i=>($('#'+i)?$('#'+i).value:'').trim(),name=g('qaName'),bad=i=>{$('#'+i).style.borderColor='#C9372C';$('#'+i).focus()};
   if(!name){$('#qaName').focus();return}
   const type=$('#qaType').value,p=proj(),ts=tasks().sort(byOrd),last=ts[ts.length-1];
   let s=g('qaSt')?pDMY(g('qaSt')):today,e=g('qaEn')?pDMY(g('qaEn')):null;
   if(s==null)return bad('qaSt');if(g('qaEn')&&e==null)return bad('qaEn');
   s=nextWork(s);if(e!=null&&e<s)return bad('qaEn');
   const dur=type==='milestone'?0:e!=null?Math.max(1,workdays(s,e)):(parseInt(g('qaDur'))||3);
+  const rawStat=($('#qaStat')||{}).value||'open';
+  const rawProg=g('qaProg')===''?null:Math.max(0,Math.min(100,parseInt(g('qaProg'),10)||0));
+  const prog=type==='phase'||type==='milestone'?0:(rawProg!=null?rawProg:(rawStat==='done'?100:0));
+  const stat=type==='phase'?'open':rawStat;
   const par=type==='phase'?'':last?(last.type==='phase'?last.id:last.parent||''):'';
   if(par)S.collapsed[par]=false;
   p.n=(p.n||0)+1;
-  S.tasks.push({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1,type,title:name,status:'todo',stat:($('#qaStat')||{}).value||'open',prio:'sedang',start:fd(s),end:fd(dur>0?stepWork(s,dur-1):s),dur,who:'',prog:0,pred:g('qaPred').replace(/[^A-Za-z0-9,+\- ]/g,''),parent:par});
+  S.tasks.push({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1,type,title:name,status:prog>=100?'done':prog>0?'doing':'todo',stat,prio:'sedang',start:fd(s),end:fd(dur>0?stepWork(s,dur-1):s),dur,who:'',prog,pred:type==='phase'?'':g('qaPred').replace(/[^A-Za-z0-9,+\- ]/g,''),parent:par});
   {const nt=S.tasks[S.tasks.length-1];if(nt&&nt.stat!=='open')nt.sm=true}
   BOT=1;render();$('#qaName').focus();
 }
+function syncQaTypeUI(){
+  const sel=$('#qaType');if(!sel)return;
+  const t=sel.value,nm=$('#qaName'),du=$('#qaDur'),en=$('#qaEn'),pgEl=$('#qaProg'),pr=$('#qaPred'),st=$('#qaStat');
+  const dis=(el,off)=>{if(!el)return;el.disabled=off;el.classList.toggle('ro',off);if(off)el.value=''};
+  if(nm)nm.placeholder=t==='phase'?'Tambah fase, lalu tekan Enter':t==='milestone'?'Tambah milestone, lalu tekan Enter':'Tambah aktivitas, lalu tekan Enter';
+  dis(du,t==='milestone'||t==='phase');
+  dis(en,t==='milestone'||t==='phase');
+  dis(pgEl,t==='milestone'||t==='phase');
+  dis(pr,t==='phase');
+  if(st){st.disabled=t==='phase';if(t==='phase')st.value='open'}
+}
 const tr=s=>s;
-$('#view').addEventListener('keydown',e=>{if(/^qa(Name|Dur|St|En|Pred)$/.test(e.target.id)){if(e.key==='Enter'){e.preventDefault();quickAdd()}if(e.key==='Escape')e.target.value=''}});
+$('#view').addEventListener('keydown',e=>{if(/^qa(Name|Dur|St|En|Prog|Pred)$/.test(e.target.id)){if(e.key==='Enter'){e.preventDefault();quickAdd()}if(e.key==='Escape')e.target.value=''}});
+$('#view').addEventListener('change',e=>{if(e.target&&e.target.id==='qaType')syncQaTypeUI()});
 $('#view').addEventListener('click',e=>{if(e.target.closest('#qaPlus'))quickAdd()});
 $('#view').addEventListener('pointerdown',e=>{
   const el=e.target.closest('.bar,.ms');if(!el||e.button)return;

@@ -26,13 +26,22 @@
   const myName=()=>{try{return(localStorage.getItem(ME)||'').trim()}catch(e){return''}};
   const DEV=(()=>{try{let d=localStorage.getItem(DV);if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(DV,d)}return d}catch(e){return'x'+Math.random().toString(36).slice(2)}})();
 
-  /* --- 1. nama editor --- */
+  function nameMeta(n){
+    const ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+    const hue=[...n].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7)%360;
+    return {ini,hue};
+  }
   function meLabel(){
+    const oldSb=document.getElementById('sideMeBtn');
+    if(oldSb&&oldSb.parentNode)oldSb.parentNode.removeChild(oldSb);
     let c=document.getElementById('rcMe');
     if(!c){const tr=document.querySelector('.title-row');if(!tr)return;c=document.createElement('button');c.id='rcMe';c.type='button';c.onclick=nameUI;const ha=document.getElementById('hActions');ha?tr.insertBefore(c,ha):tr.appendChild(c)}
     const n=myName();
-    if(!n){c.className='rc-me empty';c.title='Isi nama Anda';c.innerHTML='<span class="rc-av">?</span><span class="rc-tx"><b>Isi nama Anda</b><small>Belum diatur</small></span>';return}
-    const ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase(),hue=[...n].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7)%360;
+    if(!n){
+      c.className='rc-me empty';c.title='Isi nama Anda';c.innerHTML='<span class="rc-av">?</span><span class="rc-tx"><b>Isi nama Anda</b><small>Belum diatur</small></span>';
+      return;
+    }
+    const {ini,hue}=nameMeta(n);
     c.className='rc-me';c.title='Anda mengedit sebagai '+n+'. Klik untuk mengganti nama.';
     c.innerHTML='<span class="rc-av" style="background:hsl('+hue+' 55% 42%)">'+esc(ini)+'</span><span class="rc-tx"><b>'+esc(n)+'</b><small><i></i>Sedang mengedit</small></span>';
   }
@@ -40,12 +49,17 @@
     let o=document.getElementById('ovName');
     if(!o){
       o=document.createElement('div');o.className='ov';o.id='ovName';
-      o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mnm"><h3 id="mnm">Siapa nama Anda?</h3><p class="hint">Ditampilkan sebagai penanda pembuat perubahan dan komentar.</p><label class="f"><span>Nama</span><input id="meName" maxlength="30" autocomplete="name" placeholder="Nama Anda"></label><div class="acts"><button class="btn ghost" data-close type="button">Batal</button><button class="btn" id="meSave" type="button">Simpan</button></div></div>';
+      o.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mnm"><h3 id="mnm">Ganti nama pengguna</h3><p class="hint">Ditampilkan sebagai penanda pembuat perubahan, komentar, dan kehadiran.</p><label class="f"><span>Nama</span><input id="meName" maxlength="30" autocomplete="name" placeholder="Nama Anda"></label><p class="err" id="meErr" hidden></p><div class="acts acts-split"><div class="acts-grp"><button class="btn ghost" id="meWelcome" type="button">Halaman awal</button></div><div class="acts-grp acts-commit"><button class="btn ghost" data-close type="button">Batal</button><button class="btn" id="meSave" type="button">Simpan</button></div></div></div>';
       document.body.appendChild(o);
-      const saveMe=()=>{const v=o.querySelector('#meName').value.trim();if(!v)return;try{localStorage.setItem(ME,v)}catch(e){}o.classList.remove('on');if(typeof window.rcRefreshMe==='function')window.rcRefreshMe();if(typeof window.rcBroadcast==='function')window.rcBroadcast('name');if(typeof toast==='function')toast('Nama disimpan: '+v);const f=o._after;o._after=null;if(f)setTimeout(f,60)};
+      const errEl=o.querySelector('#meErr');
+      const saveMe=()=>{const v=o.querySelector('#meName').value.trim();if(!v){if(errEl){errEl.textContent='Silakan isi nama terlebih dahulu.';errEl.hidden=false}o.querySelector('#meName').focus();return}if(errEl)errEl.hidden=true;try{localStorage.setItem(ME,v);localStorage.setItem('rencala.welcomed.v1','1')}catch(e){}o.classList.remove('on');if(typeof window.rcRefreshMe==='function')window.rcRefreshMe();if(typeof window.rcBroadcast==='function')window.rcBroadcast('name');if(typeof toast==='function')toast('Nama disimpan: '+v);const f=o._after;o._after=null;if(f)setTimeout(f,60)};
       o.querySelector('#meSave').onclick=saveMe;
+      const wb=o.querySelector('#meWelcome');
+      if(wb)wb.onclick=()=>{o.classList.remove('on');if(typeof window.rcOpenWelcome==='function')window.rcOpenWelcome()};
+      o.querySelector('#meName').addEventListener('input',()=>{if(errEl)errEl.hidden=true});
       o.querySelector('#meName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveMe()}});
     }
+    const errEl=o.querySelector('#meErr');if(errEl)errEl.hidden=true;
     o._after=after;o.querySelector('#meName').value=myName();o.classList.add('on');setTimeout(()=>o.querySelector('#meName').focus(),30);
   }
   window.rcRefreshMe=()=>{meLabel();try{if(typeof renderLite==='function')renderLite();else if(typeof render==='function')render()}catch(e){};try{if(typeof listNow==='function')listNow()}catch(e){}};
@@ -87,9 +101,10 @@
   let warnEl=null,by=null;
   function popupEls(){
     if(warnEl)return;const mt=document.getElementById('mt');if(!mt)return;
+    const hd=mt.closest('h3')||mt;
     by=document.createElement('small');by.className='rc-by';by.hidden=true;
     warnEl=document.createElement('div');warnEl.className='rc-warn';warnEl.hidden=true;
-    mt.insertAdjacentElement('afterend',by);by.insertAdjacentElement('afterend',warnEl);
+    hd.insertAdjacentElement('afterend',by);by.insertAdjacentElement('afterend',warnEl);
   }
   function showWarn(){
     popupEls();if(!warnEl)return;
@@ -183,7 +198,7 @@
 /* ===== Admin: log aktivitas + kunci ulang ===== */
 (function(){
   const xe=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const iso=()=>new Date().toISOString().slice(0,10);
+  const iso=()=>typeof fd==='function'&&typeof wibTodayMs==='function'?fd(wibTodayMs()):new Date().toISOString().slice(0,10);
   const slug=n=>String(n||'rencala').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'rencala';
 
   {const ov=document.getElementById('ovTask');let was=false;new MutationObserver(()=>{const on=ov.classList.contains('on');if(on&&!was)CKEDIT=null;was=on}).observe(ov,{attributes:true,attributeFilter:['class']})}
@@ -381,14 +396,24 @@
     }
   }
 
-  /* --- timeline: ID berwarna sesuai fase (satu nomor saja, dipakai kolom Pred.) --- */
+  /* --- timeline: ID rapi & bebas salah paham warna status (satu nomor unik, dipakai kolom Pred.) --- */
+  const PHASE_COLS=['#3B5BDB','#0E7490','#6D28D9','#475569','#0369A1','#86198F'];
   function wbs(){
-    const all=S.tasks.filter(t=>t.pid===S.cur).sort(byOrd),m={};let k=-1;
-    all.forEach(t=>{if(t.type==='phase'){k++;m[t.id]=COLS[k%COLS.length]}else if(t.parent&&m[t.parent])m[t.id]=m[t.parent]});
+    const all=S.tasks.filter(t=>t.pid===S.cur).sort(byOrd),m={},byId={},nm={};let k=-1;
+    all.forEach(t=>{byId[t.id]=t;if(t.type==='phase'){k++;m[t.id]=PHASE_COLS[k%PHASE_COLS.length];nm[t.id]=tr(t.title)}else if(t.parent&&m[t.parent])m[t.id]=m[t.parent]});
     document.querySelectorAll('.tl-left[data-id]').forEach(r=>{
-      const c=m[r.dataset.id],i=r.querySelector('.idc i');if(!i)return;
+      const t=byId[r.dataset.id],c=m[r.dataset.id],i=r.querySelector('.idc i');if(!i||!t)return;
+      const isPh=t.type==='phase';
       r.style.boxShadow='';
-      i.style.cssText=c?'background:'+c+'1A;color:'+c+';font-weight:700;border-radius:6px;padding:0 6px;font-style:normal':'';
+      i.style.cssText='';
+      i.classList.toggle('is-phase',isPh&&!!c);
+      i.classList.toggle('is-child',!isPh&&!!c);
+      i.classList.toggle('is-plain',!c);
+      if(c)i.style.setProperty('--ph-c',c);
+      else i.style.removeProperty('--ph-c');
+      const full=keyOf(t);
+      const pName=!isPh&&t.parent?nm[t.parent]:'';
+      i.title=isPh?`Fase · ID ${t.num} (${full})`:`ID ${t.num} (${full})${pName?' · Fase: '+pName:''}`;
     });
   }
 

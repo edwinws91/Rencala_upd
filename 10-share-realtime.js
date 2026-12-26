@@ -132,7 +132,7 @@
     if(vEl){vEl.textContent=isPub?'Publik':isListed?'Terdaftar':'Privat';vEl.classList.toggle('pub',isPub);vEl.classList.toggle('listed',isListed)}
     if(lInp)lInp.value='';
     setErr('');
-    setNote(isPub?'':isListed?'Proyek ini berstatus Terdaftar (muncul tanpa isi di Cari cepat agar pengguna dapat minta izin). Password/kode akses tetap terpisah.':'Proyek ini berstatus Privat. Pastikan hook grant di supabase-share-links.sql sudah dihubungkan agar penerima link otomatis mendapat akses baca tanpa kode.',false);
+    setNote(isPub?'':isListed?'Proyek ini berstatus Terdaftar (muncul tanpa isi di Cari cepat agar pengguna dapat minta izin). Password/kode akses tetap terpisah.':'Proyek ini berstatus Privat. Penerima link share aktif akan otomatis mendapat akses baca-saja tanpa kode.',false);
     const modal=ov();if(modal)modal.classList.add('on');
     await loadLinks();
   }
@@ -279,7 +279,7 @@
         render();
         if(typeof toast==='function')toast('Membuka via link share: '+(r.label||'Proyek'));
       }else{
-        const msg='Link share valid ('+(r.label||'Proyek')+'), tetapi proyek Privat belum dapat dibuka otomatis. Hubungkan hook grant di supabase-share-links.sql atau gunakan kode akses.';
+        const msg='Link share valid ('+(r.label||'Proyek')+'), tetapi proyek belum dapat dimuat. Coba muat ulang halaman atau hubungi Admin.';
         if(typeof toast==='function')toast(msg);
       }
     }catch(e){
@@ -493,6 +493,14 @@
     }catch(_){}
   };
 
+  const curJwt=()=>{try{const s=typeof AUTH!=='undefined'&&AUTH.cur&&AUTH.cur();return(s&&s.access_token)||''}catch(_){return''}};
+  function pushRtAuth(){
+    if(!rtWs||rtWs.readyState!==1)return;
+    const tok=curJwt();
+    if(!tok)return;
+    try{rtWs.send(JSON.stringify({topic:'realtime:public:rc_project_signals',event:'access_token',payload:{access_token:tok},ref:String(rtRef++)}))}catch(_){}
+  }
+
   function connectRealtime(){
     if(rtDisabled||typeof SB_ON==='undefined'||!SB_ON||typeof WebSocket==='undefined'||rtWs)return;
     try{
@@ -502,15 +510,21 @@
       ws.onopen=()=>{
         rtBackoff=5000;
         const joinRef=String(rtRef++);
+        const tok=curJwt();
+        const joinPayload={config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[{event:'*',schema:'public',table:'rc_project_signals'}]}};
+        if(tok)joinPayload.access_token=tok;
         ws.send(JSON.stringify({
           topic:'realtime:public:rc_project_signals',
           event:'phx_join',
-          payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[{event:'*',schema:'public',table:'rc_project_signals'}]}},
+          payload:joinPayload,
           ref:joinRef
         }));
         clearInterval(rtBeat);
         rtBeat=setInterval(()=>{
-          if(ws.readyState===1)ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(rtRef++)}));
+          if(ws.readyState===1){
+            pushRtAuth();
+            ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(rtRef++)}));
+          }
         },25000);
       };
       ws.onmessage=ev=>{
@@ -543,7 +557,7 @@
 
   function initUpgrades(){
     loadServerTemplates();
-    if(typeof AUTH!=='undefined'&&AUTH.onChange)AUTH.onChange(()=>loadServerTemplates());
+    if(typeof AUTH!=='undefined'&&AUTH.onChange)AUTH.onChange(()=>{loadServerTemplates();pushRtAuth()});
     setTimeout(connectRealtime,1800);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rtWs)connectRealtime()});
   }

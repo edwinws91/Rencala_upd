@@ -425,7 +425,7 @@
   }
 
   /* -------------------------------------------------------------------------
-   * Enhancement 1: Panel "Ritme & Kesiapan Jadwal"
+   * Enhancement 1: Panel "Status Jadwal"
    * ------------------------------------------------------------------------- */
   function normalizeToIso(value) {
     if (value == null || value === '') return '';
@@ -482,16 +482,22 @@
     }
 
     let tone = 'calm';
-    let label = 'Ritme Terjaga';
-    let narrative = 'Alur kerja bergerak selaras dengan rencana tanpa hambatan tenggat yang mendesak.';
+    let label = 'Sesuai jadwal';
+    let narrative = 'Semua aktivitas berjalan sesuai jadwal dan belum ada yang melewati tenggat.';
     if (overdue > 0) {
       tone = overdue >= 3 ? 'alert' : 'watch';
-      label = overdue >= 3 ? 'Perlu Perhatian Segera' : 'Perlu Penyesuaian Halus';
-      narrative = `${overdue} aktivitas melewati tanggal rencana (acuan ${wibTodayDMY()} WIB). Pertimbangkan penyesuaian urutan atau geser jadwal bertahap.`;
+      label = overdue >= 3 ? 'Perlu tindakan segera' : 'Ada keterlambatan';
+      narrative = `${overdue} aktivitas sudah lewat tenggat (per ${wibTodayDMY()} WIB). Sebaiknya cek prioritas atau perbarui jadwalnya.`;
     } else if (dueSoon > 0 || unlinked > 2) {
       tone = 'watch';
-      label = 'Menjelang Titik Pantau';
-      narrative = `${dueSoon} aktivitas mendekati tenggat dalam 3 hari ke depan dan ${unlinked} aktivitas berdiri tanpa predecessor.`;
+      label = 'Perlu dicek';
+      if (dueSoon > 0 && unlinked > 2) {
+        narrative = `${dueSoon} aktivitas jatuh tempo dalam 3 hari ke depan dan ${unlinked} aktivitas belum memiliki keterkaitan (predecessor).`;
+      } else if (dueSoon > 0) {
+        narrative = `${dueSoon} aktivitas jatuh tempo dalam 3 hari ke depan. Pastikan progresnya tetap aman.`;
+      } else {
+        narrative = `${unlinked} aktivitas belum memiliki keterkaitan (predecessor) dengan aktivitas lain.`;
+      }
     }
 
     return { tone, label, narrative, overdue, dueSoon, unlinked, completed, total: items.length };
@@ -503,15 +509,15 @@
     wrap.className = 'rc-pulse-card';
     wrap.innerHTML = `
       <div class="rc-pulse-head">
-        <h3>Ritme &amp; Kesiapan Jadwal</h3>
+        <h3>Status Jadwal</h3>
         <span class="rc-pulse-pill ${r.tone}">${r.label}</span>
       </div>
       <p class="rc-pulse-lead">${r.narrative}</p>
       <div class="rc-pulse-grid">
-        <div class="rc-pulse-item"><small>Melewati tenggat</small><b>${r.overdue} aktivitas</b></div>
-        <div class="rc-pulse-item"><small>Tenggat ≤ 3 hari</small><b>${r.dueSoon} aktivitas</b></div>
-        <div class="rc-pulse-item"><small>Belum tertaut rantai</small><b>${r.unlinked} aktivitas</b></div>
-        <div class="rc-pulse-item"><small>Tuntas</small><b>${r.completed} / ${r.total}</b></div>
+        <div class="rc-pulse-item"><small>Terlambat</small><b>${r.overdue} aktivitas</b></div>
+        <div class="rc-pulse-item"><small>Jatuh tempo ≤ 3 hari</small><b>${r.dueSoon} aktivitas</b></div>
+        <div class="rc-pulse-item" title="Aktivitas tanpa predecessor maupun successor"><small>Tanpa keterkaitan</small><b>${r.unlinked} aktivitas</b></div>
+        <div class="rc-pulse-item"><small>Selesai</small><b>${r.completed} / ${r.total}</b></div>
       </div>
     `;
     return wrap;
@@ -707,6 +713,7 @@
     popProjectUndo,
     wireAdminSessionAutoRefresh,
     evaluateScheduleRhythm,
+    renderScheduleRhythmPanel,
     loadCustomTemplates,
     loadLocalTemplates,
     deleteLocalTemplate,
@@ -954,7 +961,7 @@
   function openReq(){
     const p=proj();if(!p)return;
     if(!R.loaded){toast('Belum terhubung ke server. Coba lagi sebentar.');return}
-    document.getElementById('edReqInfo').textContent='Proyek: '+p.name+'. Admin akan menerima permintaan ini dan menyetujuinya dari menu Admin.';
+    document.getElementById('edReqInfo').textContent='Proyek: '+p.name+'. Admin akan menerima notifikasi email & dapat menyetujui permintaan ini dari menu Admin.';
     document.getElementById('edReqName').value=myName();
     document.getElementById('edReqErr').textContent='';
     document.getElementById('ovEdReq').classList.add('on');
@@ -985,7 +992,10 @@
   }
 
   /* ---------- panel persetujuan di menu Admin ---------- */
-  function badge0(){const b=document.getElementById('goAdmin');const s=b&&b.querySelector('.edbadge');if(s)s.remove()}
+  function badge0(){
+    const b=document.getElementById('goAdmin');const s=b&&b.querySelector('.edbadge');if(s)s.remove();
+    const sm=document.querySelector('#grpSet > summary .set-edbadge');if(sm)sm.remove();
+  }
   async function pend(){
     const before=R.pending;
     /* Panggil RPC admin hanya dengan token ADMIN yang masih aktif. Kalau sesi admin sudah
@@ -1007,6 +1017,12 @@
       let s=b.querySelector('.edbadge');
       if(R.pending>0){if(!s){s=document.createElement('span');s.className='edbadge';b.appendChild(s)}s.textContent=R.pending;s.title=R.pending+' permintaan menunggu (akses lihat / edit / hapus proyek)'}
       else if(s)s.remove();
+    }
+    const sm=document.querySelector('#grpSet > summary');
+    if(sm){
+      let sb=sm.querySelector('.set-edbadge');
+      if(R.pending>0){if(!sb){sb=document.createElement('span');sb.className='edbadge set-edbadge';sm.appendChild(sb)}sb.textContent=R.pending;sb.title=R.pending+' permintaan menunggu di menu Admin'}
+      else if(sb)sb.remove();
     }
     if(R.pending!==before&&S.view==='admin'){if(document.getElementById('rcEd'))adminList();if(document.getElementById('rcDel'))delList();if(document.getElementById('rcViewReq'))vrList();}
   }
@@ -1277,7 +1293,7 @@
   };
   window.addEventListener('storage',e=>{if(e.key===NAME&&typeof window.rcRefreshMe==='function')window.rcRefreshMe()});
   AUTH.onChange(()=>{if(R.loaded||R.err)load()});
-  const hasPending=()=>Object.values(R.map||{}).some(x=>x&&x.status==='pending')||Object.values(R.del||{}).some(v=>v==='pending');
+  const hasPending=()=>R.pending>0||Object.values(R.map||{}).some(x=>x&&x.status==='pending')||Object.values(R.del||{}).some(v=>v==='pending');
   const schedulePoll=()=>setTimeout(()=>{if(!document.hidden&&typeof SB_ON!=='undefined'&&SB_ON)load();schedulePoll()},hasPending()?5000:12000);
   schedulePoll();
   window.addEventListener('focus',()=>{if(typeof SB_ON!=='undefined'&&SB_ON)load()});

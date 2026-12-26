@@ -1,33 +1,49 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v3';
+const CACHE_NAME = 'rencala-static-v58';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
-  './',
-  './index.html',
-  './styles.css',
-  './manifest.json',
-  './logo.png',
-  './logo-icon.png',
-  './welcome-hero.webp',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png',
-  './01-core-sync.js',
-  './02-home-gantt.js',
-  './03-export-ppt.js',
-  './04-task-modal.js',
-  './05-views-features.js',
-  './06-auth-print.js',
-  './07-collab-logs.js',
-  './08-patches-roles.js',
-  './09-admin-welcome.js',
-  './10-share-realtime.js',
-  './11-bulk-risk.js',
-  './12-archive-search.js',
-  './13-digest-modals.js',
-  './14-pwa.js',
+  '/',
+  '/index.html',
+  '/styles.css',
+  '/manifest.json',
+  '/logo.png',
+  '/logo-icon.png',
+  '/welcome-hero.webp',
+  '/maskot-sukses.webp',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/icon-maskable-512.png',
+  '/apple-touch-icon.png',
+  '/01-core-sync.js',
+  '/02-home-gantt.js',
+  '/03-export-ppt.js',
+  '/04-task-modal.js',
+  '/05-views-features.js',
+  '/06-auth-print.js',
+  '/07-collab-logs.js',
+  '/08-patches-roles.js',
+  '/09-admin-welcome.js',
+  '/10-share-realtime.js',
+  '/11-bulk-risk.js',
+  '/12-archive-search.js',
+  '/13-digest-modals.js',
+  '/14-pwa.js',
+  '/15-maskot.js',
+  '/16-panduan.js',
+  '/17-email-approve.js',
+  '/renca.webp',
+  '/renca-sapa.webp',
+  '/renca-tunjuk.webp',
+  '/renca-semangat.webp',
+  '/renca-kopi.webp',
+  '/renca-kunci.webp',
+  '/cala.webp',
+  '/cala-sapa.webp',
+  '/cala-tunjuk.webp',
+  '/cala-semangat.webp',
+  '/cala-kopi.webp',
+  '/cala-panduan.webp',
 ];
 
 const CDN_HOSTS = new Set(['cdn.jsdelivr.net', 'unpkg.com']);
@@ -38,7 +54,7 @@ self.addEventListener('install', (event) => {
       Promise.allSettled(
         PRECACHE_URLS.map((u) =>
           fetch(u, { cache: 'reload' }).then((res) => {
-            if (res && res.ok) return cache.put(u, res);
+            if (res && res.ok && !res.redirected) return cache.put(u, res);
           })
         )
       )
@@ -112,15 +128,15 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && !res.redirected) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put('/', copy));
           }
           return res;
         })
         .catch(async () => {
           const cache = await caches.open(CACHE_NAME);
-          return (await cache.match(req)) || (await cache.match('./index.html'));
+          return (await cache.match(req)) || (await cache.match('/')) || (await cache.match('/'));
         })
     );
     return;
@@ -135,7 +151,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && !res.redirected) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
@@ -155,7 +171,7 @@ self.addEventListener('fetch', (event) => {
       const cached = await cache.match(req);
       const refresh = fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && !res.redirected) {
             cache.put(req, res.clone());
           }
           return res;
