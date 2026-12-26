@@ -399,7 +399,7 @@ document.getElementById('view').addEventListener('click',e=>{if(e.target.closest
 S.view='home';   // aplikasi selalu dibuka di Beranda
 /* ===== Peningkatan: navigasi HP (drawer), menu aksi, pencarian proyek, muat library PPT saat perlu ===== */
 let PPTP=null;
-const PPT_SRC=['https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js','https://unpkg.com/pptxgenjs@4.0.1/dist/pptxgen.bundle.js'];
+const PPT_SRC=['/pptxgen.bundle.js'];   // pptxgenjs 4.0.1, disimpan di repo
 function loadPptx(){
   if(typeof PptxGenJS!=='undefined')return Promise.resolve();
   if(PPTP)return PPTP;

@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v72';
+const CACHE_NAME = 'rencala-static-v73';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
@@ -18,6 +18,7 @@ const PRECACHE_URLS = [
   '/icon-maskable-512.png',
   '/apple-touch-icon.png',
   '/00-sanitize.js',
+  '/pptxgen.bundle.js',
   '/01-core-sync.js',
   '/02-home-gantt.js',
   '/03-export-ppt.js',
