@@ -346,13 +346,44 @@ function bnGreeting(){
 function bnTodayLabel(){
   try{return new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(_){return dmy(today)}
 }
+/* Kalimat penyemangat di Beranda: satu per hari, berganti tengah malam (waktu perangkat) */
+const BN_QUOTES=[
+  'Rencana rapi itu bagus. Langkah pertama yang bikin ia hidup.',
+  'Satu tugas selesai lebih berharga dari sepuluh yang baru dibayangkan.',
+  'Deadline bukan musuh, dia cuma alarm yang jujur.',
+  'Pelan boleh, asal progresnya jangan menghilang.',
+  'Proyek besar takluk oleh langkah kecil yang rajin datang.',
+  'Risiko yang dicatat hari ini tidak jadi kejutan besok.',
+  'Mulai dari yang paling bikin malas. Sisanya terasa enteng.',
+  'Gantt boleh bergeser, semangat jangan ikut mundur.',
+  'Tim hebat bukan yang tanpa masalah, tapi yang cepat bilang ada masalah.',
+  'Kopi membangunkan mata, prioritas membangunkan arah.',
+  'Hari ini cukup lebih maju dari kemarin.',
+  'Tidak semua harus sempurna, tapi yang penting harus selesai.',
+  'Kabar buruk yang datang cepat adalah kabar baik yang menyamar.',
+  'Centang kecil hari ini, lega besar di akhir sprint.',
+  'Kalau bingung mulai dari mana, mulai dari yang ditunggu orang lain.',
+  'Rapat yang baik berakhir dengan nama, tugas, dan tanggal.',
+  'Fokus itu berani bilang nanti pada hal yang belum penting.',
+  'Bug hari ini adalah pelajaran gratis untuk rilis berikutnya.',
+  'Jangan tunggu mood. Buka satu aktivitas, mood menyusul.',
+  'Jadwal yang jujur lebih menenangkan daripada janji yang manis.',
+  'Istirahat juga bagian dari rencana, bukan bocornya.',
+  'Yang kamu rapikan sekarang, diri kamu minggu depan yang berterima kasih.',
+  'Milestone tidak jatuh dari langit, ia disusun dari hari biasa.',
+  'Bertanya lebih awal lebih murah daripada memperbaiki belakangan.',
+  'Target jauh terasa dekat kalau dipotong sebesar satu hari.',
+  'Terlambat sedikit masih bisa dikejar. Diam saja yang berbahaya.',
+  'Kerja cerdas dimulai dari tahu apa yang tidak perlu dikerjakan.',
+  'Selesaikan satu, rayakan sebentar, lanjut lagi.',
+  'Proyek yang tenang lahir dari komunikasi yang cerewet seperlunya.',
+  'Kamu tidak harus kuat sendirian. Bagi tugasnya, bagi juga kabarnya.',
+  'Rencana berubah itu wajar. Yang penting semua orang tahu.',
+];
 function bnHeroLine(sc){
   if(sc==='arch')return 'Arsip proyek tersimpan rapi untuk referensi kapan saja.';
-  const h=new Date().getHours();
-  if(h<11)return 'Siap memulai hari dan menuntaskan target bersama tim.';
-  if(h<15)return 'Semoga progres hari ini berjalan lancar dan terukur.';
-  if(h<18)return 'Waktunya meninjau capaian sebelum menutup jam kerja.';
-  return 'Ringkasan proyek tersimpan rapi untuk dilanjutkan esok.';
+  const d=new Date(),hari=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+  return BN_QUOTES[hari%BN_QUOTES.length];
 }
 let bnHeroPick=null;
 let bnTrFilter='';
