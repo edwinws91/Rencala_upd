@@ -69,7 +69,7 @@ const KOSONG={
  aktivitas:['renca-tunjuk','cala-catat','cala-kopi']};
 let kunciLama='',pilihan;
 function ambil(k){const id=k+'|'+((document.getElementById('ptitle')||{}).textContent||'');
-  if(id!==kunciLama){kunciLama=id;const pool=KOSONG[k];pilihan=pool[Math.floor(Math.random()*pool.length)]}return pilihan}
+  if(id!==kunciLama){kunciLama=id;const pool=KOSONG[k].filter(x=>x!==pilihan);pilihan=pool[Math.floor(Math.random()*pool.length)]}return pilihan}
 const tombol=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=fn;return b};
 function empties(){
   const onWorkCanvas=typeof S!=='undefined'&&(S.view==='timeline'||S.view==='board');

@@ -364,18 +364,25 @@ if(!window.__bnAttTogBound){
     if(t&&t.isConnected&&t.matches&&t.matches('#view .bn details.bn-att'))bnAttOpen=t.open;
   },true);
 }
-function bnPickHero(nLate,soon,sc,forceOther){
-  const prevWho=bnHeroPick&&bnHeroPick.who;
-  const whos=forceOther&&prevWho?[prevWho==='renca'?'cala':'renca']:['renca','cala'];
-  const who=whos[Math.floor(Math.random()*whos.length)];
+/* Maskot Beranda: ganti tiap kunjungan, header dan kartu selalu beda karakter dan pose */
+const BN_MK_KEY='rencala.mk.hero';
+let bnClearPose='';
+const bnAcak=a=>a[Math.floor(Math.random()*a.length)];
+const bnLawan=w=>w==='renca'?'cala':'renca';
+function bnPickHero(nLate,soon,sc){
+  let prev=bnHeroPick;
+  if(!prev)try{prev=JSON.parse(localStorage.getItem(BN_MK_KEY)||'null')}catch(_){}
+  const who=prev&&prev.who?bnLawan(prev.who):bnAcak(['renca','cala']);
   const pool=sc==='arch'?['cari']:((nLate>0||soon>0)?['semangat','tunjuk','kopi']:['sapa','semangat','tunjuk','kopi']);
-  const poses=forceOther&&bnHeroPick&&pool.length>1?pool.filter(x=>x!==bnHeroPick.pose):pool;
-  const pose=poses[Math.floor(Math.random()*poses.length)]||pool[0];
+  const sisa=pool.filter(x=>!prev||x!==prev.pose);
+  const pose=bnAcak(sisa.length?sisa:pool);
   bnHeroPick={who,pose,sc};
+  bnClearPose=bnAcak(['kopi','semangat','sapa','tunjuk'].filter(x=>x!==pose&&x!==bnClearPose));
+  try{localStorage.setItem(BN_MK_KEY,JSON.stringify(bnHeroPick))}catch(_){}
   return bnHeroPick;
 }
 function bnHeroMascot(nLate,soon,sc){
-  if(!bnHeroPick||bnHeroPick.sc!==sc)bnPickHero(nLate,soon,sc,false);
+  if(!bnHeroPick||bnHeroPick.sc!==sc)bnPickHero(nLate,soon,sc);
   const {who,pose}=bnHeroPick;
   const name=who==='renca'?'Renca':'Cala';
   const alt=sc==='arch'?`${name} memeriksa arsip proyek`:pose==='semangat'?`${name} memberi semangat`:pose==='tunjuk'?`${name} mengajak cek proyek`:pose==='kopi'?`${name} menyapa santai`:`${name} menyapa`;
@@ -425,13 +432,13 @@ function home(){
   const attCols=(od?1:0)+(soon?1:0)+(rkL.length?1:0);
   const hasAttItems=sc==='active'&&(od||soon||rkL.length);
   const hasAtt=sc==='active'&&(od||soon||lk||rkL.length);
-  if(!bnWas)bnAttWho='';
+  if(!bnWas||!bnHeroPick||bnHeroPick.sc!==sc)bnPickHero(nLate,soon,sc);
+  bnAttWho=bnLawan(bnHeroPick.who);
   const attOkIco='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>';
   const attBellIco='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
   let attPeekTone='',attPeekSub='',attPeekHTML='';
   const attClear=sc==='active'&&!hasAtt;
   if(hasAttItems){
-    if(!bnAttWho)bnAttWho=Math.random()<.5?'cala':'renca';
     attPeekTone=od?'is-late':soon?'is-soon':'is-risk';
     attPeekSub=od?'Cek yang terlambat dulu, yuk':soon?'Ada tenggat minggu ini':'Pantau risiko yang terbuka';
     const af=bnAttWho+'-intip';
@@ -440,7 +447,7 @@ function home(){
   /* kartu "Semua terkendali": jumlah yang dipantau + tenggat terdekat */
   let clearHTML='';
   if(attClear){
-    const who=bnAttWho||(bnAttWho=Math.random()<.5?'cala':'renca'),f=who+'-kopi';
+    const who=bnAttWho,f=who+'-'+bnClearPose;
     const jml=leafBA.reduce((a,x)=>a+(x.s.n||0),0),beres=leafBA.reduce((a,x)=>a+(x.s.done||0),0);
     const nx=leafBA.filter(x=>x.s.nx).map(x=>[x.p,x.s.nx]).sort(byEnd)[0];
     let info='Belum ada aktivitas terjadwal.';
