@@ -452,8 +452,10 @@ function home(){
     const nx=leafBA.filter(x=>x.s.nx).map(x=>[x.p,x.s.nx]).sort(byEnd)[0];
     let info='Belum ada aktivitas terjadwal.';
     if(nx){
-      const [p,k]=nx,hari=Math.round((pd(k.end)-today)/DAY),tgl=new Date(pd(k.end)).toLocaleDateString('id-ID',{day:'numeric',month:'long',timeZone:'UTC'});
-      info=`<button type="button" class="bn-clear-next" data-bnp="${p.id}" data-bnt="${k.id}"><small>Tenggat terdekat · ${tgl} (${hari} hari lagi)</small><b>${esc(k.title)}</b><span>${esc(p.name)}</span></button>`;
+      const [p,k]=nx,em=pd(k.end),hasD=Number.isFinite(em),hari=hasD?Math.round((em-today)/DAY):0;
+      const tgl=hasD?new Date(em).toLocaleDateString('id-ID',{day:'numeric',month:'long',timeZone:'UTC'}):'';
+      const hLbl=hari===0?'hari ini':hari===1?'besok':hari<0?`terlambat ${Math.abs(hari)} hari`:`${hari} hari lagi`;
+      info=`<button type="button" class="bn-clear-next" data-bnp="${p.id}" data-bnt="${k.id}"><small>Tenggat terdekat${hasD?` · ${tgl} (${hLbl})`:''}</small><b>${esc(k.title)}</b><span>${esc(p.name)}</span></button>`;
     }else if(jml&&beres===jml)info=`Semua ${jml} aktivitas sudah selesai.`;
     clearHTML=`<div class="bn-att bn-att-clear bn-clear" role="region" aria-label="Status perhatian"><span class="mk-face bn-clear-mk" aria-hidden="true"><img class="base on" src="${f}.webp" alt=""></span><div class="bn-clear-body"><em>${who==='cala'?'Cala':'Renca'}</em><h3>Semua terkendali</h3><p>Tidak ada yang terlambat atau berisiko.${jml&&beres<jml?` <span>${beres} dari ${jml} aktivitas selesai.</span>`:''}</p><div class="bn-clear-info">${info}</div></div></div>`;
   }

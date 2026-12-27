@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v97';
+const CACHE_NAME = 'rencala-static-v98';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
@@ -208,13 +208,13 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.status === 200 && !res.redirected) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('/', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put('./', copy));
           }
           return res;
         })
         .catch(async () => {
           const cache = await caches.open(CACHE_NAME);
-          return (await cache.match(req)) || (await cache.match('./')) || (await cache.match('./'));
+          return (await cache.match(req)) || (await cache.match('./')) || (await cache.match('./index.html'));
         })
     );
     return;

@@ -561,13 +561,14 @@ function board(){
   const card=t=>{
     const ph=PH[t.parent],ms=t.type==='milestone',pr=t.stat==='done'?100:(t.prog||0),late=window.rcLate?rcLate(t):0,ck=t.chk||[],dn=ck.filter(x=>x.d).length,rkL=RKM[t.id]||[];
     const wt=waits(t),iss=t.stat==='done'?0:rkL.filter(r=>r.k==='issue'&&r.s!=='done').length,ini=(t.who||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+    const sm=pd(t.start),em=pd(t.end),dtTxt=(Number.isFinite(sm)?lbl(sm,{day:"numeric",month:"short"}):'–')+' – '+(Number.isFinite(em)?lbl(em,{day:"numeric",month:"short"}):'–');
     return `<div class="card" data-st="${t.stat}" draggable="true" data-id="${t.id}" tabindex="0"${ph?` style="--pc:${ph.c}"`:''}>
         <div class="kc-top"><span class="key">${ms?'◆ ':''}${esc(keyOf(t))}</span><span class="prio p-${t.prio}" title="Prioritas ${t.prio}">${{tinggi:"▲",sedang:"■",rendah:"▼"}[t.prio]}</span></div>
         <p>${esc(t.title)}</p>
         ${ph?`<div class="kc-ph"><i></i>${esc(ph.n)}</div>`:''}
         ${wt.length||iss?`<div class="kc-flags">${wt.length?`<span class="wait">Menunggu ${esc(wt.map(y=>y.title).join(', '))}</span>`:''}${iss?`<span class="block">Terhambat: ${iss} isu</span>`:''}</div>`:''}
         ${ms?'':`<button type="button" class="kc-pr-btn" data-qp="${t.id}" title="Ubah progres (${pr}%)" aria-label="Ubah progres ${esc(t.title)}"><div class="rc-bar"><i style="width:${pr}%"></i></div><b>${pr}%</b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>`}
-        <div class="kc-ft"><span class="kc-dt${late?' late':''}" title="${late?'Terlambat '+late+' hari':''}">${lbl(pd(t.start),{day:"numeric",month:"short"})} – ${lbl(pd(t.end),{day:"numeric",month:"short"})}</span>${late?`<span class="kc-lt">Terlambat ${late} hari</span>`:''}${rkL.length&&typeof rkChipHTML==='function'?rkChipHTML(rkL,t.id):''}${ck.length?`<span class="kc-ck" title="Checklist dokumen">Dok. ${dn}/${ck.length}</span>`:''}${ini?`<span class="kc-av" title="${esc(t.who)}">${esc(ini)}</span>`:''}</div>
+        <div class="kc-ft"><span class="kc-dt${late?' late':''}" title="${late?'Terlambat '+late+' hari':''}">${dtTxt}</span>${late?`<span class="kc-lt">Terlambat ${late} hari</span>`:''}${rkL.length&&typeof rkChipHTML==='function'?rkChipHTML(rkL,t.id):''}${ck.length?`<span class="kc-ck" title="Checklist dokumen">Dok. ${dn}/${ck.length}</span>`:''}${ini?`<span class="kc-av" title="${esc(t.who)}">${esc(ini)}</span>`:''}</div>
         <div class="kc-mob-stat"><select data-kstat="${t.id}" aria-label="Ubah status ${esc(t.title)}">${Object.keys(ST).map(k=>`<option value="${k}"${t.stat===k?' selected':''}>Status: ${ST[k]}</option>`).join('')}</select></div>
       </div>`};
   const chip=(on,attr,label)=>`<button type="button" class="kb-chip${on?' on':''}" aria-pressed="${on}" ${attr}>${label}</button>`;

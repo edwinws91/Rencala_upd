@@ -97,16 +97,48 @@
     else if(x.value)move([...sel],k==='stat'?x.value:null,k==='pic'?x.value:null);
   });
   let swallow=false;
+  function closeWipDlg(){document.getElementById('kbnWipOv')?.remove()}
+  function openWipDlg(col){
+    closeWipDlg();
+    const W=wip(),cur=W[col]??0,ov=h('div','');
+    ov.id='kbnWipOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','kbnWipTitle');
+    ov.innerHTML=`<form class="kbn-wip-dlg" novalidate>
+      <h4 id="kbnWipTitle">Batas WIP · ${esc(ST[col]||col)}</h4>
+      <p>Jumlah maksimal kartu di kolom ini. Isi 0 atau pilih Tanpa batas untuk menonaktifkan.</p>
+      <input type="number" min="0" step="1" inputmode="numeric" value="${cur}" aria-label="Batas WIP ${esc(ST[col]||col)}">
+      <div class="kbn-wip-err" role="alert">Masukkan angka bulat 0 atau lebih.</div>
+      <div class="kbn-wip-act">
+        <button type="button" data-wip-act="off">Tanpa batas</button>
+        <button type="button" data-wip-act="cancel">Batal</button>
+        <button type="submit" data-wip-act="save">Simpan</button>
+      </div>
+    </form>`;
+    const save=n=>{W[col]=n;try{localStorage.setItem(WKEY(),JSON.stringify(W))}catch(_){}closeWipDlg();renderLite()};
+    const inp=ov.querySelector('input'),err=ov.querySelector('.kbn-wip-err');
+    ov.querySelector('form').addEventListener('submit',ev=>{
+      ev.preventDefault();
+      const raw=inp.value.trim();
+      if(!/^\d+$/.test(raw)){err.classList.add('on');inp.focus();return}
+      save(+raw);
+    });
+    inp.addEventListener('input',()=>err.classList.remove('on'));
+    ov.addEventListener('click',ev=>{
+      if(ev.target===ov||ev.target.dataset.wipAct==='cancel')closeWipDlg();
+      else if(ev.target.dataset.wipAct==='off')save(0);
+    });
+    ov.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();closeWipDlg()}});
+    document.body.appendChild(ov);
+    inp.focus();inp.select();
+  }
   document.addEventListener('click',e=>{
     if(swallow){e.stopPropagation();e.preventDefault();swallow=false;return}
     if(e.target.classList.contains('kbx')){e.stopPropagation();return}
     if(e.target.dataset.kbn==='x'){sel.clear();renderLite();return}
     const w=e.target.closest('[data-wip]');
-    if(w){const W=wip(),v=prompt('Batas WIP kolom '+ST[w.dataset.wip]+' (0 = tanpa batas)',W[w.dataset.wip]);
-      if(v!==null&&/^\d+$/.test(v.trim())){W[w.dataset.wip]=+v;try{localStorage.setItem(WKEY(),JSON.stringify(W))}catch(_){}renderLite()}}
+    if(w){e.preventDefault();openWipDlg(w.dataset.wip)}
   },true);
-  document.getElementById('goHome').addEventListener('click',()=>{sel.clear();bar()});
-  new MutationObserver(()=>{if(S.view!=='board'){bar();document.getElementById('fs')?.style.removeProperty('display')}}).observe(view,{childList:true});
+  document.getElementById('goHome').addEventListener('click',()=>{sel.clear();closeWipDlg();bar()});
+  new MutationObserver(()=>{if(S.view!=='board'){closeWipDlg();bar();document.getElementById('fs')?.style.removeProperty('display')}}).observe(view,{childList:true});
 
   /* seret: mouse langsung, sentuh tekan lama */
   let p=null;
