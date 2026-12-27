@@ -267,6 +267,8 @@
   const val=(r,c)=>{const el=r.querySelector('.'+c);if(!el)return '';const i=el.querySelector('input');const txt=(i?i.value:el.textContent||'').trim();return txt==='–'||txt==='-'?'':txt};
   const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   const sd=v=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);return m?(+m[1])+' '+BL[+m[2]-1]:(v||'–')};
+  /* bulan sama cukup ditulis sekali supaya status & Pred muat di HP */
+  const range=(a,b)=>{const x=sd(a),y=sd(b),m=x.split(' ')[1];return m&&m===y.split(' ')[1]?x.split(' ')[0]+'–'+y:x+' → '+y};
   const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   function fill(){
     document.querySelectorAll('.tl-left .tg').forEach(b=>{if(b.dataset.x==='0'||b.dataset.x==='1')return;const x=b.textContent.trim()==='▾'?'1':'0';b.dataset.x=x;b.setAttribute('aria-expanded',x==='1'?'true':'false')});
@@ -280,7 +282,10 @@
       let m=l.querySelector(':scope > .mm');if(!m){m=document.createElement('small');m.className='mm';l.appendChild(m)}
       const isParGrp=rowEl&&(rowEl.classList.contains('pg')||rowEl.classList.contains('cg'));
       const prTxt=pr?(isParGrp?esc(pr):'Pred '+esc(pr)):'';
-      const h=(st||en?'<span class="mm-dt">'+sd(st)+' → '+sd(en)+'</span>':'')+(prTxt?'<span class="mm-pr">'+prTxt+'</span>':'');
+      /* status sama persis dengan kolom Kanban (sumber: t.stat) */
+      const sk=l.dataset.id||l.dataset.cgTask,sx=sk&&typeof S!=='undefined'?S.tasks.find(x=>x.id===sk):null;
+      const stTag=!isPh&&sx&&ST[sx.stat]?'<span class="mm-st" style="color:'+SC[sx.stat]+'">'+ST[sx.stat]+'</span>':'';
+      const h=(st||en?'<span class="mm-dt">'+range(st,en)+'</span>':'')+stTag+(prTxt?'<span class="mm-pr">'+prTxt+'</span>':'');
       if(m.__h!==h){m.innerHTML=h;m.__h=h}
       let qp=l.querySelector(':scope > .tl-qp'),phPct=l.querySelector(':scope > .tl-ph-pct');
       if(!isPh&&!isMs&&pc&&id){
