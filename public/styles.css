@@ -7639,3 +7639,25 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{padding-block:6px}
   .bn .bn-att-rail .bn-att.bn-clear p{min-height:0;align-self:start;padding:0 0 12px!important}
   .bn .bn-att-rail .bn-att.bn-clear em{align-self:start;padding-top:14px}
 }
+
+/* Header sejajar dengan garis bawah logo di sidebar (64px) */
+@media (min-width:761px){
+  header:has(.crumb>.crumb-cur:only-child){height:64px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:0!important;padding-bottom:0!important}
+}
+@media (max-width:760px){
+  header:has(.crumb>.crumb-cur:only-child){height:calc(60px + env(safe-area-inset-top,0px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:0!important}
+}
+header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;padding-block:0!important}
+@media (min-width:761px){
+  body:not(.mob-bnav-on) header{height:64px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:0!important;padding-bottom:0!important}
+  body:not(.mob-bnav-on) header .crumb{margin:0!important;line-height:16px}
+  body:not(.mob-bnav-on) header .title-row{margin-block:0!important;padding-block:0!important}
+}
+
+/* HP, halaman proyek: peringatan akses jadi keterangan di bawah judul, tinggi header sama dengan Beranda */
+@media (max-width:760px){
+  header:has(.title-row .rochip:not([hidden]),.title-row .lkchip:not([hidden])){height:calc(60px + env(safe-area-inset-top,0px));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:0!important}
+  header .title-row:has(.rochip:not([hidden]),.lkchip:not([hidden])){position:relative;flex-wrap:nowrap!important;height:59px;margin-block:0!important;padding-block:0!important;align-items:center}
+  header .title-row:has(.rochip:not([hidden]),.lkchip:not([hidden])) #ptitle{transform:translateY(-8px);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  header .title-row .rochip:not([hidden]),header .title-row .lkchip:not([hidden]){position:absolute!important;left:42px;bottom:8px;max-width:calc(100% - 118px);margin:0!important;padding:0!important;gap:4px!important;background:none!important;border:0!important;font-size:12px;line-height:16px;min-height:0;height:16px}
+}
