@@ -7787,3 +7787,9 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
   .tl.mob-split:not(.tl-parent) .tl-row.ind>.tl-left>.mm,
   .tl.mob-split:not(.tl-parent) .tl-row.ph>.tl-left>.mm{left:62px!important}
 }
+
+/* ===== HP: kotak ID sama persis di Split, Grafik, dan Daftar (acuan: Split 30×18) ===== */
+@media (max-width:760px){
+  #view .tl:is(.mob-split,.mob-chart,.mob-list):not(.tl-parent) .tl-row:not(.addrow) .tl-left>.idc{justify-content:center!important;padding:0!important}
+  #view .tl:is(.mob-split,.mob-chart,.mob-list):not(.tl-parent) .tl-row:not(.addrow) .tl-left>.idc i{flex:0 0 30px!important;width:30px!important;min-width:0!important;max-width:30px!important;height:18px!important;min-height:18px!important;line-height:18px!important;margin:0!important;padding:0!important;font-size:12px!important;justify-content:center!important}
+}
