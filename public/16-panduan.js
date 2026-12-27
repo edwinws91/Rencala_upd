@@ -49,7 +49,7 @@
 .rcg-end button{margin-top:8px}
 @media(max-width:520px){.rcg{flex-wrap:wrap;justify-content:center}.rcg-main{order:-1;flex-basis:100%}.rcg-face{height:140px;width:104px}}
 @media(prefers-reduced-motion:reduce){.rcg-face,.rcg-face img{animation:none!important;transition:none}}
-.adm-guide>summary{gap:10px}.adm-sum-av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#eef2ff 0%,#e0f2fe 100%);border:1px solid #c7d2fe;display:inline-flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none}.adm-sum-av img{width:32px;height:36px;object-fit:contain;object-position:bottom}
+.admin-panel.adm-guide{overflow:visible;margin-top:36px}.adm-guide>summary{position:relative;min-height:68px;padding-left:108px}.adm-sum-av{position:absolute;left:16px;bottom:0;width:76px;height:101px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(15,39,68,.16))}.adm-sum-av img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.adm-sum-av img.on{opacity:1}
 .adm-sum-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0}.adm-sum-tx small{margin-top:2px;font-weight:500;color:var(--muted);font-size:12px}
 .adm-rcg{margin:2px 20px 14px;background:linear-gradient(125deg,#f4f7ff 0%,#eef2ff 52%,#f0f9ff 100%);border-color:#c7d2fe;--tc:#3730a3;--tline:#c7d2fe}.adm-rcg .rcg-face{width:118px;height:158px}.adm-rcg .rcg-say{min-height:58px}
 .adm-gc{position:relative;border-color:var(--ac-b,var(--line));background:linear-gradient(180deg,var(--ac-bg,var(--surface-2)) 0%,var(--surface,#fff) 54%)}
@@ -155,6 +155,19 @@
     ['cala-unduh','Riwayat & cadangan'],
     ['cala-catat','Log aktivitas']
   ];
+  /* Intip animasi di header Panduan Admin: senyum, bicara, tanda tanya, tertawa; Renca lalu Cala */
+  const ADM_SEQ=['renca','cala'].flatMap(w=>[['senyum',1800],['bicara',220],['senyum',180],['bicara',220],['senyum',900],['tanya',1600],['senyum',600],['tawa',700]].map(([p,ms])=>[w+'-bantu-'+p,ms]));
+  const ADM_FRAMES=[...new Set(ADM_SEQ.map(x=>x[0]))].map((n,i)=>`<img data-f="${n}"${i?'':' class="on"'} src="/${n}.webp" alt="">`).join('');
+  function animAdm(box){
+    if(!box||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    let k=0;
+    (function step(){
+      if(!box.isConnected)return;
+      const [n,ms]=ADM_SEQ[k++%ADM_SEQ.length];
+      box.querySelectorAll('img').forEach(im=>im.classList.toggle('on',im.dataset.f===n));
+      setTimeout(step,ms);
+    })();
+  }
   let admTimer;
   function decorateAdminGuide(){
     const g=document.querySelector('.adm-guide');
@@ -163,7 +176,8 @@
     const sum=g.querySelector(':scope > summary');
     if(sum){
       const label=(sum.textContent||'Panduan Admin').trim();
-      sum.innerHTML=`<span class="adm-sum-av" aria-hidden="true">${pic('cala-panduan')}</span><span class="adm-sum-tx"><span>${label}</span><small>Ringkasan kontrol &amp; keamanan bareng Renca &amp; Cala</small></span>`;
+      sum.innerHTML=`<span class="adm-sum-av" aria-hidden="true">${ADM_FRAMES}</span><span class="adm-sum-tx"><span>${label}</span><small>Ringkasan kontrol &amp; keamanan bareng Renca &amp; Cala</small></span>`;
+      animAdm(sum.querySelector('.adm-sum-av'));
     }
     const gd=g.querySelector('.adm-gd');
     if(!gd)return;

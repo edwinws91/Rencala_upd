@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v99';
+const CACHE_NAME = 'rencala-static-v100';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
@@ -8,6 +8,15 @@ const PRECACHE_URLS = [
   './styles.css',
   './inter.woff2',
   './welcome-tim.webp',
+  './renca-bantu-senyum.webp',
+  './renca-bantu-bicara.webp',
+  './renca-bantu-tawa.webp',
+  './renca-bantu-tanya.webp',
+  './renca-bantu-duduk.webp',
+  './cala-bantu-senyum.webp',
+  './cala-bantu-bicara.webp',
+  './cala-bantu-tawa.webp',
+  './cala-bantu-tanya.webp',
   './manifest.json',
   './logo.png',
   './logo-icon.png',
