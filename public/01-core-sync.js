@@ -538,27 +538,46 @@ function render(){
   riskBadge();syncBar();syncChrome();if(!NOSAVE)save();
 }
 
-let KB_MOB_COL='all';
+let KB_MOB_COL='all',KB_WHO='',KB_HI=false,KB_LATE=false,KB_GRP='';
+document.getElementById('view').addEventListener('click',e=>{
+  const b=e.target.closest('[data-kbf],[data-kbg]');if(!b)return;
+  const f=b.dataset.kbf;
+  if(f==null)KB_GRP=b.dataset.kbg;else if(f==='hi')KB_HI=!KB_HI;else if(f==='late')KB_LATE=!KB_LATE;
+  else if(f==='clear'){KB_WHO='';KB_HI=KB_LATE=false}else KB_WHO=KB_WHO===b.dataset.who?'':b.dataset.who;
+  renderLite();
+});
 function board(){
   const T=tasks(),PH={},RKM=typeof rkByTask==='function'?rkByTask(proj()):{};
   T.filter(t=>t.type==='phase').sort(byOrd).forEach((t,i)=>PH[t.id]={n:t.title,c:COLORS[i%COLORS.length]});
-  const cols=Object.keys(ST).map(s=>({s,L:T.filter(t=>t.stat===s&&t.type!=='phase'&&vis(t))}));
+  const whoOf=t=>(t.who||'').trim(),people=[...new Set(T.filter(t=>t.type!=='phase').map(whoOf).filter(Boolean))].sort();
+  if(KB_WHO&&!people.includes(KB_WHO))KB_WHO='';
+  const isLate=t=>t.stat!=='done'&&!!(window.rcLate&&rcLate(t));
+  const pass=t=>(!KB_WHO||whoOf(t)===KB_WHO)&&(!KB_HI||t.prio==='tinggi')&&(!KB_LATE||isLate(t));
+  const cols=Object.keys(ST).map(s=>({s,L:T.filter(t=>t.stat===s&&t.type!=='phase'&&vis(t)&&pass(t))}));
+  /* predecessor finish-to-start yang belum selesai, mis. "7", "7+3", "7FS" */
+  const waits=t=>t.stat==='done'?[]:String(t.pred||'').split(',').map(x=>/^\s*(\d+)\s*(FS)?\s*([+-]\s*\d+)?\s*$/i.exec(x)).filter(Boolean).map(m=>T.find(y=>y.num===+m[1]&&y.type!=='phase')).filter(y=>y&&y.stat!=='done');
   const tot=cols.reduce((a,c)=>a+c.L.length,0);
   const mobBar=`<div class="kb-mob-bar" role="tablist" aria-label="Filter kolom Kanban"><button type="button" class="kb-mob-tab${KB_MOB_COL==='all'?' on':''}" data-kbmob="all">Semua <b>${tot}</b></button>`+cols.map(c=>`<button type="button" class="kb-mob-tab${KB_MOB_COL===c.s?' on':''}" data-kbmob="${c.s}"><i style="background:${SC[c.s]}"></i>${ST[c.s]} <b>${c.L.length}</b></button>`).join('')+`</div>`;
   const card=t=>{
     const ph=PH[t.parent],ms=t.type==='milestone',pr=t.stat==='done'?100:(t.prog||0),late=window.rcLate?rcLate(t):0,ck=t.chk||[],dn=ck.filter(x=>x.d).length,rkL=RKM[t.id]||[];
-    const ini=(t.who||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-    return `<div class="card" draggable="true" data-id="${t.id}" tabindex="0"${ph?` style="--pc:${ph.c}"`:''}>
+    const wt=waits(t),iss=t.stat==='done'?0:rkL.filter(r=>r.k==='issue'&&r.s!=='done').length,ini=(t.who||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+    return `<div class="card" data-st="${t.stat}" draggable="true" data-id="${t.id}" tabindex="0"${ph?` style="--pc:${ph.c}"`:''}>
         <div class="kc-top"><span class="key">${ms?'◆ ':''}${esc(keyOf(t))}</span><span class="prio p-${t.prio}" title="Prioritas ${t.prio}">${{tinggi:"▲",sedang:"■",rendah:"▼"}[t.prio]}</span></div>
         <p>${esc(t.title)}</p>
         ${ph?`<div class="kc-ph"><i></i>${esc(ph.n)}</div>`:''}
+        ${wt.length||iss?`<div class="kc-flags">${wt.length?`<span class="wait">Menunggu ${esc(wt.map(y=>y.title).join(', '))}</span>`:''}${iss?`<span class="block">Terhambat: ${iss} isu</span>`:''}</div>`:''}
         ${ms?'':`<button type="button" class="kc-pr-btn" data-qp="${t.id}" title="Ubah progres (${pr}%)" aria-label="Ubah progres ${esc(t.title)}"><div class="rc-bar"><i style="width:${pr}%"></i></div><b>${pr}%</b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>`}
         <div class="kc-ft"><span class="kc-dt${late?' late':''}" title="${late?'Terlambat '+late+' hari':''}">${lbl(pd(t.start),{day:"numeric",month:"short"})} – ${lbl(pd(t.end),{day:"numeric",month:"short"})}</span>${late?`<span class="kc-lt">Terlambat ${late} hari</span>`:''}${rkL.length&&typeof rkChipHTML==='function'?rkChipHTML(rkL,t.id):''}${ck.length?`<span class="kc-ck" title="Checklist dokumen">Dok. ${dn}/${ck.length}</span>`:''}${ini?`<span class="kc-av" title="${esc(t.who)}">${esc(ini)}</span>`:''}</div>
         <div class="kc-mob-stat"><select data-kstat="${t.id}" aria-label="Ubah status ${esc(t.title)}">${Object.keys(ST).map(k=>`<option value="${k}"${t.stat===k?' selected':''}>Status: ${ST[k]}</option>`).join('')}</select></div>
       </div>`};
-  $("#view").innerHTML=mobBar+`<div class="board">`+cols.map(({s,L})=>{
-    const hide=KB_MOB_COL!=='all'&&KB_MOB_COL!==s;
-    return `<div class="col${hide?' kb-hide':''}${KB_MOB_COL==='all'&&tot&&!L.length?' kb-empty':''}" data-s="${s}"><h3><i class="kd" style="background:${SC[s]}"></i>${ST[s]}<span class="cnt">${L.length}</span></h3>${L.map(card).join("")||'<div class="kc-empty">Belum ada aktivitas</div>'}<button class="addcard" data-add="${s}">+ Buat aktivitas</button></div>`}).join("")+`</div>`;
+  const chip=(on,attr,label)=>`<button type="button" class="kb-chip${on?' on':''}" aria-pressed="${on}" ${attr}>${label}</button>`;
+  const tools=`<div class="kb-tools"><div class="kb-row">${people.map(n=>chip(KB_WHO===n,`data-kbf="who" data-who="${esc(n).replace(/"/g,'&quot;')}"`,`<i class="kb-av">${esc(n[0].toUpperCase())}</i>${esc(n.split(/\s+/)[0])}`)).join('')}${chip(KB_HI,'data-kbf="hi"','Prioritas tinggi')}${chip(KB_LATE,'data-kbf="late"','Terlambat')}${KB_WHO||KB_HI||KB_LATE?'<button type="button" class="kb-clear" data-kbf="clear">Hapus filter</button>':''}</div><div class="kb-row"><span class="kb-lbl">Kelompokkan</span>${[['','Tidak ada'],['ph','Fase'],['who','PIC']].map(([k,n])=>chip(KB_GRP===k,`data-kbg="${k}"`,n)).join('')}</div></div>`;
+  const keyG=t=>KB_GRP==='ph'?(PH[t.parent]?PH[t.parent].n:'Tanpa fase'):KB_GRP==='who'?(whoOf(t)||'Belum ada PIC'):'';
+  const lanes=KB_GRP?[...new Set(T.filter(t=>cols.some(c=>c.L.includes(t))).map(keyG))]:[''];
+  if(!lanes.length)lanes.push('');
+  $("#view").innerHTML=mobBar+tools+lanes.map(k=>(KB_GRP&&k?`<h4 class="kb-lane">${esc(k)}</h4>`:'')+`<div class="board">`+cols.map(({s,L:all})=>{
+    const L=KB_GRP?all.filter(t=>keyG(t)===k):all,hide=KB_MOB_COL!=='all'&&KB_MOB_COL!==s;
+    return `<div class="col${hide?' kb-hide':''}${KB_MOB_COL==='all'&&tot&&!L.length?' kb-empty':''}" data-s="${s}"><h3><i class="kd" style="background:${SC[s]}"></i>${ST[s]}<span class="cnt">${L.length}</span></h3>${L.map(card).join("")||'<div class="kc-empty">Belum ada aktivitas</div>'}${KB_GRP?'':`<button class="addcard" data-add="${s}">+ Buat aktivitas</button>`}</div>`}).join("")+`</div>`).join('');
 }
 
 const HOLS='2026-01-01|Tahun Baru 2026 Masehi|n;2026-01-16|Isra Mikraj Nabi Muhammad SAW|n;2026-02-16|Cuti Bersama Tahun Baru Imlek|c;2026-02-17|Tahun Baru Imlek 2577 Kongzili|n;2026-03-18|Cuti Bersama Hari Suci Nyepi|c;2026-03-19|Hari Suci Nyepi (Tahun Baru Saka 1948)|n;2026-03-20|Cuti Bersama Idul Fitri 1447 H|c;2026-03-21|Idul Fitri 1447 H|n;2026-03-22|Idul Fitri 1447 H|n;2026-03-23|Cuti Bersama Idul Fitri 1447 H|c;2026-03-24|Cuti Bersama Idul Fitri 1447 H|c;2026-04-03|Wafat Yesus Kristus|n;2026-04-05|Kebangkitan Yesus Kristus (Paskah)|n;2026-05-01|Hari Buruh Internasional|n;2026-05-14|Kenaikan Yesus Kristus|n;2026-05-15|Cuti Bersama Kenaikan Yesus Kristus|c;2026-05-27|Idul Adha 1447 H|n;2026-05-28|Cuti Bersama Idul Adha 1447 H|c;2026-05-31|Hari Raya Waisak 2570 BE|n;2026-06-01|Hari Lahir Pancasila|n;2026-06-16|Tahun Baru Islam 1448 H|n;2026-08-17|Proklamasi Kemerdekaan RI|n;2026-08-25|Maulid Nabi Muhammad SAW|n;2026-12-24|Cuti Bersama Kelahiran Yesus Kristus|c;2026-12-25|Kelahiran Yesus Kristus (Natal)|n;2027-01-01|Tahun Baru 2027 Masehi|n;2027-01-05|Isra Mikraj Nabi Muhammad SAW 1448 H|n;2027-02-05|Cuti Bersama Tahun Baru Imlek|c;2027-02-06|Tahun Baru Imlek 2578 Kongzili|n;2027-03-08|Hari Suci Nyepi (Tahun Baru Saka 1949)|n;2027-03-09|Cuti Bersama Idul Fitri 1448 H|c;2027-03-10|Idul Fitri 1448 H|n;2027-03-11|Idul Fitri 1448 H|n;2027-03-12|Cuti Bersama Idul Fitri 1448 H|c;2027-03-15|Cuti Bersama Idul Fitri 1448 H|c;2027-03-25|Cuti Bersama Wafat Yesus Kristus|c;2027-03-26|Wafat Yesus Kristus|n;2027-03-28|Kebangkitan Yesus Kristus (Paskah)|n;2027-05-01|Hari Buruh Internasional|n;2027-05-06|Kenaikan Yesus Kristus|n;2027-05-17|Idul Adha 1448 H|n;2027-05-18|Cuti Bersama Idul Adha 1448 H|c;2027-05-19|Cuti Bersama Hari Raya Waisak|c;2027-05-20|Hari Raya Waisak 2571 BE|n;2027-06-01|Hari Lahir Pancasila|n;2027-06-06|Tahun Baru Islam 1449 H|n;2027-08-15|Maulid Nabi Muhammad SAW|n;2027-08-17|Proklamasi Kemerdekaan RI|n;2027-12-24|Cuti Bersama Kelahiran Yesus Kristus|c;2027-12-25|Kelahiran Yesus Kristus (Natal)|n;2027-12-26|Isra Mikraj Nabi Muhammad SAW 1449 H|n';

@@ -1244,7 +1244,7 @@ function timeline(){
   if(sk&&!FIT){box.scrollLeft=sk[0];box.scrollTop=BOT?1e9:sk[1]}else if(FIT){box.scrollLeft=0;if(sk)box.scrollTop=BOT?1e9:sk[1]}else box.scrollLeft=Math.max(0,TX-Math.max(60,box.clientWidth-LW)/3);
   RESET=0;BOT=0;
 }
-if(!window.__tlFitRszBound){window.__tlFitRszBound=1;let __tlFitT=0;window.addEventListener('resize',()=>{if(typeof S==='undefined'||S.view!=='timeline')return;fitTlHeight();if(!S.fitAll)return;clearTimeout(__tlFitT);__tlFitT=setTimeout(()=>{if(S.view==='timeline'&&S.fitAll){window.__tlFitSB=0;timeline()}},120)})}
+if(!window.__tlFitRszBound){window.__tlFitRszBound=1;let __tlFitT=0;window.addEventListener('resize',()=>{if(typeof S==='undefined'||S.view!=='timeline')return;fitTlHeight();if(!S.fitAll)return;clearTimeout(__tlFitT);__tlFitT=setTimeout(()=>{if(S.view==='timeline'&&S.fitAll){window.__tlFitSB=0;renderLite()}},120)})}
 function calcTimelineLayout(P,opts){
   const D=864e5,u=t=>new Date(t);
   const G=[],list=[],msAll=[];
