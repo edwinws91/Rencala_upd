@@ -234,7 +234,7 @@ if(FIRST&&/^#share=[A-Za-z0-9_-]{16,128}$/.test(String(location.hash||''))){boot
 function badge(t,ok){let b=document.getElementById("cloudBadge");if(!b){b=document.createElement("div");b.id="cloudBadge";b.innerHTML="<i></i><span></span>"}
 const tr=document.querySelector(".title-row");if(tr&&b.parentNode!==tr){tr.insertBefore(b,(document.getElementById("ptitle")||{}).nextSibling||null)}else if(!b.parentNode)document.body.appendChild(b);
 const txt=String(t).replace(/^\s*☁\s*/,"");b.lastChild.textContent=txt;b.title=txt;b.className=ok==="warn"?"warn":ok?"ok":"err";b.style.opacity="";clearTimeout(b._t);
-if(ok===true){if(/simpan|sinkron/i.test(txt))window.__rcDirty=false;b.classList.remove("mini");void b.offsetWidth;b._t=setTimeout(()=>b.classList.add("mini"),2400)}else b.classList.remove("mini")}
+if(ok===true){if(/simpan|sinkron/i.test(txt))window.__rcDirty=false;b.classList.remove("mini");void b.offsetWidth;b.classList.add("denyut");b._t=setTimeout(()=>b.classList.add("mini"),2400)}else b.classList.remove("mini")}
 const pay=id=>{const p=S.projects.find(x=>x.id===id);return p?{name:p.name,meta:p,tasks:S.tasks.filter(t=>t.pid===id),snaps:(S.snaps||[]).filter(x=>x.p&&x.p.id===id)}:null};
 let retryT=0;const DK='alurkerja.dirty';
 const dirtyGet=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return{}}};
