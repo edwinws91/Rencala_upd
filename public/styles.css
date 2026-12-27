@@ -7705,3 +7705,41 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
   .tl.mob-list:not(.tl-parent) .tl-row.ind:not(.cg)>.tl-left>.mm,
   .tl.mob-list:not(.tl-parent) .tl-row.ph>.tl-left>.mm{left:75px!important}
 }
+
+/* ===== HP: tanpa auto-zoom iOS, area sentuh, judul, kanban ringkas, risiko kosong ===== */
+@media (max-width:760px){
+  /* Safari iOS memperbesar layar jika font kolom < 16px */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,
+  .tabs #q,.tabs #fs,.board .card select[data-kstat]{font-size:16px!important}
+
+  /* area sentuh minimal 44px */
+  .tabs #q,.tabs #fs{height:44px!important;min-height:44px!important}
+  .tb .btn,.tb .seg button,.tb select{min-height:44px!important}
+  .kb-mob-tab{min-height:44px}
+  #moreBtn{min-height:44px;min-width:44px}
+  .board .card select[data-kstat],.board .card .kc-pr-btn{min-height:44px!important}
+  #view .tl.mob-list .tl-left .tl-qp{height:44px!important;min-height:44px!important}
+  #view .tl-left .tg::after{inset:-12px!important}
+
+  /* judul tabel: ID di tengah kolomnya, nama sejajar dengan nama aktivitas */
+  .tl.mob-list:not(.tl-parent) .tl-corner.tl-left.hd{display:grid!important;grid-template-columns:48px 1fr!important;align-items:center!important;justify-items:start;height:40px!important;min-height:40px!important;padding:0!important}
+  .tl.mob-list:not(.tl-parent) .tl-left.hd>span{margin:0!important;padding:0!important;line-height:1;align-self:center}
+  .tl.mob-list:not(.tl-parent) .tl-left.hd>span:first-child{justify-self:center}
+  .tl.mob-list:not(.tl-parent) .tl-left.hd>span:nth-child(2){padding-left:26px!important}
+
+  /* judul proyek boleh dua baris */
+  header:has(.tabs:not([hidden])){height:auto!important;min-height:calc(60px + env(safe-area-inset-top,0px))}
+  header .title-row:has(.rochip:not([hidden]),.lkchip:not([hidden])){height:auto!important;min-height:59px;padding-bottom:20px!important}
+  header .title-row #ptitle{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transform:none!important;font-size:16px!important;line-height:1.2!important;overflow-wrap:anywhere;flex:1 1 0;min-width:0}
+
+  /* kanban: kolom kosong disembunyikan di tab Semua, kartu dipadatkan */
+  .board .col.kb-empty{display:none!important}
+  .board .card{padding:8px 10px!important;row-gap:0}
+  .board .card>*{margin-bottom:2px!important}
+  .board .card>p{margin-top:0!important}
+  .board .card>.kc-top{grid-column:1/-1}
+
+  /* risiko belum ada: ringkasan & matriks disembunyikan */
+  .rk-kosong>.kpis,.rk-kosong>.rk-mx-card{display:none!important}
+}
+@media (max-width:760px){html body #view .board .card .kc-mob-stat select[data-kstat]{font-size:16px!important}}
