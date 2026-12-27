@@ -430,17 +430,30 @@ function home(){
   const attBellIco='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
   let attPeekTone='',attPeekSub='',attPeekHTML='';
   const attClear=sc==='active'&&!hasAtt;
-  if(hasAttItems||attClear){
+  if(hasAttItems){
     if(!bnAttWho)bnAttWho=Math.random()<.5?'cala':'renca';
-    attPeekTone=attClear?'is-clear':od?'is-late':soon?'is-soon':'is-risk';
+    attPeekTone=od?'is-late':soon?'is-soon':'is-risk';
     attPeekSub=od?'Cek yang terlambat dulu, yuk':soon?'Ada tenggat minggu ini':'Pantau risiko yang terbuka';
     const af=bnAttWho+'-intip';
     attPeekHTML=`<div class="mk-att-peek" aria-hidden="true"><span class="mk-face" style="width:68px"><img class="base on" src="${af}.webp" alt="" loading="eager" decoding="sync"><img class="shut on" src="${af}-shut.webp" alt="" loading="eager" decoding="sync"><img class="blink" src="${af}-blink.webp" alt="" loading="eager" decoding="sync"></span></div>`;
   }
+  /* kartu "Semua terkendali": jumlah yang dipantau + tenggat terdekat */
+  let clearHTML='';
+  if(attClear){
+    const who=bnAttWho||(bnAttWho=Math.random()<.5?'cala':'renca'),f=who+'-kopi';
+    const jml=leafBA.reduce((a,x)=>a+(x.s.n||0),0),beres=leafBA.reduce((a,x)=>a+(x.s.done||0),0);
+    const nx=leafBA.filter(x=>x.s.nx).map(x=>[x.p,x.s.nx]).sort(byEnd)[0];
+    let info='Belum ada aktivitas terjadwal.';
+    if(nx){
+      const [p,k]=nx,hari=Math.round((pd(k.end)-today)/DAY),tgl=new Date(pd(k.end)).toLocaleDateString('id-ID',{day:'numeric',month:'long',timeZone:'UTC'});
+      info=`<button type="button" class="bn-clear-next" data-bnp="${p.id}" data-bnt="${k.id}"><small>Tenggat terdekat · ${tgl} (${hari} hari lagi)</small><b>${esc(k.title)}</b><span>${esc(p.name)}</span></button>`;
+    }else if(jml&&beres===jml)info=`Semua ${jml} aktivitas sudah selesai.`;
+    clearHTML=`<div class="bn-att bn-att-clear bn-clear" role="region" aria-label="Status perhatian"><span class="mk-face bn-clear-mk" aria-hidden="true"><img class="base on" src="${f}.webp" alt=""></span><div class="bn-clear-body"><em>${who==='cala'?'Cala':'Renca'}</em><h3>Semua terkendali</h3><p>Tidak ada yang terlambat atau berisiko.${jml&&beres<jml?` <span>${beres} dari ${jml} aktivitas selesai.</span>`:''}</p><div class="bn-clear-info">${info}</div></div></div>`;
+  }
   const attOpenAttr=(bnAttOpen!==null?bnAttOpen:innerWidth>760)?' open':'';
   const attHTML=sc==='active'?(hasAtt
     ?`<details class="bn-att"${attOpenAttr}><summary><span class="bn-att-title"><span class="bn-att-ico">${attBellIco}</span>Perlu perhatian${attPeekSub?`<small class="mk-att-sub">${attPeekSub}</small>`:''}</span><span class="bn-att-sum">${od+soon+rkL.length} item</span></summary><div class="grid2 cols-${Math.max(1,attCols)}">${od?`<section class="att-late"><h3><i class="att-dot"></i>Terlambat <small>${od}</small></h3><ul>${li(lateL,'att-li-late')}</ul></section>`:''}${soon?`<section class="att-soon"><h3><i class="att-dot"></i>Jatuh tempo 7 hari <small>${soon}</small></h3><ul>${li(soonL,'att-li-soon')}</ul></section>`:''}${rkL.length?`<section class="att-risk"><h3><i class="att-dot"></i>Risiko &amp; isu <small>${rkL.length}</small></h3><ul>${rli}</ul></section>`:''}</div>${lk?`<p class="mut bn-att-lk">${ICO_LOCK} ${lk} proyek terkunci, tenggatnya disembunyikan.</p>`:''}</details>`
-    :`<aside class="bn-att bn-att-clear" aria-label="Status perhatian"><div class="bn-att-ok-ico">${attOkIco}</div><div><h3>Semua terkendali</h3><p>Tidak ada yang mendesak.</p></div><span class="bn-att-okchip">Aman</span></aside>`):'';
+    :clearHTML):'';
   const searchIco='<svg class="bn-qico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   const icAll='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>';
   const icLate='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
