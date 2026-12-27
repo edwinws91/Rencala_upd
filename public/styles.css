@@ -7793,3 +7793,39 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
   #view .tl:is(.mob-split,.mob-chart,.mob-list):not(.tl-parent) .tl-row:not(.addrow) .tl-left>.idc{justify-content:center!important;padding:0!important}
   #view .tl:is(.mob-split,.mob-chart,.mob-list):not(.tl-parent) .tl-row:not(.addrow) .tl-left>.idc i{flex:0 0 30px!important;width:30px!important;min-width:0!important;max-width:30px!important;height:18px!important;min-height:18px!important;line-height:18px!important;margin:0!important;padding:0!important;font-size:12px!important;justify-content:center!important}
 }
+
+/* ===== Kanban interaktif (18-kanban.js) ===== */
+.kb-tools{gap:8px!important;align-items:center}
+.kbn-f{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 6px 0 12px;border:1px solid #E4E7EC;border-radius:10px;background:#fff;color:#475569;font-size:13px}
+.kbn-f.on{border-color:#1D4ED8;background:#EFF6FF}
+.kbn-f select{border:0!important;background-color:transparent!important;font-weight:600;font-size:13px;color:#0F172A;min-height:32px;width:auto;margin:0}
+.board .card{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.board .card .kc-top{padding-right:30px}
+.board .card .kbx{position:absolute;top:10px;right:10px;width:18px;height:18px;margin:0;cursor:pointer}
+.board .card .prio{margin-right:0}
+.board .card.kbn-sel{outline:2px solid #1D4ED8}
+.board .card.kbn-lift{opacity:.35}
+.kbn-wip{border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:700}
+.kbn-wip.over-wip{background:#B42318!important;color:#fff!important}
+.kbn-over{outline:2px solid #1D4ED8;outline-offset:-2px}
+.kbn-drop{display:flex;align-items:center;gap:12px;padding:8px 12px;margin-bottom:8px;border:2px dashed #1D4ED8;border-radius:12px;background:#fff;color:#1D4ED8;pointer-events:none}
+.kbn-drop img{height:64px}
+.kbn-ghost{position:fixed;z-index:10095;pointer-events:none;min-width:200px;max-width:260px;padding:14px;border:2px solid #1D4ED8;border-radius:12px;background:#fff;color:#0F172A;font-weight:700;box-shadow:0 14px 30px #0004;transform:translate(-30%,-60%) rotate(3deg)}
+#kbnBar,#kbnToast{position:fixed;z-index:10092;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E4E7EC;border-radius:14px;background:#fff;color:#0F172A;box-shadow:0 8px 30px #0003}
+#kbnBar{left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
+#kbnBar select,#kbnBar button,#kbnToast button{width:auto;margin:0;min-height:40px;padding:0 10px;border:1px solid #E4E7EC;border-radius:10px;background:#fff;color:#0F172A;font-weight:600}
+#kbnToast{right:20px;bottom:20px;max-width:calc(100% - 40px);border-color:#15803D;animation:kbnIn .3s ease-out}
+#kbnToast img{height:68px}
+#kbnToast b,#kbnToast span{display:block}
+#kbnToast b{color:#15803D}
+#kbnToast span{font-size:13px;color:#475569}
+.kbn-conf{position:fixed;top:-16px;width:9px;height:14px;z-index:10096;pointer-events:none;animation:kbnFall linear forwards}
+@keyframes kbnFall{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+@keyframes kbnIn{from{transform:translateX(30px);opacity:0}}
+@media (max-width:760px){
+  .kb-tools{flex-direction:row!important;flex-wrap:wrap}
+  .kbn-f{min-height:44px}
+  .kbn-f select{font-size:16px}
+  .board .card .kc-mob-stat select{-webkit-user-select:auto;user-select:auto}
+  #kbnBar,#kbnToast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
