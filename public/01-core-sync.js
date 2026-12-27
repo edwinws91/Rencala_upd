@@ -549,11 +549,11 @@ document.getElementById('view').addEventListener('click',e=>{
 function board(){
   const T=tasks(),PH={},RKM=typeof rkByTask==='function'?rkByTask(proj()):{};
   T.filter(t=>t.type==='phase').sort(byOrd).forEach((t,i)=>PH[t.id]={n:t.title,c:COLORS[i%COLORS.length]});
-  const whoOf=t=>(t.who||'').trim(),people=[...new Set(T.filter(t=>t.type!=='phase').map(whoOf).filter(Boolean))].sort();
+  const whoOf=t=>(t.who||'').trim(),people=[...new Set(T.filter(t=>t.type!=='phase'&&t.type!=='milestone').map(whoOf).filter(Boolean))].sort();
   if(KB_WHO&&!people.includes(KB_WHO))KB_WHO='';
   const isLate=t=>t.stat!=='done'&&!!(window.rcLate&&rcLate(t));
   const pass=t=>(!KB_WHO||whoOf(t)===KB_WHO)&&(!KB_HI||t.prio==='tinggi')&&(!KB_LATE||isLate(t));
-  const cols=Object.keys(ST).map(s=>({s,L:T.filter(t=>t.stat===s&&t.type!=='phase'&&vis(t)&&pass(t))}));
+  const cols=Object.keys(ST).map(s=>({s,L:T.filter(t=>t.stat===s&&t.type!=='phase'&&t.type!=='milestone'&&vis(t)&&pass(t))}));
   /* predecessor finish-to-start yang belum selesai, mis. "7", "7+3", "7FS" */
   const waits=t=>t.stat==='done'?[]:String(t.pred||'').split(',').map(x=>/^\s*(\d+)\s*(FS)?\s*([+-]\s*\d+)?\s*$/i.exec(x)).filter(Boolean).map(m=>T.find(y=>y.num===+m[1]&&y.type!=='phase')).filter(y=>y&&y.stat!=='done');
   const tot=cols.reduce((a,c)=>a+c.L.length,0);

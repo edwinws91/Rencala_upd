@@ -6,7 +6,7 @@
   const canEd=()=>!window.ROLE||ROLE.canEdit(S.cur);
   const h=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;if(html!=null)e.innerHTML=html;return e};
   const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`;
-  const people=()=>[...new Set(tasks().filter(t=>t.type!=='phase').map(t=>(t.who||'').trim()).filter(Boolean))].sort();
+  const people=()=>[...new Set(tasks().filter(t=>t.type!=='phase'&&t.type!=='milestone').map(t=>(t.who||'').trim()).filter(Boolean))].sort();
   let lastProj='';
 
   const oBoard=board;
@@ -26,7 +26,7 @@
     }
     const W=wip(),ed=canEd();
     view.querySelectorAll('.board .col').forEach(col=>{
-      const s=col.dataset.s,c=col.querySelector('h3 .cnt'),n=tasks().filter(t=>t.stat===s&&t.type!=='phase').length;
+      const s=col.dataset.s,c=col.querySelector('h3 .cnt'),n=tasks().filter(t=>t.stat===s&&t.type!=='phase'&&t.type!=='milestone').length;
       if(!c)return;
       const b=h('button','cnt kbn-wip'+(W[s]&&n>W[s]?' over-wip':''),W[s]?`${n} / ${W[s]}`:String(n));
       b.type='button';b.dataset.wip=s;b.title='Atur batas WIP';c.replaceWith(b);
