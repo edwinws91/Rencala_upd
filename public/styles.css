@@ -7662,3 +7662,13 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
 @keyframes cbRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 70%,transparent)}80%,100%{box-shadow:0 0 0 12px transparent}}
 @keyframes cbDot{0%,100%{transform:scale(1)}35%{transform:scale(1.5)}}
 @media (prefers-reduced-motion:reduce){.title-row>#cloudBadge{transition:none}.title-row>#cloudBadge,.title-row>#cloudBadge>i{animation:none!important}}
+
+/* HP sempit: header tetap satu baris */
+@media (max-width:374px){
+  header{flex-wrap:nowrap!important;gap:6px!important;padding-inline:10px!important}
+  header .title-row{min-width:0;gap:6px!important;flex-wrap:nowrap!important}
+  header #ptitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header #ptitle{font-size:18px!important}
+  header button{white-space:nowrap;flex-shrink:0}
+  header #newProj,header .btn{padding-inline:10px!important;font-size:13px!important}
+}
