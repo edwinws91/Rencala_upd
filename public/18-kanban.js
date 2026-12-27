@@ -30,12 +30,29 @@
     });
     view.querySelectorAll('.board .card').forEach(card=>{
       card.draggable=false;
+      reshape(card);
       if(!ed)return;
       const x=h('input','kbx');x.type='checkbox';x.checked=sel.has(card.dataset.id);x.setAttribute('aria-label','Pilih aktivitas');
       card.classList.toggle('kbn-sel',x.checked);card.appendChild(x);
     });
+    view.querySelectorAll('.board .kc-empty').forEach(e=>{e.classList.add('kbn-empty');e.innerHTML='<img src="./cala-kopi.webp" alt=""><div><b>Lagi santai, nih</b><span>'+(ed?'Geser kartu ke sini.':'Belum ada aktivitas.')+'</span></div>'});
     bar();
   };
+
+  /* susun ulang kartu: judul, label, progres, lalu ID · prioritas · tenggat · PIC */
+  function reshape(card){
+    const t=S.tasks.find(x=>x.id===card.dataset.id),top=card.querySelector('.kc-top'),ft=card.querySelector('.kc-ft');
+    if(!t||!top||!ft)return;
+    const tags=h('div','kbn-tags'),ph=card.querySelector('.kc-ph'),fl=card.querySelector('.kc-flags');
+    if(ph)tags.appendChild(ph);
+    if(fl)tags.append(...fl.children),fl.remove();
+    card.querySelector('p').after(tags);
+    const dt=ft.querySelector('.kc-dt');
+    if(dt){dt.title=[dt.textContent,dt.title].filter(Boolean).join(' · ');dt.textContent=lbl(pd(t.end),{day:'numeric',month:'short'})}
+    const key=top.querySelector('.key'),pr=h('span','kbn-pr',{tinggi:'Tinggi',sedang:'Sedang',rendah:'Rendah'}[t.prio]||'');
+    ft.prepend(key,pr);top.remove();
+    card.classList.add('kbn-card');
+  }
 
   function bar(){
     let b=document.getElementById('kbnBar');

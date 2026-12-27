@@ -7829,3 +7829,28 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
   .board .card .kc-mob-stat select{-webkit-user-select:auto;user-select:auto}
   #kbnBar,#kbnToast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+
+/* ===== Kanban: susunan kartu ringkas ===== */
+.board .card.kbn-card{padding:14px}
+.board .card.kbn-card>p{margin:0;padding-right:28px;font-size:15px}
+.board .card.kbn-card .kbx{top:14px;right:12px}
+.board .card .kbn-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.board .card .kbn-tags:empty{display:none}
+.board .card .kbn-tags>*{margin:0;font-size:12px;font-weight:600;padding:2px 8px;border-radius:5px}
+.board .card .kbn-tags .kc-ph{background:#EFF6FF;color:#1D4ED8}
+.board .card .kbn-tags .kc-ph i{display:none}
+.board .card .kbn-tags .wait{background:#FFF3E0;color:#92400E}
+.board .card .kbn-tags .block{background:#FFEBE6;color:#AE2A19}
+.board .card.kbn-card .kc-pr-btn{width:100%;margin:10px 0 0;padding:0!important;border:0!important;background:none!important;min-height:24px!important}
+.board .card.kbn-card .kc-pr-btn svg{display:none}
+.board .card.kbn-card .kc-ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.board .card.kbn-card .kc-ft .key{font-weight:700;color:#475569}
+.board .card .kbn-pr{font-size:13px;color:#475569}
+.board .card.kbn-card .kc-dt{margin-left:auto}
+.board .card.kbn-card .kc-lt{display:none}
+.board .kc-empty.kbn-empty{display:flex;align-items:center;gap:12px;padding:8px 12px;text-align:left;border:2px dashed #CBD5E1;border-radius:12px}
+.kbn-empty img{height:72px}
+.kbn-empty b,.kbn-empty span{display:block}
+.kbn-empty b{color:#0F172A}
+.board .col.kbn-over .kc-empty.kbn-empty{display:none}
+.board .card.kbn-card .kc-ft>.kc-dt~*{margin-left:0!important}
