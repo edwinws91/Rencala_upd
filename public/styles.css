@@ -7680,3 +7680,8 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
   .kpi>strong{font-size:24px!important}
   .bn-tr-center>strong,.ov-st-center>strong{font-size:22px!important}
 }
+
+/* HP: dropdown Urutkan dan status Kanban mengikuti ukuran teks sekitarnya */
+@media (max-width:760px){
+  #view #bnsort,#view .kc-mob-stat>select{font-size:13px!important}
+}
