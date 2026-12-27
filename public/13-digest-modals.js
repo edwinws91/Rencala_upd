@@ -470,7 +470,8 @@ try{
     if(!sel.length)return;
     const ok=typeof rcConfirm==='function'
       ?await rcConfirm(`Hapus ${sel.length} aktivitas terpilih?`,'Referensi predecessor yang menunjuk ke aktivitas ini akan dibersihkan otomatis. Anda tetap bisa menekan Ctrl+Z untuk membatalkan.','Hapus '+sel.length+' aktivitas',true)
-      :confirm(`Hapus ${sel.length} aktivitas terpilih?`);
+      :false;
+    if(typeof rcConfirm!=='function')return toast('Dialog konfirmasi belum siap. Coba muat ulang halaman.');
     if(!ok)return;
     const pid=S.cur,ids=new Set(sel.map(t=>t.id));
     const rp=window.RencalaPatch;

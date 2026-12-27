@@ -351,8 +351,8 @@
     all.sort((a,b)=>a.d<b.d?1:-1);
     const o=document.createElement('div');o.id='abOv';
     o.innerHTML='<div class="ab-box"><h4>Cadangan otomatis</h4><p>Salinan harian disimpan di browser ini (7 hari terakhir). Unduh salah satunya, lalu pulihkan lewat menu <b>Pulihkan data</b> bila diperlukan.</p>'+
-      (all.length?all.map(x=>'<div class="ab-row"><div>'+new Date(x.at).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+'<small>'+new Date(x.at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' · '+x.p+' proyek · '+x.t+' aktivitas</small></div><button data-d="'+x.d+'">Unduh</button></div>').join(''):'<p>Belum ada cadangan. Cadangan pertama dibuat beberapa detik setelah aplikasi dibuka.</p>')+
-      '<button class="ab-x">Tutup</button></div>';
+      (all.length?all.map(x=>'<div class="ab-row"><div>'+new Date(x.at).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+'<small>'+new Date(x.at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' · '+x.p+' proyek · '+x.t+' aktivitas</small></div><button type="button" data-d="'+x.d+'">Unduh</button></div>').join(''):'<p>Belum ada cadangan. Cadangan pertama dibuat beberapa detik setelah aplikasi dibuka.</p>')+
+      '<button type="button" class="ab-x">Tutup</button></div>';
     const closeAb=()=>{document.removeEventListener('keydown',onAbKey);o.remove()};
     const onAbKey=e=>{if(e.key==='Escape')closeAb()};
     document.addEventListener('keydown',onAbKey);

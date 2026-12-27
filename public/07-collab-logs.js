@@ -284,7 +284,7 @@
       const act=tr.querySelector('.admin-actions');if(!act||act.querySelector('[data-admin-unlock],[data-admin-relock]'))return;
       const id=((tr.querySelector('.mut')||{}).textContent||'').split(' · ').pop().trim();
       if(!id||!S.projects.some(p=>p.id===id))return;
-      act.insertAdjacentHTML('afterbegin','<button class="btn ghost" data-admin-relock="'+esc(id)+'">Kunci ulang</button>');
+      act.insertAdjacentHTML('afterbegin','<button type="button" class="btn ghost" data-admin-relock="'+esc(id)+'">Kunci ulang</button>');
     });
     const wrap=document.querySelector('.admin-wrap');if(!wrap||wrap.querySelector('#rcLog'))return;
     const sec=document.createElement('section');sec.className='admin-panel';sec.id='rcLog';

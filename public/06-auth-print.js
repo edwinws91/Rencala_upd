@@ -276,7 +276,7 @@ function admRowHTML(p,isChildRow,parProj,kidCount,collapsed,isLastChild){
   const archTxt=arch?` <span class="arch-tag">Arsip${p.archAt?' · '+dmy(p.archAt):''}</span>`:'';
   const n=l?null:S.tasks.filter(t=>t.pid===p.id&&t.type!=='phase').length;
   const ids=[p.projectId?'Project ID '+p.projectId:'',p.crId?'CR '+p.crId:''].filter(Boolean).join(' · ');
-  const b=(a,t,c,dis,tip)=>`<button class="btn ${c==null?'ghost':c}" data-pa="${a}" data-pid="${esc(p.id)}"${dis?' disabled':''}${tip?` title="${qa(tip)}"`:''}>${t}</button>`;
+  const b=(a,t,c,dis,tip)=>`<button type="button" class="btn ${c==null?'ghost':c}" data-pa="${a}" data-pid="${esc(p.id)}"${dis?' disabled':''}${tip?` title="${qa(tip)}"`:''}>${t}</button>`;
   const hasCode=!!(VIS[p.id]&&VIS[p.id].code),knownCode=hasCode?getAdminCode(p.id):'';
   const codePh=hasCode?'Kode aktif (↻ refresh)':'Belum ada kode';
   const codeRow=`<div class="adm-code-row"><input type="text" class="adm-code-inp" readonly value="${esc(knownCode)}" placeholder="${esc(codePh)}" aria-label="Kode akses ${qa(p.name||p.id)}" title="${hasCode?(knownCode?'Kode akses (tidak bisa diedit langsung)':'Kode aktif di server. Klik ↻ untuk membuat kode baru agar tampil.'):'Belum ada kode akses. Klik Buat untuk membuat kode.'}">${knownCode?`<button type="button" class="btn ghost adm-code-btn" data-adm-copycode="${esc(p.id)}" title="Salin kode akses">Salin</button>`:''}<button type="button" class="btn ghost adm-code-btn" data-adm-refreshcode="${esc(p.id)}" title="${hasCode?'Buat ulang (refresh) kode akses baru':'Buat kode akses baru'}">${hasCode?'↻':'+ Buat'}</button>${hasCode?`<button type="button" class="btn ghost adm-code-btn danger" data-adm-clearcode="${esc(p.id)}" title="Hapus kode akses">×</button>`:''}<button type="button" class="btn ghost adm-code-btn" data-adm-share="${esc(p.id)}" title="Kelola link share (khusus Admin)">Link</button></div>`;
@@ -287,8 +287,8 @@ function admRowHTML(p,isChildRow,parProj,kidCount,collapsed,isLastChild){
       :'';
   const rowCls=par?'adm-row-parent':isChildRow?'adm-row-child':'';
   const acts=arch
-    ?`${l?`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}${b('restore','Pulihkan','ghost',l,'Buka kunci dulu untuk memulihkan dari arsip')}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button>`
-    :`${l?`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:''}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${par?'':b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?'':`<button hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button>`;
+    ?`${l?`<button type="button" hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:`<button type="button" hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}${b('restore','Pulihkan','ghost',l,'Buka kunci dulu untuk memulihkan dari arsip')}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button>`
+    :`${l?`<button type="button" hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-unlock="${esc(p.id)}">Buka kunci</button>`:''}${b('info','Info','ghost',l,'Buka kunci dulu untuk mengubah info')}${par?'':b('dup','Duplikat','ghost',l,'Buka kunci dulu untuk menduplikat')}${l?'':`<button type="button" hidden class="adm-hid" tabindex="-1" aria-hidden="true" data-admin-relock="${esc(p.id)}">Kunci ulang</button>`}<button type="button" class="btn ghost adm-more" data-adm-more="${esc(p.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu lainnya" title="Menu lainnya">⋯</button>`;
   const vk=visKey(p.id),vCls=vk==='public'?' pub':vk==='listed'?' listed':'';
   return `<tr${rowCls?` class="${rowCls}"`:''}><td><div class="adm-pcell">${prefix}<div class="adm-proj adm-open" role="button" tabindex="0" data-pa="open" data-pid="${esc(p.id)}" title="Klik untuk membuka proyek"><span class="adm-av${isChildRow?' sm':''}" style="background:${esc(p.color||'#6B778C')}">${esc(String(p.key||'?').slice(0,2).toUpperCase())}</span><div class="adm-pt"><b>${esc(p.name||'Tanpa nama')}</b> ${kindTxt}${archTxt}<div class="mut">${esc(p.key||'')} · ${esc(p.id)}</div></div></div></div></td><td>${esc(ids||'—')}<div class="mut">${par?kidCount+' Child Project':n==null?'Isi tidak dimuat (terkunci)':n+' aktivitas'}</div></td><td><div class="adm-acc"><span class="admin-status ${l?'locked':'open'}">${l?'Terkunci':'Tidak terkunci'}</span><span class="adm-vis${vCls}">${visLbl(p.id)}</span>${codeRow}</div></td><td><div class="admin-actions adm3">${acts}</div></td></tr>`;
 }
@@ -337,7 +337,7 @@ function adminView(){
   const ps=allP.filter(p=>!p.archived),archP=allP.filter(p=>!!p.archived);
   const locked=allP.filter(p=>LK[p.id]&&LK[p.id].locked).length;
   const parents=ps.filter(isParent).length,children=ps.filter(isChild).length,solo=Math.max(0,ps.length-parents-children);
-  $('#view').innerHTML=`<div class="admin-wrap"><div class="admin-head"><div><h2>Admin Control Center</h2></div><span class="admin-user">${esc(ADMIN_EMAIL)}</span><button class="btn ghost" id="adminLogout">Keluar</button></div><details class="admin-panel adm-guide"><summary>Panduan Admin</summary><div class="adm-gd">
+  $('#view').innerHTML=`<div class="admin-wrap"><div class="admin-head"><div><h2>Admin Control Center</h2></div><span class="admin-user">${esc(ADMIN_EMAIL)}</span><button type="button" class="btn ghost" id="adminLogout">Keluar</button></div><details class="admin-panel adm-guide"><summary>Panduan Admin</summary><div class="adm-gd">
 <div class="adm-gc"><h4>Masuk &amp; sesi</h4><ul><li>Masuk lewat <strong>Pengaturan → Admin</strong>.</li><li>Sesi berlaku maksimal 12 jam di tab aktif dan berakhir otomatis setelah 30 menit tanpa aktivitas.</li><li>Tombol <strong>Keluar</strong> mengakhiri sesi di server.</li></ul></div>
 <div class="adm-gc"><h4>Visibilitas &amp; akses lihat</h4><ul><li><strong>Privat:</strong> tersembunyi dari Cari cepat, khusus pemilik akses, pemegang kode, atau Admin. Saat kembali ke Privat, tersedia opsi mencabut akses lihat lama.</li><li><strong>Terdaftar:</strong> nama &amp; key tampil di Cari cepat; isi tetap terlindungi dan pengguna bisa kirim <em>Minta akses lihat</em> (dengan alasan opsional maks. 160 karakter).</li><li><strong>Publik:</strong> langsung dapat dibuka siapa saja dalam mode baca saja (cocok untuk proyek contoh).</li></ul></div>
 <div class="adm-gc"><h4>Kode akses, Password &amp; Link Share</h4><ul><li><strong>Kode akses (5–6 karakter):</strong> dikelola di kolom <strong>Akses</strong> (<strong>Salin</strong>, <strong>↻ / + Buat</strong>, <strong>×</strong>) untuk mode lihat saja; membuat kode baru menonaktifkan kode lama.</li><li><strong>Password proyek:</strong> mengunci isi proyek di server. <strong>Buka kunci</strong> menghapus password; <strong>Kunci ulang</strong> membuat password baru (salah 8× dikunci sementara 15 menit).</li><li><strong>Link Share:</strong> dari menu <strong>⋯ → Kelola link share</strong>, buat tautan berbagi dengan label, tab awal, dan masa berlaku (7 hari–tanpa batas).</li></ul></div>
@@ -488,7 +488,7 @@ function buildChildPrintSection(c,par){
   }).join('');
   const gRows=all.map(t=>{
     const f=ef[t.id],ph=t.type==='phase',ms=t.type==='milestone',st=ph?pst(t):t.stat,late=!ph&&t.stat!=='done'&&f.e<today;
-    const col=ph?'#172B4D':late?'#C9372C':SC[st];
+    const col=ph?'#0F172A':late?'#C9372C':SC[st];
     const x=pctX(f.s),w=pctW(f.s,f.e);
     const bar=ms
       ?`<div class="pr-g-ms" style="left:${x}%;background:${col}"></div>`
@@ -545,7 +545,7 @@ function buildParentPrintSection(p){
     if(!cs.locked){
       S.tasks.filter(t=>t.pid===c.id).sort(byOrd).forEach(t=>{
         const f=eff(t),ph=t.type==='phase',ms=t.type==='milestone',stt=ph?pst(t):t.stat,late=!ph&&t.stat!=='done'&&f.e<today;
-        const col=ph?'#172B4D':late?'#C9372C':SC[stt];
+        const col=ph?'#0F172A':late?'#C9372C':SC[stt];
         const bar=ms?`<div class="pr-g-ms" style="left:${pctX(f.s)}%;background:${col}"></div>`:`<div class="pr-g-bar" style="left:${pctX(f.s)}%;width:${pctW(f.s,f.e)}%;background:${col}"><i style="width:${f.p}%"></i></div>`;
         gRows+=`<div class="pr-g-row"><div class="pr-g-lbl" style="padding-left:18px">${esc(c.key+'-'+t.num)} ${esc(tr(t.title))}</div><div class="pr-g-trk">${bar}<div class="pr-today" style="left:${todayP}%"></div></div></div>`;
       });

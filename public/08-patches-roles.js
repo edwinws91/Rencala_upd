@@ -1046,7 +1046,7 @@
   const pname=id=>{const p=S.projects.find(x=>x.id===id);return p?p.name:id+' (tidak ada di perangkat ini)'};
   const when=s=>{try{return new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s||''}};
   function acts(r){
-    const a=(st,l,c)=>'<button class="btn'+(c?' '+c:'')+'" data-ed="'+st+'" data-ep="'+esc(r.project_id)+'" data-eu="'+esc(r.user_id)+'">'+l+'</button>';
+    const a=(st,l,c)=>'<button type="button" class="btn'+(c?' '+c:'')+'" data-ed="'+st+'" data-ep="'+esc(r.project_id)+'" data-eu="'+esc(r.user_id)+'">'+l+'</button>';
     if(r.status==='pending')return a('approved','Setujui')+a('rejected','Tolak','ghost');
     if(r.status==='approved')return a('revoked','Cabut','ghost');
     return a('approved','Setujui','ghost');
@@ -1080,7 +1080,7 @@
     vrList();
   }
   function vrActs(r){
-    const a=(st,l,c)=>'<button class="btn'+(c?' '+c:'')+'" data-vr="'+st+'" data-vp="'+esc(r.project_id)+'" data-vu="'+esc(r.user_id)+'">'+l+'</button>';
+    const a=(st,l,c)=>'<button type="button" class="btn'+(c?' '+c:'')+'" data-vr="'+st+'" data-vp="'+esc(r.project_id)+'" data-vu="'+esc(r.user_id)+'">'+l+'</button>';
     if(r.status==='pending')return a('approved','Setujui')+a('rejected','Tolak','ghost');
     if(r.status==='approved')return a('revoked','Cabut','ghost');
     return a('approved','Setujui','ghost');
@@ -1129,7 +1129,7 @@
       box.innerHTML='<div style="overflow:auto"><table class="admin-table adm-log"><thead><tr><th>Proyek &amp; peminta</th><th>Diminta</th><th style="text-align:right">Aksi</th></tr></thead><tbody>'
         +L.map(r=>'<tr><td><b>'+esc(r.project_name||pname(r.project_id))+'</b><div class="mut">'+esc(r.name||'Tanpa nama')+' · perangkat '+esc(String(r.user_id).slice(0,8))+'</div></td>'
           +'<td>'+esc(when(r.requested_at))+'</td>'
-          +'<td><div class="admin-actions"><button class="btn danger-solid" data-dl="approved" data-dp="'+esc(r.project_id)+'" data-du="'+esc(r.user_id)+'">Hapus proyek</button><button class="btn ghost" data-dl="rejected" data-dp="'+esc(r.project_id)+'" data-du="'+esc(r.user_id)+'">Tolak</button></div></td></tr>').join('')
+          +'<td><div class="admin-actions"><button type="button" class="btn danger-solid" data-dl="approved" data-dp="'+esc(r.project_id)+'" data-du="'+esc(r.user_id)+'">Hapus proyek</button><button type="button" class="btn ghost" data-dl="rejected" data-dp="'+esc(r.project_id)+'" data-du="'+esc(r.user_id)+'">Tolak</button></div></td></tr>').join('')
         +'</tbody></table></div>';
     }catch(e){
       box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(e.message||'error')+'. Pastikan rencala-delete-approval.sql sudah dijalankan.</div>';
