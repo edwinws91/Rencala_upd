@@ -7854,3 +7854,8 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
 .kbn-empty b{color:#0F172A}
 .board .col.kbn-over .kc-empty.kbn-empty{display:none}
 .board .card.kbn-card .kc-ft>.kc-dt~*{margin-left:0!important}
+
+/* ===== Kanban: target lepas saat menyeret di HP ===== */
+.kbn-dock{position:fixed;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10094;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;border-radius:16px;background:#0F172A;box-shadow:0 8px 30px #0005}
+.kbn-dock>div{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:10px;background:#fff;color:#0F172A;font-size:13px;font-weight:700;text-align:center}
+.kbn-dock>div.kbn-over{background:#1D4ED8;color:#fff;outline:0}

@@ -12,6 +12,9 @@
   const oBoard=board;
   board=function(){
     if(lastProj!==S.cur){sel.clear();lastProj=S.cur}
+    const fs=document.getElementById('fs');
+    if(FS){FS='';fs.value=''}
+    fs.style.setProperty('display','none','important');
     oBoard.apply(this,arguments);
     const tools=view.querySelector('.kb-tools');
     if(tools){
@@ -90,6 +93,7 @@
     const x=e.target;
     if(x.classList.contains('kbx')){const id=x.closest('.card').dataset.id;x.checked?sel.add(id):sel.delete(id);x.closest('.card').classList.toggle('kbn-sel',x.checked);bar();return}
     const k=x.dataset.kbn;if(!k)return;
+    if(k==='who'||k==='grp')sel.clear();
     if(k==='who'){KB_WHO=x.value;renderLite()}else if(k==='grp'){KB_GRP=x.value;renderLite()}
     else if(x.value)move([...sel],k==='stat'?x.value:null,k==='pic'?x.value:null);
   });
@@ -103,12 +107,12 @@
       if(v!==null&&/^\d+$/.test(v.trim())){W[w.dataset.wip]=+v;try{localStorage.setItem(WKEY(),JSON.stringify(W))}catch(_){}renderLite()}}
   },true);
   document.getElementById('goHome').addEventListener('click',()=>{sel.clear();bar()});
-  new MutationObserver(()=>{if(S.view!=='board')bar()}).observe(view,{childList:true});
+  new MutationObserver(()=>{if(S.view!=='board'){bar();document.getElementById('fs').style.removeProperty('display')}}).observe(view,{childList:true});
 
   /* seret: mouse langsung, sentuh tekan lama */
   let p=null;
-  const zone=(x,y)=>document.elementFromPoint(x,y)?.closest('#view .col[data-s],#view [data-kbmob]:not([data-kbmob="all"])');
-  const stOf=z=>z&&(z.dataset.s||z.dataset.kbmob);
+  const zone=(x,y)=>document.elementFromPoint(x,y)?.closest('#view .col[data-s],#view [data-kbmob]:not([data-kbmob="all"]),.kbn-dock [data-kbdrop]');
+  const stOf=z=>z&&(z.dataset.s||z.dataset.kbmob||z.dataset.kbdrop);
   const clearOver=()=>{document.querySelectorAll('.kbn-over').forEach(x=>x.classList.remove('kbn-over'));document.querySelectorAll('.kbn-drop').forEach(x=>x.remove())};
   function start(){
     if(!p)return;p.on=true;clearTimeout(p.t);
@@ -116,6 +120,7 @@
     const t=S.tasks.find(x=>x.id===p.id);
     p.g=h('div','kbn-ghost');p.g.textContent=p.ids.length>1?p.ids.length+' aktivitas':(t?t.title:'');document.body.appendChild(p.g);
     view.querySelectorAll('.card').forEach(c=>p.ids.includes(c.dataset.id)&&c.classList.add('kbn-lift'));
+    if(p.touch||innerWidth<=760){p.dock=h('div','kbn-dock',Object.keys(ST).map(k=>`<div data-kbdrop="${k}">${esc(ST[k])}</div>`).join(''));document.body.appendChild(p.dock)}
     navigator.vibrate?.(30);at(p.x,p.y);
   }
   function at(x,y){
@@ -129,13 +134,14 @@
   function end(ok,e){
     if(!p)return;const d=p;p=null;clearTimeout(d.t);if(!d.on)return;
     const z=ok&&zone(e.clientX,e.clientY);
-    d.g.remove();clearOver();view.querySelectorAll('.kbn-lift').forEach(c=>c.classList.remove('kbn-lift'));
+    d.g.remove();d.dock?.remove();clearOver();view.querySelectorAll('.kbn-lift').forEach(c=>c.classList.remove('kbn-lift'));
     swallow=true;setTimeout(()=>swallow=false,60);
     if(stOf(z))move(d.ids,stOf(z));
   }
   view.addEventListener('pointerdown',e=>{
     const c=e.target.closest('.board .card');
-    if(!c||e.button||!canEd()||e.target.closest('input,select,button'))return;
+    if(!c||e.button||e.target.closest('input,select,button'))return;
+    if(!canEd()){const x=e.clientX,y=e.clientY,mv=m=>{if(Math.hypot(m.clientX-x,m.clientY-y)>24&&m.pointerType==='mouse'){off();toast('Mode lihat saja. Minta akses edit untuk menggeser kartu.')}},off=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',off)};addEventListener('pointermove',mv);addEventListener('pointerup',off);return}
     p={id:c.dataset.id,x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse'};
     if(p.touch)p.t=setTimeout(start,350);
   });
