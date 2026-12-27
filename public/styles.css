@@ -7574,3 +7574,25 @@ body,button,input,select,textarea{font-family:'Inter',-apple-system,BlinkMacSyst
 
 /* Ilustrasi halaman awal utuh di sisi kiri kartu */
 @media(min-width:1025px){.rc-wel-hero-art{left:16px;width:min(1000px,calc(100vw - 660px))}}
+
+/* Header: status simpan berlabel, Beranda tanpa crumb ganda */
+@media(min-width:1000px){
+  header .title-row>#cloudBadge{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;width:auto!important;min-width:0!important;height:28px!important;padding:0 12px!important;border-radius:999px!important}
+  header .title-row>#cloudBadge>i{position:static!important;flex:none;width:8px!important;height:8px!important;margin:0!important;inset:auto!important;transform:none!important;box-shadow:none!important;border-radius:50%;background:currentColor!important;animation:none!important}
+  header .title-row>#cloudBadge>i::before,header .title-row>#cloudBadge>i::after,header .title-row>#cloudBadge::before{display:none!important}
+  header .title-row>#cloudBadge>span{display:none!important}
+  header .title-row>#cloudBadge::after{content:"Tersimpan";position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;margin:0!important;background:none!important;opacity:1!important;animation:none!important;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;color:inherit}
+  header .title-row>#cloudBadge.warn::after{content:"Menyimpan…"}
+  header .title-row>#cloudBadge.err::after{content:"Belum tersimpan"}
+}
+.title-row .lkchip[hidden],.title-row .rochip[hidden]{display:none!important}
+header:has(.crumb>.crumb-cur:only-child){background:linear-gradient(180deg,var(--surface),var(--accent-bg))!important}
+header .crumb:has(>.crumb-cur:only-child){display:none!important}
+header:has(.crumb>.crumb-cur:only-child) .title-row{padding-block:6px}
+
+/* Kartu "Semua terkendali": selebar halaman, maskot di kiri teks */
+.bn .bn-att-rail.has-mk.is-clear{grid-column:1/-1;width:100%;max-width:none}
+.bn .bn-att-rail.is-clear .bn-att-clear{display:flex!important;position:static!important;inset:auto!important;transform:none!important;height:auto!important;max-height:none!important;visibility:visible!important;opacity:1!important;flex-direction:row;align-items:center;width:100%!important;box-sizing:border-box;min-height:72px;margin:0!important;padding:14px 20px 14px 106px;text-align:left}
+.bn .bn-att-rail.is-clear .bn-att-ok-ico{display:none}
+.bn .bn-att-rail.is-clear .mk-att-peek{left:20px;z-index:5!important}
+.bn .bn-att-rail.is-clear .bn-att-clear{position:relative!important;z-index:1!important}

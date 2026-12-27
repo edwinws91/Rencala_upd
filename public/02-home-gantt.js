@@ -429,9 +429,10 @@ function home(){
   const attOkIco='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>';
   const attBellIco='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
   let attPeekTone='',attPeekSub='',attPeekHTML='';
-  if(hasAttItems){
+  const attClear=sc==='active'&&!hasAtt;
+  if(hasAttItems||attClear){
     if(!bnAttWho)bnAttWho=Math.random()<.5?'cala':'renca';
-    attPeekTone=od?'is-late':soon?'is-soon':'is-risk';
+    attPeekTone=attClear?'is-clear':od?'is-late':soon?'is-soon':'is-risk';
     attPeekSub=od?'Cek yang terlambat dulu, yuk':soon?'Ada tenggat minggu ini':'Pantau risiko yang terbuka';
     const af=bnAttWho+'-intip';
     attPeekHTML=`<div class="mk-att-peek" aria-hidden="true"><span class="mk-face" style="width:68px"><img class="base on" src="${af}.webp" alt="" loading="eager" decoding="sync"><img class="shut on" src="${af}-shut.webp" alt="" loading="eager" decoding="sync"><img class="blink" src="${af}-blink.webp" alt="" loading="eager" decoding="sync"></span></div>`;

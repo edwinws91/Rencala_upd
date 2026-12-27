@@ -128,9 +128,10 @@ function gerak(el){
 function greet(){
   const rail=$q('#view .bn .bn-att-rail'),att=$q('#view .bn .bn-att'),kpis=$q('#view .bn .kpis');
   if(!$q('#view .bn'))siapa='';
-  if(!rail||!att||att.classList.contains('bn-att-clear')||!kpis)return;
+  if(!rail||!att||!kpis)return;
   const existingPeek=rail.querySelector('.mk-att-peek .mk-face');
   if(existingPeek){gerak(existingPeek);return}
+  if(att.classList.contains('bn-att-clear'))return;
   const cntAtt=sel=>parseInt((att.querySelector(sel)||{}).textContent,10)||0;
   const late=cntAtt('.att-late h3 small'),soon=cntAtt('.att-soon h3 small'),risk=cntAtt('.att-risk h3 small');
   if(!late&&!soon&&!risk)return;
