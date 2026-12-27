@@ -7346,15 +7346,41 @@ aside#side .set-edbadge{margin-left:auto;font-size:12px;line-height:16px;height:
 .ov-st-pct{text-align:right;color:#64748B;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
 
 /* --- Overview Progres per fase stacked segments --- */
-.dash .ov-ph-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dash .ov-ph-card{display:flex;flex-direction:column;gap:12px}
+.dash .ov-ph-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:0}
 .dash .grid2>section.ov-ph-card>.ov-ph-head>h3{margin:0;color:#0F2744;font-weight:750;font-size:14px}
-.ov-ph-lg{display:inline-flex;align-items:center;gap:9px;font-size:12px;color:#64748B;font-weight:600}
+.ov-ph-lg{display:inline-flex;align-items:center;gap:10px;font-size:12px;color:#64748B;font-weight:600}
 .ov-ph-lg span{display:inline-flex;align-items:center;gap:4px}
 .ov-ph-lg i{display:inline-block;width:7px;height:7px;border-radius:50%}
-.ov-ph-row .ov-ph-track{display:flex;background:#EDF2F7;border-radius:999px;height:10px;overflow:hidden}
-.ov-ph-row .ov-ph-track b.ov-ph-seg{display:block;height:100%;border-radius:0;flex:0 0 auto;transition:width .25s ease}
-.ov-ph-row .ov-ph-track b.ov-ph-seg:first-child{border-top-left-radius:999px;border-bottom-left-radius:999px}
-.ov-ph-row .ov-ph-track b.ov-ph-seg:last-child{border-top-right-radius:999px;border-bottom-right-radius:999px}
+.ov-ph-list{display:flex;flex-direction:column;justify-content:center;gap:10px;flex:1;padding:2px 0}
+.ov-ph-item{display:flex;flex-direction:column;gap:6px;padding:7px 9px;margin:0 -9px;border-radius:10px;transition:background-color .13s ease}
+.ov-ph-item:hover{background:#F8FAFC}
+.ov-ph-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.ov-ph-name{font-size:13px;font-weight:650;color:#0F2744;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-ph-meta{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov-ph-st{font-style:normal;font-size:11.5px;font-weight:600;color:#64748B}
+.ov-ph-st.is-done{color:#15803D}
+.ov-ph-st.is-run{color:#1D4ED8}
+.ov-ph-st.is-pend{color:#B45309}
+.ov-ph-pct{font-size:12.5px;font-weight:750;color:#0F2744;min-width:32px;text-align:right}
+.ov-ph-cnt{font-size:12px;font-weight:600;color:#64748B;min-width:28px;text-align:right}
+.ov-ph-track{display:flex;background:#EDF2F7;border-radius:999px;height:10px;overflow:hidden}
+.ov-ph-track b.ov-ph-seg{display:block;height:100%;border-radius:0;flex:0 0 auto;transition:width .25s ease}
+.ov-ph-track b.ov-ph-seg:first-child{border-top-left-radius:999px;border-bottom-left-radius:999px}
+.ov-ph-track b.ov-ph-seg:last-child{border-top-right-radius:999px;border-bottom-right-radius:999px}
+.ov-ph-sumfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:12px;border-top:1px dashed #E2E8F0;margin-top:auto}
+.ov-ph-sf{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:#F8FAFC;border:1px solid #EEF2F7;min-width:0}
+.ov-ph-sf small{font-size:11.5px;font-weight:600;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-ph-sf b{font-size:16px;font-weight:800;color:#0F2744;font-variant-numeric:tabular-nums;line-height:1.2}
+.ov-ph-sf b.is-ok{color:#15803D}
+@media (max-width:480px){
+  .ov-ph-top{gap:6px}
+  .ov-ph-name{font-size:12.5px}
+  .ov-ph-st{display:none}
+  .ov-ph-sf{padding:7px 8px}
+  .ov-ph-sf small{font-size:11px}
+  .ov-ph-sf b{font-size:14.5px}
+}
 
 /* --- Overview Terlambat / Jatuh tempo cards --- */
 .dash .ov-list-card{display:flex;flex-direction:column}
@@ -7599,7 +7625,7 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{padding-block:6px}
 .bn .bn-att-rail:has(.bn-clear){grid-column:1/-1;width:100%;max-width:none}
 .bn .bn-att-rail .bn-att.bn-clear{display:flex!important;flex-direction:row;align-items:stretch;gap:18px;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;box-sizing:border-box;margin:0!important;padding:0 18px 0 12px!important;overflow:hidden;text-align:left;border:1px solid #BBF7D0;border-radius:16px;background:linear-gradient(90deg,#FFFFFF 0%,#F0FDF4 100%)}
 .bn-clear .bn-clear-mk{flex:0 0 108px;width:108px!important;position:relative;min-height:148px;aspect-ratio:auto!important}
-.bn-clear .bn-clear-mk img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:1}
+.bn-clear .bn-clear-mk img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;opacity:1}
 .bn-clear .bn-clear-body{flex:1;min-width:0;padding:14px 0;display:flex;flex-direction:column;gap:4px;justify-content:center}
 .bn-clear em{font-style:normal;font-size:12px;font-weight:700;color:#1D4ED8}
 .bn .bn-att-rail .bn-clear h3{margin:0;font-size:16px;color:#14532D}

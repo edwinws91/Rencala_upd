@@ -447,7 +447,7 @@ function home(){
   /* kartu "Semua terkendali": jumlah yang dipantau + tenggat terdekat */
   let clearHTML='';
   if(attClear){
-    const who=bnAttWho,f=who+'-'+bnClearPose;
+    const who=bnAttWho,f=who+'-'+(bnClearPose||'sapa');
     const jml=leafBA.reduce((a,x)=>a+(x.s.n||0),0),beres=leafBA.reduce((a,x)=>a+(x.s.done||0),0);
     const nx=leafBA.filter(x=>x.s.nx).map(x=>[x.p,x.s.nx]).sort(byEnd)[0];
     let info='Belum ada aktivitas terjadwal.';
@@ -877,19 +877,28 @@ function dash(){
   }).join(''):`<li class='mut'>Tidak ada</li>`;
   const moreBtn=(a,flt,lbl)=>a.length>6?`<button type='button' class='ov-card-more' data-ovfilter='${flt}'>+${a.length-6} lainnya · ${lbl}</button>`:'';
   const phases=allT.filter(t=>t.type==='phase');
+  const phaseStats=phases.map(ph=>{
+    const k=T.filter(x=>x.parent===ph.id),tot=k.length;
+    const d=k.filter(x=>x.stat==='done').length;
+    const pr=k.filter(x=>x.stat==='prog').length;
+    const pe=k.filter(x=>x.stat==='pend').length;
+    const op=Math.max(0,tot-d-pr-pe);
+    const pctDone=tot?d/tot*100:0,pctProg=tot?pr/tot*100:0,pctPend=tot?pe/tot*100:0;
+    const wPct=tot?eff(ph).p:0;
+    const isDone=tot>0&&d===tot;
+    const isRun=tot>0&&!isDone&&(pr>0||d>0);
+    const isPend=tot>0&&!isDone&&!isRun&&pe>0;
+    const stLbl=isDone?'Selesai':isRun?'Berjalan':isPend?'Pending':'Belum mulai';
+    const stCls=isDone?'is-done':isRun?'is-run':isPend?'is-pend':'is-open';
+    const tip=`${ph.title}: Selesai ${d}/${tot} · On Progress ${pr} · Pending ${pe} · Open ${op} (progres rata-rata ${wPct}%)`;
+    const segs=`${d?`<b class='ov-ph-seg' style='width:${pctDone.toFixed(2)}%;background:${SC.done}'></b>`:''}${pr?`<b class='ov-ph-seg' style='width:${pctProg.toFixed(2)}%;background:${SC.prog}'></b>`:''}${pe?`<b class='ov-ph-seg' style='width:${pctPend.toFixed(2)}%;background:${SC.pend}'></b>`:''}`;
+    return {ph,tot,d,wPct,isDone,isRun,isPend,stLbl,stCls,tip,segs};
+  });
+  const phDoneCnt=phaseStats.filter(x=>x.isDone).length;
+  const phRunCnt=phaseStats.filter(x=>x.isRun||x.isPend).length;
+  const phAvgPct=phaseStats.length?Math.round(phaseStats.reduce((s,x)=>s+x.wPct,0)/phaseStats.length):0;
   const phaseCard=phases.length
-    ?`<section class='ov-ph-card'><div class='ov-ph-head'><h3>Progres per fase <small class='mut'>(selesai/total)</small></h3><span class='ov-ph-lg'><span><i style='background:${SC.done}'></i>Done</span><span><i style='background:${SC.prog}'></i>On Progress</span><span><i style='background:${SC.pend}'></i>Pending</span></span></div>${phases.map(ph=>{
-      const k=T.filter(x=>x.parent===ph.id),tot=k.length;
-      const d=k.filter(x=>x.stat==='done').length;
-      const pr=k.filter(x=>x.stat==='prog').length;
-      const pe=k.filter(x=>x.stat==='pend').length;
-      const op=Math.max(0,tot-d-pr-pe);
-      const pctDone=tot?d/tot*100:0,pctProg=tot?pr/tot*100:0,pctPend=tot?pe/tot*100:0;
-      const wPct=tot?eff(ph).p:0;
-      const tip=`${ph.title}: Selesai ${d}/${tot} · On Progress ${pr} · Pending ${pe} · Open ${op} (progres rata-rata ${wPct}%)`;
-      const segs=`${d?`<b class='ov-ph-seg' style='width:${pctDone.toFixed(2)}%;background:${SC.done}'></b>`:''}${pr?`<b class='ov-ph-seg' style='width:${pctProg.toFixed(2)}%;background:${SC.prog}'></b>`:''}${pe?`<b class='ov-ph-seg' style='width:${pctPend.toFixed(2)}%;background:${SC.pend}'></b>`:''}`;
-      return `<div class='wl ov-ph-row' title='${esc(tip)}'><span title='${esc(ph.title)}'>${esc(ph.title)}</span><div class='ov-ph-track'>${segs}</div><em>${d}/${tot}</em></div>`;
-    }).join('')}</section>`
+    ?`<section class='ov-ph-card'><div class='ov-ph-head'><h3>Progres per fase <small class='mut'>(selesai/total)</small></h3><span class='ov-ph-lg'><span><i style='background:${SC.done}'></i>Done</span><span><i style='background:${SC.prog}'></i>On Progress</span><span><i style='background:${SC.pend}'></i>Pending</span></span></div><div class='ov-ph-list'>${phaseStats.map(x=>`<div class='ov-ph-item' title='${esc(x.tip)}'><div class='ov-ph-top'><span class='ov-ph-name' title='${esc(x.ph.title)}'>${esc(x.ph.title)}</span><span class='ov-ph-meta'><em class='ov-ph-st ${x.stCls}'>${x.stLbl}</em><strong class='ov-ph-pct'>${x.wPct}%</strong><span class='ov-ph-cnt'>${x.d}/${x.tot}</span></span></div><div class='ov-ph-track'>${x.segs}</div></div>`).join('')}</div><div class='ov-ph-sumfoot'><div class='ov-ph-sf'><small>Fase selesai</small><b class='${phDoneCnt===phases.length?'is-ok':''}'>${phDoneCnt}/${phases.length}</b></div><div class='ov-ph-sf'><small>Aktif berjalan</small><b>${phRunCnt}</b></div><div class='ov-ph-sf'><small>Rata-rata progres</small><b>${phAvgPct}%</b></div></div></section>`
     :`<section class='ov-list-card'><div class='ov-card-h'><h3>Milestone</h3><span class='ov-card-cnt'>${T.filter(t=>t.type==='milestone').length}</span></div><ul>${li(T.filter(t=>t.type==='milestone'))}</ul></section>`;
   const ids=[p.projectId&&'ID: '+p.projectId,p.crId&&'CR: '+p.crId,p.prio&&'Prioritas: '+p.prio,p.pic&&'PIC: '+p.pic,p.key&&'Key: '+p.key].filter(Boolean);
   const parRef=parentOf(p);

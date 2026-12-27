@@ -13,8 +13,7 @@
   board=function(){
     if(lastProj!==S.cur){sel.clear();lastProj=S.cur}
     const fs=document.getElementById('fs');
-    if(FS){FS='';fs.value=''}
-    fs.style.setProperty('display','none','important');
+    if(fs){if(FS){FS='';fs.value=''}fs.style.setProperty('display','none','important')}
     oBoard.apply(this,arguments);
     const tools=view.querySelector('.kb-tools');
     if(tools){
@@ -51,7 +50,7 @@
     if(fl)tags.append(...fl.children),fl.remove();
     card.querySelector('p').after(tags);
     const dt=ft.querySelector('.kc-dt');
-    if(dt){dt.title=[dt.textContent,dt.title].filter(Boolean).join(' · ');dt.textContent=lbl(pd(t.end),{day:'numeric',month:'short'})}
+    if(dt){const em=pd(t.end);if(Number.isFinite(em)){dt.title=[dt.textContent,dt.title].filter(Boolean).join(' · ');dt.textContent=lbl(em,{day:'numeric',month:'short'})}}
     const key=top.querySelector('.key'),pr=h('span','kbn-pr',{tinggi:'Tinggi',sedang:'Sedang',rendah:'Rendah'}[t.prio]||'');
     ft.prepend(key,pr);top.remove();
     card.classList.add('kbn-card');
@@ -107,7 +106,7 @@
       if(v!==null&&/^\d+$/.test(v.trim())){W[w.dataset.wip]=+v;try{localStorage.setItem(WKEY(),JSON.stringify(W))}catch(_){}renderLite()}}
   },true);
   document.getElementById('goHome').addEventListener('click',()=>{sel.clear();bar()});
-  new MutationObserver(()=>{if(S.view!=='board'){bar();document.getElementById('fs').style.removeProperty('display')}}).observe(view,{childList:true});
+  new MutationObserver(()=>{if(S.view!=='board'){bar();document.getElementById('fs')?.style.removeProperty('display')}}).observe(view,{childList:true});
 
   /* seret: mouse langsung, sentuh tekan lama */
   let p=null;
@@ -128,7 +127,7 @@
     const z=zone(x,y);
     if(z!==p.z){p.z=z;clearOver();
       if(z){z.classList.add('kbn-over');
-        if(z.dataset.s){const d=h('div','kbn-drop','<img src="./renca-semangat.webp" alt=""><b>Lepas di sini!</b>');z.querySelector('h3').after(d)}}}
+        if(z.dataset.s){const d=h('div','kbn-drop','<img src="./renca-semangat.webp" alt=""><b>Lepas di sini!</b>');z.querySelector('h3')?.after(d)}}}
     if(y>innerHeight-70)scrollBy(0,14);else if(y<70)scrollBy(0,-14);
   }
   function end(ok,e){
