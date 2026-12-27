@@ -173,6 +173,9 @@
     const g=document.querySelector('.adm-guide');
     if(!g||g.dataset.admMk)return;
     g.dataset.admMk='1';
+    /* panel lain (persetujuan, log) disisipkan belakangan: jaga panduan tetap paling bawah */
+    const wrap=g.parentElement,keepLast=()=>{if(g.isConnected&&wrap.lastElementChild!==g)wrap.appendChild(g)};
+    new MutationObserver(keepLast).observe(wrap,{childList:true});keepLast();
     const sum=g.querySelector(':scope > summary');
     if(sum){
       const label=(sum.textContent||'Panduan Admin').trim();
