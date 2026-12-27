@@ -7592,7 +7592,28 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{padding-block:6px}
 
 /* Kartu "Semua terkendali": selebar halaman, maskot di kiri teks */
 .bn .bn-att-rail.has-mk.is-clear{grid-column:1/-1;width:100%;max-width:none}
-.bn .bn-att-rail.is-clear .bn-att-clear{display:flex!important;position:static!important;inset:auto!important;transform:none!important;height:auto!important;max-height:none!important;visibility:visible!important;opacity:1!important;flex-direction:row;align-items:center;width:100%!important;box-sizing:border-box;min-height:72px;margin:0!important;padding:14px 20px 14px 106px;text-align:left}
+.bn .bn-att-rail.is-clear .bn-att-clear{display:flex!important;position:relative!important;inset:auto!important;transform:none!important;z-index:1!important;height:auto!important;max-height:none!important;visibility:visible!important;opacity:1!important;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%!important;box-sizing:border-box;min-height:58px;margin:0!important;padding:10px 16px 10px 92px;text-align:left;border-color:#BBF7D0;background:linear-gradient(90deg,#F0FDF4 0%,#F9FFFB 100%)}
+.bn .bn-att-rail.is-clear .bn-att-clear>div{min-width:0;line-height:1.25}
+.bn .bn-att-rail.is-clear .bn-att-clear h3{margin:0 0 2px;font-size:14px}
+.bn .bn-att-rail.is-clear .bn-att-clear p{margin:0;font-size:12px;line-height:1.3;color:#475569}
+.bn-att-okchip{flex:none;font-size:14px;font-weight:700;color:#15803D;background:#fff;border:1px solid #BBF7D0;border-radius:999px;padding:3px 12px}
 .bn .bn-att-rail.is-clear .bn-att-ok-ico{display:none}
-.bn .bn-att-rail.is-clear .mk-att-peek{left:20px;z-index:5!important}
-.bn .bn-att-rail.is-clear .bn-att-clear{position:relative!important;z-index:1!important}
+.bn .bn-att-rail.is-clear .mk-att-peek{left:14px;z-index:5!important}
+
+/* Ringkasan status: bila kartunya sempit, legenda turun ke bawah diagram */
+@media (min-width:761px){
+  .bn-tr-body:has(.bn-tr-donut){flex-wrap:wrap!important;justify-content:center;row-gap:14px}
+  .bn-tr-body:has(.bn-tr-donut) .bn-tr-legend{flex:1 1 300px!important}
+  .bn-tr-body .bn-tr-legend .bn-lg-row>.bn-lg-track{display:block!important}
+}
+/* Halaman awal di HP dan tablet: ilustrasi utuh di atas kartu */
+@media (max-width:940px){
+  .rc-wel{flex-direction:column;align-items:center;justify-content:flex-start}
+  .rc-wel .rc-wel-hero-art{position:static;inset:auto;transform:none;width:100%;max-width:620px;height:auto;max-height:none;flex:0 0 auto;opacity:1;object-fit:contain;margin:0 0 12px}
+  .rc-wel .rc-wel-card{flex:0 0 auto;max-width:620px;margin:0;background:rgba(255,255,255,.86)}
+}
+/* "Semua terkendali" setinggi "Perlu perhatian": keterangan satu baris, label seukuran "item" */
+.bn .bn-att-rail.is-clear .bn-att-clear{height:60px!important;min-height:60px}
+.bn .bn-att-rail.is-clear .bn-att-clear>div{flex:1 1 auto}
+.bn .bn-att-rail.is-clear .bn-att-clear p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn .bn-att-rail.is-clear .bn-att-okchip{font-size:12px;padding:3px 10px}
