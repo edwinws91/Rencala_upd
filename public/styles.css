@@ -8016,3 +8016,10 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
   #ovGlobalSearch{padding-top:calc(8px + var(--vvt,0px))!important}
   #ovGlobalSearch .modal{max-height:calc(var(--vvh,100dvh) - 16px)!important}
 }
+
+/* v128: di HP, tombol header & toolbar satu tinggi (44px) */
+@media (max-width:760px){
+  header .title-row .menu-btn,header .title-row .rc-me{width:44px!important;height:44px!important;min-height:44px!important}
+  header .title-row .htrigger,header .title-row .hcta,header .title-row .more-btn.htrigger{height:44px!important;min-height:44px!important;min-width:44px!important;border-radius:9px!important;font-size:13px!important}
+  #kbFilterBtn,#view .dg-btn,#view .dg-prev-btn,#view .ov-card-lnk{min-height:44px!important}
+}
