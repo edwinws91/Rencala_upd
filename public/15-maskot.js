@@ -56,8 +56,8 @@ const say=(who,text)=>`<div class="mk-say" role="status"><b>${who}</b>${text}</d
 const row=(pic,who,text,w=72,cls='')=>`<div class="mk-row ${cls}">${img(pic,w)}${say(who,text)}</div>`;
 
 let pop,popKind;
-function close(){document.querySelectorAll('.mk-target').forEach(e=>e.classList.remove('mk-target'));if(pop)pop.remove();pop=null;popKind=''}
-function open(kind,html,buttons){close();popKind=kind;pop=document.createElement('div');pop.className='mk-pop';pop.innerHTML=html+'<div class="mk-btns"></div>';
+function mkClose(){document.querySelectorAll('.mk-target').forEach(e=>e.classList.remove('mk-target'));if(pop)pop.remove();pop=null;popKind=''}
+function mkOpen(kind,html,buttons){mkClose();popKind=kind;pop=document.createElement('div');pop.className='mk-pop';pop.innerHTML=html+'<div class="mk-btns"></div>';
   buttons.forEach(([label,fn,ghost])=>{const b=document.createElement('button');b.type='button';b.className='btn'+(ghost?' ghost':'');b.textContent=label;b.onclick=fn;pop.lastChild.appendChild(b)});
   document.body.appendChild(pop)}
 
@@ -161,8 +161,8 @@ const steps=[
   [()=>nav('timeline'),'cala-tunjuk','Cala','Di Timeline kamu bisa lihat jadwal dan progresnya.'],
   [()=>nav('risk'),'renca-catat','Renca','Catat kendala di Risiko & isu supaya tidak terlewat.']];
 function tour(i){
-  const [find,pic,who,text]=steps[i],done=()=>{set('rencala.mk.tour');close()},last=i===steps.length-1;
-  open('tour',row(pic,who,`${text}<small>${i+1} dari ${steps.length}</small>`,100),
+  const [find,pic,who,text]=steps[i],done=()=>{set('rencala.mk.tour');mkClose()},last=i===steps.length-1;
+  mkOpen('tour',row(pic,who,`${text}<small>${i+1} dari ${steps.length}</small>`,100),
     [['Lewati',done,true],[last?'Selesai':'Lanjut',()=>last?done():tour(i+1)]]);
   const t=find();if(t)t.classList.add('mk-target');
 }
@@ -175,9 +175,9 @@ function celebrate(){
   S.projects.forEach(p=>{let s;try{s=pstats(p)}catch(e){return}
     if(s.locked)return;
     if(prev[p.id]!==undefined&&prev[p.id]<100&&s.prog>=100){
-      open('yay',`<img src="/maskot-sukses.webp" alt="Renca dan Cala memberi jempol">${say('Renca & Cala','')}`,[['Tutup',close]]);
+      mkOpen('yay',`<img src="/maskot-sukses.webp" alt="Renca dan Cala memberi jempol">${say('Renca & Cala','')}`,[['Tutup',close]]);
       pop.querySelector('.mk-say').append(`Selamat! Proyek “${p.name}” sudah 100%.`);
-      const me=pop;setTimeout(()=>{if(pop===me)close()},7000)}
+      const me=pop;setTimeout(()=>{if(pop===me)mkClose()},7000)}
     prev[p.id]=s.prog});
 }
 
@@ -187,8 +187,8 @@ function trouble(){
   const b=$q('#cloudBadge'),t=b&&b.classList.contains('err')?b.textContent:'';
   const kind=!navigator.onLine||/offline/i.test(t)?'off':/gagal/i.test(t)?'save':'';
   if(kind===lastErr)return;lastErr=kind;
-  if(!kind||kind==='off'){if(popKind==='err')close();return} /* offline cukup lewat notifikasi kecil */
-  open('err',row(kind==='off'?'renca-serius':'cala-serius',kind==='off'?'Renca':'Cala',kind==='off'
+  if(!kind||kind==='off'){if(popKind==='err')mkClose();return} /* offline cukup lewat notifikasi kecil */
+  mkOpen('err',row(kind==='off'?'renca-serius':'cala-serius',kind==='off'?'Renca':'Cala',kind==='off'
     ?'Koneksi ke server terputus. Sambungkan internet, lalu muat ulang dan cek perubahan terakhirmu sudah tersimpan.'
     :'Sebagian perubahan gagal disimpan ke server. Data masih ada di browser ini. Jangan hapus data browser; cek koneksi lalu coba lagi.',100),[['Mengerti',close]]);
 }
@@ -879,7 +879,7 @@ function tick(){
   const onWorkCanvas=typeof S!=='undefined'&&(S.view==='timeline'||S.view==='board');
   empties();greet();overviewBuddy();riskBuddy();paramsBuddy();adminBuddy();timelineStarterBuddy();modalDecor();searchEmpty();trouble();celebrate();
   const isRo=document.body.classList.contains('ro')||(typeof S!=='undefined'&&typeof ROLE!=='undefined'&&ROLE.canEdit&&S.cur&&!ROLE.canEdit(S.cur));
-  if(popKind==='tour'&&(isRo||onWorkCanvas))close();
+  if(popKind==='tour'&&(isRo||onWorkCanvas))mkClose();
   const w=$q('#rcWelcome'),busy=$q('#rencalaHelpBackdrop.is-open')||(w&&getComputedStyle(w).display!=='none'&&getComputedStyle(w).visibility!=='hidden');
   if(!pop&&!busy&&!isRo&&!onWorkCanvas&&!get('rencala.mk.tour')&&S.view==='dash'&&typeof tasks==='function'&&tasks().length)tour(0);
 }
