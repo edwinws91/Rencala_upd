@@ -8040,3 +8040,117 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
   .adm-menu button{min-height:44px;align-items:center}
   .btn.adm-code-btn{min-height:44px;padding:0 12px}
 }
+
+/* v132: rapikan proporsi header tabel Timeline (ID, checkbox bulk, nama aktivitas) di web & HP, serta sembunyikan bulk-select di HP */
+@media (min-width:761px){
+  .tl-corner.tl-left.hd{align-items:end;padding:0}
+  .tl-corner.tl-left.hd>*{
+    box-sizing:border-box;
+    height:24px;
+    margin:0;
+    padding-top:0;
+    padding-bottom:0;
+    display:flex;
+    align-items:center;
+    align-self:end;
+    line-height:1;
+    font-size:12px;
+    font-weight:600;
+    color:#475569;
+    white-space:nowrap;
+  }
+  .l2 .tl-corner.tl-left.hd .c-dur,.l2 .tl-corner.tl-left.hd .c-pr,
+  .l1 .tl-corner.tl-left.hd .c-dur,.l1 .tl-corner.tl-left.hd .c-st,.l1 .tl-corner.tl-left.hd .c-en,.l1 .tl-corner.tl-left.hd .c-pc,.l1 .tl-corner.tl-left.hd .c-pr,
+  .l0 .tl-corner.tl-left.hd .c-dur,.l0 .tl-corner.tl-left.hd .c-st,.l0 .tl-corner.tl-left.hd .c-en,.l0 .tl-corner.tl-left.hd .c-pc,.l0 .tl-corner.tl-left.hd .c-pr,.l0 .tl-corner.tl-left.hd .c-sx{display:none}
+  .tl-corner.tl-left.hd>span:first-child,
+  .tl-corner.tl-left.hd>.hd-id,
+  .tl-corner.tl-left.hd>.hd-id-bulk{
+    justify-content:center;
+    padding-left:0;
+    padding-right:0;
+    color:#475569;
+  }
+  .tl-corner.tl-left.hd>.hd-id-bulk{gap:5px}
+  .tl-corner.tl-left.hd>.hd-id-bulk .hd-id-lbl{
+    font-style:normal;
+    font-weight:600;
+    font-size:12px;
+    line-height:1;
+    color:#475569;
+    min-width:22px;
+    text-align:center;
+    background:none;
+    padding:0;
+    flex:0 0 auto;
+  }
+  .tl.bulk-on .l3 .tl-left{grid-template-columns:64px 1fr 52px 96px 96px 42px 46px 96px}
+  .tl.bulk-on .l2 .tl-left{grid-template-columns:64px 1fr 96px 96px 42px 96px}
+  .tl.bulk-on .l1 .tl-left{grid-template-columns:64px 1fr 96px}
+  .tl.bulk-on .l0 .tl-left{grid-template-columns:64px 1fr}
+  .tl.bulk-on .tl-left>.idc{justify-content:center;gap:5px;padding:0}
+  .tl.bulk-on .tl-row .tl-left>.idc>i{flex:0 0 auto;min-width:22px}
+  .tl.bulk-on .bk-cb{width:15px;height:15px;margin:0;flex:none}
+  .bulk-bar{padding:6px 10px;gap:6px 8px;border-radius:10px}
+  .bulk-bar .bulk-cnt b{min-width:20px;height:20px;font-size:11.5px}
+  .bulk-bar .bulk-hint{color:#64748B}
+  .bulk-bar .btn{height:30px;min-height:30px;padding:0 10px;border-radius:7px}
+}
+@media (max-width:760px){
+  /* Mode pilih massal tidak diperlukan di HP */
+  #bulkToggle,#bulkBar,.bk-cb{display:none!important}
+
+  /* Header tabel Timeline HP: ID netral (tidak biru) & sejajar rapi di Daftar, Split, dan Grafik */
+  .tl-corner.tl-left.hd>span:first-child,
+  .tl-corner.tl-left.hd>.hd-id,
+  .tl-corner.tl-left.hd>.hd-id-bulk{
+    color:#475569!important;
+    justify-self:center;
+    text-align:center;
+    padding:0!important;
+    line-height:1;
+  }
+  .tl.mob-list:not(.tl-parent) .tl-left.hd>span:nth-child(2){padding-left:2px!important}
+  .tl.mob-split:not(.tl-parent) .tl-corner.tl-left.hd{
+    display:grid!important;
+    grid-template-columns:44px 1fr!important;
+    align-items:end!important;
+    justify-items:start;
+    height:auto!important;
+    min-height:40px!important;
+    padding:0!important;
+  }
+  .tl.mob-split:not(.tl-parent) .tl-left.hd>span:first-child,
+  .tl.mob-split:not(.tl-parent) .tl-left.hd>span:nth-child(2){
+    box-sizing:border-box;
+    height:23px;
+    display:flex;
+    align-items:center;
+    margin:0!important;
+    padding:0!important;
+    line-height:1;
+  }
+  .tl.mob-split:not(.tl-parent) .tl-left.hd>span:first-child{justify-self:center;justify-content:center}
+  .tl.mob-split:not(.tl-parent) .tl-left.hd>span:nth-child(2){padding-left:2px!important}
+  .tl.mob-split:not(.tl-parent) .tl-left.hd>span:nth-child(n+3),
+  .tl.mob-list:not(.tl-parent) .tl-left.hd>span:nth-child(n+3){display:none!important}
+  .tl.mob-chart:not(.tl-parent) .tl-corner.tl-left.hd{
+    display:grid!important;
+    grid-template-columns:38px!important;
+    align-items:end!important;
+    justify-items:center;
+    height:auto!important;
+    min-height:40px!important;
+    padding:0!important;
+  }
+  .tl.mob-chart:not(.tl-parent) .tl-left.hd>span:first-child{
+    box-sizing:border-box;
+    height:23px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0!important;
+    padding:0!important;
+    line-height:1;
+  }
+}
+

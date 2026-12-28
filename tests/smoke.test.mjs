@@ -268,3 +268,14 @@ test('regresi v131: dropdown Kanban HP 44px & tanggal libur kustom aman', () => 
   const core = fs.readFileSync(path.join(pub, '01-core-sync.js'), 'utf8');
   assert.ok(core.includes('Number.isFinite(pd(h.date))'), 'tanggal libur kustom harus memakai guard Number.isFinite');
 });
+
+test('regresi v132: header tabel Timeline (ID, nama aktivitas) proporsional & bulk-select disembunyikan di HP', () => {
+  const hg = fs.readFileSync(path.join(pub, '02-home-gantt.js'), 'utf8');
+  assert.ok(hg.includes("&&innerWidth>760;"), 'bulk-select harus nonaktif di viewport HP (<=760px)');
+  assert.equal(hg.includes("><i>ID</i></span>"), false, 'header bulk ID tidak boleh memakai <i>ID</i> yang mewarisi gaya pill');
+  assert.ok(hg.includes("<b class='hd-id-lbl'>ID</b>"), 'header bulk ID harus memakai .hd-id-lbl netral');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.ok(css.includes('#bulkToggle,#bulkBar,.bk-cb{display:none!important}'), 'kontrol bulk-select harus disembunyikan di HP');
+  assert.ok(css.includes('.tl.bulk-on .l3 .tl-left{grid-template-columns:64px 1fr'), 'kolom ID bulk-on desktop harus 64px agar checkbox & ID proporsional');
+  assert.ok(css.includes('.tl.mob-list:not(.tl-parent) .tl-left.hd>span:nth-child(2){padding-left:2px!important}'), 'header Nama aktivitas HP harus sejajar dengan judul baris');
+});
