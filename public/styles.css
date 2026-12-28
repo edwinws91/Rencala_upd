@@ -3170,17 +3170,6 @@ header{
 .ov-item b{color:#0F172A!important;font-weight:600!important}
 .ov-desc{border-top-color:#E4E7EC!important;color:#475569!important}
 .admin-kpi::before{display:none!important}
-.bn-r{
-  background:#FFFFFF!important;
-  border:1px solid #E4E7EC!important;
-  border-left:1px solid #E4E7EC!important;
-  box-shadow:none!important;
-  border-radius:12px!important;
-}
-.bn-r:hover{
-  border-color:#CBD5E1!important;
-  box-shadow:0 4px 12px rgba(15,23,42,0.05)!important;
-}
 .bn-ids label{
   background:#F8FAFC!important;
   border:1px solid #E4E7EC!important;
@@ -6539,23 +6528,23 @@ body.entry-hold{background:#F4F7FB!important}
 }
 .bn .bn-rows .bn-sep b{font-size:12px;letter-spacing:.01em;text-transform:none;color:#1D4ED8}
 .bn .bn-r{
-  display:block!important;
-  background:#FFFFFF!important;
-  border:0!important;
-  border-bottom:1px solid #EDF2F8!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  padding:0!important;
-  transform:none!important;
+  display:block;
+  background:#FFFFFF;
+  border:0;
+  border-bottom:1px solid #EDF2F8;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+  transform:none;
   transition:background-color .14s ease;
 }
-.bn .bn-r:last-child{border-bottom:0!important}
+.bn .bn-r:last-child{border-bottom:0}
 .bn .bn-rows .bn-row-main{padding:13px 18px;min-height:68px}
-.bn .bn-r:hover{background:#F5F9FF!important;box-shadow:none!important;transform:none!important}
-.bn .bn-r.is-parent{background:#F6F9FF!important}
-.bn .bn-r.is-parent:hover{background:#EDF4FF!important}
-.bn .bn-r.is-open{background:#F4F8FF!important}
-.bn .bn-r.st-locked{background:#F9FBFD!important}
+.bn .bn-r:hover{background:#F5F9FF;box-shadow:none;transform:none}
+.bn .bn-r.is-parent{background:#F6F9FF}
+.bn .bn-r.is-parent:hover{background:#EDF4FF}
+.bn .bn-r.is-open{background:#F4F8FF}
+.bn .bn-r.st-locked{background:#F9FBFD}
 /* Neutralize legacy @container (max-width:1180px) grid-column spans */
 .bn .bn-rows .bn-c{min-width:0;display:flex;flex-direction:column;gap:3px;grid-column:auto!important}
 .bn .bn-rows .bn-lb{display:none!important}
