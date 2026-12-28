@@ -7917,7 +7917,7 @@ header .title-row{min-height:40px}
 .rc-info #q{order:-2;margin:0;flex:1 1 0;width:auto;min-width:0}
 .rc-info #fs{order:-1;margin:0;max-width:46%}
 .rc-info #rcKind{flex-basis:auto}
-.kb-tools .kb-filter{display:inline-flex;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit;font-size:12px;align-items:center}
+.kb-tools .kb-filter{display:inline-flex;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit;font-size:13px;align-items:center}
 .kb-tools:not(.open)>:not(.kb-filter){display:none!important}
 }
 @media (max-width:700px){
@@ -7938,18 +7938,18 @@ header .tabs .tab{padding-top:6px}
 #rcKind.off,#rcKind:empty,#kbFilterBtn[hidden]{display:none}
 @media (min-width:761px){
   #kbFilterBtn{display:none}
-  html body main>.rc-info{padding-left:clamp(24px,2.5vw,40px)!important;padding-right:clamp(24px,2.5vw,40px)!important}
+  html body main>.rc-info{padding-left:clamp(24px,2.5vw,40px);padding-right:clamp(24px,2.5vw,40px)}
 }
 @media (max-width:760px){
   .rc-info #q{order:-3;flex:1 1 0;min-width:0}
   .rc-info #fs{order:-2}
-  .rc-info #kbFilterBtn{order:-1;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit}
+  .rc-info #kbFilterBtn{order:-1;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit}
   .rc-info.on-board #q{flex-basis:0!important}
   .rc-info.on-board #fs:has(option[value=""]:checked){display:none}
   #view .kb-tools .kb-filter{display:none!important}
   #view .kb-tools:not(.open){display:none!important}
   html body #view .board .card .kc-ft>.kc-mob-stat{display:block;margin:0 0 0 auto;padding:0;border:0;width:auto}
-  html body #view .board .card .kc-ft>.kc-mob-stat select{width:auto;min-height:32px;height:32px;padding:2px 8px;border-radius:999px}
+  html body #view .board .card .kc-ft>.kc-mob-stat select{width:auto;min-height:44px;height:44px;padding:0 12px;font-size:16px;border-radius:999px}
 }
 
 /* v112: semua halaman lega (kiri = kanan), tooltip simpan di samping titik status */
@@ -7972,7 +7972,7 @@ html body main>#view:has(.dash),
 html body main>#view:has(.rk-page),
 html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 @media (min-width:761px){
-  html body main>.rc-info{box-sizing:border-box;min-height:54px;padding-top:8px!important;padding-bottom:8px!important}
+  html body main>.rc-info{box-sizing:border-box;min-height:54px;padding-top:8px;padding-bottom:8px}
 }
 /* v116: posisi tetap sama saat pindah tab (ruang scrollbar selalu disediakan, baris info tidak turun) */
 @media (min-width:761px){
@@ -8023,7 +8023,7 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 @media (max-width:760px){
   header .title-row .menu-btn,header .title-row .rc-me{width:44px!important;height:44px!important;min-height:44px!important}
   header .title-row .htrigger,header .title-row .hcta,header .title-row .more-btn.htrigger{height:44px!important;min-height:44px!important;min-width:44px!important;border-radius:9px!important;font-size:13px!important}
-  #kbFilterBtn,#view .dg-btn,#view .dg-prev-btn,#view .ov-card-lnk{min-height:44px!important}
+  #view .dg-btn,#view .dg-prev-btn,#view .ov-card-lnk{min-height:44px}
 }
 
 /* v129: seragamkan area sentuh 44px di HP (kartu proyek, filter Beranda, modal aktivitas, sidebar, Admin) */

@@ -165,3 +165,106 @@ test('regresi maskot & empty state: tombol tidak menempel ke teks & popup pakai 
   assert.equal(hg.includes('</b>.<br>Tambahkan Child Project'), false, 'gunakan <h3> dan <p> agar teks tidak menempel');
   assert.ok(hg.includes('<h3>Belum ada proyek di Arsip</h3>'), 'arsip kosong harus punya state tanpa tombol Hapus filter');
 });
+
+function loadDeletionHelpers() {
+  const src = fs.readFileSync(path.join(pub, '08-patches-roles.js'), 'utf8');
+  const start = src.indexOf('  function parsePredTokens(');
+  const end = src.indexOf('  // Kaitkan validasi siklus langsung');
+  assert.ok(start > -1 && end > start, 'parsePredTokens/applyTaskDeletion must exist in 08-patches-roles.js');
+  const snippet = src.slice(start, end);
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(snippet, ctx, { filename: '08-patches-roles.js' });
+  return ctx;
+}
+
+test('alur hapus aktivitas membersihkan referensi predecessor dan anak fase dengan aman', () => {
+  const { applyTaskDeletion } = loadDeletionHelpers();
+  const initial = [
+    { id: 'ph1', num: 1, type: 'phase', title: 'Fase 1', parent: '' },
+    { id: 't2', num: 2, type: 'task', title: 'Analisis', parent: 'ph1', pred: '' },
+    { id: 't3', num: 3, type: 'task', title: 'Desain', parent: 'ph1', pred: '2' },
+    { id: 't4', num: 4, type: 'task', title: 'Dev', parent: '', pred: '2, 3+1' },
+  ];
+
+  // Hapus t2: referensi predecessor "2" di t3 dan t4 dibersihkan, "3+1" tetap utuh
+  const afterDelTask = applyTaskDeletion(initial, 't2', { deleteChildren: false });
+  assert.equal(afterDelTask.some((t) => t.id === 't2'), false);
+  assert.equal(afterDelTask.find((t) => t.id === 't3').pred, '');
+  assert.equal(afterDelTask.find((t) => t.id === 't4').pred, '3+1');
+
+  // Hapus fase tanpa hapus anak: anak dilepas dari parent
+  const afterDelPhaseKeep = applyTaskDeletion(initial, 'ph1', { deleteChildren: false });
+  assert.equal(afterDelPhaseKeep.find((t) => t.id === 't2').parent, '');
+  assert.equal(afterDelPhaseKeep.find((t) => t.id === 't3').parent, '');
+
+  // Hapus fase beserta anak-anaknya
+  const afterDelPhaseAll = applyTaskDeletion(initial, 'ph1', { deleteChildren: true });
+  assert.deepEqual(afterDelPhaseAll.map((t) => t.id), ['t4']);
+  assert.equal(afterDelPhaseAll[0].pred, '');
+});
+
+test('alur Tambah dari template melakukan rollback S.tasks saat error dan menambah ord dengan benar', () => {
+  const src = fs.readFileSync(path.join(pub, '19-template.js'), 'utf8');
+  const els = {
+    '#tpaSel': { value: 'tpl1', options: [{ value: 'tpl1' }], innerHTML: '', selectedIndex: 0, onchange: null },
+    '#tpaStart': { value: '01/05/2026', oninput: null },
+    '#tpaInfo': { textContent: '' },
+    '#tpaErr': { textContent: '' },
+    '#tpaOk': { disabled: false, onclick: null },
+    '#pStart': { value: '15/01/2026' },
+    '#pTpl': { innerHTML: '<option value="tpl1">Standar</option>' },
+    '#ovTplAdd': { classList: { add() {} } },
+    '#tplAddBtn': { onclick: null },
+  };
+  let shouldThrow = true;
+  const ctx = {
+    S: { cur: 'p1', projects: [{ id: 'p1', n: 1 }], tasks: [{ id: 'old', pid: 'p1', num: 1, ord: 5, title: 'Lama' }] },
+    today: Date.UTC(2026, 4, 1),
+    window: { ROLE: { canEdit: () => true } },
+    $: (s) => els[s] || null,
+    proj: () => ctx.S.projects[0],
+    LOCKED: () => false,
+    isParent: () => false,
+    pDMY: (v) => (/^\d{2}\/\d{2}\/\d{4}$/.test(v) ? 1 : null),
+    dmy: () => '01/05/2026',
+    toast: () => {},
+    closeAll: () => {},
+    render: () => {},
+    applyTpl: (salin) => {
+      salin.n += 1;
+      ctx.S.tasks.push({ id: 'tmp1', pid: salin.id, num: salin.n, ord: 1, title: 'Sebagian' });
+      if (shouldThrow) throw new Error('Template rusak');
+      salin.n += 1;
+      ctx.S.tasks.push({ id: 'tmp2', pid: salin.id, num: salin.n, ord: 2, title: 'Lengkap' });
+    },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(src, ctx, { filename: '19-template.js' });
+
+  // Skenario gagal: rollback S.tasks & pulihkan #pStart.value
+  ctx.window.openTplAdd();
+  assert.equal(ctx.S.tasks.length, 1, 'S.tasks harus bersih setelah applyTpl error');
+  assert.equal(els['#pStart'].value, '15/01/2026', '#pStart.value harus dipulihkan');
+  assert.equal(els['#tpaOk'].disabled, true);
+  assert.match(els['#tpaErr'].textContent, /gagal dimuat/i);
+
+  // Skenario sukses: preview bersih, lalu submit menambah 2 item dengan ord bergeser di atas 5
+  shouldThrow = false;
+  els['#tpaStart'].oninput();
+  assert.equal(ctx.S.tasks.length, 1, 'preview tidak boleh menyimpan permanen ke S.tasks');
+  assert.equal(els['#tpaOk'].disabled, false);
+  els['#tpaOk'].onclick();
+  assert.equal(ctx.S.tasks.length, 3);
+  assert.equal(ctx.S.tasks[1].ord, 6);
+  assert.equal(ctx.S.tasks[2].ord, 7);
+  assert.equal(ctx.S.projects[0].n, 3);
+});
+
+test('regresi v131: dropdown Kanban HP 44px & tanggal libur kustom aman', () => {
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.equal(css.includes('.kc-ft>.kc-mob-stat select{width:auto;min-height:32px'), false, 'select status Kanban HP tidak boleh 32px');
+  assert.ok(css.includes('.kc-ft>.kc-mob-stat select{width:auto;min-height:44px;height:44px'), 'select status Kanban HP harus 44px');
+  const core = fs.readFileSync(path.join(pub, '01-core-sync.js'), 'utf8');
+  assert.ok(core.includes('Number.isFinite(pd(h.date))'), 'tanggal libur kustom harus memakai guard Number.isFinite');
+});
