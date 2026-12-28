@@ -628,7 +628,7 @@ function syncToolbar(){
   const v=S.view,lk=LOCKED(),pj=v==='dash'||v==='board'||v==='timeline'||v==='risk';
   const p=proj(),par=!!(p&&isParent(p)),ch=!!(p&&isChild(p));
   const show=(id,on)=>{const e=document.getElementById(id);if(e&&e.hidden===on)e.hidden=!on};
-  show('addTask',(v==='board'||v==='timeline')&&!lk&&!par);
+  show('addTask',pj&&!lk&&!par);
   show('addChildBtn',pj&&!ch&&!lk);
   show('backParentBtn',pj&&ch);
   show('infoProj',pj);show('dupProj',pj&&!par);

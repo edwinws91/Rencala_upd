@@ -479,7 +479,6 @@ function riskBadge(){
   }
   if(tb)tb.textContent='Risiko & isu'+(n?' ('+n+')':'');
   if(typeof window.syncMobBotNav==='function')window.syncMobBotNav(n);
-  if(S.view==='risk')$('#addTask').hidden=true;
   $('#infoProj').hidden=$('#delProj').hidden;
   $('#dupProj').hidden=$('#infoProj').hidden||(p&&isParent(p));
 }
