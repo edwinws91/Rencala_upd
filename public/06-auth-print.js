@@ -644,7 +644,6 @@ function syncToolbar(){
 }
 function syncChrome(){
   syncToolbar();
-  $('#psq').hidden=S.projects.length<=5&&!PSQ;
 }
 {
   try{document.body.classList.toggle('side-min',(localStorage.getItem('rencala.sideMin')||'1')!=='0')}catch(_){}
@@ -691,9 +690,7 @@ function syncChrome(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('drawer')){setDrawer(false);$('#menuBtn').focus()}closeMore()}});
   addEventListener('resize',()=>{if(!isMobDrawer())setDrawer(false);syncSidebarBtn()});
   $('#side').addEventListener('click',e=>{
-    if(e.target.closest('[data-p]')&&PSQ){PSQ='';$('#psq').value='';$('#projects').innerHTML=sideHTML()}
     if(isMobDrawer()&&e.target.closest('button')&&!e.target.closest('summary,[data-sidetog],#sideMinBtn'))setTimeout(()=>setDrawer(false),0)});
-  $('#psq').addEventListener('input',e=>{PSQ=e.target.value;$('#projects').innerHTML=sideHTML();syncChrome()});
 }
 
 try{render()}catch(e){console.warn('[rencala] initial render fallback',e);try{S.view='home';render()}catch(e2){console.error('[rencala] render failed',e2)}}

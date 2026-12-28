@@ -327,7 +327,7 @@ function bnRes(){
   const hp=bnP(),q=bnQ.trim().toLowerCase(),sc=window.bnScope==='arch'?'arch':'active';
   const realCount=BA.filter(x=>!isSmp(x.p)).length;
   const L=bnSort(BA.filter(x=>(sc==='arch'?true:(hp.f==='all'||(!isSmp(x.p)&&bnIn(x.s,hp.f))))&&(!q||bnHay(x).includes(q))),hp.sort);
-  if(!L.length)return `<div class="bn-empty-res empty">${sc==='arch'?'Belum ada proyek di Arsip atau tidak ada yang cocok dengan pencarian.':'Tidak ada proyek yang cocok dengan pencarian atau filter ini.'}<br><br><div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn ghost" data-bnclear>Hapus filter</button>${sc==='active'?`<button type="button" class="btn ghost" data-open-gs="1"${q?` data-gs-q="${qa(bnQ.trim())}"`:''}>Cari di aktivitas &amp; risiko…</button>`:''}</div></div>`;
+  if(!L.length)return `<div class="bn-empty-res empty">${sc==='arch'?'Belum ada proyek di Arsip atau tidak ada yang cocok.':'Tidak ada proyek yang cocok dengan filter ini.'}<br><br><div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn ghost" data-bnclear>Hapus filter</button>${sc==='active'?`<button type="button" class="btn ghost" data-open-gs="1"${q?` data-gs-q="${qa(bnQ.trim())}"`:''}>Cari di aktivitas &amp; risiko…</button>`:''}</div></div>`;
   const countTxt=sc==='arch'?`${L.length} proyek di Arsip`:(realCount===0?`${L.length} proyek contoh · belum ada proyek Anda`:`${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · disematkan di atas':''}`);
   const hasFilter=sc==='active'&&(hp.f!=='all'||!!q);
   const resetLink=hasFilter?` <button type="button" class="bn-reset-link" data-bnclear>Reset filter</button>`:'';
@@ -419,7 +419,7 @@ function bnHeroMascot(nLate,soon,sc){
   return `<button type="button" class="bn-mk-sprite" data-bnmkswap="1" title="${name} · klik untuk ganti maskot" aria-label="${alt}"><img class="bn-hero-mk is-base" src="${who}-${pose}.webp" alt="" width="112" height="149" loading="eager"><img class="bn-hero-mk is-shut" src="${who}-${pose}-shut.webp" alt="" width="112" height="149" loading="eager"><img class="bn-hero-mk is-blink" src="${who}-${pose}-blink.webp" alt="" width="112" height="149" loading="eager"></button>`;
 }
 function home(){
-  const hp=bnP(),had=document.activeElement&&document.activeElement.id==='bnq',ss=had?document.activeElement.selectionStart:0;
+  const hp=bnP();
   S.projects.forEach(p=>{delete p.manualStatus;delete p.processStage});
   const ALL_P=S.projects.filter(p=>!p.ph);
   const actList=ALL_P.filter(p=>!p.archived),archList=ALL_P.filter(p=>!!p.archived);
@@ -774,14 +774,13 @@ function home(){
     </div>
   </div>`:'';
   const mainHTML=`<div class="bn-main">
-    <div class="bn-tool">${scopeBtn}<div class="bn-qwrap">${searchIco}<input id="bnq" type="search" placeholder="Cari proyek, ID, atau CR…" aria-label="Filter proyek" value="${esc(bnQ)}" autocomplete="off"></div><label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>${chips?`<div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div>`:''}</div>
+    <div class="bn-tool">${scopeBtn}<label class="bn-sort">Urutkan <select id="bnsort" aria-label="Urutkan proyek">${sortO}</select></label>${chips?`<div class="bn-chips" role="group" aria-label="Filter status proyek">${chips}</div>`:''}</div>
     <div id="bnres">${bnRes()}</div>
   </div>`;
   const attRail=attHTML?`<div class="bn-att-rail${attPeekHTML?' has-mk '+attPeekTone:''}">${attPeekHTML}${attHTML}</div>`:'';
   $('#view').innerHTML=`<div class="bn"><div class="bn-print">Daftar proyek <small>dicetak ${dmy(today)}</small></div><div id="vrHomeBar" class="vr-hbar" hidden></div>${heroHTML}${kpiHTML}${trackerHTML}<div class="bn-body${sc==='active'?' has-att':''}">${mainHTML}${attRail}</div></div>`;
   if(typeof window.rcRenderVrHome==='function')window.rcRenderVrHome();
   if(!bnWas)$('#view').scrollTop=0;bnWas=true;
-  if(had){const i=$('#bnq');if(i){i.focus();try{i.setSelectionRange(ss,ss)}catch(_){}}}
 }
 function bnOpen(id,tid){S.cur=id;RESET=1;S.view='dash';render();if(tid)openTask(tid)}
 let PDQ='',PDF='all';

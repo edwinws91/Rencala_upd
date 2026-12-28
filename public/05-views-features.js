@@ -170,7 +170,6 @@ $('#view').addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-kpi]')){e.preventDefault();e.target.click()}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.bn-up-item,[data-trfilter]')){e.preventDefault();e.target.click()}
 });
-$('#view').addEventListener('input',e=>{if(S.view==='home'&&e.target.id==='bnq'){bnQ=e.target.value;const r=$('#bnres');if(r){r.innerHTML=bnRes();if(typeof bindIdInputs==='function')bindIdInputs(r);if(window.ROLE&&typeof ROLE.paint==='function')ROLE.paint()}}});
 $('#view').addEventListener('change',e=>{if(S.view==='home'&&e.target.id==='bnsort'){bnP().sort=e.target.value;render()}});
 /* --- isian inline Beranda: simpan tanpa menggambar ulang (fokus & Tab aman) --- */
 $('#view').addEventListener('focusout',e=>{
