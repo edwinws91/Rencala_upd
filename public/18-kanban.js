@@ -185,3 +185,15 @@
   new MutationObserver(sync).observe(info,{attributes:true,attributeFilter:['hidden']});
   place();sync();
 })();
+
+/* v121: HP = tombol tambah mengecil jadi kotak + saat di-scroll, melebar lagi di paling atas */
+(function(){
+  const set=on=>document.body.classList.toggle('fab-min',on);
+  document.addEventListener('scroll',e=>{
+    const el=e.target===document?document.scrollingElement:e.target;
+    if(!el||(el!==document.scrollingElement&&!(el.closest&&el.closest('#view'))))return;
+    if(el.scrollHeight<=el.clientHeight+1)return; /* geser ke samping (chip, grafik) diabaikan */
+    if(el.scrollTop>48)set(true);else if(el.scrollTop<=8)set(false);
+  },{capture:true,passive:true});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tab,[data-mbv],#projects .proj,#goHome'))set(false)});
+})();

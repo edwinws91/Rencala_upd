@@ -8010,3 +8010,14 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 @media (max-width:760px){
   html body.mob-bnav-on:has(#addTask:not([hidden])) .title-row>#cloudBadge>span{bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* v121: tombol tambah HP, ikon + digambar supaya pas di tengah */
+@media (max-width:760px){
+  html body #addTask:not([hidden]){min-width:48px;height:48px!important;min-height:48px!important;padding:0 17px!important;gap:0;border-radius:14px!important;transition:padding .2s ease}
+  html body #addTask .at-p{display:none}
+  html body #addTask::before{content:"";flex:none;width:14px;height:14px;margin:0;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat}
+  html body #addTask .at-l{display:inline-block;overflow:hidden;white-space:nowrap;max-width:160px;margin-left:4px;transition:max-width .2s ease,margin .2s ease,opacity .15s ease}
+  html body.fab-min #addTask:not([hidden]){padding:0!important;width:48px!important}
+  html body.fab-min #addTask .at-l{max-width:0;margin-left:0;opacity:0}
+}
+@media (prefers-reduced-motion:reduce){#addTask,#addTask .at-l{transition:none!important}}
