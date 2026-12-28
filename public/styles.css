@@ -7963,3 +7963,9 @@ header .tabs .tab{padding-top:6px}
   html body #view .board .card .kc-ft>.kc-mob-stat{display:block;margin:0 0 0 auto;padding:0;border:0;width:auto}
   html body #view .board .card .kc-ft>.kc-mob-stat select{width:auto;min-height:32px;height:32px;padding:2px 8px;border-radius:999px}
 }
+
+/* v111: Beranda lebih lega (kiri = kanan), tooltip simpan di samping titik status */
+@media (min-width:761px){
+  main:has(>#view>.bn)>header,main:has(>#view>.bn)>#view{padding-left:clamp(38px,4vw,64px)!important;padding-right:clamp(38px,4vw,64px)!important}
+}
+html body .title-row>#cloudBadge>span{top:50%!important;bottom:auto!important;left:calc(100% + 8px)!important;right:auto!important;transform:translateY(-50%)!important;white-space:nowrap}
