@@ -633,6 +633,7 @@ function syncToolbar(){
   show('backParentBtn',pj&&ch);
   show('infoProj',pj);show('dupProj',pj&&!par);
   show('archProj',pj&&!lk&&(typeof isArchAdmin==='function'&&isArchAdmin()));
+  show('tplAddBtn',pj&&!lk&&!par&&(!window.ROLE||window.ROLE.canEdit(S.cur)));
   show('rcSaveTplBtn',pj&&!lk&&!par);
   show('logBtn',pj&&!lk&&!par);
   show('verBtn',(v==='dash'||v==='timeline')&&!lk&&!par);

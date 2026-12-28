@@ -45,7 +45,7 @@
 <span class="more-lbl">Aksi</span><span class="hcaret" aria-hidden="true">▾</span></button><div class="hmore hpop" id="hMore" role="menu" aria-label="Aksi proyek"><div class="hsec" data-sec="exp" id="expXlsSlot"><div class="hsec-lbl">Bagikan &amp; Ekspor</div>
 <button type="button" class="btn ghost hpop-item" id="dlExport" title="Ekspor timeline atau laporan ke PPT, PNG, atau PDF">Ekspor…</button></div>
 <div class="hsec" data-sec="proj" id="hSecProj"><div class="hsec-lbl">Pengaturan proyek</div>
-<button type="button" class="btn ghost" id="infoProj" title="Ubah Project ID, CR ID, dan deskripsi proyek">Detail &amp; info proyek</button><button type="button" class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button><button type="button" class="btn ghost" id="archProj" title="Arsipkan proyek yang sudah selesai atau pulihkan kembali">Arsipkan proyek</button></div>
+<button type="button" class="btn ghost" id="infoProj" title="Ubah Project ID, CR ID, dan deskripsi proyek">Detail &amp; info proyek</button><button type="button" class="btn ghost" id="tplAddBtn" hidden="">Tambah dari template</button><button type="button" class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button><button type="button" class="btn ghost" id="archProj" title="Arsipkan proyek yang sudah selesai atau pulihkan kembali">Arsipkan proyek</button></div>
 <div class="hsec" data-sec="ver" id="hSecVer"><div class="hsec-lbl">Riwayat &amp; Versi</div>
 <button type="button" class="btn ghost" id="verBtn" title="Simpan atau pulihkan snapshot versi proyek secara manual">Simpan versi manual</button></div>
 <div class="hsec" data-sec="sec" id="hSecSec"><div class="hsec-lbl">Akses &amp; Keamanan</div>
@@ -150,6 +150,12 @@
 <div class="acts"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="savePj" type="button">Buat proyek</button></div>
 </div>
 </div>
+<div class="ov" id="ovTplAdd"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="tpaH"><h3 id="tpaH">Tambah dari template</h3>
+<label class="f"><span>Template</span><select id="tpaSel"></select></label>
+<label class="f"><span>Tanggal mulai (dd/mm/yyyy)</span><input id="tpaStart" maxLength="10" inputMode="numeric"/></label>
+<p class="hint" id="tpaInfo" aria-live="polite"></p><p class="err" id="tpaErr"></p>
+<div class="acts"><button class="btn ghost" data-close="true" type="button">Batal</button><button class="btn" id="tpaOk" type="button">Tambahkan</button></div>
+</div></div>
 <div class="ov" id="ovProjInfo"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mpi"><h3 id="mpi"><svg class="ov-hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Info proyek</span></h3>
 <div id="piKindBanner" class="hint" style="margin-bottom:10px;padding:8px 10px;background:#F4F6FA;border-radius:8px"></div>
 <label class="f"><span>Nama proyek</span><input id="piName" maxLength="60"/></label><div class="two"><label class="f"><span>Project ID</span><input id="piProjId" maxLength="10" placeholder="mis. CR202601 / P12345" autoComplete="off"/></label><label class="f"><span>CR ID</span><input id="piCrId" maxLength="10" placeholder="mis. CR00001 / 000001" autoComplete="off"/></label></div>
@@ -774,6 +780,6 @@
 <script src="11-bulk-risk.js" onerror="window.__rcScriptFail('11-bulk-risk.js')"></script>
 <script src="12-archive-search.js" onerror="window.__rcScriptFail('12-archive-search.js')"></script>
 <script src="13-digest-modals.js" onerror="window.__rcScriptFail('13-digest-modals.js')"></script>
-<script src="14-pwa.js" onerror="window.__rcScriptFail('14-pwa.js')"></script><script src="15-maskot.js" onerror="window.__rcScriptFail('15-maskot.js')"></script><script src="16-panduan.js" onerror="window.__rcScriptFail('16-panduan.js')"></script><script src="17-email-approve.js" onerror="window.__rcScriptFail('17-email-approve.js')"></script><script src="18-kanban.js" onerror="window.__rcScriptFail('18-kanban.js')"></script>
+<script src="14-pwa.js" onerror="window.__rcScriptFail('14-pwa.js')"></script><script src="15-maskot.js" onerror="window.__rcScriptFail('15-maskot.js')"></script><script src="16-panduan.js" onerror="window.__rcScriptFail('16-panduan.js')"></script><script src="17-email-approve.js" onerror="window.__rcScriptFail('17-email-approve.js')"></script><script src="18-kanban.js" onerror="window.__rcScriptFail('18-kanban.js')"></script><script src="19-template.js" onerror="window.__rcScriptFail('19-template.js')"></script>
 </body>
 </html>
