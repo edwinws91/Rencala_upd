@@ -85,10 +85,9 @@ function empties(){
     let judul=(h?h.textContent:el.textContent).trim(),isi=h&&p?p.textContent.trim():'';
     if(!h){const m=judul.match(/^(.+?)\.\s+(.+)$/);if(m){judul=m[1];isi=m[2]}else judul=judul.replace(/\.$/,'')}
     el.querySelectorAll('button').forEach(x=>acts.appendChild(x));
-    const add=document.getElementById('rkAdd'),tl=nav('timeline');
-    if(k==='risiko'&&vis(add))acts.append(tombol('Tambah risiko / isu',()=>add.click()));
+    const tl=nav('timeline');
     const boleh=typeof S!=='undefined'&&S.view==='dash'&&typeof openTask==='function'&&!!(window.ROLE&&window.ROLE.canEdit&&window.ROLE.canEdit(S.cur));
-    if(k==='aktivitas'&&boleh){acts.append(tombol('+ Buat aktivitas pertama',()=>openTask(null)));isi='Ringkasan dan grafik progres akan terisi otomatis.'}
+    if(k==='aktivitas'&&boleh){el.classList.add('mk-aktivitas');acts.append(tombol('+ Buat aktivitas pertama',()=>openTask(null)));isi='Ringkasan dan grafik progres akan terisi otomatis.'}
     if(k==='aktivitas'&&boleh&&window.openTplAdd){const b=tombol('Pakai template',()=>window.openTplAdd());b.classList.add('ghost');acts.append(b)}
     else if(k==='aktivitas'&&vis(tl)&&!/\b(active|on|is-active)\b/.test(tl.className)){const b=tombol('Buka Timeline',()=>tl.click());if(boleh)b.classList.add('ghost');acts.append(b)}
     for(const [tag,cls,teks] of [['span','mk-who',pose.startsWith('cala')?'Cala':'Renca'],['b','mk-title',judul],['p','',isi]]){
@@ -158,7 +157,7 @@ function greet(){
 
 /* 2. Tur singkat: 3 langkah, sekali saja */
 const steps=[
-  [()=>[...document.querySelectorAll('button')].find(b=>vis(b)&&/^\s*\+.*aktivitas/i.test(b.textContent))||nav('timeline'),'renca-tunjuk','Renca','Mulai dari sini: buka Timeline, lalu tambahkan aktivitas.'],
+  [()=>[...document.querySelectorAll('button')].find(b=>vis(b)&&/^\s*\+.*aktivitas/i.test(b.textContent))||nav('timeline'),'renca-tunjuk','Renca','Tambah aktivitas lewat tombol + Buat aktivitas, dari tab mana saja.'],
   [()=>nav('timeline'),'cala-tunjuk','Cala','Di Timeline kamu bisa lihat jadwal dan progresnya.'],
   [()=>nav('risk'),'renca-catat','Renca','Catat kendala di Risiko & isu supaya tidak terlewat.']];
 function tour(i){
