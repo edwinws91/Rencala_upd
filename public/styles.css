@@ -7975,3 +7975,20 @@ html body .title-row>#cloudBadge>span{top:50%!important;bottom:auto!important;le
   .bn .bn-tracker>.bn-tr-card:first-child .bn-tr-legend{flex:1 1 0!important;min-width:0!important;width:auto!important}
 }
 .rk-kosong>.kpis,.rk-kosong>.rk-mx-card{display:none!important}
+
+/* v116: latar & tinggi baris info senada di semua tab proyek */
+html body main>#view:has(.dash),
+html body main>#view:has(.rk-page),
+html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
+@media (min-width:761px){
+  html body main>.rc-info{box-sizing:border-box;min-height:54px;padding-top:8px!important;padding-bottom:8px!important}
+}
+/* v116: posisi tetap sama saat pindah tab (ruang scrollbar selalu disediakan, baris info tidak turun) */
+@media (min-width:761px){
+  html body main>#view{scrollbar-gutter:stable}
+  html body main>.rc-info{flex-wrap:nowrap;overflow:hidden;scrollbar-gutter:stable}
+  .rc-info>#rcKind,.rc-info>.lkchip{flex:none;white-space:nowrap}
+  .rc-info>.rc-last{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rc-info>#q{flex:0 1 220px;min-width:110px}
+  .rc-info>#fs{flex:none}
+}
