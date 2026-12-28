@@ -162,3 +162,30 @@
   view.addEventListener('contextmenu',e=>{if(e.target.closest('.board .card'))e.preventDefault()});
   if(S.view==='board')render();
 })();
+
+/* v110: HP = cari + Filter sebaris; desktop = cari di baris tab, jenis & akses di dekat judul */
+(function(){
+  const $1=s=>document.querySelector(s),info=$1('#rcInfo'),tabs=$1('.tabs'),title=$1('.title-row'),view=$1('#view');
+  if(!info||!tabs||!title||!view)return;
+  const q=$1('#q'),fs=$1('#fs'),kind=$1('#rcKind'),lk=$1('#lkChip'),mq=matchMedia('(max-width:760px)');
+  const btn=document.createElement('button');
+  btn.type='button';btn.id='kbFilterBtn';btn.hidden=true;
+  btn.onclick=()=>{const f=view.querySelector('.kb-filter');if(f){f.click();sync()}};
+  function place(){
+    const last=$1('.rc-last');
+    if(mq.matches)info.append(...[q,fs,btn,kind,lk,last].filter(Boolean));
+    else{tabs.append(q,fs);title.append(...[kind,lk,last].filter(Boolean))}
+  }
+  function sync(){
+    const f=view.querySelector('.kb-filter');
+    btn.hidden=!f;
+    if(f){btn.textContent=f.textContent;btn.setAttribute('aria-expanded',f.getAttribute('aria-expanded'))}
+    info.classList.toggle('on-board',!!f);
+    const off=info.hidden;if(kind.classList.contains('off')!==off)kind.classList.toggle('off',off);
+  }
+  new MutationObserver(sync).observe(view,{childList:true});
+  new MutationObserver(sync).observe(info,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(()=>{const l=info.querySelector(':scope>.rc-last');if(l&&!mq.matches)title.append(l)}).observe(info,{childList:true});
+  mq.addEventListener('change',place);
+  place();sync();
+})();

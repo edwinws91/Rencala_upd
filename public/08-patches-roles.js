@@ -473,7 +473,7 @@
       if (endIso) {
         const diffDays = Math.round((Date.parse(`${endIso}T00:00:00Z`) - todayMs) / dayMs);
         if (diffDays < 0) overdue++;
-        else if (diffDays <= 3) dueSoon++;
+        else if (diffDays <= 7) dueSoon++;
       }
       const hasPred = parsePredTokens(String(t.pred || t.predecessor || '')).length > 0;
       const tNum = t.num != null ? Number(t.num) : Number(t.id);
@@ -492,9 +492,9 @@
       tone = 'watch';
       label = 'Perlu dicek';
       if (dueSoon > 0 && unlinked > 2) {
-        narrative = `${dueSoon} aktivitas jatuh tempo dalam 3 hari ke depan dan ${unlinked} aktivitas belum memiliki keterkaitan (predecessor).`;
+        narrative = `${dueSoon} aktivitas jatuh tempo dalam 7 hari ke depan dan ${unlinked} aktivitas belum memiliki keterkaitan (predecessor).`;
       } else if (dueSoon > 0) {
-        narrative = `${dueSoon} aktivitas jatuh tempo dalam 3 hari ke depan. Pastikan progresnya tetap aman.`;
+        narrative = `${dueSoon} aktivitas jatuh tempo dalam 7 hari ke depan. Pastikan progresnya tetap aman.`;
       } else {
         narrative = `${unlinked} aktivitas belum memiliki keterkaitan (predecessor) dengan aktivitas lain.`;
       }
@@ -505,21 +505,10 @@
 
   function renderScheduleRhythmPanel(tasks) {
     const r = evaluateScheduleRhythm(tasks);
-    const wrap = document.createElement('section');
-    wrap.className = 'rc-pulse-card';
-    wrap.innerHTML = `
-      <div class="rc-pulse-head">
-        <h3>Status Jadwal</h3>
-        <span class="rc-pulse-pill ${r.tone}">${r.label}</span>
-      </div>
-      <p class="rc-pulse-lead">${r.narrative}</p>
-      <div class="rc-pulse-grid">
-        <div class="rc-pulse-item"><small>Terlambat</small><b>${r.overdue} aktivitas</b></div>
-        <div class="rc-pulse-item"><small>Jatuh tempo ≤ 3 hari</small><b>${r.dueSoon} aktivitas</b></div>
-        <div class="rc-pulse-item" title="Aktivitas tanpa predecessor maupun successor"><small>Tanpa keterkaitan</small><b>${r.unlinked} aktivitas</b></div>
-        <div class="rc-pulse-item"><small>Selesai</small><b>${r.completed} / ${r.total}</b></div>
-      </div>
-    `;
+    const wrap = document.createElement('p');
+    wrap.className = 'rc-unlinked';
+    wrap.hidden = !r.unlinked;
+    wrap.textContent = `${r.unlinked} aktivitas belum punya keterkaitan (predecessor).`;
     return wrap;
   }
 

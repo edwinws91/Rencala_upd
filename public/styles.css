@@ -7940,3 +7940,26 @@ header .tabs .tab{padding-top:6px}
 
 /* v108: Beranda selebar halaman proyek */
 #view > .bn{max-width:none}
+
+/* v110: rapikan baris info, tooltip simpan, chip status Kanban */
+.kpi-note{display:block;margin-top:6px;font-size:12px;color:var(--muted,#64748B)}
+.rc-unlinked{margin:0 0 12px;font-size:13px;color:var(--muted,#64748B)}
+#rcKind.off,#rcKind:empty,#kbFilterBtn[hidden]{display:none}
+@media (min-width:761px){
+  .rc-info{display:none!important}
+  .tabs>#q{margin-left:auto;align-self:center;width:220px;min-width:0}
+  .tabs>#fs{align-self:center;width:auto;margin-left:8px}
+  .tabs>#q[hidden],.tabs>#fs[hidden]{display:none}
+  .title-row>#rcKind .crumb-kind,.title-row>.rc-last{margin:0!important;white-space:nowrap}
+}
+@media (max-width:760px){
+  .rc-info #q{order:-3;flex:1 1 0;min-width:0}
+  .rc-info #fs{order:-2}
+  .rc-info #kbFilterBtn{order:-1;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit}
+  .rc-info.on-board #q{flex-basis:0!important}
+  .rc-info.on-board #fs:has(option[value=""]:checked){display:none}
+  #view .kb-tools .kb-filter{display:none!important}
+  #view .kb-tools:not(.open){display:none!important}
+  html body #view .board .card .kc-ft>.kc-mob-stat{display:block;margin:0 0 0 auto;padding:0;border:0;width:auto}
+  html body #view .board .card .kc-ft>.kc-mob-stat select{width:auto;min-height:32px;height:32px;padding:2px 8px;border-radius:999px}
+}

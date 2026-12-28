@@ -977,15 +977,14 @@ function dash(){
     items:Object.keys(ST).map(k=>({key:k,label:ST[k],col:SC[k],val:cnt(k)})),
     summary:[
       {label:'Belum selesai',val:openRemain},
-      {label:'Sedang berjalan',val:activeCnt},
-      {label:'Terlambat',val:od.length,cls:od.length?'is-late':''}
+      {label:'Sedang berjalan',val:activeCnt}
     ]
   });
   const lateAct=od.length?`<button type='button' class='ov-card-lnk' data-ovfilter='__late'>Lihat di Timeline</button>`:'';
   const soonAct=soon.length?`<button type='button' class='ov-card-lnk' data-ovfilter=''>Buka Timeline</button>`:'';
-  $('#view').innerHTML=`<div class='dash'>${strip}<div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${pp}%</strong><div class='pbar'><i style='width:${pp}%;background:${st.st==='late'?'#C9372C':st.st==='done'?'var(--done)':'var(--accent)'}'></i></div></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${od.length?' bad':''}'><small>Terlambat</small><strong>${od.length}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soon.length}</strong></div></div>${blCard}<div id='rcRhythmSlot'></div>
-  <div class='grid2'>${statusCard}
-  ${phaseCard}
+  $('#view').innerHTML=`<div class='dash'>${strip}<div class='kpis'><div class='kpi'><small>Persentase selesai</small><strong>${pp}%</strong><div class='pbar'><i style='width:${pp}%;background:${st.st==='late'?'#C9372C':st.st==='done'?'var(--done)':'var(--accent)'}'></i></div><span class='kpi-note'>${cnt('done')} dari ${n} selesai</span></div><div class='kpi'><small>Total aktivitas</small><strong>${n}</strong></div><div class='kpi${od.length?' bad':''}'><small>Terlambat</small><strong>${od.length}</strong></div><div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soon.length}</strong></div></div>${blCard}<div id='rcRhythmSlot'></div>
+  <div class='grid2'>${phaseCard}
+  ${statusCard}
   <section class='ov-list-card'><div class='ov-card-h'><h3>Terlambat</h3><span class='ov-card-cnt${od.length?' is-late':''}'>${od.length}</span>${lateAct}</div><ul>${li(od,'late')}</ul>${moreBtn(od,'__late','Lihat semua di Timeline')}</section><section class='ov-list-card'><div class='ov-card-h'><h3>Jatuh tempo 7 hari ke depan</h3><span class='ov-card-cnt${soon.length?' is-soon':''}'>${soon.length}</span>${soonAct}</div><ul>${li(soon,'soon')}</ul>${moreBtn(soon,'','Lihat semua di Timeline')}</section></div></div>`;
   {const slot=$('#rcRhythmSlot');if(slot&&window.RencalaPatch&&typeof window.RencalaPatch.renderScheduleRhythmPanel==='function')slot.replaceWith(window.RencalaPatch.renderScheduleRhythmPanel(T));else if(slot)slot.remove()}
 }
