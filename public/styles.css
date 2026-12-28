@@ -8001,3 +8001,12 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
   html body:has(#view .mk-aktivitas) #addTask{display:none!important}
   html body .title-row>#cloudBadge>span{position:fixed!important;top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
 }
+
+/* v120: tombol tambah di HP mengikuti tombol utama Rencala (bukan bulatan besar) */
+@media (max-width:760px){
+  html body #addTask:not([hidden]){display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:44px!important;min-height:44px!important;padding:0 16px!important;border-radius:12px!important;font-size:14px!important;font-weight:650;line-height:1;white-space:nowrap;right:calc(12px + env(safe-area-inset-right,0px))!important;box-shadow:0 6px 16px rgba(15,23,42,.18)!important}
+  html body #addTask::before{content:none}
+}
+@media (max-width:760px){
+  html body.mob-bnav-on:has(#addTask:not([hidden])) .title-row>#cloudBadge>span{bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
+}
