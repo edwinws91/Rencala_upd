@@ -87,7 +87,7 @@
 
   let hdr=null;
   function header(){
-    if(!hdr){const tr=document.querySelector('.title-row');if(!tr)return;hdr=document.createElement('div');hdr.className='rc-last';hdr.hidden=true;tr.insertAdjacentElement('afterend',hdr)}
+    if(!hdr){const box=document.getElementById('rcInfo');if(!box)return;hdr=document.createElement('div');hdr.className='rc-last';hdr.hidden=true;box.appendChild(hdr)}
     let best=null;
     if(['dash','board','timeline','risk'].includes(S.view)&&!LOCKED()){S.tasks.forEach(t=>{if(t.pid===S.cur&&t.mat&&(!best||t.mat>best.mat))best=t})}
     hdr.hidden=!best;

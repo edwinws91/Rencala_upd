@@ -7906,3 +7906,34 @@ body:has(#kbnBar) #kbnToast{bottom:88px}
 #kbnWipOv .kbn-wip-act button[data-wip-act="save"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
 #kbnWipOv .kbn-wip-act button[data-wip-act="off"]{margin-right:auto;color:#475569}
 @media (max-width:760px){#kbnWipOv input[type=number]{font-size:16px;min-height:44px}#kbnWipOv .kbn-wip-act button{min-height:42px}}
+
+/* v105: header ringkas, info proyek satu baris di bawah tab */
+header .title-row{min-height:40px}
+.rc-info{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:10px 20px 0}
+.rc-info[hidden]{display:none}
+.rc-info #rcKind:empty{display:none}
+.rc-info .crumb-kind{margin:0}
+.rc-info .rc-last{margin:0 0 0 auto!important}
+@media (max-width:700px){.rc-info{padding:8px 12px 0}.rc-info .rc-last{margin-left:0!important;flex-basis:100%}}
+
+/* v106: cari & filter keluar dari header */
+.rc-info #q{margin-left:auto;order:2;width:220px}
+.rc-info #fs{order:2;width:auto}
+.rc-info #q[hidden]+#fs{margin-left:auto}
+.rc-info .rc-last{order:1;margin:0!important}
+.kb-filter{display:none}
+@media (max-width:700px){
+.rc-info #q{order:-2;margin:0;flex:1 1 0;width:auto;min-width:0}
+.rc-info #fs{order:-1;margin:0;max-width:46%}
+.rc-info #rcKind{flex-basis:auto}
+.kb-tools .kb-filter{display:inline-flex;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit;font-size:12px;align-items:center}
+.kb-tools:not(.open)>:not(.kb-filter){display:none!important}
+}
+@media (max-width:700px){
+.rc-info #q{flex:1 1 52%;min-width:52%}
+.rc-info #fs{flex:0 1 42%}
+.rc-info #q:has(+#fs[hidden]){flex-basis:100%}
+}
+/* v107: jarak judul ke tab dirapatkan */
+header .title-row{min-height:0;margin:2px 0 0}
+header .tabs .tab{padding-top:6px}
