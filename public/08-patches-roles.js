@@ -1212,7 +1212,7 @@
   let nameBypass=false;
   document.addEventListener('click',e=>{
     if(nameBypass)return;
-    const t=e.target&&e.target.closest&&e.target.closest('#addProj,#addProjHome,#rcEmptyNew,#bnEmptyNew,#addChildBtn,#pdAddChild,#ovAddChild,[data-add-child],[data-bnaddchild]');
+    const t=e.target&&e.target.closest&&e.target.closest('#addProj,#rcEmptyNew,#bnEmptyNew,#addChildBtn,#pdAddChild,#ovAddChild,[data-add-child],[data-bnaddchild]');
     if(!t)return;
     if(!anyEdit()){
       e.stopImmediatePropagation();e.preventDefault();

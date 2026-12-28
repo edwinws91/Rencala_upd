@@ -135,7 +135,6 @@ $('#view').addEventListener('pointerdown',e=>{
 
 /* --- Beranda: klik, ketik, pilih --- */
 $('#goHome').onclick=()=>{S.view='home';render()};
-$('#addProjHome').onclick=()=>$('#addProj').click();
 $('#view').addEventListener('click',e=>{
   if(S.view!=='home')return;
   if(e.target.closest('#bnEmptyNew,#rcEmptyNew')){e.preventDefault();$('#addProj').click();return}

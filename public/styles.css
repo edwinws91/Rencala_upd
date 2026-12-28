@@ -1307,7 +1307,7 @@ body.ro #hMore .hsec:not(#expXlsSlot) .btn:disabled{opacity:.45;cursor:not-allow
 #hMore .ro-note button{align-self:flex-start;font:inherit;font-weight:700;color:#0C66E4;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 body.nocreate #rst,
 body.nocreate [data-add-child],body.nocreate [data-bnaddchild],body.nocreate #ovAddChild,body.nocreate #addChildBtn,body.nocreate #pdAddChild{display:none!important}
-body.nocreate #addProj,body.nocreate #addProjHome,body.nocreate #rcEmptyNew{opacity:.88}
+body.nocreate #addProj,body.nocreate #rcEmptyNew{opacity:.88}
 #ovTask.ro-ov .acts button:not([data-close]),#ovRisk.ro-ov .acts button:not([data-close]),
 #ovTask.ro-ov #ckBox button,#ovTask.ro-ov #cmBox button{display:none!important}
 body.ro #view input:disabled.ce,body.ro #view select.sx:disabled{opacity:1;background:transparent;color:inherit;-webkit-text-fill-color:currentColor;cursor:default}

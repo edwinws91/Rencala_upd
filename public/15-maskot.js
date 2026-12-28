@@ -87,7 +87,7 @@ function empties(){
     el.querySelectorAll('button').forEach(x=>acts.appendChild(x));
     const tl=nav('timeline');
     const boleh=typeof S!=='undefined'&&S.view==='dash'&&typeof openTask==='function'&&!!(window.ROLE&&window.ROLE.canEdit&&window.ROLE.canEdit(S.cur));
-    if(k==='aktivitas'&&boleh){el.classList.add('mk-aktivitas');acts.append(tombol('+ Buat aktivitas pertama',()=>openTask(null)));isi='Ringkasan dan grafik progres akan terisi otomatis.'}
+    if(k==='aktivitas'&&boleh){el.classList.add('mk-aktivitas');acts.append(tombol('+ Aktivitas pertama',()=>openTask(null)));isi='Ringkasan dan grafik progres akan terisi otomatis.'}
     if(k==='aktivitas'&&boleh&&window.openTplAdd){const b=tombol('Pakai template',()=>window.openTplAdd());b.classList.add('ghost');acts.append(b)}
     else if(k==='aktivitas'&&vis(tl)&&!/\b(active|on|is-active)\b/.test(tl.className)){const b=tombol('Buka Timeline',()=>tl.click());if(boleh)b.classList.add('ghost');acts.append(b)}
     for(const [tag,cls,teks] of [['span','mk-who',pose.startsWith('cala')?'Cala':'Renca'],['b','mk-title',judul],['p','',isi]]){
@@ -157,7 +157,7 @@ function greet(){
 
 /* 2. Tur singkat: 3 langkah, sekali saja */
 const steps=[
-  [()=>[...document.querySelectorAll('button')].find(b=>vis(b)&&/^\s*\+.*aktivitas/i.test(b.textContent))||nav('timeline'),'renca-tunjuk','Renca','Tambah aktivitas lewat tombol + Buat aktivitas, dari tab mana saja.'],
+  [()=>[...document.querySelectorAll('button')].find(b=>vis(b)&&/^\s*\+.*aktivitas/i.test(b.textContent))||nav('timeline'),'renca-tunjuk','Renca','Tambah aktivitas lewat tombol + Aktivitas, dari tab mana saja.'],
   [()=>nav('timeline'),'cala-tunjuk','Cala','Di Timeline kamu bisa lihat jadwal dan progresnya.'],
   [()=>nav('risk'),'renca-catat','Renca','Catat kendala di Risiko & isu supaya tidak terlewat.']];
 function tour(i){
