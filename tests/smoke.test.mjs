@@ -152,3 +152,16 @@ test('regresi UI: label Kanban konsisten, CSS seimbang, dan PRECACHE_URLS valid'
     assert.ok(fs.existsSync(target), `precache asset hilang: ${u}`);
   }
 });
+
+test('regresi maskot & empty state: tombol tidak menempel ke teks & popup pakai mkClose', () => {
+  const mk = fs.readFileSync(path.join(pub, '15-maskot.js'), 'utf8');
+  assert.equal(mk.includes("['Tutup',close]"), false, 'popup 100% harus memakai mkClose');
+  assert.equal(mk.includes("['Mengerti',close]"), false, 'popup error harus memakai mkClose');
+  const detachIdx = mk.indexOf("el.querySelectorAll('button').forEach(x=>acts.appendChild(x));");
+  const readIdx = mk.indexOf("let judul=(h?h.textContent:el.textContent)");
+  assert.ok(detachIdx > -1 && readIdx > detachIdx, 'button harus dipindah sebelum membaca el.textContent');
+
+  const hg = fs.readFileSync(path.join(pub, '02-home-gantt.js'), 'utf8');
+  assert.equal(hg.includes('</b>.<br>Tambahkan Child Project'), false, 'gunakan <h3> dan <p> agar teks tidak menempel');
+  assert.ok(hg.includes('<h3>Belum ada proyek di Arsip</h3>'), 'arsip kosong harus punya state tanpa tombol Hapus filter');
+});

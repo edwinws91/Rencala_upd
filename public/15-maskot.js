@@ -81,15 +81,21 @@ function empties(){
     if(el.classList.contains('side-empty')){const pose=Math.random()<.5?'renca-bingung':'cala-bingung';el.insertAdjacentHTML('afterbegin',`<div class="mk-row mk-mini">${face(pose,52)}</div>`);return}
     const pose=ambil(k),col=document.createElement('div'),acts=document.createElement('div');
     col.className='mk-col';acts.className='mk-acts';
-    const h=el.querySelector('h3'),p=el.querySelector('p');
-    let judul=(h?h.textContent:el.textContent).trim(),isi=h&&p?p.textContent.trim():'';
-    if(!h){const m=judul.match(/^(.+?)\.\s+(.+)$/);if(m){judul=m[1];isi=m[2]}else judul=judul.replace(/\.$/,'')}
     el.querySelectorAll('button').forEach(x=>acts.appendChild(x));
+    el.querySelectorAll('br').forEach(br=>br.replaceWith(' '));
+    const h=el.querySelector('h3'),p=el.querySelector('p');
+    let judul=(h?h.textContent:el.textContent).replace(/\s+/g,' ').trim(),isi=h&&p?p.textContent.replace(/\s+/g,' ').trim():'';
+    if(!h){const m=judul.match(/^(.+?)\.\s+(.+)$/);if(m){judul=m[1];isi=m[2]}else judul=judul.replace(/\.$/,'')}
     const tl=nav('timeline');
     const boleh=typeof S!=='undefined'&&S.view==='dash'&&typeof openTask==='function'&&!!(window.ROLE&&window.ROLE.canEdit&&window.ROLE.canEdit(S.cur));
-    if(k==='aktivitas'&&boleh){el.classList.add('mk-aktivitas');acts.append(tombol('+ Aktivitas pertama',()=>openTask(null)));isi='Ringkasan dan grafik progres akan terisi otomatis.'}
-    if(k==='aktivitas'&&boleh&&window.openTplAdd){const b=tombol('Pakai template',()=>window.openTplAdd());b.classList.add('ghost');acts.append(b)}
-    else if(k==='aktivitas'&&vis(tl)&&!/\b(active|on|is-active)\b/.test(tl.className)){const b=tombol('Buka Timeline',()=>tl.click());if(boleh)b.classList.add('ghost');acts.append(b)}
+    if(k==='aktivitas'&&boleh){
+      el.classList.add('mk-aktivitas');
+      acts.append(tombol('+ Aktivitas pertama',()=>openTask(null)));
+      isi='Ringkasan dan grafik progres akan terisi otomatis.';
+      if(window.openTplAdd){const b=tombol('Pakai template',()=>window.openTplAdd());b.classList.add('ghost');acts.append(b)}
+    }else if(k==='aktivitas'&&vis(tl)&&!/\b(active|on|is-active)\b/.test(tl.className)){
+      acts.append(tombol('Buka Timeline',()=>tl.click()));
+    }
     for(const [tag,cls,teks] of [['span','mk-who',pose.startsWith('cala')?'Cala':'Renca'],['b','mk-title',judul],['p','',isi]]){
       if(!teks)continue;const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=teks;col.appendChild(n)}
     if(acts.children.length)col.appendChild(acts);
@@ -175,7 +181,7 @@ function celebrate(){
   S.projects.forEach(p=>{let s;try{s=pstats(p)}catch(e){return}
     if(s.locked)return;
     if(prev[p.id]!==undefined&&prev[p.id]<100&&s.prog>=100){
-      mkOpen('yay',`<img src="/maskot-sukses.webp" alt="Renca dan Cala memberi jempol">${say('Renca & Cala','')}`,[['Tutup',close]]);
+      mkOpen('yay',`<img src="/maskot-sukses.webp" alt="Renca dan Cala memberi jempol">${say('Renca & Cala','')}`,[['Tutup',mkClose]]);
       pop.querySelector('.mk-say').append(`Selamat! Proyek “${p.name}” sudah 100%.`);
       const me=pop;setTimeout(()=>{if(pop===me)mkClose()},7000)}
     prev[p.id]=s.prog});
@@ -190,7 +196,7 @@ function trouble(){
   if(!kind||kind==='off'){if(popKind==='err')mkClose();return} /* offline cukup lewat notifikasi kecil */
   mkOpen('err',row(kind==='off'?'renca-serius':'cala-serius',kind==='off'?'Renca':'Cala',kind==='off'
     ?'Koneksi ke server terputus. Sambungkan internet, lalu muat ulang dan cek perubahan terakhirmu sudah tersimpan.'
-    :'Sebagian perubahan gagal disimpan ke server. Data masih ada di browser ini. Jangan hapus data browser; cek koneksi lalu coba lagi.',100),[['Mengerti',close]]);
+    :'Sebagian perubahan gagal disimpan ke server. Data masih ada di browser ini. Jangan hapus data browser; cek koneksi lalu coba lagi.',100),[['Mengerti',mkClose]]);
 }
 
 /* 5. Kartu maskot: hapus, kode akses, dan semua unduhan */

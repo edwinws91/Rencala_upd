@@ -319,7 +319,11 @@ function bnRes(){
   const hp=bnP(),sc=window.bnScope==='arch'?'arch':'active';
   const realCount=BA.filter(x=>!isSmp(x.p)).length;
   const L=bnSort(BA.filter(x=>(sc==='arch'?true:(hp.f==='all'||(!isSmp(x.p)&&bnIn(x.s,hp.f))))),hp.sort);
-  if(!L.length)return `<div class="bn-empty-res empty">${sc==='arch'?'Belum ada proyek di Arsip atau tidak ada yang cocok.':'Tidak ada proyek yang cocok dengan filter ini.'}<br><br><div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn ghost" data-bnclear>Hapus filter</button></div></div>`;
+  if(!L.length){
+    const filtered=!!(hp.f&&hp.f!=='all')||!!(typeof q!=='undefined'&&q);
+    if(sc==='arch'&&!filtered)return `<div class="bn-empty-res empty"><h3>Belum ada proyek di Arsip</h3><p>Proyek yang diarsipkan akan tampil di sini.</p></div>`;
+    return `<div class="bn-empty-res empty"><h3>Tidak ada proyek yang cocok dengan filter ini</h3><p>Coba ubah kata kunci atau hapus filter untuk melihat proyek lain.</p><button type="button" class="btn" data-bnclear>Hapus filter</button></div>`;
+  }
   const countTxt=sc==='arch'?`${L.length} proyek di Arsip`:(realCount===0?`${L.length} proyek contoh · belum ada proyek Anda`:`${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · disematkan di atas':''}`);
   const hasFilter=sc==='active'&&hp.f!=='all';
   const resetLink=hasFilter?` <button type="button" class="bn-reset-link" data-bnclear>Reset filter</button>`:'';
@@ -810,7 +814,7 @@ function parentDash(p){
   const dgActs=!LOCKED()?`<div class='ov-head-acts'><button type='button' class='dg-btn' data-dg-quick='${p.id}' title='Salin ringkasan mingguan siap tempel ke WhatsApp/Email/Teams'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin ringkasan</span></button><button type='button' class='dg-prev-btn' data-dg-prev='${p.id}' title='Pratinjau &amp; pilih format ringkasan'>Pratinjau</button></div>`:'';
   const strip=`<section class='ov-strip'><div class='ov-strip-h'><div class='ov-head-l'><h3>Parent Project Dashboard</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${projectStatusBadge(p)}<span class='mut' style='font-size:12px'>Jadwal: ${bnBdg(st)}</span></div></div>${dgActs}</div><div class='ov-grid'><div class='ov-item'><small>Periode proyek (agregasi)</small><b>${per}</b></div><div class='ov-item'><small>Target akhir / Prod. Plan</small><b>${prod}</b></div><div class='ov-item'><small>Status keseluruhan</small><b>${projectStatusBadge(p)}</b></div><div class='ov-item'><small>Risiko &amp; isu gabungan</small><b>${rOpen} terbuka</b></div></div>${extraNotes?`<div class='ov-desc'>${extraNotes}</div>`:''}</section>`;
   if(!kids.length){
-    $('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'>Belum ada Child Project di dalam <b>${esc(p.name)}</b>.<br>Tambahkan Child Project agar progress, status, dan Consolidated Gantt terbentuk otomatis.<br><br><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div></div>`;
+    $('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'><h3>Belum ada Child Project di dalam ${esc(p.name)}</h3><p>Tambahkan Child Project agar progress, status, dan Consolidated Gantt terbentuk otomatis.</p><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div></div>`;
     return;
   }
   const pdItems=[
@@ -1093,7 +1097,7 @@ function parentTimeline(p){
   const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',FIT=!!S.fitAll,RH=ROWH(),LW=curLW();
   const st=parentStats(p),kids=st.children;
   if(!kids.length){
-    $('#view').innerHTML=`<div class='empty'>Belum ada Child Project di <b>${esc(p.name)}</b>.<br>Tambahkan Child Project terlebih dahulu untuk melihat Consolidated Gantt Chart.<br><br><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div>`;
+    $('#view').innerHTML=`<div class='empty'><h3>Belum ada Child Project di ${esc(p.name)}</h3><p>Tambahkan Child Project terlebih dahulu untuk melihat Consolidated Gantt Chart.</p><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div>`;
     return;
   }
   const cRows=[],childRows=[],ef={};let minD=Infinity,maxD=-Infinity;
