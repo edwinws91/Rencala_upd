@@ -133,15 +133,6 @@ $('#view').addEventListener('pointerdown',e=>{
   tl.addEventListener('pointermove',mv);tl.addEventListener('pointerup',up);tl.addEventListener('pointercancel',up);
 });
 
-/* seret kartu antar kolom */
-let dragId=null;
-$("#view").addEventListener("dragstart",e=>{const c=e.target.closest(".card");if(!c)return;dragId=c.dataset.id;c.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId)}catch(_){}});
-$("#view").addEventListener("dragend",e=>{dragId=null;document.querySelectorAll(".drag,.over").forEach(x=>x.classList.remove("drag","over"))});
-$("#view").addEventListener("dragover",e=>{const c=e.target.closest(".col");if(c&&dragId){e.preventDefault();document.querySelectorAll(".over").forEach(x=>x!==c&&x.classList.remove("over"));c.classList.add("over")}});
-$("#view").addEventListener("drop",e=>{
-  const c=e.target.closest(".col"); if(!c||!dragId)return; e.preventDefault();
-  const t=S.tasks.find(x=>x.id===dragId); if(t&&t.stat!==c.dataset.s){rcApplyStat(t,c.dataset.s);render()}
-});
 /* --- Beranda: klik, ketik, pilih --- */
 $('#goHome').onclick=()=>{S.view='home';render()};
 $('#addProjHome').onclick=()=>$('#addProj').click();

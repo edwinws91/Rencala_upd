@@ -8,6 +8,7 @@
   const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`;
   const people=()=>[...new Set(tasks().filter(t=>t.type!=='phase'&&t.type!=='milestone').map(t=>(t.who||'').trim()).filter(Boolean))].sort();
   let lastProj='';
+  const mascot=pose=>`./${Math.random()<.5?'cala':'renca'}-${pose}.webp`,idle={};
 
   const oBoard=board;
   board=function(){
@@ -15,14 +16,6 @@
     const fs=document.getElementById('fs');
     if(fs){if(FS){FS='';fs.value=''}fs.style.setProperty('display','none','important')}
     oBoard.apply(this,arguments);
-    const tools=view.querySelector('.kb-tools');
-    if(tools){
-      tools.innerHTML=`<label class="kbn-f${KB_WHO?' on':''}">PIC<select data-kbn="who">${opt('','Semua',KB_WHO)}${people().map(n=>opt(n,n,KB_WHO)).join('')}</select></label>
-      <label class="kbn-f${KB_GRP?' on':''}">Kelompokkan<select data-kbn="grp">${opt('','Tidak ada',KB_GRP)}${opt('ph','Fase',KB_GRP)}${opt('who','PIC',KB_GRP)}</select></label>
-      <button type="button" class="kb-chip${KB_HI?' on':''}" aria-pressed="${KB_HI}" data-kbf="hi">Prioritas tinggi</button>
-      <button type="button" class="kb-chip${KB_LATE?' on':''}" aria-pressed="${KB_LATE}" data-kbf="late">Terlambat</button>
-      ${KB_WHO||KB_HI||KB_LATE?'<button type="button" class="kb-clear" data-kbf="clear">Hapus filter</button>':''}`;
-    }
     const W=wip(),ed=canEd();
     view.querySelectorAll('.board .col').forEach(col=>{
       const s=col.dataset.s,c=col.querySelector('h3 .cnt'),n=tasks().filter(t=>t.stat===s&&t.type!=='phase'&&t.type!=='milestone').length;
@@ -31,30 +24,13 @@
       b.type='button';b.dataset.wip=s;b.title='Atur batas WIP';c.replaceWith(b);
     });
     view.querySelectorAll('.board .card').forEach(card=>{
-      card.draggable=false;
-      reshape(card);
       if(!ed)return;
       const x=h('input','kbx');x.type='checkbox';x.checked=sel.has(card.dataset.id);x.setAttribute('aria-label','Pilih aktivitas');
       card.classList.toggle('kbn-sel',x.checked);card.appendChild(x);
     });
-    view.querySelectorAll('.board .kc-empty').forEach(e=>{e.classList.add('kbn-empty');e.innerHTML='<img src="./cala-kopi.webp" alt=""><div><b>Lagi santai, nih</b><span>'+(ed?'Geser kartu ke sini.':'Belum ada aktivitas.')+'</span></div>'});
+    view.querySelectorAll('.board .kc-empty').forEach(e=>{const k=e.closest('.col').dataset.s;idle[k]=idle[k]||mascot('kopi');e.classList.add('kbn-empty');e.innerHTML='<img src="'+idle[k]+'" alt=""><div><b>Lagi santai, nih</b><span>'+(ed?'Geser kartu ke sini.':'Belum ada aktivitas.')+'</span></div>'});
     bar();
   };
-
-  /* susun ulang kartu: judul, label, progres, lalu ID · prioritas · tenggat · PIC */
-  function reshape(card){
-    const t=S.tasks.find(x=>x.id===card.dataset.id),top=card.querySelector('.kc-top'),ft=card.querySelector('.kc-ft');
-    if(!t||!top||!ft)return;
-    const tags=h('div','kbn-tags'),ph=card.querySelector('.kc-ph'),fl=card.querySelector('.kc-flags');
-    if(ph)tags.appendChild(ph);
-    if(fl)tags.append(...fl.children),fl.remove();
-    card.querySelector('p').after(tags);
-    const dt=ft.querySelector('.kc-dt');
-    if(dt){const em=pd(t.end);if(Number.isFinite(em)){dt.title=[dt.textContent,dt.title].filter(Boolean).join(' · ');dt.textContent=lbl(em,{day:'numeric',month:'short'})}}
-    const key=top.querySelector('.key'),pr=h('span','kbn-pr',{tinggi:'Tinggi',sedang:'Sedang',rendah:'Rendah'}[t.prio]||'');
-    ft.prepend(key,pr);top.remove();
-    card.classList.add('kbn-card');
-  }
 
   function bar(){
     let b=document.getElementById('kbnBar');
@@ -80,7 +56,7 @@
     document.getElementById('kbnToast')?.remove();clearTimeout(tm);
     const done=stat==='done',t=h('div','');t.id='kbnToast';t.setAttribute('role','status');
     const what=L.length>1?L.length+' aktivitas':L[0].title;
-    t.innerHTML=`${done?'<img src="./renca-rayakan.webp" alt="">':''}<div><b>${done?(L.length>1?'Yeay, '+L.length+' selesai!':'Yeay, satu selesai!'):'Tersimpan'}</b><span>${esc(what)} ${stat?'masuk '+esc(ST[stat]):'dipegang '+esc(pic)}</span></div><button type="button">Urungkan</button>`;
+    t.innerHTML=`${done?'<img src="'+mascot('rayakan')+'" alt="">':''}<div><b>${done?(L.length>1?'Yeay, '+L.length+' selesai!':'Yeay, satu selesai!'):'Tersimpan'}</b><span>${esc(what)} ${stat?'masuk '+esc(ST[stat]):'dipegang '+esc(pic)}</span></div><button type="button">Urungkan</button>`;
     t.querySelector('button').onclick=()=>{undoFn();t.remove()};
     document.body.appendChild(t);tm=setTimeout(()=>t.remove(),6000);
     if(done&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<110;i++){
@@ -159,7 +135,7 @@
     const z=zone(x,y);
     if(z!==p.z){p.z=z;clearOver();
       if(z){z.classList.add('kbn-over');
-        if(z.dataset.s){const d=h('div','kbn-drop','<img src="./renca-semangat.webp" alt=""><b>Lepas di sini!</b>');z.querySelector('h3')?.after(d)}}}
+        if(z.dataset.s){const d=h('div','kbn-drop','<img src="'+mascot('semangat')+'" alt=""><b>Lepas di sini!</b>');z.querySelector('h3')?.after(d)}}}
     if(y>innerHeight-70)scrollBy(0,14);else if(y<70)scrollBy(0,-14);
   }
   function end(ok,e){

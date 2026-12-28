@@ -186,12 +186,10 @@ header{background:var(--surface);border-bottom:1px solid var(--line);padding:14p
 /* kanban */
 .board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;align-items:start}
 .col{background:var(--col);border-radius:6px;padding:8px;min-height:140px}
-.col.over{outline:2px dashed var(--accent);background:var(--accent-bg)}
 .col h3{margin:2px 6px 8px;font-size:12px;color:var(--muted);font-weight:700;display:flex;gap:8px}
 .cnt{background:rgba(15,23,42,0.08);border-radius:10px;padding:0 7px;font-weight:600}
 .card{background:var(--surface);border-radius:4px;padding:10px;margin-bottom:8px;box-shadow:0 1px 1px rgba(15,23,42,0.25),0 0 1px rgba(15,23,42,0.31);cursor:grab}
 .card:hover{background:#FAFBFC}
-.card.drag{opacity:.4}
 .card p{margin:0 0 10px}
 .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .key{font-weight:600}
@@ -7773,11 +7771,8 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
 
 /* ===== Kanban: filter, kelompok, warna status ===== */
 .kb-tools{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
-.kb-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.kb-lbl{font-size:13px;color:#475569}
 .kb-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #E4E7EC;border-radius:10px;background:#fff;color:#0F172A;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
 .kb-chip.on{background:#EFF6FF;border-color:#1D4ED8;color:#1D4ED8}
-.kb-av{width:22px;height:22px;border-radius:50%;background:#E2E8F0;color:#0F172A;font-style:normal;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
 .kb-clear{min-height:36px;border:0;background:none;color:#1D4ED8;font:inherit;font-size:13px;cursor:pointer}
 .kb-lane{margin:14px 0 8px;font-size:14px;color:#0F172A}
 .board .col[data-s=open]{--sc:#64748B;--tint:#F4F6F9}
@@ -7792,7 +7787,6 @@ header:has(.crumb>.crumb-cur:only-child) .title-row{margin-block:0!important;pad
 .kc-flags .block{background:#FFEBE6;color:#AE2A19}
 @media (max-width:760px){
   .kb-tools{flex-direction:column;gap:6px}
-  .kb-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .kb-chip{flex:none;min-height:44px}
   .kb-clear{flex:none;min-height:44px}
 
