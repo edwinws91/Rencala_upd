@@ -309,14 +309,6 @@ function bnCrTable(L){
   }
   return `<div class="bn-rows">${bodyH}</div>`;
 }
-function bnHay(x){
-  const a=x.s.locked||isParent(x.p)?null:bnActive(x.p);
-  const parRef=parentOf(x.p),kids=isParent(x.p)?childrenOf(x.p.id):[];
-  return [x.p.name,x.p.key,x.p.projectId,x.p.crId,x.p.desc,parRef&&parRef.name]
-    .concat(kids.map(c=>c.name))
-    .concat(a?a.act.map(t=>t.title).concat(a.act.map(a.phName)):[])
-    .filter(Boolean).join(' ').toLowerCase();
-}
 function bnEmptySVG(){
   return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="14" y="22" width="92" height="76" rx="10" fill="#F1F5F9" stroke="#E4E7EC" stroke-width="1.5"/><rect x="26" y="40" width="40" height="8" rx="4" fill="#0F172A"/><rect x="40" y="56" width="52" height="8" rx="4" fill="#1D4ED8"/><rect x="30" y="72" width="30" height="8" rx="4" fill="#CBD5E1"/><circle cx="92" cy="30" r="14" fill="#0F172A"/><path d="M92 24v12M86 30h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>';
 }
@@ -324,12 +316,12 @@ function bnYourEmptyBox(){
   return `<section class="bn-yours-empty"><div class="bn-yours-copy"><div class="bn-yours-eye">Proyek Anda</div><h3>Belum ada proyek tim</h3><p>Buat proyek baru atau masukkan kode akses untuk mulai mengelola jadwal tim.</p></div><div class="bn-yours-acts"><button class="btn" id="bnEmptyNew" type="button">+ Proyek baru</button><button class="btn ghost" id="openCode" type="button">Masukkan kode akses</button></div></section>`;
 }
 function bnRes(){
-  const hp=bnP(),q=bnQ.trim().toLowerCase(),sc=window.bnScope==='arch'?'arch':'active';
+  const hp=bnP(),sc=window.bnScope==='arch'?'arch':'active';
   const realCount=BA.filter(x=>!isSmp(x.p)).length;
-  const L=bnSort(BA.filter(x=>(sc==='arch'?true:(hp.f==='all'||(!isSmp(x.p)&&bnIn(x.s,hp.f))))&&(!q||bnHay(x).includes(q))),hp.sort);
-  if(!L.length)return `<div class="bn-empty-res empty">${sc==='arch'?'Belum ada proyek di Arsip atau tidak ada yang cocok.':'Tidak ada proyek yang cocok dengan filter ini.'}<br><br><div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn ghost" data-bnclear>Hapus filter</button>${sc==='active'?`<button type="button" class="btn ghost" data-open-gs="1"${q?` data-gs-q="${qa(bnQ.trim())}"`:''}>Cari di aktivitas &amp; risiko…</button>`:''}</div></div>`;
+  const L=bnSort(BA.filter(x=>(sc==='arch'?true:(hp.f==='all'||(!isSmp(x.p)&&bnIn(x.s,hp.f))))),hp.sort);
+  if(!L.length)return `<div class="bn-empty-res empty">${sc==='arch'?'Belum ada proyek di Arsip atau tidak ada yang cocok.':'Tidak ada proyek yang cocok dengan filter ini.'}<br><br><div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn ghost" data-bnclear>Hapus filter</button></div></div>`;
   const countTxt=sc==='arch'?`${L.length} proyek di Arsip`:(realCount===0?`${L.length} proyek contoh · belum ada proyek Anda`:`${L.length} proyek${L.length!==BA.length?' dari '+BA.length:''}${L.some(x=>x.p.pin)?' · disematkan di atas':''}`);
-  const hasFilter=sc==='active'&&(hp.f!=='all'||!!q);
+  const hasFilter=sc==='active'&&hp.f!=='all';
   const resetLink=hasFilter?` <button type="button" class="bn-reset-link" data-bnclear>Reset filter</button>`:'';
   const yourBox=(sc==='active'&&realCount===0&&!q&&hp.f==='all')?bnYourEmptyBox():'';
   return `<div class="bn-count"><span>${countTxt}</span>${resetLink}</div>`+(hp.mode==='card'?`<div class="pcs">${L.map(bnCard).join('')}</div>`:bnCrTable(L))+yourBox;

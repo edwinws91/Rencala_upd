@@ -8023,9 +8023,7 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 @media (prefers-reduced-motion:reduce){#addTask,#addTask .at-l{transition:none!important}}
 
 /* v122: ikon Cari cepat di header HP + hasil tidak tertutup keyboard */
-.gs-mob{display:none}
 @media (max-width:760px),(orientation:landscape) and (max-height:520px){
-  .gs-mob{display:grid;place-items:center;flex:none;width:40px;height:40px;margin-left:auto;padding:0;border:0;border-radius:10px;background:transparent;color:#334155}
   #ovGlobalSearch{padding-top:calc(8px + var(--vvt,0px))!important}
   #ovGlobalSearch .modal{max-height:calc(var(--vvh,100dvh) - 16px)!important}
 }
