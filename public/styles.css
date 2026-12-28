@@ -7966,6 +7966,15 @@ header .tabs .tab{padding-top:6px}
 
 /* v112: semua halaman lega (kiri = kanan), tooltip simpan di samping titik status */
 @media (min-width:761px){
-  html body main>header,html body main>#view,html body main>.arch-banner{padding-left:clamp(38px,4vw,64px)!important;padding-right:clamp(38px,4vw,64px)!important}
+  html body main>header,html body main>#view,html body main>.arch-banner{padding-left:clamp(24px,2.5vw,40px)!important;padding-right:clamp(24px,2.5vw,40px)!important}
 }
 html body .title-row>#cloudBadge>span{top:50%!important;bottom:auto!important;left:calc(100% + 8px)!important;right:auto!important;transform:translateY(-50%)!important;white-space:nowrap}
+
+/* v113: tracker Beranda seimbang; ringkasan risiko kosong disembunyikan juga di web */
+@media screen and (min-width:1200px){
+  .bn .bn-tracker.has-who{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .bn .bn-tracker>.bn-tr-card:first-child .bn-tr-body{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:16px}
+  html body #view .bn .bn-tracker .bn-tr-body>.bn-tr-donut{flex:0 0 124px!important;margin:0!important}
+  .bn .bn-tracker>.bn-tr-card:first-child .bn-tr-legend{flex:1 1 0!important;min-width:0!important;width:auto!important}
+}
+.rk-kosong>.kpis,.rk-kosong>.rk-mx-card{display:none!important}
