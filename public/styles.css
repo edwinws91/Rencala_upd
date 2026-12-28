@@ -80,7 +80,7 @@
 #ovTask .acts .btn.ghost{background:#F1F4F8;color:#344563;border:1px solid #E6EAF0}
 #ovTask .acts .btn.ghost:hover{background:#E9EFF7}
 #ovTask .acts .btn.danger{background:transparent;color:#C9372C;padding-left:10px;padding-right:10px}
-@media(max-width:760px){#ovTask .modal{border-radius:14px 14px 0 0;padding:18px 16px}#ovTask .acts{gap:6px}#ovTask .acts .btn{min-height:34px;padding:7px 10px}}
+@media(max-width:760px){#ovTask .modal{border-radius:14px 14px 0 0;padding:18px 16px}#ovTask .acts{gap:8px}}
 
 /* Rapi untuk field PIC di form risiko/isu */
 #ovRisk #rkPIC{width:100%;box-sizing:border-box}
@@ -2256,7 +2256,7 @@ aside#side #goAdmin{
 
 /* ===== v-mobile: HP landscape memakai tata letak mobile + timeline 2 baris ===== */
 @media (orientation:landscape) and (max-height:520px) and (max-width:1000px){
-#ovTask .modal{border-radius:14px 14px 0 0;padding:18px 16px}#ovTask .acts{gap:6px}#ovTask .acts .btn{min-height:34px;padding:7px 10px}
+#ovTask .modal{border-radius:14px 14px 0 0;padding:18px 16px}#ovTask .acts{gap:8px}
 #qaType{display:none}
 #lwBtn{display:none}
 
@@ -6441,26 +6441,28 @@ body.entry-hold{background:#F4F7FB!important}
   padding:2px 0 0;
 }
 .bn .bn-chip{
+  display:inline-flex;
+  align-items:center;
   min-height:32px;
-  padding:5px 12px!important;
-  border:1px solid #DDE5F0!important;
-  border-radius:8px!important;
-  background:rgba(255,255,255,.78)!important;
-  color:#334155!important;
-  font-size:12px!important;
-  font-weight:600!important;
+  padding:5px 12px;
+  border:1px solid #DDE5F0;
+  border-radius:8px;
+  background:rgba(255,255,255,.78);
+  color:#334155;
+  font-size:12px;
+  font-weight:600;
   white-space:nowrap;
   transition:background-color .14s ease,color .14s ease,border-color .14s ease;
 }
-.bn .bn-chip:hover{background:#FFFFFF!important;border-color:#93C5FD!important;color:#0F2744!important}
+.bn .bn-chip:hover{background:#FFFFFF;border-color:#93C5FD;color:#0F2744}
 .bn .bn-chip b{color:#64748B;font-weight:650;margin-left:5px;font-variant-numeric:tabular-nums}
 .bn .bn-chip.on{
-  background:#0F2744!important;
-  border-color:#0F2744!important;
-  color:#FFFFFF!important;
+  background:#0F2744;
+  border-color:#0F2744;
+  color:#FFFFFF;
   box-shadow:0 2px 6px rgba(15,39,68,.18);
 }
-.bn .bn-chip.on b{color:#93C5FD!important}
+.bn .bn-chip.on b{color:#93C5FD}
 .bn .bn-count{
   display:flex;
   align-items:center;
@@ -7513,7 +7515,7 @@ body,button,input,select,textarea{font-family:'Inter',-apple-system,BlinkMacSyst
 
 /* rapikan setelah ganti font */
 @media (max-width:760px){
-  #view .dg-btn,#view .dg-prev-btn,#view .ov-card-lnk,#view .seg button,#view .adm-scope button,#view .rcg-nav button,#view .admin-actions .btn,#view .adm-code-btn{min-height:40px}
+  #view .dg-btn,#view .dg-prev-btn,#view .ov-card-lnk,#view .seg button,#view .adm-scope button,#view .rcg-nav button,#view .admin-actions .btn,#view .adm-code-btn{min-height:44px}
   #view .ov-card-lnk{display:inline-flex;align-items:center}
   #view .ov-st-row{min-height:40px}
   #view .tl-left .tg{position:relative}
@@ -7523,7 +7525,7 @@ body,button,input,select,textarea{font-family:'Inter',-apple-system,BlinkMacSyst
   #view .board .card select{padding-left:8px!important;padding-right:22px!important;letter-spacing:-.02em}
 }
 @media (max-width:760px){
-  .modal .adm-code-btn,.modal #adminPwEye,#ovDigest .modal button,#ovExport .modal button{min-height:40px}
+  .modal .adm-code-btn,.modal #adminPwEye,#ovDigest .modal button,#ovExport .modal button{min-height:44px}
 }
 
 /* Ringkasan status: donat, legenda, dan ringkasan bawah seimbang di web maupun mobile */
@@ -8022,4 +8024,19 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
   header .title-row .menu-btn,header .title-row .rc-me{width:44px!important;height:44px!important;min-height:44px!important}
   header .title-row .htrigger,header .title-row .hcta,header .title-row .more-btn.htrigger{height:44px!important;min-height:44px!important;min-width:44px!important;border-radius:9px!important;font-size:13px!important}
   #kbFilterBtn,#view .dg-btn,#view .dg-prev-btn,#view .ov-card-lnk{min-height:44px!important}
+}
+
+/* v129: seragamkan area sentuh 44px di HP (kartu proyek, filter Beranda, modal aktivitas, sidebar, Admin) */
+@media (max-width:760px){
+  .bn .bn-qacts{gap:6px}
+  .bn .bn-qa{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:12.5px}
+  .bn .bn-chip{min-height:44px;padding:0 14px;font-size:13px}
+  #ovTask .f input,#ovTask .f select,#ovTask #fNote{min-height:44px}
+  #ovTask .acts .btn{min-height:44px;padding:0 14px}
+  aside#side .proj,aside#side .proj.is-child,aside#side .add-proj,aside#side .grp summary{min-height:44px}
+  aside#side .side-add{min-width:44px;width:44px;min-height:44px;height:44px}
+  .adm-exp{width:44px;height:44px}
+  .admin-actions .btn.adm-more{width:44px;min-width:44px;min-height:44px}
+  .adm-menu button{min-height:44px;align-items:center}
+  .btn.adm-code-btn{min-height:44px;padding:0 12px}
 }
