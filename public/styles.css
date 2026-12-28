@@ -7937,3 +7937,6 @@ header .title-row{min-height:40px}
 /* v107: jarak judul ke tab dirapatkan */
 header .title-row{min-height:0;margin:2px 0 0}
 header .tabs .tab{padding-top:6px}
+
+/* v108: Beranda selebar halaman proyek */
+#view > .bn{max-width:none}
