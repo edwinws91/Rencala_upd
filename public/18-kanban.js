@@ -163,18 +163,16 @@
   if(S.view==='board')render();
 })();
 
-/* v110: HP = cari + Filter sebaris; desktop = cari di baris tab, jenis & akses di dekat judul */
+/* v110: HP = cari + Filter sebaris; desktop = baris info di bawah tab */
 (function(){
-  const $1=s=>document.querySelector(s),info=$1('#rcInfo'),tabs=$1('.tabs'),title=$1('.title-row'),view=$1('#view');
-  if(!info||!tabs||!title||!view)return;
-  const q=$1('#q'),fs=$1('#fs'),kind=$1('#rcKind'),lk=$1('#lkChip'),mq=matchMedia('(max-width:760px)');
+  const $1=s=>document.querySelector(s),info=$1('#rcInfo'),view=$1('#view');
+  if(!info||!view)return;
+  const q=$1('#q'),fs=$1('#fs'),kind=$1('#rcKind'),lk=$1('#lkChip');
   const btn=document.createElement('button');
   btn.type='button';btn.id='kbFilterBtn';btn.hidden=true;
   btn.onclick=()=>{const f=view.querySelector('.kb-filter');if(f){f.click();sync()}};
   function place(){
-    const last=$1('.rc-last');
-    if(mq.matches)info.append(...[q,fs,btn,kind,lk,last].filter(Boolean));
-    else{tabs.append(q,fs);title.append(...[kind,lk,last].filter(Boolean))}
+    info.append(...[kind,q,fs,btn,lk,$1('.rc-last')].filter(Boolean));
   }
   function sync(){
     const f=view.querySelector('.kb-filter');
@@ -185,7 +183,5 @@
   }
   new MutationObserver(sync).observe(view,{childList:true});
   new MutationObserver(sync).observe(info,{attributes:true,attributeFilter:['hidden']});
-  new MutationObserver(()=>{const l=info.querySelector(':scope>.rc-last');if(l&&!mq.matches)title.append(l)}).observe(info,{childList:true});
-  mq.addEventListener('change',place);
   place();sync();
 })();
