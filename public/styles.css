@@ -7941,10 +7941,48 @@ header .tabs .tab{padding-top:6px}
   html body main>.rc-info{padding-left:clamp(24px,2.5vw,40px);padding-right:clamp(24px,2.5vw,40px)}
 }
 @media (max-width:760px){
-  .rc-info #q{order:-3;flex:1 1 0;min-width:0}
-  .rc-info #fs{order:-2}
-  .rc-info #kbFilterBtn{order:-1;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit}
-  .rc-info.on-board #q{flex-basis:0!important}
+  /* v133: perbaiki field search HP (#q) agar proporsional, tidak mengecil di sebelah filter status */
+  .rc-info{padding:8px 12px 2px;gap:8px;align-items:center}
+  .rc-info #q{
+    order:-3;
+    box-sizing:border-box;
+    flex:1 1 170px;
+    width:auto;
+    min-width:150px;
+    height:44px;
+    min-height:44px;
+    margin:0;
+    padding:0 12px 0 34px;
+    font-size:16px;
+    line-height:normal;
+    border:1px solid #CBD5E1;
+    border-radius:10px;
+    background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 11px center/16px 16px;
+    color:#0F172A;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .rc-info #q::placeholder{color:#64748B}
+  .rc-info #fs{
+    order:-2;
+    box-sizing:border-box;
+    flex:0 0 auto;
+    width:auto;
+    max-width:46%;
+    min-width:118px;
+    height:44px;
+    min-height:44px;
+    margin:0;
+    padding-left:10px;
+    font-size:16px;
+    border:1px solid #CBD5E1;
+    border-radius:10px;
+    background-color:#FFFFFF;
+    color:#0F172A;
+  }
+  .rc-info #kbFilterBtn{order:-1;flex:0 0 auto;height:44px;min-height:44px;padding:0 12px;border:1px solid #CBD5E1;border-radius:10px;background:#FFFFFF;color:#0F172A;font:inherit;font-size:14px;font-weight:600}
+  .rc-info #rcKind,.rc-info #lkChip{order:2}
+  .rc-info .rc-last{order:3;flex:1 1 100%;margin:0!important}
   .rc-info.on-board #fs:has(option[value=""]:checked){display:none}
   #view .kb-tools .kb-filter{display:none!important}
   #view .kb-tools:not(.open){display:none!important}

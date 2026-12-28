@@ -279,3 +279,10 @@ test('regresi v132: header tabel Timeline (ID, nama aktivitas) proporsional & bu
   assert.ok(css.includes('.tl.bulk-on .l3 .tl-left{grid-template-columns:64px 1fr'), 'kolom ID bulk-on desktop harus 64px agar checkbox & ID proporsional');
   assert.ok(css.includes('.tl.mob-list:not(.tl-parent) .tl-left.hd>span:nth-child(2){padding-left:2px!important}'), 'header Nama aktivitas HP harus sejajar dengan judul baris');
 });
+
+test('regresi v133: field search HP (.rc-info #q) proporsional 44px dan tidak kolaps', () => {
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.equal(css.includes('.rc-info.on-board #q{flex-basis:0!important}'), false, 'aturan flex-basis:0!important yang mengecilkan search HP harus dihapus');
+  assert.ok(css.includes('flex:1 1 170px;') && css.includes('min-width:150px;'), 'field search HP harus punya lebar minimum 150px agar tidak mengecil');
+  assert.ok(css.includes('padding:0 12px 0 34px;'), 'field search HP harus punya ruang ikon kaca pembesar');
+});
