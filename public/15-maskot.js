@@ -400,7 +400,7 @@ function buildBuddyDOM(opts){
   const dotsHtml=count>1?`<div class="mk-buddy-dots" role="tablist" aria-label="Pilih catatan">${Array.from({length:count},(_,i)=>`<button type="button" class="mk-bdot${i===activeIdx?' on':''}" data-mkdot="${i}" aria-label="Catatan ${i+1} dari ${count}" aria-selected="${i===activeIdx}"></button>`).join('')}</div>`:'';
   const actsHtml=(acts||[]).map((a,i)=>`<button type="button" class="mk-bact${a.pri?' pri':''}" data-mkact="${i}">${escMk(a.label)}</button>`).join('');
   const avaInner=count>1&&onAva
-    ?`<button type="button" class="mk-buddy-ava is-click${pop?' pop':''}" data-mkava="1" title="Klik untuk melihat catatan berikutnya" aria-label="Catatan berikutnya dari ${name}">${face(poseFor(who,mood),108)}</button>`
+    ?`<button type="button" class="mk-buddy-ava is-click${pop?' pop':''}" data-mkava="1" title="${tapVerb()} untuk melihat catatan berikutnya" aria-label="Catatan berikutnya dari ${name}">${face(poseFor(who,mood),108)}</button>`
     :`<div class="mk-buddy-ava${pop?' pop':''}" aria-hidden="true">${face(poseFor(who,mood),108)}</div>`;
   el.innerHTML=`${avaInner}
     <div class="mk-buddy-body">

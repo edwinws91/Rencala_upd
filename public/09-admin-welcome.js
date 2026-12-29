@@ -502,7 +502,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
       const isUat=st.tlFocus==='uat';
       const ctrlLbl=isUat?'Status UAT Ready (Milestone)':st.tlFocus==='phase'?'Progres Fase (otomatis dari API)':'Progres API &amp; Integrasi';
       const sVal=isUat?st.tlUat:st.tlProg;
-      const cueTxt=isUat?'Geser ke kanan (100%) untuk menandai milestone UAT selesai.':st.tlFocus==='phase'?'Progres Rollout QRIS dihitung otomatis dari aktivitas &amp; milestone.':'Klik baris lain atau geser slider untuk mencoba pratinjau.';
+      const cueTxt=isUat?'Geser ke kanan (100%) untuk menandai milestone UAT selesai.':st.tlFocus==='phase'?'Progres Rollout QRIS dihitung otomatis dari aktivitas &amp; milestone.':'Pilih baris lain atau geser slider untuk mencoba pratinjau.';
       stage.innerHTML=`
         <div class="rc-wel-st-top"><b>Rollout QRIS</b><span id="rcWelTopPct">${phPct}%</span></div>
         <div class="rc-wel-ggrid">
@@ -537,9 +537,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
         <div class="rc-wel-st-top"><b>Papan Kanban</b><span id="rcWelTopPct">${doneN}/${st.kb.length} selesai</span></div>
         <div class="rc-wel-kb">${cols.map((nm,ci)=>{
           const cards=st.kb.filter(c=>c.col===ci);
-          return `<div class="rc-wel-kbcol"><h4><span>${nm}</span><b>${cards.length}</b></h4>${cards.map(c=>`<button type="button" class="rc-wel-kbcard" data-wkb="${c.id}"><b>${escH(c.title)}</b><small>${ci===0?'0% · klik geser →':ci===1?'55% · klik selesai →':'100% · klik ulang ↺'}</small></button>`).join('')||'<small class="rc-wel-cue" style="padding:8px 2px">Kosong</small>'}</div>`;
+          return `<div class="rc-wel-kbcol"><h4><span>${nm}</span><b>${cards.length}</b></h4>${cards.map(c=>`<button type="button" class="rc-wel-kbcard" data-wkb="${c.id}"><b>${escH(c.title)}</b><small>${ci===0?'0% · geser →':ci===1?'55% · selesai →':'100% · ulang ↺'}</small></button>`).join('')||'<small class="rc-wel-cue" style="padding:8px 2px">Kosong</small>'}</div>`;
         }).join('')}</div>
-        <p class="rc-wel-cue">Klik kartu untuk memindahkan status aktivitas antar kolom.</p>`;
+        <p class="rc-wel-cue">Pilih kartu untuk memindahkan status aktivitas antar kolom.</p>`;
       return;
     }
     const avg=Math.round((st.c1+st.c2)/2);
@@ -559,7 +559,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
           <button type="button" class="rc-wel-stepbtn" data-wchild="c2">+15%</button>
         </div>
       </div>
-      <p class="rc-wel-cue">Klik +15% pada Child untuk melihat agregasi progres Parent.</p>`;
+      <p class="rc-wel-cue">Pilih +15% pada Child untuk melihat agregasi progres Parent.</p>`;
   }
 
   function setWelErr(msg){

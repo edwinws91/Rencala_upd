@@ -406,7 +406,7 @@ $("#infoProj").onclick=()=>{
   if($('#piKindBanner')){
     $('#piKindBanner').innerHTML=par
       ?`<b>Parent Project</b> · Menampung ${childrenOf(p.id).length} Child Project. Periode dan overall progress dihitung otomatis.`
-      :ch?`<b>Child Project</b> · Bagian dari Parent Project <b>${esc(ch.name)}</b>.`:`<b>Proyek Tunggal</b> · Klik tombol <b>+</b> di bawah Project ID atau header untuk menambah Child Project.`;
+      :ch?`<b>Child Project</b> · Bagian dari Parent Project <b>${esc(ch.name)}</b>.`:`<b>Proyek Tunggal</b> · <span class='rc-desk-only'>Klik</span><span class='rc-mob-only'>Ketuk</span> tombol <b>+</b> di bawah Project ID atau header untuk menambah Child Project.`;
   }
   $("#piName").value=p.name||"";
   $("#piProjId").value=p.projectId||"";

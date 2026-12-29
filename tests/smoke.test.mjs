@@ -415,5 +415,40 @@ test('v150: helper tanggal fungsional, maskot Klik/Ketuk, migrasi SQL bersih, ts
   assert.equal(fs.existsSync(path.join(root, 'rencala-v149.patch')), false, 'file patch sementara harus dibersihkan');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v150'), 'CACHE_NAME sw.js harus dinaikkan ke v150');
+  assert.match(sw, /rencala-static-v\d+/, 'CACHE_NAME sw.js harus berformat rencala-static-vN');
+});
+
+test('v151: istilah aktivitas seragam, Timeline Parent dShort & class CSS, Klik/Ketuk netral', () => {
+  const br = fs.readFileSync(path.join(pub, '11-bulk-risk.js'), 'utf8');
+  assert.equal(/\btugas\b/i.test(br), false, 'panel aksi massal tidak boleh memakai kata tugas');
+  assert.ok(br.includes('aktivitas dipilih'), 'panel aksi massal harus menulis aktivitas dipilih');
+  assert.ok(br.includes('title="Buka detail risiko/isu"'), 'tooltip detail risiko harus netral');
+
+  const hg = fs.readFileSync(path.join(pub, '02-home-gantt.js'), 'utf8');
+  assert.ok(hg.includes('aktivitas terbuka belum ada PIC'), 'Beranda harus menulis aktivitas terbuka');
+  assert.ok(hg.includes("row.hasDates?dShort(parSt.s0):'–'"), 'Timeline Parent harus memakai dShort');
+  assert.ok(hg.includes("row.hasDates?dShort(cs.s0):'–'"), 'Timeline Child row harus memakai dShort');
+  assert.ok(hg.includes("<span class='c-st'>${dShort(f.s)}</span>"), 'baris aktivitas Timeline Parent harus memakai dShort');
+  assert.ok(hg.includes("class='tl-pg-key'") && hg.includes("class='tl-left tl-cg-left'"), 'inline style Timeline Parent harus diekstrak ke class CSS');
+  assert.ok(hg.includes("class='bl${pd(t.end)>pd(m[1])?' is-late':' is-ok'}'"), 'warna baseline harus memakai class CSS');
+  assert.ok(hg.includes("class='qa-stat-sel'"), 'select status Tambah Cepat harus memakai class CSS');
+
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.equal(html.includes('3 tugas dipilih'), false, 'ilustrasi panduan harus menulis aktivitas');
+  assert.ok(html.includes('3 aktivitas dipilih'), 'ilustrasi panduan harus menulis 3 aktivitas dipilih');
+  assert.ok(html.includes('Gunakan <strong>Pilih</strong>'), 'panduan Pilih harus netral tanpa Klik');
+
+  const wel = fs.readFileSync(path.join(pub, '09-admin-welcome.js'), 'utf8');
+  assert.equal(wel.includes('Klik kartu untuk memindahkan'), false, 'welcome screen tidak boleh hardcode Klik');
+  assert.ok(wel.includes('Pilih kartu untuk memindahkan'), 'welcome screen harus netral Pilih');
+
+  const mk = fs.readFileSync(path.join(pub, '15-maskot.js'), 'utf8');
+  assert.ok(mk.includes('title="${tapVerb()} untuk melihat catatan berikutnya"'), 'tooltip avatar maskot harus memakai tapVerb()');
+
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.ok(css.includes('.tl-pg-key,.tl-cg-key{') && css.includes('.bl.is-late{background:#E56910}'), 'class CSS v151 harus ada di styles.css');
+  assert.equal(css.includes('bottom:3px!important;right:4px!important'), false, 'blok duplikat v146 yang tertimpa v148 harus sudah digabung');
+
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v151'), 'CACHE_NAME sw.js harus dinaikkan ke v151');
 });

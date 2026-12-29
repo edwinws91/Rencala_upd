@@ -42,7 +42,7 @@
       return;
     }
     const {ini,hue}=nameMeta(n);
-    c.className='rc-me';c.title='Anda mengedit sebagai '+n+'. Klik untuk mengganti nama.';
+    c.className='rc-me';c.title='Anda mengedit sebagai '+n+'. Pilih untuk mengganti nama.';
     c.innerHTML='<span class="rc-av" style="background:hsl('+hue+' 55% 42%)">'+esc(ini)+'</span><span class="rc-tx"><b>'+esc(n)+'</b><small><i></i>Sedang mengedit</small></span>';
   }
   function nameUI(after){after=typeof after==='function'?after:null;

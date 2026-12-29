@@ -56,7 +56,7 @@ function drawTaskRisks(t){
   const rowsHtml=open.length
     ?`<div class="tk-rk-list">`+open.map(r=>{
         const col=RK_I[r.i]||RK_I.sedang,late=r.due&&pd(r.due)<today;
-        return `<button type="button" class="tk-rk-item" data-tk-rk-open="${esc(r.id)}" title="Klik untuk membuka detail risiko/isu">`
+        return `<button type="button" class="tk-rk-item" data-tk-rk-open="${esc(r.id)}" title="Buka detail risiko/isu">`
           +`<span class="tk-rk-tag" style="color:${col[1]};background:${col[2]}">${esc(RK_T[r.k]||'Risiko')} · ${esc(col[0])}</span>`
           +`<span class="tk-rk-txt">${esc(r.t)}</span>`
           +(r.due?`<span class="tk-rk-due${late?' late':''}">${dShort(pd(r.due))}${late?' · lewat':''}</span>`:'')
@@ -104,10 +104,10 @@ function bulkBarHTML(all,visTaskIds){
   const pics=[...new Set(all.map(t=>(t.who||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
   const phases=all.filter(t=>t.type==='phase');
   const n=BULK_SEL.size;
-  return `<div class="bulk-bar" id="bulkBar" role="region" aria-label="Aksi massal tugas">
+  return `<div class="bulk-bar" id="bulkBar" role="region" aria-label="Aksi massal aktivitas">
     <div class="bulk-meta">
-      <span class="bulk-cnt"><b id="bkCnt">${n}</b> tugas dipilih</span>
-      <span class="bulk-hint" id="bkHint"${n?' hidden=""':''}>· Centang kotak di kiri tugas</span>
+      <span class="bulk-cnt"><b id="bkCnt">${n}</b> aktivitas dipilih</span>
+      <span class="bulk-hint" id="bkHint"${n?' hidden=""':''}>· Centang kotak di kiri aktivitas</span>
       <button type="button" class="bulk-lnk" id="bkSelAll">Pilih semua (${visTaskIds.length})</button>
       <button type="button" class="bulk-lnk" id="bkClear"${n?'':' hidden=""'}>Reset</button>
     </div>
@@ -115,11 +115,11 @@ function bulkBarHTML(all,visTaskIds){
     <div class="bulk-acts">
       <div class="tl-pop-wrap" data-tlpop="bkedit">
         <button type="button" class="btn bk-trig" id="bkEditBtn" data-tlpop-btn="bkedit" aria-haspopup="true" aria-expanded="false" disabled=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span><span aria-hidden="true">▾</span></button>
-        <div class="tl-pop bk-pop" role="dialog" aria-label="Edit properti tugas terpilih">
-          <div class="tl-pop-lbl" style="padding:0">Ubah properti tugas terpilih</div>
+        <div class="tl-pop bk-pop" role="dialog" aria-label="Edit properti aktivitas terpilih">
+          <div class="tl-pop-lbl" style="padding:0">Ubah properti aktivitas terpilih</div>
           <p class="bk-pop-sub">Biarkan &ldquo;Tetap&rdquo; untuk kolom yang tidak ingin diubah.</p>
           <div class="bk-pop-grid">
-            <label class="bk-pf">Status tugas
+            <label class="bk-pf">Status aktivitas
               <select id="bkStat" aria-label="Ubah status massal">
                 <option value="">– Tetap –</option>
                 ${Object.keys(ST).map(k=>`<option value="${k}">${ST[k]}</option>`).join('')}
@@ -155,7 +155,7 @@ function bulkBarHTML(all,visTaskIds){
       </div>
       <div class="tl-pop-wrap" data-tlpop="bkshift">
         <button type="button" class="btn bk-trig" id="bkShiftBtn" data-tlpop-btn="bkshift" aria-haspopup="true" aria-expanded="false" disabled=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Geser tanggal</span><span aria-hidden="true">▾</span></button>
-        <div class="tl-pop bk-pop bk-pop-shift" role="dialog" aria-label="Geser jadwal tugas terpilih">
+        <div class="tl-pop bk-pop bk-pop-shift" role="dialog" aria-label="Geser jadwal aktivitas terpilih">
           <div class="tl-pop-lbl" style="padding:0">Geser tanggal mulai &amp; selesai</div>
           <p class="bk-pop-sub">Gunakan (−) untuk memundurkan atau (+) untuk memajukan hari kerja.</p>
           <div class="bk-sh-chips">
@@ -171,7 +171,7 @@ function bulkBarHTML(all,visTaskIds){
           <button type="button" class="btn primary-bk" id="bkShiftGo" disabled="" style="width:100%;justify-content:center">Geser tanggal</button>
         </div>
       </div>
-      <button type="button" class="btn danger-bk" id="bkDel" disabled="" title="Hapus semua tugas terpilih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Hapus</span></button>
+      <button type="button" class="btn danger-bk" id="bkDel" disabled="" title="Hapus semua aktivitas terpilih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Hapus</span></button>
     </div>
     <div class="bulk-end">
       <button type="button" class="btn ghost-bk" id="bkDone">Selesai</button>
@@ -200,12 +200,12 @@ function bulkSyncUI(){
   const ap=document.getElementById('bkApply');
   if(ap){
     ap.disabled=(n===0||!hasChange);
-    ap.textContent=n>0?`Terapkan ke ${n} tugas`:'Terapkan perubahan';
+    ap.textContent=n>0?`Terapkan ke ${n} aktivitas`:'Terapkan perubahan';
   }
   const sh=document.getElementById('bkShiftGo');
   if(sh){
     sh.disabled=n===0;
-    sh.textContent=n>0?`Geser ${n} tugas`:'Geser tanggal';
+    sh.textContent=n>0?`Geser ${n} aktivitas`:'Geser tanggal';
   }
   const dl=document.getElementById('bkDel');if(dl)dl.disabled=n===0;
   if(n===0){
