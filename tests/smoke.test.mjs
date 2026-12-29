@@ -447,8 +447,8 @@ test('v151: istilah aktivitas seragam, Timeline Parent dShort & class CSS, Klik/
 
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   assert.ok(css.includes('.tl-pg-key,.tl-cg-key{') && css.includes('.bl.is-late{background:#E56910}'), 'class CSS v151 harus ada di styles.css');
-  assert.equal(css.includes('bottom:3px!important;right:4px!important'), false, 'blok duplikat v146 yang tertimpa v148 harus sudah digabung');
+  assert.ok(css.includes('transform:none!important;height:22px!important'), 'aturan transform:none badge persen HP (v146) wajib dipertahankan agar tidak menumpuk badge risiko');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v151'), 'CACHE_NAME sw.js harus dinaikkan ke v151');
+  assert.ok(sw.includes('rencala-static-v152'), 'CACHE_NAME sw.js harus dinaikkan ke v152');
 });
