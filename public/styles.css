@@ -8306,3 +8306,16 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 
 /* fix: atribut hidden harus menyembunyikan panel detail ekspor (display:flex!important sebelumnya menimpanya) */
 #expDetailWrap[hidden],.exp-inline[hidden],.exp-img[hidden]{display:none!important}
+
+/* v146: Timeline HP — nama aktivitas dapat ruang, badge tidak menimpa persen */
+@media (max-width:760px){
+  #view .tl:is(.mob-split,.mob-list) .tl-left .nm .rcb{display:none!important}
+  #view .tl:is(.mob-split,.mob-list) .tl-left>.nm input.ce{flex:1 1 0!important;width:0!important;min-width:0!important}
+  #view .tl:is(.mob-split,.mob-list) .tl-left>.nm .rk-ind{flex:none!important;margin:0 0 0 2px!important;padding:0 4px!important;font-size:11px!important}
+  #view .tl:is(.mob-split,.mob-list) .tl-row.ph>.tl-left>.mm{right:4px!important}
+}
+@media (max-width:760px){
+  /* Split: baris 1 nama penuh, baris 2 tanggal + persen */
+  #view .tl.mob-split:not(.tl-parent) .tl-row:not(.addrow) .tl-left>.nm{right:4px!important}
+  #view .tl.mob-split:not(.tl-parent) .tl-left>.tl-qp{top:auto!important;bottom:3px!important;right:4px!important;transform:none!important;height:22px!important;min-height:22px!important;min-width:38px!important;padding:0 4px 3px!important;font-size:11px!important}
+}
