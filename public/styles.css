@@ -8356,3 +8356,142 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 .tl-leg-off{background:#FFEBE6;border:1px solid #F5C6BE}
 .tl-leg-note{font-size:12px;line-height:1.4}
 .qa-stat-sel{width:100%;font-size:12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--muted)}
+
+/* v153: Header bersih seragam (Opsi 2 — Web & HP) */
+.title-row>#cloudBadge{
+  width:20px!important;height:20px!important;min-width:20px!important;
+  margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.title-row>#cloudBadge>i{
+  width:8px!important;height:8px!important;
+  background:var(--ok-solid)!important;
+  box-shadow:none!important;
+}
+.title-row>#cloudBadge.warn>i{background:var(--warn-solid)!important}
+.title-row>#cloudBadge.err>i{background:var(--bad-solid)!important}
+.title-row>#cloudBadge:hover{scale:1.08}
+.title-row .rc-me{
+  height:34px!important;
+  padding:3px 8px 3px 3px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  gap:8px!important;
+  margin-right:2px!important;
+}
+.title-row .rc-me:hover,.title-row .rc-me:focus-visible{background:var(--surface-3)!important}
+.title-row .rc-me .rc-av{width:28px!important;height:28px!important;font-size:12px!important}
+.title-row .rc-me .rc-tx b{font-size:13px!important;font-weight:600!important;color:var(--text-2)!important}
+.title-row .rc-me:not(.empty) .rc-tx small{display:none!important}
+header .title-row .more-btn.htrigger{
+  background:transparent!important;
+  border:1px solid transparent!important;
+  box-shadow:none!important;
+  color:var(--muted)!important;
+  padding:0 10px!important;
+  border-radius:8px!important;
+}
+header .title-row .more-btn.htrigger:hover{background:var(--surface-3)!important;color:var(--text)!important}
+header .title-row .more-btn.htrigger[aria-expanded="true"]{
+  background:var(--accent-bg)!important;
+  border-color:transparent!important;
+  color:var(--accent)!important;
+}
+header .title-row .more-btn .hcaret{display:none!important}
+#addChildBtn.hcta{
+  background:var(--accent-bg)!important;
+  color:var(--accent)!important;
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  font-weight:600!important;
+  box-shadow:none!important;
+}
+#addChildBtn.hcta:hover{background:#DBEAFE!important;color:var(--accent-hover)!important;border-color:transparent!important}
+#addChildBtn .acb-long{display:none}
+#addTask.hcta{
+  background:var(--accent)!important;
+  color:#FFFFFF!important;
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+}
+#addTask.hcta:hover{background:var(--accent-hover)!important}
+#backParentBtn.htrigger{
+  background:transparent!important;
+  border:1px solid transparent!important;
+  color:var(--muted)!important;
+  border-radius:8px!important;
+}
+#backParentBtn.htrigger:hover{background:var(--surface-3)!important;color:var(--text)!important}
+.rc-info .crumb-kind{
+  border-color:transparent!important;
+  border-radius:999px!important;
+  padding:3px 10px!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  background:var(--surface-3)!important;
+  color:var(--muted)!important;
+}
+.rc-info .crumb-kind:not(.standalone):not(.child){background:var(--accent-bg)!important;color:var(--accent)!important}
+.rc-info .crumb-kind.child{background:var(--indigo-bg)!important;color:var(--indigo)!important}
+@media (max-width:760px){
+  header .title-row{
+    min-height:48px!important;
+    gap:4px!important;
+    flex-wrap:nowrap!important;
+  }
+  header .title-row #ptitle{
+    flex:0 1 auto!important;
+    min-width:0!important;
+    white-space:nowrap!important;
+    display:block!important;
+    -webkit-line-clamp:unset!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    font-size:18px!important;
+    line-height:1.25!important;
+  }
+  header .title-row .spacer{flex:1 1 auto!important;min-width:4px}
+  header .title-row .rc-me{
+    width:44px!important;height:44px!important;min-height:44px!important;
+    padding:0!important;margin:0!important;justify-content:center!important;
+  }
+  header .title-row .rc-me .rc-av{width:30px!important;height:30px!important;font-size:13px!important}
+  header .title-row .more-btn.htrigger{
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+    padding:0!important;
+  }
+  header .title-row .hactions{gap:0!important}
+  .rc-info{
+    background:var(--surface-2)!important;
+    border-bottom:1px solid #EEF2F6!important;
+    padding:8px 12px!important;
+    gap:8px!important;
+  }
+  .rc-info:not(:has(#q:not([hidden]),#fs:not([hidden])))::before{display:none!important}
+  .rc-info>#roChip{order:1!important}
+  .rc-info>#rcKind,.rc-info>#lkChip{order:2!important}
+  .rc-info>#addChildBtn,.rc-info>#backParentBtn{
+    position:relative!important;
+    order:3!important;
+    flex:0 0 auto!important;
+    margin-left:auto!important;
+    height:34px!important;
+    min-height:34px!important;
+    padding:0 12px!important;
+    font-size:13px!important;
+    line-height:1!important;
+    border-radius:8px!important;
+    white-space:nowrap!important;
+  }
+  .rc-info>#addChildBtn::after,.rc-info>#backParentBtn::after{
+    content:"";position:absolute;inset:-6px -4px;
+  }
+  .rc-info>.rc-last{order:4!important;flex:1 1 100%!important}
+  .rc-info #addChildBtn .acb-long{display:none!important}
+  .rc-info>#backParentBtn.htrigger{background:var(--surface-3)!important;color:var(--text-2)!important}
+}

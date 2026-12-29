@@ -450,5 +450,20 @@ test('v151: istilah aktivitas seragam, Timeline Parent dShort & class CSS, Klik/
   assert.ok(css.includes('transform:none!important;height:22px!important'), 'aturan transform:none badge persen HP (v146) wajib dipertahankan agar tidak menumpuk badge risiko');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v152'), 'CACHE_NAME sw.js harus dinaikkan ke v152');
+  assert.ok(sw.includes('rencala-static-v153'), 'CACHE_NAME sw.js harus dinaikkan ke v153');
+});
+
+test('v153: header bersih seragam (Opsi 2) & guard isMobDrawer di 13-digest-modals.js', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('id="addChildBtn"') && html.includes('class="acb-long"'), '#addChildBtn harus mendukung label ringkas + Child');
+
+  const dm = fs.readFileSync(path.join(pub, '13-digest-modals.js'), 'utf8');
+  assert.ok(dm.includes("const isMob=()=>typeof isMobDrawer==='function'"), '13-digest-modals.js harus memiliki guard isMob aman');
+  assert.ok(dm.includes('syncMobHeaderBtns'), '13-digest-modals.js harus memindahkan tombol child/parent ke #rcInfo di HP');
+
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.ok(css.includes('/* v153: Header bersih seragam (Opsi 2 — Web & HP) */'), 'blok CSS v153 harus ada di styles.css');
+  assert.ok(css.includes('header .title-row .more-btn .hcaret{display:none!important}'), 'panah caret tombol Aksi harus disembunyikan');
+  assert.ok(css.includes('overflow-wrap:normal!important'), 'judul proyek HP tidak boleh terpotong di tengah kata');
+  assert.ok(css.includes('transform:none!important;height:22px!important'), 'aturan v146 badge Timeline HP tetap harus aman');
 });
