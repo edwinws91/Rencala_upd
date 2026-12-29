@@ -8264,3 +8264,11 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 .pr-g-bl{position:absolute;top:3px;height:16px;border:1.5px dashed #172B4D;border-radius:3px;box-sizing:border-box;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pr-g-bl.ms{top:5px;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);border-radius:1px}
 .pr-g-bl.late{border-color:#C2410C}
+
+.exp-inline{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));align-items:center;gap:8px 16px}
+.exp-inline label{display:flex;align-items:center;gap:8px;min-height:32px;min-width:0}
+.exp-stat-f{margin-left:0;justify-content:space-between}
+.exp-img{display:contents}
+.exp-img label{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:32px;min-width:0}
+.exp-img select{margin-left:auto}
+@media(max-width:640px){.exp-inline{grid-template-columns:1fr 1fr}}
