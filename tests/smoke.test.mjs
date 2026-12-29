@@ -307,12 +307,12 @@ test('v136-v137: menu aksi, penjaga perubahan, dan label sidebar', () => {
   assert.equal(hg.includes('<div class="side-sub">Proyek</div>'), false);
 });
 
-test('v138: form aktivitas ringkas & tanpa hover-peek', () => {
+test('v138+: form aktivitas ringkas & sidebar hover-peek', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(html.includes('id="tkAdv"'));
   assert.ok(html.indexOf('id="tkAdv"') < html.indexOf('id="fPred"'), 'Predecessor ada di Opsi lanjutan');
   const js = fs.readFileSync(path.join(pub, '13-digest-modals.js'), 'utf8');
-  assert.equal(js.includes("classList.add('side-peek')"), false);
+  assert.equal(js.includes("classList.add('side-peek')"), true);
 });
 
 test('v139: baseline putus-putus di unduhan, opsi JPG & Hari ini', () => {
@@ -321,4 +321,17 @@ test('v139: baseline putus-putus di unduhan, opsi JPG & Hari ini', () => {
   assert.ok(fs.readFileSync(path.join(pub, '07-collab-logs.js'), 'utf8').includes("'image/jpeg'"));
   assert.ok(fs.readFileSync(path.join(pub, '06-auth-print.js'), 'utf8').includes('pr-g-bl'));
   assert.ok(fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('id="expToday"'));
+});
+
+test('antrean sinkron asli: clearDirty menghapus id dan mencatat error', () => {
+  const src = fs.readFileSync(path.join(pub, '01-core-sync.js'), 'utf8');
+  const line = src.split('\n').find(l => l.startsWith('const clearDirty='));
+  let d = { a: 1, b: 2 }; const logs = [];
+  const ctx = vm.createContext({
+    dirtyGet: () => ({ ...d }), dirtySet: x => { d = x; }, emitSyncQueue: () => {},
+    warn: t => logs.push(t), localStorage: { getItem: () => '{rusak' }
+  });
+  vm.runInContext(line + '\nclearDirty("a")', ctx);
+  assert.deepEqual(Object.keys(d), ['b']);
+  assert.equal(logs.length, 1);
 });

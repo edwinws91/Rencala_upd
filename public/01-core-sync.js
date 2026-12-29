@@ -241,7 +241,7 @@ const dirtyGet=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(
 const dirtySet=d=>{try{localStorage.setItem(DK,JSON.stringify(d))}catch(e){console.warn('dirty tidak tersimpan',e)}};
 const pendingQueueIds=()=>{
   const set=new Set(Object.keys(dirtyGet()));
-  try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).forEach(x=>{if(x)set.add(x)})}}catch(_){}
+  try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).forEach(x=>{if(x)set.add(x)})}}catch(e){warn('antrean sinkron',e)}
   if(!set.size)return[];
   if(!S||!Array.isArray(S.projects)||!S.projects.length)return[];
   return [...set].filter(id=>{
@@ -268,12 +268,12 @@ const prunePhantomDirty=()=>{
         else localStorage.removeItem('rencala_pending_sync_v1');
       }
     }
-  }catch(_){}
+  }catch(e){warn('antrean sinkron',e)}
 };
-const emitSyncQueue=()=>{try{const ids=pendingQueueIds();window.dispatchEvent(new CustomEvent('rencala:sync-queue',{detail:{count:ids.length,ids}}))}catch(_){}};
+const emitSyncQueue=()=>{try{const ids=pendingQueueIds();window.dispatchEvent(new CustomEvent('rencala:sync-queue',{detail:{count:ids.length,ids}}))}catch(e){warn('antrean sinkron',e)}};
 window.rcPendingSyncCount=()=>pendingQueueIds().length;
 const markDirty=id=>{const d=dirtyGet();if(d[id]===undefined){d[id]=REV[id]||0;dirtySet(d)}emitSyncQueue()};   // simpan rev dasar: bentrok tetap terdeteksi
-const clearDirty=id=>{const d=dirtyGet();if(id in d){delete d[id];dirtySet(d)}try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){const left=(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).filter(x=>x!==id);if(left.length)localStorage.setItem('rencala_pending_sync_v1',JSON.stringify({ids:left,savedAt:cur.savedAt||Date.now()}));else localStorage.removeItem('rencala_pending_sync_v1')}}catch(_){}emitSyncQueue()};
+const clearDirty=id=>{const d=dirtyGet();if(id in d){delete d[id];dirtySet(d)}try{const cur=JSON.parse(localStorage.getItem('rencala_pending_sync_v1')||'null');if(cur){const left=(Array.isArray(cur.ids)?cur.ids:cur.id?[cur.id]:[]).filter(x=>x!==id);if(left.length)localStorage.setItem('rencala_pending_sync_v1',JSON.stringify({ids:left,savedAt:cur.savedAt||Date.now()}));else localStorage.removeItem('rencala_pending_sync_v1')}}catch(e){warn('antrean sinkron',e)}emitSyncQueue()};
 window.rcSyncNow=async function(){
   if(!SB_ON)return{ok:true,count:0,disabled:true};
   if(navigator.onLine===false){emitSyncQueue();return{ok:false,offline:true,count:pendingQueueIds().length}}
