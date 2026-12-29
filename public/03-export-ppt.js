@@ -307,12 +307,19 @@ function currentExpOpts(){
 const imgType=()=>$('#expImgType')&&$('#expImgType').value==='png'?'png':'jpg';
 function expBlTarget(){const root=EXP.root,par=root&&(isParent(root)?root:parentOf(root));if(!par)return root||null;const kids=childrenOf(par.id);return kids.find(c=>c.id===EXP.childId)||kids[0]||null}
 function syncExpBaseline(){
-  const bt=expBlTarget(),bls=(bt&&bt.bls)||[];
+  const root=EXP.root,par=root&&(isParent(root)?root:parentOf(root));
+  const applies=!par||EXP.scope==='child';
+  const bt=expBlTarget(),bls=applies&&bt?(bt.bls||[]):[];
   const tid=bt?bt.id:null;
   if(EXP.blTarget!==tid){EXP.blTarget=tid;EXP.blId=bt&&bt.bsel?bt.bsel:''}
   if(EXP.blId&&!bls.some(b=>b.id===EXP.blId))EXP.blId='';
   const sel=$('#expBaseline');
   if(!sel)return {name:''};
+  if(!applies){
+    sel.innerHTML=`<option value="">Tidak berlaku untuk Parent</option>`;
+    sel.value='';sel.disabled=true;sel.title='Baseline hanya dipakai untuk satu Child Project';
+    return {name:''};
+  }
   sel.innerHTML=bls.length?`<option value="">Tanpa baseline</option>`+bls.map(b=>`<option value="${esc(b.id)}">${esc(b.name||'Baseline')} · ${esc(stamp(b.t))}</option>`).join(''):`<option value="">Belum ada baseline</option>`;
   sel.value=EXP.blId||'';sel.disabled=!bls.length;sel.title=bls.length?'':'Buat baseline dulu lewat menu Baseline';
   const cur=bls.find(b=>b.id===EXP.blId);

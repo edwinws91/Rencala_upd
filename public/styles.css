@@ -8303,3 +8303,6 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
   .exp-inline label,.exp-img label,.exp-stat-f{min-height:44px!important}
   .exp-inline input[type=checkbox]{width:20px!important;height:20px!important}
 }
+
+/* fix: atribut hidden harus menyembunyikan panel detail ekspor (display:flex!important sebelumnya menimpanya) */
+#expDetailWrap[hidden],.exp-inline[hidden],.exp-img[hidden]{display:none!important}
