@@ -630,3 +630,25 @@ $('#view').addEventListener('keydown',e=>{
 $('#view').addEventListener('input',e=>{if(e.target&&e.target.id==='pdQ'){PDQ=e.target.value;if(isParent(proj()))parentDash(proj())}});
 $('#view').addEventListener('change',e=>{if(e.target&&e.target.id==='pdF'){PDF=e.target.value;if(isParent(proj()))parentDash(proj())}});
 
+
+/* HP: Duplikat, Geser, dan Hapus dipindah ke menu ⋯ di header modal aktivitas */
+(()=>{
+  const ov=$('#ovTask'),head=ov&&ov.querySelector('.modal h3'),util=ov&&ov.querySelector('.acts-util');
+  if(!head||!util)return;
+  const home=util.parentNode;
+  const btn=document.createElement('button');
+  btn.type='button';btn.id='tkMoreBtn';btn.className='tk-more';btn.textContent='⋯';
+  btn.setAttribute('aria-label','Aksi aktivitas lainnya');btn.setAttribute('aria-expanded','false');
+  head.appendChild(btn);
+  const toggle=on=>{util.classList.toggle('open',on);btn.setAttribute('aria-expanded',String(on))};
+  const mq=matchMedia('(max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px)');
+  const place=()=>{toggle(false);if(mq.matches)head.appendChild(util);else home.insertBefore(util,home.firstChild)};
+  mq.addEventListener('change',place);place();
+  btn.addEventListener('click',e=>{e.stopPropagation();toggle(!util.classList.contains('open'))});
+  ov.addEventListener('click',()=>toggle(false));
+  /* modal ditutup atau dibuka ulang: menu selalu mulai tertutup */
+  new MutationObserver(()=>{if(!ov.classList.contains('on'))toggle(false)}).observe(ov,{attributes:true,attributeFilter:['class']});
+  /* aktivitas baru belum punya aksi apa pun */
+  const sync=()=>{btn.hidden=$('#delTask').style.display==='none'};
+  new MutationObserver(sync).observe($('#delTask'),{attributes:true,attributeFilter:['style']});sync();
+})();
