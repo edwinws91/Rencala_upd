@@ -561,12 +561,12 @@ function board(){
   const card=t=>{
     const ph=PH[t.parent],ms=t.type==='milestone',pr=t.stat==='done'?100:(t.prog||0),late=window.rcLate?rcLate(t):0,ck=t.chk||[],dn=ck.filter(x=>x.d).length,rkL=RKM[t.id]||[];
     const wt=waits(t),iss=t.stat==='done'?0:rkL.filter(r=>r.k==='issue'&&r.s!=='done').length,ini=(t.who||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-    const em=pd(t.end),hasEnd=Number.isFinite(em),dt=hasEnd?lbl(em,{day:"numeric",month:"short"}):'–';
-    const sm=pd(t.start),range=(Number.isFinite(sm)?lbl(sm,{day:"numeric",month:"short"}):'–')+' – '+dt,lateTxt=late?'Terlambat '+late+' hari':'';
+    const em=pd(t.end),hasEnd=Number.isFinite(em),dt=hasEnd?dShort(em):'–';
+    const sm=pd(t.start),range=(Number.isFinite(sm)?dShort(sm):'–')+' – '+dt,lateTxt=late?'Terlambat '+late+' hari':'';
     return `<div class="card kbn-card" data-st="${t.stat}" data-id="${t.id}" tabindex="0"${ph?` style="--pc:${ph.c}"`:''}>
         <p>${esc(t.title)}</p>
         <div class="kbn-tags">${ph?`<div class="kc-ph"><i></i>${esc(ph.n)}</div>`:''}${wt.length?`<span class="wait">Menunggu ${esc(wt.map(y=>y.title).join(', '))}</span>`:''}${iss?`<span class="block">Terhambat: ${iss} isu</span>`:''}</div>
-        ${ms?'':`<button type="button" class="kc-pr-btn" data-qp="${t.id}" title="Ubah progres (${pr}%)" aria-label="Ubah progres ${esc(t.title)}"><div class="rc-bar"><i style="width:${pr}%"></i></div><b>${pr}%</b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>`}
+        ${ms||t.stat==='done'?'':`<button type="button" class="kc-pr-btn" data-qp="${t.id}" title="Ubah progres (${pr}%)" aria-label="Ubah progres ${esc(t.title)}"><div class="rc-bar"><i style="width:${pr}%"></i></div><b>${pr}%</b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>`}
         <div class="kc-ft"><span class="key">${ms?'◆ ':''}${esc(keyOf(t))}</span><span class="kbn-pr">${{tinggi:'Tinggi',sedang:'Sedang',rendah:'Rendah'}[t.prio]||''}</span><span class="kc-dt${late?' late':''}" title="${hasEnd?[range,lateTxt].filter(Boolean).join(' · '):lateTxt}">${hasEnd?dt:range}</span>${late?`<span class="kc-lt">Terlambat ${late} hari</span>`:''}${rkL.length&&typeof rkChipHTML==='function'?rkChipHTML(rkL,t.id):''}${ck.length?`<span class="kc-ck" title="Checklist dokumen">Dok. ${dn}/${ck.length}</span>`:''}${ini?`<span class="kc-av" title="${esc(t.who)}">${esc(ini)}</span>`:''}<div class="kc-mob-stat"><select data-kstat="${t.id}" aria-label="Ubah status ${esc(t.title)}">${Object.keys(ST).map(k=>`<option value="${k}"${t.stat===k?' selected':''}>${ST[k]}</option>`).join('')}</select></div></div>
       </div>`};
   const chip=(on,attr,label)=>`<button type="button" class="kb-chip${on?' on':''}" aria-pressed="${on}" ${attr}>${label}</button>`;
@@ -683,6 +683,8 @@ $('#goPar').onclick=()=>{if(S.view!=='params')S.prev=S.view;S.view='params';rend
 const qa=s=>esc(s).replace(/'/g,'&#39;');
 const ce=(f,v,ro,c)=>{const a=qa(v);return `<span class='${c}'><input class='ce${ro?' ro':''}' data-f='${f}' data-v='${a}' value='${a}'${ro?" readonly tabindex='-1'":''}></span>`};
 const dmy=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getUTCDate())+'/'+p(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
+const MON_S=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const dShort=t=>{const d=new Date(t);return d.getUTCDate()+' '+MON_S[d.getUTCMonth()]};
 const pDMY=s=>{const m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/.exec(s.trim());if(!m)return null;const y=+m[3]<100?2000+(+m[3]):+m[3],t=Date.UTC(y,m[2]-1,+m[1]),d=new Date(t);return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[1]?t:null};
 const durTxt=n=>n+' '+'hari';
 const nextWork=t=>{for(let i=0;i<400&&isOff(t);i++)t+=DAY;return t};

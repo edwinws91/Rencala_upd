@@ -59,7 +59,7 @@ function drawTaskRisks(t){
         return `<button type="button" class="tk-rk-item" data-tk-rk-open="${esc(r.id)}" title="Klik untuk membuka detail risiko/isu">`
           +`<span class="tk-rk-tag" style="color:${col[1]};background:${col[2]}">${esc(RK_T[r.k]||'Risiko')} · ${esc(col[0])}</span>`
           +`<span class="tk-rk-txt">${esc(r.t)}</span>`
-          +(r.due?`<span class="tk-rk-due${late?' late':''}">${dmy(pd(r.due))}${late?' · lewat':''}</span>`:'')
+          +(r.due?`<span class="tk-rk-due${late?' late':''}">${dShort(pd(r.due))}${late?' · lewat':''}</span>`:'')
           +`</button>`;
       }).join('')+`</div>`
     :`<p class="tk-rk-empty">Belum ada risiko atau isu terbuka pada aktivitas ini${doneCnt?` (${doneCnt} sudah selesai)`:''}.</p>`;
