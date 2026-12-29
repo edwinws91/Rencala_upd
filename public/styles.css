@@ -286,7 +286,7 @@ header{background:var(--surface);border-bottom:1px solid var(--line);padding:14p
 #qaName:focus{border-color:var(--accent);background:#fff;outline:0}
 .addl>.qa-nm{display:flex;align-items:center;gap:5px;padding:0 5px 0 0;min-width:0}
 #qaType{flex:none;width:auto!important;max-width:96px;height:24px;min-height:24px;border:1px solid #D5DCE6;border-radius:6px;padding:0 22px 0 7px!important;font-size:12px;font-weight:600;line-height:22px;background-color:#F8FAFC;color:#334155;background-position:right 6px center!important;background-size:9px 6px!important}
-#qaType:hover{border-color:#94A3B8;background-color:#fff}
+#qaType:hover{border-color:#64748B;background-color:#fff}
 .qa-prog{text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
 .qa-prog::-webkit-outer-spin-button,.qa-prog::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .qa-prog.ro,#qaDur.ro,#qaEn.ro,#qaPred.ro{opacity:.42;background:transparent!important}
@@ -3049,7 +3049,7 @@ aside#side .add-proj{
 }
 aside#side .add-proj:hover{
   border-style:solid!important;
-  border-color:#94A3B8!important;
+  border-color:#64748B!important;
   color:#0F172A!important;
 }
 aside#side .grp,aside#side #goAdmin{
@@ -3116,7 +3116,7 @@ header{
 }
 #addChildBtn.hcta:hover{
   background:#F1F5F9!important;
-  border-color:#94A3B8!important;
+  border-color:#64748B!important;
 }
 .htrigger{
   border-color:#E4E7EC;
@@ -3274,7 +3274,7 @@ header{
 }
 .id-add-btn:hover{
   background:#F1F5F9!important;
-  border-color:#94A3B8!important;
+  border-color:#64748B!important;
 }
 .id-add-plus{
   background:#E2E8F0!important;
@@ -4584,7 +4584,7 @@ body.ro #bulkToggle,body.ro #bulkBar,body.ro .bk-cb,body.ro .tk-rk-add{display:n
 .bulk-bar .bk-trig{
   background:#FFFFFF;border:1px solid #CBD5E1;color:#1E293B;
 }
-.bulk-bar .bk-trig:hover:not(:disabled){background:#F8FAFC;border-color:#94A3B8;color:#0F172A}
+.bulk-bar .bk-trig:hover:not(:disabled){background:#F8FAFC;border-color:#64748B;color:#0F172A}
 .bulk-bar .bk-trig:disabled{opacity:.48;cursor:not-allowed}
 .bulk-bar .bk-trig.has-val{border-color:#60A5FA;color:#1D4ED8;background:#FFFFFF}
 .bulk-bar .btn.danger-bk{
@@ -4779,7 +4779,7 @@ body.ro .pc-arch-act{display:none!important}
   font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;
   transition:border-color .12s,background .12s,color .12s;
 }
-.gs-trig-btn:hover{background:#F8FAFC;border-color:#94A3B8;color:#0F172A}
+.gs-trig-btn:hover{background:#F8FAFC;border-color:#64748B;color:#0F172A}
 .gs-trig-btn svg{color:#64748B;flex:none}
 .gs-trig-kbd{
   font-size:12px;font-weight:600;line-height:1;padding:3px 5px;border-radius:5px;
@@ -4911,7 +4911,7 @@ body.side-min aside#side .gs-kbd{display:none!important}
   font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;
   transition:border-color .12s,background .12s,color .12s;
 }
-.dg-btn:hover{background:#F8FAFC;border-color:#94A3B8;color:#0F172A}
+.dg-btn:hover{background:#F8FAFC;border-color:#64748B;color:#0F172A}
 .dg-btn.copied{background:#ECFDF5;border-color:#86EFAC;color:#15803D}
 .dg-btn svg{flex:none;color:currentColor;opacity:.85}
 .dg-prev-btn{
@@ -5315,7 +5315,7 @@ body.side-min aside#side .gs-kbd{display:none!important}
   transition:transform .1s ease,box-shadow .14s ease,border-color .14s ease;
   font-variant-numeric:tabular-nums;
 }
-.rk-mx-cell:hover{transform:translateY(-1px);border-color:#94A3B8}
+.rk-mx-cell:hover{transform:translateY(-1px);border-color:#64748B}
 .rk-mx-cell.is-zero{opacity:.52;font-weight:500}
 .rk-mx-cell.t-high-open{background:#FEE2E2;border-color:#FCA5A5;color:#B91C1C}
 .rk-mx-cell.t-high-act{background:#FFEDD5;border-color:#FDBA74;color:#C2410C}
@@ -6879,7 +6879,7 @@ body.entry-hold{background:#F4F7FB!important}
   cursor:pointer;
   white-space:nowrap;
 }
-.bn-td-close:hover{background:#F1F5F9;border-color:#94A3B8;color:#0F172A}
+.bn-td-close:hover{background:#F1F5F9;border-color:#64748B;color:#0F172A}
 .bn-td-list{display:flex;flex-direction:column;max-height:290px;overflow-y:auto}
 .bn-td-row{
   display:grid;

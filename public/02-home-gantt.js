@@ -378,7 +378,9 @@ const BN_QUOTES=[
 function bnHeroLine(sc){
   if(sc==='arch')return 'Arsip proyek tersimpan rapi untuk referensi kapan saja.';
   const d=new Date(),hari=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
-  return BN_QUOTES[hari%BN_QUOTES.length];
+  const NM=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];
+  const pool=BN_QUOTES.filter(q=>{const m=q.match(/Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu/);return !m||m[0]===NM});
+  return pool[hari%pool.length];
 }
 let bnHeroPick=null;
 let bnTrFilter='';
@@ -715,8 +717,6 @@ function home(){
       const stSoonCnt=allTasks.filter(t=>t.stat!=='done'&&t.end&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY).length;
       const sumFootHTML=`<div class="bn-tr-sumfoot">
         <div class="bn-tr-sf"><small>Selesai</small><b class="${stCnt.done?'is-ok':''}">${stCnt.done}/${tTot}</b></div>
-        <div class="bn-tr-sf"><small>Terlambat</small><b class="${stLateCnt?'is-bad':''}">${stLateCnt}</b></div>
-        <div class="bn-tr-sf"><small>Tenggat ≤ 7 hr</small><b class="${stSoonCnt?'is-warn':''}">${stSoonCnt}</b></div>
       </div>`;
       trackerHTML=`<section class="bn-tracker${whoShow.length?' has-who':''}" aria-label="Pelacak ringkasan proyek">
         <div class="bn-tr-card">
@@ -1094,7 +1094,7 @@ const tlZoomBar=(Z,fitAll)=>{
 };
 function parentTimeline(p){
   S.collapsed=S.collapsed||{};
-  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',FIT=!!S.fitAll,RH=ROWH(),LW=curLW();
+  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',FIT=S.fitAll==null?true:!!S.fitAll,RH=ROWH(),LW=curLW();
   const st=parentStats(p),kids=st.children;
   if(!kids.length){
     $('#view').innerHTML=`<div class='empty'><h3>Belum ada Child Project di ${esc(p.name)}</h3><p>Tambahkan Child Project terlebih dahulu untuk melihat Consolidated Gantt Chart.</p><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div>`;
@@ -1203,7 +1203,7 @@ function parentTimeline(p){
 function timeline(){
   if(isParent(proj()))return parentTimeline(proj());
   S.collapsed=S.collapsed||{};
-  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',FIT=!!S.fitAll,RH=ROWH(),LW=curLW();
+  const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',FIT=S.fitAll==null?true:!!S.fitAll,RH=ROWH(),LW=curLW();
   const all=tasks().sort(byOrd),RKM=typeof rkByTask==='function'?rkByTask(proj()):{};
   if(typeof bulkPrune==='function')bulkPrune(all);
   const BK_ON=typeof BULK_ON!=='undefined'&&BULK_ON&&!document.body.classList.contains('ro')&&innerWidth>760;
