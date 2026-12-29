@@ -8267,3 +8267,19 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 .pr-g-bl{position:absolute;top:3px;height:16px;border:1.5px dashed #172B4D;border-radius:3px;box-sizing:border-box;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pr-g-bl.ms{top:5px;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);border-radius:1px}
 .pr-g-bl.late{border-color:#C2410C}
+
+/* v142: opsi ekspor satu kolom rata: label kiri, kontrol kanan */
+.exp-inline{display:flex!important;flex-direction:column;gap:2px;padding:6px 12px}
+.exp-inline label,.exp-img label,.exp-stat-f{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin:0;width:100%;box-sizing:border-box}
+.exp-inline label:has(> input[type=checkbox]),.exp-img label:has(> input[type=checkbox]){flex-direction:row-reverse}
+.exp-inline select,.exp-img select{width:170px;box-sizing:border-box;font:inherit;font-size:12px;font-weight:500;color:#0F172A;background:#fff;border:1px solid #CBD5E1;border-radius:7px;padding:5px 8px;cursor:pointer;margin:0}
+.exp-bl-f select{max-width:170px}
+@media(max-width:640px){.exp-inline{padding:6px 10px}}
+
+/* v142b: semua dropdown di panel Atur detail lebar & posisi sama */
+#expDetailWrap select,#expDetailWrap .exp-img select{width:170px!important;min-width:170px!important;max-width:170px!important;margin-left:auto!important;margin-right:0!important;flex:none}
+#expDetailWrap label{min-width:0}
+
+/* v144: ukuran teks dropdown panel ekspor sama & tidak terpotong */
+#expDetailWrap select{font-size:12px!important;width:200px!important;min-width:200px!important;max-width:200px!important}
+#expDetailWrap .exp-img select{width:200px!important;min-width:200px!important;max-width:200px!important}
