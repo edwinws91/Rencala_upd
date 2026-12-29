@@ -29,7 +29,7 @@ function rkTipText(list,mode){
   const head=mode==='tab'
     ?`${list.length} risiko/isu terbuka di Child ini (tertinggi: ${ml})`
     :`${list.length} risiko/isu terbuka (tertinggi: ${ml})`;
-  const lines=list.slice(0,3).map(r=>`• [${RK_T[r.k]||'Risiko'} · ${(RK_I[r.i]||RK_I.sedang)[0]}] ${r.t}${r.due?' (target '+dmy(pd(r.due))+')':''}`);
+  const lines=list.slice(0,3).map(r=>`• [${RK_T[r.k]||'Risiko'} · ${(RK_I[r.i]||RK_I.sedang)[0]}] ${r.t}${r.due?' (target '+dShort(pd(r.due))+')':''}`);
   if(list.length>3)lines.push(`… dan ${list.length-3} lainnya`);
   return [head].concat(lines).join('\n');
 }

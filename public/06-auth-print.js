@@ -13,7 +13,7 @@ async function adminSignIn(email,password){
   catch(e){
     if(e.status===404){
       try{ok=await AUTH.rpcWith(s.access_token,'is_super_admin')}
-      catch(e2){throw new Error('Tidak dapat memverifikasi hak Admin. Jalankan supabase-editor-approval.sql di Supabase.')}
+      catch(e2){throw new Error('Tidak dapat memverifikasi hak Admin. Pastikan migrasi di supabase/migrations/ sudah dijalankan di Supabase SQL Editor.')}
     }else throw new Error('Tidak dapat memverifikasi hak Admin ('+e.message+').');
   }
   if(ok!==true)throw new Error('Akun ini tidak memiliki akses Admin.');
@@ -175,11 +175,11 @@ if($('#admVisSave'))$('#admVisSave').onclick=async()=>{
       const m0=(e0&&e0.message)||'';
       if(/404|could not find|function/i.test(m0)){
         r=await adminRpc('admin_set_visibility',{p_project:id,p_visibility:nx});
-        if(revokeViews)toast('Opsi cabut otomatis memerlukan update supabase-visibility-directory.sql.');
+        if(revokeViews)toast('Opsi cabut otomatis memerlukan migrasi terbaru dari supabase/migrations/ di Supabase SQL Editor.');
       }else throw e0;
     }
     if(!r||r.ok!==true){
-      if(nx==='listed'&&r&&(r.err==='badvis'||r.err==='bad_visibility'))throw new Error('Server belum mendukung opsi Terdaftar. Jalankan supabase-visibility-directory.sql di SQL Editor Supabase terlebih dulu.');
+      if(nx==='listed'&&r&&(r.err==='badvis'||r.err==='bad_visibility'))throw new Error('Server belum mendukung opsi Terdaftar. Jalankan migrasi di supabase/migrations/ pada Supabase SQL Editor terlebih dulu.');
       throw new Error('Server menolak perubahan.');
     }
     VIS[id]=Object.assign(VIS[id]||{},{vis:nx});
@@ -190,7 +190,7 @@ if($('#admVisSave'))$('#admVisSave').onclick=async()=>{
   }catch(e){
     const msg=(e&&e.message)||'Gagal mengubah visibilitas.';
     if(err)err.textContent=(nx==='listed'&&/badvis|constraint|check|visibility|404/i.test(msg))
-      ?'Opsi Terdaftar belum aktif di database. Jalankan supabase-visibility-directory.sql di Supabase SQL Editor dulu.'
+      ?'Opsi Terdaftar belum aktif di database. Jalankan migrasi di supabase/migrations/ pada Supabase SQL Editor dulu.'
       :msg;
   }finally{btn.disabled=false}
 };

@@ -211,7 +211,7 @@
       }
     } catch (e) {
       if (isMissingRpc(e)) {
-        renderStatus('Migrasi SQL Belum Aktif', 'Jalankan supabase-email-approval.sql terbaru di Supabase SQL Editor.', false);
+        renderStatus('Migrasi SQL Belum Aktif', 'Jalankan migrasi terbaru di supabase/migrations/ pada Supabase SQL Editor.', false);
       } else {
         renderStatus('Gagal Memproses', 'Tidak dapat terhubung ke server. Periksa koneksi Anda lalu coba lagi.', false);
       }
@@ -406,7 +406,7 @@
       }
     } catch (e) {
       if (isMissingRpc(e)) {
-        renderStatus('Migrasi SQL Belum Aktif', 'Server belum menjalankan supabase-email-approval.sql di Supabase SQL Editor.', false);
+        renderStatus('Migrasi SQL Belum Aktif', 'Server belum menjalankan migrasi di supabase/migrations/ pada Supabase SQL Editor.', false);
       } else {
         renderStatus('Gagal Memuat', 'Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.', false);
       }

@@ -276,7 +276,7 @@
       }
       lgDraw(box);
     }catch(e){
-      box.innerHTML='<div class="admin-empty">Log belum aktif di server. Jalankan <b>supabase-admin-log.sql</b> dan <b>supabase-admin-center.sql</b> di Supabase SQL Editor, lalu muat ulang.</div>';
+      box.innerHTML='<div class="admin-empty">Log belum aktif di server. Jalankan migrasi di <b>supabase/migrations/</b> melalui Supabase SQL Editor, lalu muat ulang.</div>';
     }finally{LG.loading=false}
   }
   function decorAdmin(){

@@ -107,7 +107,7 @@
       links=[];
       if(box)box.innerHTML='<div class="sh-empty">Daftar link belum tersedia.</div>';
       if(isMissingRpc(e)){
-        setNote('Migrasi SQL belum dijalankan di Supabase. Jalankan file supabase-share-links.sql di Supabase SQL Editor lalu klik Muat ulang.',true);
+        setNote('Migrasi SQL belum dijalankan di Supabase. Jalankan migrasi di supabase/migrations/ pada Supabase SQL Editor, lalu muat ulang.',true);
       }else{
         setErr((e&&e.message)||'Gagal memuat daftar link share.');
       }
@@ -174,7 +174,7 @@
       renderList();
       await copyText(shareUrl(r.link.token),'Link share dibuat & disalin');
     }catch(e){
-      if(isMissingRpc(e))setNote('Migrasi SQL belum dijalankan di Supabase. Jalankan file supabase-share-links.sql di Supabase SQL Editor lalu klik Muat ulang.',true);
+      if(isMissingRpc(e))setNote('Migrasi SQL belum dijalankan di Supabase. Jalankan migrasi di supabase/migrations/ pada Supabase SQL Editor, lalu muat ulang.',true);
       else setErr((e&&e.message)||'Gagal membuat link share.');
     }finally{if(btn)btn.disabled=false}
   }
@@ -326,7 +326,7 @@
       }
     }catch(e){
       if(isMissingRpc(e)){
-        if(typeof toast==='function')toast('Server belum menjalankan migrasi supabase-share-links.sql.');
+        if(typeof toast==='function')toast('Server belum menjalankan migrasi di supabase/migrations/.');
       }else{
         if(typeof toast==='function')toast('Gagal membuka link share. Periksa koneksi Anda.');
       }

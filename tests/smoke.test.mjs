@@ -335,3 +335,85 @@ test('antrean sinkron asli: clearDirty menghapus id dan mencatat error', () => {
   assert.deepEqual(Object.keys(d), ['b']);
   assert.equal(logs.length, 1);
 });
+
+test('v149: status seragam & urut, format tanggal dShort, rata kiri Overview, Klik/Ketuk, bar Done Kanban', () => {
+  const core = fs.readFileSync(path.join(pub, '01-core-sync.js'), 'utf8');
+  assert.ok(core.includes("const MON_S=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];"), 'MON_S harus ada');
+  assert.ok(core.includes("const dShort=t=>"), 'dShort helper harus ada');
+  assert.ok(core.includes("ms||t.stat==='done'?'':"), 'kartu Kanban Done harus menyembunyikan progress bar');
+
+  const hg = fs.readFileSync(path.join(pub, '02-home-gantt.js'), 'utf8');
+  assert.ok(
+    hg.indexOf("['open','Open','#94A3B8']") < hg.indexOf("['prog','On Progress','#1D4ED8']") &&
+      hg.indexOf("['prog','On Progress','#1D4ED8']") < hg.indexOf("['pend','Pending','#D97706']") &&
+      hg.indexOf("['pend','Pending','#D97706']") < hg.indexOf("['done','Done','#15803D']"),
+    'segOrder Beranda harus Open -> On Progress -> Pending -> Done'
+  );
+  assert.equal(hg.includes("['done','Selesai','#15803D']"), false, 'Beranda tidak boleh memakai label status Selesai');
+  assert.ok(hg.includes("<small>Done</small>"), 'ringkasan footer status Beranda harus menulis Done');
+  assert.ok(hg.includes("<span class='rc-desk-only'>Klik</span><span class='rc-mob-only'>Ketuk</span> status untuk menyaring"), 'hint status harus responsif Klik/Ketuk');
+
+  const vf = fs.readFileSync(path.join(pub, '05-views-features.js'), 'utf8');
+  assert.ok(vf.includes("L.length||(isPar&&childFiltered.length)?`<span class='hint'>"), 'hint baris tab Risiko hanya tampil jika ada baris');
+  assert.ok(vf.includes("<span class='rc-mob-only'>Ketuk</span> baris untuk mengubah."), 'hint tab Risiko harus menulis Ketuk di HP');
+
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.ok(css.includes('.dash .ov-list-card li>.ov-li-main{flex:1 1 auto;min-width:0;text-align:left'), 'isi kartu Overview harus rata kiri');
+  assert.ok(css.includes('.rc-mob-only{display:inline}'), 'kelas responsif Ketuk di HP harus ada');
+
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.match(sw, /rencala-static-v\d+/, 'CACHE_NAME sw.js harus berformat rencala-static-vN');
+});
+
+test('v150: helper tanggal fungsional, maskot Klik/Ketuk, migrasi SQL bersih, tsconfig & README terbaru', () => {
+  const core = fs.readFileSync(path.join(pub, '01-core-sync.js'), 'utf8');
+  const dmyLine = core.split('\n').find((l) => l.startsWith('const dmy='));
+  const monLine = core.split('\n').find((l) => l.startsWith('const MON_S='));
+  const dShortLine = core.split('\n').find((l) => l.startsWith('const dShort='));
+  const pDMYLine = core.split('\n').find((l) => l.startsWith('const pDMY='));
+  assert.ok(dmyLine && monLine && dShortLine && pDMYLine, 'helper tanggal harus ada di 01-core-sync.js');
+  const ctx = vm.createContext({});
+  vm.runInContext(
+    `${dmyLine}\n${monLine}\n${dShortLine}\n${pDMYLine}\nthis.res = { ts: pDMY('31/12/2026'), dmy: dmy(Date.UTC(2026, 11, 31)), short: dShort(Date.UTC(2026, 11, 31)), bad: pDMY('31/02/2026') };`,
+    ctx
+  );
+  assert.equal(ctx.res.ts, Date.UTC(2026, 11, 31));
+  assert.equal(ctx.res.dmy, '31/12/2026');
+  assert.equal(ctx.res.short, '31 Des');
+  assert.equal(ctx.res.bad, null);
+
+  const mk = fs.readFileSync(path.join(pub, '15-maskot.js'), 'utf8');
+  assert.ok(mk.includes('const tapVerb='), '15-maskot.js harus punya helper tapVerb()');
+  assert.ok(mk.includes('dShort(pd(nx.end))'), '15-maskot.js harus memakai dShort');
+  assert.equal(mk.includes("sub:'Klik “Salin ringkasan”"), false, '15-maskot.js tidak boleh hardcode Klik');
+
+  const br = fs.readFileSync(path.join(pub, '11-bulk-risk.js'), 'utf8');
+  assert.ok(br.includes('dShort(pd(r.due))'), 'tooltip risiko harus memakai dShort');
+
+  const dg = fs.readFileSync(path.join(pub, '13-digest-modals.js'), 'utf8');
+  assert.ok(dg.includes("st.st==='done'?'Done'"), 'digest harus memakai status Done');
+  assert.ok(dg.includes('dShort(st.s0)') && dg.includes('dShort(ed)'), 'digest harus memakai dShort');
+  assert.ok(dg.includes('Tanggal: ${dmy(today)}'), 'header Tanggal digest tetap menyertakan tahun');
+
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('<em>Done</em>'), 'panduan Overview harus menulis Done');
+  assert.ok(html.includes('Open, On Progress, Pending, dan Done;'), 'panduan Beranda harus urut Open -> Done');
+
+  const legacySqlRe = /supabase-(editor-approval|visibility-directory|admin-log|admin-center|share-links|email-approval)\.sql|rencala-delete-approval\.sql/;
+  const jsFiles = fs.readdirSync(pub).filter((f) => /^(0|1)\d-.*\.js$/.test(f));
+  for (const f of jsFiles) {
+    const content = fs.readFileSync(path.join(pub, f), 'utf8');
+    assert.equal(legacySqlRe.test(content), false, `nama file SQL lama tidak boleh ada di public/${f}`);
+  }
+
+  const tsconfig = JSON.parse(fs.readFileSync(path.join(root, 'tsconfig.json'), 'utf8'));
+  assert.ok(tsconfig.exclude.includes('public/pptxgen.bundle.js'), 'tsconfig harus mengecualikan pptxgen.bundle.js');
+
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  assert.ok(readme.includes('19-*.js') && readme.includes('npm test'), 'README harus menyebut 19-*.js dan npm test');
+
+  assert.equal(fs.existsSync(path.join(root, 'rencala-v149.patch')), false, 'file patch sementara harus dibersihkan');
+
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v150'), 'CACHE_NAME sw.js harus dinaikkan ke v150');
+});

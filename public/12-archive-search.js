@@ -239,7 +239,7 @@ if(document.getElementById('vrGo')){
     }catch(e){
       const msg=(e&&e.message)||'error';
       err.textContent=/404/.test(msg)
-        ?'Fitur permintaan akses belum aktif di Supabase. Jalankan supabase-visibility-directory.sql dulu.'
+        ?'Fitur permintaan akses belum aktif di Supabase. Jalankan migrasi di supabase/migrations/ pada Supabase SQL Editor dulu.'
         :'Tidak dapat menghubungi server ('+msg+').';
     }finally{btn.disabled=false}
   });

@@ -7,6 +7,7 @@ const face=(f,w)=>{const serius=f.endsWith('-serius'),diam=TUTUP.includes(f),src
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=k=>{try{localStorage.setItem(k,'1')}catch(e){}};
 const vis=e=>e&&e.getClientRects().length>0;
 const nav=v=>[...document.querySelectorAll(`.tab[data-v="${v}"],[data-mbv="${v}"]`)].find(vis);
+const tapVerb=()=>((window.innerWidth<=760||(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches))?'Ketuk':'Klik');
 const css=document.createElement('style');css.textContent=`
 .mk-say{color:var(--text,#0f172a);font-size:14px;line-height:1.55;text-align:left;min-width:0}
 .mk-say b{display:block;font-size:12px;font-weight:700;color:var(--accent,#1d4ed8);margin-bottom:2px}
@@ -487,9 +488,10 @@ function overviewBuddy(){
     }
     if(soonList.length>0){
       const nx=soonList.slice().sort((a,b)=>pd(a.end)-pd(b.end))[0];
+      const nxTxt=nx?(typeof dShort==='function'?dShort(pd(nx.end)):typeof dmy==='function'?dmy(pd(nx.end)):''):'';
       slides.push({tone:'warn',tag:'7 hari ke depan',mood:'point',
         title:`${soonList.length} target jatuh tempo minggu ini`,
-        sub:nx&&typeof dmy==='function'?`Terdekat: “${nx.title}” (${dmy(pd(nx.end))}).`:'Pastikan aktivitas minggu ini berjalan sesuai rencana.'});
+        sub:nxTxt?`Terdekat: “${nx.title}” (${nxTxt}).`:'Pastikan aktivitas minggu ini berjalan sesuai rencana.'});
     }
     if(!odCount&&!soonList.length&&!rHighCount){
       slides.push({tone:'ok',tag:'Sesuai jalur',mood:'cheer',
@@ -498,7 +500,7 @@ function overviewBuddy(){
     }
     slides.push({tone:'info',tag:'Tips cepat',mood:'coffee',
       title:progVal<50?'Bagikan update ke tim':'Jaga fokus sampai garis finis',
-      sub:'Klik “Salin ringkasan” untuk WhatsApp atau Email.'});
+      sub:`${tapVerb()} “Salin ringkasan” untuk WhatsApp atau Email.`});
   }
   const idx=((ovSlide%slides.length)+slides.length)%slides.length;
   const cur=slides[idx];
@@ -589,7 +591,7 @@ function riskBuddy(){
     const tone=reactCell.s==='done'?'ok':(reactCell.i==='tinggi'&&cnt>0?'bad':reactCell.i==='sedang'&&cnt>0?'warn':'indigo');
     slides.push({tone,tag:isHov?'Pratinjau sel':'Filter matriks aktif',mood,
       title:`${impLbl} · ${stLbl} — ${cnt} item`,
-      sub:cnt===0?'Sel ini kosong! Mantap, tidak ada item pada kategori ini.':(isHov?'Klik sel ini untuk langsung menyaring daftar risiko di bawah.':`Daftar di bawah sedang menampilkan khusus ${cnt} item ${impLbl.toLowerCase()} (${stLbl.toLowerCase()}).`)});
+      sub:cnt===0?'Sel ini kosong! Mantap, tidak ada item pada kategori ini.':(isHov?`${tapVerb()} sel ini untuk langsung menyaring daftar risiko di bawah.`:`Daftar di bawah sedang menampilkan khusus ${cnt} item ${impLbl.toLowerCase()} (${stLbl.toLowerCase()}).`)});
   }else{
     if(!openR.length){
       slides.push({tone:'ok',tag:'Semua selesai',mood:'yay',
@@ -599,7 +601,7 @@ function riskBuddy(){
       const top=highOpen[0].r;
       slides.push({tone:'bad',tag:'Prioritas utama',mood:'serious',
         title:`Ada ${highOpen.length} risiko dampak tinggi yang masih terbuka`,
-        sub:`Fokus dulu pada “${top.t}”. Klik tombol di bawah untuk langsung menyaring dampak tinggi.`});
+        sub:`Fokus dulu pada “${top.t}”. ${tapVerb()} tombol di bawah untuk langsung menyaring dampak tinggi.`});
     }else if(odR.length>0){
       const top=odR[0].r;
       slides.push({tone:'warn',tag:'Lewat target',mood:'warn',
@@ -608,7 +610,7 @@ function riskBuddy(){
     }else{
       slides.push({tone:'indigo',tag:'Terkendali',mood:'note',
         title:`${openR.length} risiko & isu aktif dalam pantauan`,
-        sub:'Belum ada dampak tinggi. Klik sel matriks untuk menyaring.'});
+        sub:`Belum ada dampak tinggi. ${tapVerb()} sel matriks untuk menyaring.`});
     }
     if(noPic.length>0){
       slides.push({tone:'warn',tag:'Lengkapi PIC',mood:'discuss',

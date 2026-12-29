@@ -808,7 +808,7 @@
 
   const myName=()=>{try{return(localStorage.getItem(NAME)||'').trim()}catch(e){return''}};
   const setName=v=>{try{localStorage.setItem(NAME,v)}catch(e){}};
-  const noteSql=()=>{if(!warned){warned=true;toast('Fungsi approval belum ada di Supabase. Jalankan supabase-editor-approval.sql.')}};
+  const noteSql=()=>{if(!warned){warned=true;toast('Fungsi approval belum ada di Supabase. Jalankan migrasi di supabase/migrations/.')}};
 
   function stOf(id){if(R.admin)return'admin';const e=R.map[id];return e?e.status:'none'}
   function canEdit(id){
@@ -1089,9 +1089,9 @@
     }catch(e){
       const msg=(e&&e.message)||'error';
       if(/404|not found|could not find/i.test(msg)){
-        box.innerHTML='<div class="admin-empty">Fitur direktori belum aktif di server. Jalankan <b>supabase-visibility-directory.sql</b> di Supabase SQL Editor untuk mengaktifkan persetujuan akses lihat.</div>';
+        box.innerHTML='<div class="admin-empty">Fitur direktori belum aktif di server. Jalankan migrasi di <b>supabase/migrations/</b> melalui Supabase SQL Editor untuk mengaktifkan persetujuan akses lihat.</div>';
       }else{
-        box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(msg)+'. Pastikan supabase-visibility-directory.sql sudah dijalankan.</div>';
+        box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(msg)+'. Pastikan migrasi di supabase/migrations/ sudah dijalankan.</div>';
       }
     }
   }
@@ -1121,7 +1121,7 @@
           +'<td><div class="admin-actions"><button type="button" class="btn danger-solid" data-dl="approved" data-dp="'+esc(r.project_id)+'" data-du="'+esc(r.user_id)+'">Hapus proyek</button><button type="button" class="btn ghost" data-dl="rejected" data-dp="'+esc(r.project_id)+'" data-du="'+esc(r.user_id)+'">Tolak</button></div></td></tr>').join('')
         +'</tbody></table></div>';
     }catch(e){
-      box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(e.message||'error')+'. Pastikan rencala-delete-approval.sql sudah dijalankan.</div>';
+      box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(e.message||'error')+'. Pastikan migrasi di supabase/migrations/ sudah dijalankan.</div>';
     }
   }
   document.addEventListener('click',async e=>{
@@ -1159,7 +1159,7 @@
           +'<td><div class="admin-actions">'+acts(r)+'</div></td></tr>').join('')
         +'</tbody></table></div>';
     }catch(e){
-      box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(e.message||'error')+'. Pastikan supabase-editor-approval.sql sudah dijalankan.</div>';
+      box.innerHTML='<div class="admin-empty">Gagal memuat: '+esc(e.message||'error')+'. Pastikan migrasi di supabase/migrations/ sudah dijalankan.</div>';
     }
   }
   document.addEventListener('click',async e=>{

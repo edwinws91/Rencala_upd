@@ -25,7 +25,7 @@ function buildWeeklyDigest(p,fmt){
   const st=isPar?parentStats(p):pstats(p);
   const doneAll=allT.filter(x=>x.t.stat==='done').length;
   const prog=st.prog||0;
-  const stLbl=st.st==='late'?'Terlambat':st.st==='done'?'Selesai':st.st==='empty'?'Belum ada jadwal':st.st==='plan'?'Terencana':st.st==='locked'?'Terkunci':'Sesuai jadwal';
+  const stLbl=st.st==='late'?'Terlambat':st.st==='done'?'Done':st.st==='empty'?'Belum ada jadwal':st.st==='plan'?'Terencana':st.st==='locked'?'Terkunci':'Sesuai jadwal';
   const weekAgo=today-6*DAY;
   const doneWeek=allT.filter(x=>{
     if(x.t.stat!=='done'||!x.t.end)return false;
@@ -42,8 +42,8 @@ function buildWeeklyDigest(p,fmt){
     return isPar?`${code} (${x.p.name})`:code;
   };
   const ids=[p.projectId&&`ID: ${p.projectId}`,p.crId&&`CR: ${p.crId}`].filter(Boolean).join(' | ');
-  const per=isFinite(st.s0)&&isFinite(st.e0)?`${dmy(st.s0)} – ${dmy(st.e0)}`:'';
-  const prod=st.prodDate?dmy(st.prodDate):'';
+  const per=isFinite(st.s0)&&isFinite(st.e0)?`${dShort(st.s0)} – ${dShort(st.e0)}`:'';
+  const prod=st.prodDate?dShort(st.prodDate):'';
 
   const L=[];
   L.push(B(`Update Mingguan: ${p.name}`));
@@ -55,7 +55,7 @@ function buildWeeklyDigest(p,fmt){
   L.push('');
   L.push(B(`Selesai 7 hari terakhir (${doneWeek.length})`));
   if(doneWeek.length){
-    doneWeek.slice(0,5).forEach(x=>L.push(`• ${tag(x)} — ${x.t.title} (${dmy(pd(x.t.end))})`));
+    doneWeek.slice(0,5).forEach(x=>L.push(`• ${tag(x)} — ${x.t.title} (${dShort(pd(x.t.end))})`));
     if(doneWeek.length>5)L.push(`• +${doneWeek.length-5} aktivitas lainnya`);
   }else{
     L.push('• Belum ada aktivitas selesai pada jadwal 7 hari terakhir');
@@ -66,7 +66,7 @@ function buildWeeklyDigest(p,fmt){
   if(late.length){
     late.slice(0,6).forEach(x=>{
       const d=Math.max(1,Math.round((today-pd(x.t.end))/DAY));
-      L.push(`• ${tag(x)} — ${x.t.title} (lewat ${d} hr · ${dmy(pd(x.t.end))})`);
+      L.push(`• ${tag(x)} — ${x.t.title} (lewat ${d} hr · ${dShort(pd(x.t.end))})`);
     });
     if(late.length>6)L.push(`• +${late.length-6} aktivitas lainnya`);
   }else{
@@ -80,7 +80,7 @@ function buildWeeklyDigest(p,fmt){
       const ed=pd(x.t.end);
       const diff=Math.round((ed-today)/DAY);
       const rel=diff<0?`lewat ${Math.abs(diff)} hr`:diff===0?'hari ini':`H-${diff}`;
-      L.push(`• ${x.t.title} — ${dmy(ed)} (${rel})`);
+      L.push(`• ${x.t.title} — ${dShort(ed)} (${rel})`);
     });
   }else{
     L.push('• Tidak ada milestone terbuka');
