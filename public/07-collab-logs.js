@@ -496,6 +496,7 @@
   async function runPng(expOpts){
     const P=pptData(expOpts);
     if(!P){toast('Belum ada aktivitas untuk diunduh');return}
+    P.noStatus=!(expOpts&&expOpts.showStatus!==false);
     if(P.empty){toast('Tidak ada aktivitas yang cocok dengan kriteria ekspor.');return}
     if(P.lockedTarget){toast('Proyek "'+P.lockedTarget.name+'" sedang terkunci. Buka kuncinya dulu.');return}
     if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(true,'Menyiapkan gambar…');

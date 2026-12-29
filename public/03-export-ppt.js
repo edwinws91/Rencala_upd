@@ -2,6 +2,7 @@ function addTimelineSlide(pres,P,opts){
   const D=864e5,MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],MONF=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],u=t=>new Date(t),pad=n=>String(n).padStart(2,'0');
   const dm=t=>pad(u(t).getUTCDate())+'/'+pad(u(t).getUTCMonth()+1)+'/'+u(t).getUTCFullYear();
   const NAVY='172B4D',DEEP='0B2A5B',MUT='626F86',ACC='0C66E4',RED='C9372C',GOLD='F2A900',F='Inter',LG=P.logo&&P.logo.replace(/^data:/,''),LR=571/140;
+  const NS=!!P.noStatus,GREY='B4BCCB';
   const SC={open:'8590A2',prog:'1D7AFC',pend:'E56910',done:'22A06B'},SN={open:'Open',prog:'On Progress',pend:'Pending',done:'Done'},PAL=['1D7AFC','22A06B','E56910','6E5DC6','0C8599','B7791F'];
   const T=(s,t,x,y,w,h,o)=>s.addText(t,Object.assign({x,y,w,h,margin:0,fontFace:F,valign:'middle',isTextBox:true},o));
   const B=(s,k,x,y,w,h,c,o)=>s.addShape(k,Object.assign({x,y,w,h,fill:{color:c},line:{color:c,width:0}},o));
@@ -30,7 +31,7 @@ function addTimelineSlide(pres,P,opts){
   // ---- header tabel
   B(s,'rect',LX,HY,TW,HH,'F4F6FA');
   const hd=(t,x,w,al)=>T(s,t,x+(al?0:.08),HY,w-(al?0:.08),HH,{fontSize:8,bold:true,color:'44546A',align:al||'left'});
-  hd('Nama aktivitas',cN,CN);hd('Durasi',cDu,CDu,'center');hd('Mulai',cM,CM,'center');hd('Selesai',cS,CS,'center');hd('Status',GR,CSt,'center');
+  hd('Nama aktivitas',cN,CN);hd('Durasi',cDu,CDu,'center');hd('Mulai',cM,CM,'center');hd('Selesai',cS,CS,'center');if(!NS)hd('Status',GR,CSt,'center');
   for(let i=0;i<nw;){let c=1;while(i+c<nw&&mk(i+c)===mk(i))c++;
     const x=GX+i*ww,w=c*ww,d=u(wk(i));
     const lbl=w>=1.5?MONF[d.getUTCMonth()]+' '+d.getUTCFullYear():w>=.95?MONF[d.getUTCMonth()]:w>=.4?MON[d.getUTCMonth()]:'';
@@ -55,23 +56,23 @@ function addTimelineSlide(pres,P,opts){
   // ---- teks tabel
   list.forEach((it,i)=>{const r=it.r,y=LY+i*rh,ph=it.ph,ms=r.type==='milestone'&&!ph,last=r===lastMs,{col,w:wbs}=info[i],st=r.stat||'open';
     const ind=ph?.08:(hasPhRows?.2:.04)+(ms?.17:0),nW=CN-ind-.06;
-    if(ms){const sz=.12;B(s,'diamond',cN+(hasPhRows?.2:.08),y+rh/2-sz/2,sz,sz,last?GOLD:(r.crit?RED:SC[st]))}
+    if(ms){const sz=.12;B(s,'diamond',cN+(hasPhRows?.2:.08),y+rh/2-sz/2,sz,sz,NS?GREY:last?GOLD:(r.crit?RED:SC[st]))}
     T(s,tr(r.title,Math.floor(nW/(cw*(ph?1.08:1)))),cN+.08+ind,y,nW,rh,{fontSize:ph?fs+.3:fs,bold:ph||last,color:NAVY,wrap:false});
     T(s,dur(r),cDu,y,CDu,rh,{fontSize:fm,color:ph?NAVY:MUT,bold:ph,align:'center'});
     T(s,dm(r.s),cM,y,CM,rh,{fontSize:fm,color:ph?NAVY:MUT,bold:ph,align:'center'});
     T(s,dm(r.e),cS,y,CS,rh,{fontSize:fm,color:ph?NAVY:MUT,bold:ph,align:'center'});
-    const ph2=Math.min(rh*.64,.2);B(s,'roundRect',GR+.11,y+(rh-ph2)/2,CSt-.22,ph2,SC[st],{rectRadius:ph2/2});
-    T(s,SN[st],GR+.11,y+(rh-ph2)/2,CSt-.22,ph2,{fontSize:6.5,bold:true,color:'FFFFFF',align:'center'})});
+    if(!NS){const ph2=Math.min(rh*.64,.2);B(s,'roundRect',GR+.11,y+(rh-ph2)/2,CSt-.22,ph2,SC[st],{rectRadius:ph2/2});
+    T(s,SN[st],GR+.11,y+(rh-ph2)/2,CSt-.22,ph2,{fontSize:6.5,bold:true,color:'FFFFFF',align:'center'})}});
   // ---- garis hari ini
   if(hasToday){const tx=xo(P.today+D/2),pw=.95,px=Math.min(Math.max(tx-pw/2,GX),GR-pw);
     L(s,tx,LY,0,yEnd-LY,'0B1F44',1,'dash');
     B(s,'roundRect',px,HY-.25,pw,.2,'0B1F44',{rectRadius:.1});T(s,'Hari ini',px,HY-.25,pw,.2,{fontSize:7.5,bold:true,color:'FFFFFF',align:'center'});
     B(s,'triangle',tx-.05,HY-.05,.1,.05,'0B1F44',{flipV:true})}
   // ---- bar
-  list.forEach((it,i)=>{const r=it.r,y=LY+i*rh,cy=y+rh/2,ph=it.ph,ms=r.type==='milestone'&&!ph,x1=xo(r.s),x2=xo(r.e+D),w=Math.max(x2-x1,.08),st=r.stat||'open',c=r.crit?RED:SC[st];
+  list.forEach((it,i)=>{const r=it.r,y=LY+i*rh,cy=y+rh/2,ph=it.ph,ms=r.type==='milestone'&&!ph,x1=xo(r.s),x2=xo(r.e+D),w=Math.max(x2-x1,.08),st=r.stat||'open',c=NS?GREY:(r.crit?RED:SC[st]);
     if(ph){const bh=.06;B(s,'rect',x1,cy-bh/2-.02,w,bh,ACC);B(s,'triangle',x1,cy+.01,.1,.08,ACC,{flipV:true});B(s,'triangle',x1+w-.1,cy+.01,.1,.08,ACC,{flipV:true})}
     else if(ms){const cx=x1+(x2-x1)/2;
-      if(r===lastMs){const sz=Math.min(.24,rh*.8),hz=sz*1.75;B(s,'ellipse',cx-hz/2,cy-hz/2,hz,hz,'FDE7A6');B(s,'diamond',cx-sz/2,cy-sz/2,sz,sz,GOLD,{line:{color:'FFFFFF',width:1.25},shadow:SH()})}
+      if(r===lastMs){const sz=Math.min(.24,rh*.8),hz=sz*1.75;B(s,'ellipse',cx-hz/2,cy-hz/2,hz,hz,NS?'E6E9EF':'FDE7A6');B(s,'diamond',cx-sz/2,cy-sz/2,sz,sz,NS?GREY:GOLD,{line:{color:'FFFFFF',width:1.25},shadow:SH()})}
       else{const sz=Math.max(.15,rh*.6);B(s,'diamond',cx-sz/2,cy-sz/2,sz,sz,c,{line:{color:'FFFFFF',width:1.25},shadow:SH()})}}
     else{const bh=Math.min(rh*.5,.16);B(s,'roundRect',x1,cy-bh/2,w,bh,c,{rectRadius:bh/2,shadow:SH()})}
     // baseline: kotak putus-putus, hanya sedikit lebih besar dari bar
@@ -83,8 +84,8 @@ function addTimelineSlide(pres,P,opts){
     const items=[];
     if(hasPhRows)items.push(['ph',ACC,'Fase',.3,.28]);
     if(hasMsRows)items.push(['dia',NAVY,'Milestone',.58,.2]);
-    if(hasMsRows&&lastMs)items.push(['last',GOLD,'Milestone akhir',.98,.2]);
-    if(P.crit)items.push(['bar',RED,'Jalur kritis',.7,.28]);
+    if(hasMsRows&&lastMs)items.push(['last',NS?GREY:GOLD,NS?'Milestone terakhir':'Milestone akhir',.98,.2]);
+    if(P.crit&&!NS)items.push(['bar',RED,'Jalur kritis',.7,.28]);
     if(P.bl)items.push(['bl','172B4D','Baseline',.55,.28]);
     if(items.length&&hasToday)items.push(['now','0B1F44','Hari ini',.5,.1]);
     items.forEach(([k,c,t,w,mw])=>{
@@ -275,6 +276,7 @@ function setExpBtnBusy(busy,label){
 window.setExpBtnBusy=setExpBtnBusy;
 async function runPpt(mode,expOpts){
   const P=pptData(expOpts);
+  if(P)P.noStatus=!(expOpts&&expOpts.showStatus!==false);
   if(!P){toast('Belum ada aktivitas terjadwal untuk diekspor.');return}
   if(P.empty){toast('Tidak ada aktivitas yang cocok dengan kriteria ekspor.');return}
   if(P.lockedTarget){toast('Proyek "'+P.lockedTarget.name+'" sedang terkunci. Buka kuncinya dulu.');return}
@@ -295,12 +297,12 @@ function loadExpPrefs(){
   try{const raw=localStorage.getItem(EXP_PREF_KEY);if(!raw)return{};const p=JSON.parse(raw);return p&&typeof p==='object'?p:{}}catch(e){return{}}
 }
 function saveExpPrefs(){
-  try{localStorage.setItem(EXP_PREF_KEY,JSON.stringify({showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'}))}catch(e){}
+  try{localStorage.setItem(EXP_PREF_KEY,JSON.stringify({showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,showStatus:EXP.showStatus!==false,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'}))}catch(e){}
 }
 const _expPref=loadExpPrefs();
-let EXP={root:null,fmt:'ppt-timeline',scope:'parent',childId:'',showPhase:typeof _expPref.showPhase==='boolean'?_expPref.showPhase:false,showMs:typeof _expPref.showMs==='boolean'?_expPref.showMs:false,consMode:_expPref.consMode==='prefix'?'prefix':'header',statFilter:_expPref.statFilter==='open_only'||_expPref.statFilter==='late'?_expPref.statFilter:'all',detailOpen:false};
+let EXP={root:null,fmt:'ppt-timeline',scope:'parent',childId:'',showPhase:typeof _expPref.showPhase==='boolean'?_expPref.showPhase:false,showMs:typeof _expPref.showMs==='boolean'?_expPref.showMs:false,showStatus:_expPref.showStatus!==false,consMode:_expPref.consMode==='prefix'?'prefix':'header',statFilter:_expPref.statFilter==='open_only'||_expPref.statFilter==='late'?_expPref.statFilter:'all',detailOpen:false};
 function currentExpOpts(){
-  return {root:EXP.root,scope:EXP.scope,childId:EXP.childId,showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'};
+  return {root:EXP.root,scope:EXP.scope,childId:EXP.childId,showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,showStatus:EXP.showStatus!==false,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'};
 }
 const imgType=()=>$('#expImgType')&&$('#expImgType').value==='png'?'png':'jpg';
 function syncExportModalUI(){
@@ -321,6 +323,7 @@ function syncExportModalUI(){
   document.querySelectorAll('#expPresets .exp-preset').forEach(b=>b.classList.toggle('on',b.dataset.exppreset===presetKey));
   if($('#expShowPhase'))$('#expShowPhase').checked=!!EXP.showPhase;
   if($('#expShowMs'))$('#expShowMs').checked=!!EXP.showMs;
+  if($('#expShowStatus'))$('#expShowStatus').checked=EXP.showStatus!==false;
   if($('#expStatFilter'))$('#expStatFilter').value=EXP.statFilter||'all';
   const showDetail=!!(EXP.detailOpen||presetKey==='custom'||EXP.statFilter!=='all');
   if($('#expDetailWrap'))$('#expDetailWrap').hidden=!showDetail;
@@ -356,7 +359,7 @@ function syncExportModalUI(){
   }else{
     critLabel=EXP.showPhase?'Kustom (dengan fase, tanpa milestone)':(showCons&&EXP.consMode==='header'?'Kustom (header Child & milestone)':'Kustom (tanpa fase, dengan milestone)');
   }
-  const fltLabel=!isPdf?(EXP.statFilter==='late'?' · Filter: Terlambat saja':EXP.statFilter==='open_only'?' · Filter: Belum selesai saja':''):'';
+  const fltLabel=(!isPdf?(EXP.statFilter==='late'?' · Filter: Terlambat saja':EXP.statFilter==='open_only'?' · Filter: Belum selesai saja':''):'')+(!isPdf&&EXP.showStatus===false?' · Progres & status disembunyikan':'');
   let warnMsg='',countTxt='';
   if(canGo&&!isPdf){
     try{
@@ -417,6 +420,7 @@ if($('#expPresets'))$('#expPresets').onclick=e=>{
 if($('#expDetailToggle'))$('#expDetailToggle').onclick=()=>{EXP.detailOpen=!EXP.detailOpen;syncExportModalUI()};
 if($('#expShowPhase'))$('#expShowPhase').onchange=e=>{EXP.showPhase=!!e.target.checked;EXP.detailOpen=true;saveExpPrefs();syncExportModalUI()};
 if($('#expShowMs'))$('#expShowMs').onchange=e=>{EXP.showMs=!!e.target.checked;EXP.detailOpen=true;saveExpPrefs();syncExportModalUI()};
+if($('#expShowStatus'))$('#expShowStatus').onchange=e=>{EXP.showStatus=!!e.target.checked;EXP.detailOpen=true;saveExpPrefs();syncExportModalUI()};
 if($('#expStatFilter'))$('#expStatFilter').onchange=e=>{const v=e.target.value;EXP.statFilter=(v==='open_only'||v==='late')?v:'all';EXP.detailOpen=true;saveExpPrefs();syncExportModalUI()};
 if($('#expConsMode'))$('#expConsMode').onclick=e=>{const b=e.target.closest('[data-expcons]');if(!b)return;EXP.consMode=b.dataset.expcons==='prefix'?'prefix':'header';saveExpPrefs();syncExportModalUI()};
 if($('#expPdfPrev'))$('#expPdfPrev').onclick=()=>{openPrintModal(EXP.scope,EXP.childId)};
