@@ -8283,3 +8283,23 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 /* v144: ukuran teks dropdown panel ekspor sama & tidak terpotong */
 #expDetailWrap select{font-size:12px!important;width:200px!important;min-width:200px!important;max-width:200px!important}
 #expDetailWrap .exp-img select{width:200px!important;min-width:200px!important;max-width:200px!important}
+
+/* batch 1: target sentuh HP minimal 44px */
+@media (max-width:760px){
+  .btn,.title-row .btn,.tb-nav .btn,.bn-yours-acts .btn,.ov .modal .acts .btn,.modal.del-modal .acts .btn{min-height:44px!important}
+  .acts .btn{min-height:44px!important}
+  .htrigger,.hcta,.seg.tl-zoom button,aside#side .side-add{min-height:44px!important;height:44px!important}
+  aside#side .proj.is-child,.rc-help-tab{min-height:44px!important}
+}
+
+/* batch 3: teks sekunder panel ekspor di HP sedikit lebih besar */
+@media (max-width:760px){
+  .exp-preset small,.exp-inline label,.exp-img label,.exp-stat-f,.exp-stat-f span,.exp-crit-lbl,.exp-crit-more{font-size:13px!important}
+}
+
+/* batch 1 lanjutan: kontrol panel ekspor di HP 44px */
+@media (max-width:760px){
+  #expDetailWrap select,#expDetailWrap .exp-img select{min-height:44px!important;height:44px!important}
+  .exp-inline label,.exp-img label,.exp-stat-f{min-height:44px!important}
+  .exp-inline input[type=checkbox]{width:20px!important;height:20px!important}
+}

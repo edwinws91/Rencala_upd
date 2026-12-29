@@ -314,7 +314,7 @@ function syncExpBaseline(){
   const sel=$('#expBaseline');
   if(!sel)return {name:''};
   sel.innerHTML=bls.length?`<option value="">Tanpa baseline</option>`+bls.map(b=>`<option value="${esc(b.id)}">${esc(b.name||'Baseline')} · ${esc(stamp(b.t))}</option>`).join(''):`<option value="">Belum ada baseline</option>`;
-  sel.value=EXP.blId||'';sel.disabled=!bls.length;
+  sel.value=EXP.blId||'';sel.disabled=!bls.length;sel.title=bls.length?'':'Buat baseline dulu lewat menu Baseline';
   const cur=bls.find(b=>b.id===EXP.blId);
   return {name:cur?(cur.name||'Baseline'):''};
 }
@@ -401,7 +401,7 @@ function openExportModal(defaultFmt){
   EXP.root=par||cur;
   EXP.blTarget=null;
   EXP.fmt=defaultFmt||'ppt-timeline';
-  EXP.detailOpen=(EXP.showPhase!==EXP.showMs||EXP.statFilter!=='all');
+  EXP.detailOpen=(EXP.showPhase!==EXP.showMs||EXP.statFilter!=='all'||defaultFmt==='png');
   if(EXP.fmt!=='png'&&EXP.fmt!=='pdf')loadPptx().catch(()=>{});
   if(par){
     const kids=childrenOf(par.id);
@@ -425,7 +425,7 @@ function openExportModal(defaultFmt){
   if($('#ovExport'))$('#ovExport').classList.add('on');
 }
 window.openExportModal=openExportModal;
-if($('#expFmts'))$('#expFmts').onclick=e=>{const b=e.target.closest('[data-expfmt]');if(!b)return;EXP.fmt=b.dataset.expfmt;if(EXP.fmt!=='png'&&EXP.fmt!=='pdf')loadPptx().catch(()=>{});syncExportModalUI()};
+if($('#expFmts'))$('#expFmts').onclick=e=>{const b=e.target.closest('[data-expfmt]');if(!b)return;EXP.fmt=b.dataset.expfmt;if(EXP.fmt==='png')EXP.detailOpen=true;if(EXP.fmt!=='png'&&EXP.fmt!=='pdf')loadPptx().catch(()=>{});syncExportModalUI()};
 if($('#expScopes'))$('#expScopes').onclick=e=>{const b=e.target.closest('[data-expscope]');if(!b)return;EXP.scope=b.dataset.expscope;syncExportModalUI()};
 if($('#expChildSel'))$('#expChildSel').onchange=e=>{EXP.childId=e.target.value;syncExportModalUI()};
 if($('#expPresets'))$('#expPresets').onclick=e=>{
