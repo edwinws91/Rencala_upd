@@ -43,7 +43,7 @@
 <div class="title-row"><button type="button" class="menu-btn" id="menuBtn" aria-label="Buka menu navigasi" aria-controls="side" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><h2 id="ptitle"></h2>
 <span class="spacer"></span><div class="hactions" id="hActions"><button type="button" class="btn ghost htrigger" id="backParentBtn" hidden="" title="Kembali ke Parent Project">← Parent</button><div class="hgroup" id="moreGroup"><button type="button" class="btn ghost more-btn htrigger" id="moreBtn" aria-label="Menu aksi" aria-haspopup="menu" aria-expanded="false" aria-controls="hMore" hidden=""><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.2" cy="8" r="1.3"></circle><circle cx="8" cy="8" r="1.3"></circle><circle cx="12.8" cy="8" r="1.3"></circle></svg>
 <span class="more-lbl">Aksi</span><span class="hcaret" aria-hidden="true">▾</span></button><div class="hmore hpop" id="hMore" role="menu" aria-label="Aksi proyek"><div class="hsec" data-sec="exp" id="expXlsSlot"><div class="hsec-lbl">Bagikan &amp; Ekspor</div>
-<button type="button" class="btn ghost hpop-item" id="dlExport" title="Ekspor timeline atau laporan ke PPT, PNG, atau PDF">Ekspor…</button></div>
+<button type="button" class="btn ghost hpop-item" id="shareBtn" hidden>Bagikan link…</button><button type="button" class="btn ghost hpop-item" id="dlExport" title="Ekspor timeline atau laporan ke PPT, PNG, atau PDF">Ekspor…</button></div>
 <div class="hsec" data-sec="proj" id="hSecProj"><div class="hsec-lbl">Pengaturan proyek</div>
 <button type="button" class="btn ghost" id="infoProj" title="Ubah Project ID, CR ID, dan deskripsi proyek">Detail &amp; info proyek</button><button type="button" class="btn ghost" id="tplAddBtn" hidden="">Tambah dari template</button><button type="button" class="btn ghost" id="dupProj" title="Salin proyek ini sebagai dasar CR baru">Duplikat proyek</button><button type="button" class="btn ghost" id="archProj" title="Arsipkan proyek yang sudah selesai atau pulihkan kembali">Arsipkan proyek</button></div>
 <div class="hsec" data-sec="ver" id="hSecVer"><div class="hsec-lbl">Riwayat &amp; Versi</div>
@@ -265,11 +265,14 @@
 <p class="hint" id="admShareInfo"></p>
 <div class="sh-note" id="admShareNote" hidden=""></div>
 <div class="sh-form" id="admShareForm">
+  <label class="f"><span>Jenis akses</span><select id="shRole"><option value="viewer">Viewer (hanya lihat)</option><option value="editor">Editor (bisa mengubah)</option></select></label>
+  <label class="f" id="shMaxWrap" hidden><span>Maks. orang</span><input id="shMax" type="number" min="1" max="50" value="1"/></label>
   <label class="f sh-lbl-f"><span>Label link</span><input id="shLabel" type="text" maxlength="60" placeholder="Mis. Direksi, Klien A, Vendor"/></label>
   <label class="f"><span>Tab awal</span><select id="shTab"><option value="timeline">Timeline</option><option value="dash">Overview</option><option value="board">Papan Kanban</option><option value="risk">Risiko &amp; isu</option></select></label>
   <label class="f"><span>Masa berlaku</span><select id="shExp"><option value="7">7 hari</option><option value="14">14 hari</option><option value="30" selected="">30 hari</option><option value="90">90 hari</option><option value="365">1 tahun</option><option value="0">Tanpa batas</option></select></label>
   <button type="button" class="btn" id="shCreateBtn">+ Buat link</button>
 </div>
+<p class="hint" id="shRoleHint" hidden>Siapa pun yang memegang link ini bisa mengedit sampai kuota penuh. Kirim hanya ke orang yang dipercaya. Setelah link kedaluwarsa, editor yang sudah masuk tetap punya akses sampai link dicabut.</p>
 <p class="err" id="admShareErr"></p>
 <p class="sh-sum" id="admShareSum"></p>
 <div class="sh-list" id="admShareList"></div>

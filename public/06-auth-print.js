@@ -639,6 +639,7 @@ function syncToolbar(){
   show('verBtn',(v==='dash'||v==='timeline')&&!lk&&!par);
   show('delProj',pj&&!lk);
   show('dlExport',pj&&!lk);
+  show('shareBtn',pj&&!!AUTH.admin()&&!AUTH.adminExpired());
   if(!pj)['pwBtn','lockNowBtn','lkChip','moreBtn'].forEach(i=>show(i,false));
   syncHeaderSections();
 }
@@ -674,6 +675,7 @@ function syncChrome(){
       if(dl&&!dl.hidden)loadPptx().catch(()=>{});
     }
   };
+  $('#shareBtn').onclick=()=>{if(typeof window.openAdmShare==='function')window.openAdmShare(S.cur)};
   $('#hMore').addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;

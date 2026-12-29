@@ -42,7 +42,7 @@
   const setNote=(m,warn)=>{const el=noteEl();if(!el)return;el.hidden=!m;el.textContent=m||'';el.classList.toggle('warn',!!warn)};
 
   function isAdminPanel(){
-    return typeof AUTH!=='undefined'&&AUTH.admin()&&!AUTH.adminExpired()&&S.view==='admin'&&ADMIN_SESSION;
+    return typeof AUTH!=='undefined'&&AUTH.admin()&&!AUTH.adminExpired()&&!!ADMIN_SESSION;
   }
 
   function renderList(){
@@ -52,7 +52,7 @@
     const totalOpens=links.reduce((a,x)=>a+(Number(x.open_count)||0),0);
     if(sm)sm.textContent=links.length?`${links.length} link · ${activeCount} aktif · ${totalOpens} total pembukaan`:'';
     if(!links.length){
-      box.innerHTML='<div class="sh-empty">Belum ada link share untuk proyek ini. Buat link pertama di atas untuk mulai membagikan tampilan baca-saja.</div>';
+      box.innerHTML='<div class="sh-empty">Belum ada link share untuk proyek ini. Buat link pertama di atas.</div>';
       return;
     }
     box.innerHTML=links.map(l=>{
@@ -70,11 +70,12 @@
       }</div>`:'';
       return `<div class="sh-card is-${st}" data-sh-card="${escHtml(l.id)}">
         <div class="sh-top">
-          <div class="sh-ttl"><b>${escHtml(l.label||'Link share')}</b><span class="sh-st ${st}">${escHtml(ST_LABEL[st])}</span></div>
+          <div class="sh-ttl"><b>${escHtml(l.label||'Link share')}</b><span class="sh-role ${l.role==='editor'?'ed':''}">${l.role==='editor'?'Editor':'Viewer'}</span><span class="sh-st ${st}">${escHtml(ST_LABEL[st])}</span></div>
           <small style="color:#64748B;font-size:12px">${escHtml(tabLbl)}</small>
         </div>
         <div class="sh-meta">
           <span>Masa berlaku: <b>${escHtml(fmtDate(l.expires_at))}</b></span>
+          ${l.role==='editor'?`<span>Editor masuk: <b>${Number(l.used)||0} dari ${Number(l.max_uses)||1}</b></span>`:''}
           <span>Dibuka: <b>${opens}×</b></span>
           <span>Terakhir: <b>${escHtml(lastTxt)}</b></span>
         </div>
@@ -115,7 +116,7 @@
 
   async function openAdmShare(id){
     if(!isAdminPanel()){
-      if(typeof toast==='function')toast('Fitur Link Share hanya dapat diakses oleh Admin di Panel Admin.');
+      if(typeof toast==='function')toast('Hanya Admin yang dapat membagikan link. Masuk sebagai Admin dulu.');
       return;
     }
     const p=(S.projects||[]).find(x=>x.id===id);
@@ -128,14 +129,30 @@
     const vEl=document.getElementById('admShareVis');
     const lInp=document.getElementById('shLabel');
     if(tEl)tEl.textContent='Link Share · '+(p.name||p.id);
-    if(iEl)iEl.textContent='Kelola link baca-saja untuk proyek ini. Setiap link bisa punya label, tab awal, masa berlaku, dan dicabut terpisah.';
+    if(iEl)iEl.textContent='Pilih Viewer (hanya lihat) atau Editor (bisa langsung mengubah). Setiap link bisa dicabut terpisah.';
     if(vEl){vEl.textContent=isPub?'Publik':isListed?'Terdaftar':'Privat';vEl.classList.toggle('pub',isPub);vEl.classList.toggle('listed',isListed)}
     if(lInp)lInp.value='';
+    const rEl=document.getElementById('shRole');
+    if(rEl){rEl.value='viewer';syncRole()}
     setErr('');
     setNote(isPub?'':isListed?'Proyek ini berstatus Terdaftar (muncul tanpa isi di Cari cepat agar pengguna dapat minta izin). Password/kode akses tetap terpisah.':'Proyek ini berstatus Privat. Penerima link share aktif akan otomatis mendapat akses baca-saja tanpa kode.',false);
     const modal=ov();if(modal)modal.classList.add('on');
     await loadLinks();
   }
+
+  // Link Editor: wajib berbatas waktu (maks. 30 hari) dan berbatas jumlah orang
+  function syncRole(){
+    const ed=document.getElementById('shRole')?.value==='editor';
+    const exp=document.getElementById('shExp'),wrap=document.getElementById('shMaxWrap'),hint=document.getElementById('shRoleHint');
+    if(exp){
+      [...exp.options].forEach(o=>{const off=ed&&(o.value==='0'||Number(o.value)>30);o.disabled=off;o.hidden=off});
+      exp.value=ed?'7':'30';
+    }
+    if(wrap)wrap.hidden=!ed;
+    if(hint)hint.hidden=!ed;
+  }
+  const roleSel=document.getElementById('shRole');
+  if(roleSel)roleSel.addEventListener('change',syncRole);
 
   async function createLink(){
     if(!curPid||!isAdminPanel())return;
@@ -143,11 +160,13 @@
     const lbl=(document.getElementById('shLabel')?.value||'').trim()||'Link share';
     const tab=document.getElementById('shTab')?.value||'timeline';
     const expDays=Number(document.getElementById('shExp')?.value??30);
+    const role=document.getElementById('shRole')?.value==='editor'?'editor':'viewer';
+    const maxUses=Math.min(50,Math.max(1,parseInt(document.getElementById('shMax')?.value,10)||1));
     setErr('');
     if(btn)btn.disabled=true;
     try{
       const r=await adminRpc('admin_share_create',{
-        p_project:curPid,p_label:lbl,p_default_tab:tab,p_expires_days:expDays
+        p_project:curPid,p_label:lbl,p_default_tab:tab,p_expires_days:expDays,p_role:role,p_max_uses:maxUses
       });
       if(!r||!r.ok||!r.link)throw new Error('Server gagal membuat link share.');
       links.unshift(r.link);
@@ -190,7 +209,7 @@
         try{
           const r=await adminRpc('admin_share_update',{p_id:lid,p_expires_days:30,p_keep_expiry:false});
           if(!r||!r.ok||!r.link)throw new Error('Gagal memperpanjang link.');
-          links=links.map(x=>x.id===lid?r.link:x);
+          links=links.map(x=>x.id===lid?Object.assign({},x,r.link):x);
           renderList();
           if(typeof toast==='function')toast('Masa berlaku diperpanjang 30 hari');
         }catch(err){setErr((err&&err.message)||'Gagal memperpanjang link.')}
@@ -201,7 +220,7 @@
       if(rv){
         const lid=rv.dataset.shRev,restore=rv.dataset.shRestore==='1';
         if(!restore&&typeof rcConfirm==='function'){
-          const ok=await rcConfirm('Cabut link share?','Link ini akan langsung berhenti bekerja bagi penerima. Link lain pada proyek ini tidak terpengaruh.','Cabut link',true);
+          const ok=await rcConfirm('Cabut link share?',links.find(x=>x.id===lid)?.role==='editor'?'Link berhenti bekerja dan hak edit orang yang masuk lewat link ini ikut dicabut.':'Link ini akan langsung berhenti bekerja bagi penerima. Link lain pada proyek ini tidak terpengaruh.','Cabut link',true);
           if(!ok)return;
         }
         rv.disabled=true;setErr('');
@@ -217,7 +236,7 @@
       const dl=e.target.closest('[data-sh-del]');
       if(dl){
         const lid=dl.dataset.shDel;
-        const ok=typeof rcConfirm==='function'?await rcConfirm('Hapus link share?','Link dan seluruh riwayat pembukaannya akan dihapus permanen.','Hapus',true):false;
+        const ok=typeof rcConfirm==='function'?await rcConfirm('Hapus link share?','Link dan riwayat pembukaannya dihapus permanen. Hak edit yang didapat dari link ini ikut dicabut.','Hapus',true):false;
         if(!ok)return;
         dl.disabled=true;setErr('');
         try{
@@ -234,6 +253,22 @@
   }
 
   window.openAdmShare=openAdmShare;
+
+  /* ---------- Nama penerima link Editor ---------- */
+  function askName(label){
+    return new Promise(res=>{
+      const d=document.createElement('div');d.className='rcdlg on';
+      d.innerHTML=`<div class="rcdlg-box" role="dialog" aria-modal="true" aria-labelledby="shNmT"><h3 id="shNmT">Masuk sebagai Editor</h3><p>Anda diundang mengedit lewat link “${escHtml(label||'Link share')}”. Isi nama agar Admin mengenali Anda.</p><label class="f"><span>Nama Anda</span><input id="shNm" maxlength="40" autocomplete="name"></label><p class="err" id="shNmErr"></p><div class="acts"><button type="button" class="btn ghost" id="shNmNo">Batal</button><button type="button" class="btn" id="shNmOk">Mulai mengedit</button></div></div>`;
+      document.body.appendChild(d);
+      const inp=d.querySelector('#shNm');
+      const done=v=>{d.remove();res(v)};
+      const ok=()=>{const v=inp.value.trim();if(v.length<2){d.querySelector('#shNmErr').textContent='Nama minimal 2 huruf.';return}done(v)};
+      d.querySelector('#shNmOk').onclick=ok;
+      d.querySelector('#shNmNo').onclick=()=>done('');
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
+      setTimeout(()=>inp.focus(),30);
+    });
+  }
 
   /* ---------- Pembuka otomatis link share (#share=<token>) ---------- */
   async function redeemHashIfPresent(){
@@ -257,10 +292,17 @@
       return;
     }
     try{
-      const r=await rpc('share_redeem',{p_token:tok});
+      let r=await rpc('share_redeem',{p_token:tok});
+      if(r&&r.err==='name'){
+        const nm=await askName(r.label);
+        if(!nm)return;
+        r=await rpc('share_redeem',{p_token:tok,p_name:nm});
+      }
       if(!r||!r.ok){
         const msg=r&&r.err==='expired'?'Link share ini sudah melewati masa berlaku. Minta link baru ke Admin.':
                   r&&r.err==='revoked'?'Link share ini telah dicabut oleh Admin.':
+                  r&&r.err==='full'?'Kuota Editor link ini sudah penuh. Minta link baru ke Admin.':
+                  r&&r.err==='denied'?'Akses edit Anda untuk proyek ini sudah ditolak atau dicabut. Hubungi Admin.':
                   'Link share tidak valid atau sudah dihapus.';
         if(typeof rcAlert==='function')rcAlert('Link Share Tidak Aktif',msg);
         else if(typeof toast==='function')toast(msg);

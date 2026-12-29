@@ -8192,3 +8192,10 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
   }
 }
 
+
+/* Link share: jenis akses Viewer / Editor */
+#ovAdmShare #shMaxWrap[hidden]{display:none}
+#ovAdmShare .sh-role{padding:1px 8px;border:1px solid #CBD5E1;border-radius:999px;font-size:11px;font-weight:600;color:#475569}
+#ovAdmShare .sh-role.ed{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+#ovAdmShare .modal .sh-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){#ovAdmShare .modal .sh-form{grid-template-columns:1fr}}
