@@ -254,7 +254,7 @@ function pptData(opts){
     }
   });
   if(!rows.length)return {empty:true};
-  const CR=S.crit?critSet(all):null,BB=(target.bls||[]).find(x=>x.id===target.bsel);
+  const CR=S.crit?critSet(all):null,BB=(target.bls||[]).find(x=>x.id===(opts&&typeof opts.blId==='string'?opts.blId:target.bsel));
   const Rw=rows.map(({t,l})=>{const m=BB&&t.type!=='phase'&&BB.m[t.id];return{title:tr(t.title),type:t.type,l,s:ef[t.id].s,e:ef[t.id].e,p:ef[t.id].p,stat:t.type==='phase'?pst(t):t.stat,n:t.num,pred:t.pred||'',crit:!!(CR&&CR.has(t.id)),bs:m?pd(m[0]):null,be:m?pd(m[1]):null,hk:t.type==='milestone'?0:workdays(ef[t.id].s,ef[t.id].e)}});
   const min=Math.min(...Rw.map(r=>r.s)),max=Math.max(...Rw.map(r=>r.e)),
     a=min-((new Date(min).getUTCDay()+6)%7)*DAY,bb=Math.max(max+(6-(new Date(max).getUTCDay()+6)%7)*DAY,a+90*DAY),
@@ -300,12 +300,27 @@ function saveExpPrefs(){
   try{localStorage.setItem(EXP_PREF_KEY,JSON.stringify({showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,showStatus:EXP.showStatus!==false,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'}))}catch(e){}
 }
 const _expPref=loadExpPrefs();
-let EXP={root:null,fmt:'ppt-timeline',scope:'parent',childId:'',showPhase:typeof _expPref.showPhase==='boolean'?_expPref.showPhase:false,showMs:typeof _expPref.showMs==='boolean'?_expPref.showMs:false,showStatus:_expPref.showStatus!==false,consMode:_expPref.consMode==='prefix'?'prefix':'header',statFilter:_expPref.statFilter==='open_only'||_expPref.statFilter==='late'?_expPref.statFilter:'all',detailOpen:false};
+let EXP={blId:null,blTarget:null,root:null,fmt:'ppt-timeline',scope:'parent',childId:'',showPhase:typeof _expPref.showPhase==='boolean'?_expPref.showPhase:false,showMs:typeof _expPref.showMs==='boolean'?_expPref.showMs:false,showStatus:_expPref.showStatus!==false,consMode:_expPref.consMode==='prefix'?'prefix':'header',statFilter:_expPref.statFilter==='open_only'||_expPref.statFilter==='late'?_expPref.statFilter:'all',detailOpen:false};
 function currentExpOpts(){
-  return {root:EXP.root,scope:EXP.scope,childId:EXP.childId,showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,showStatus:EXP.showStatus!==false,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'};
+  return {root:EXP.root,scope:EXP.scope,childId:EXP.childId,blId:typeof EXP.blId==='string'?EXP.blId:'',showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,showStatus:EXP.showStatus!==false,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'};
 }
 const imgType=()=>$('#expImgType')&&$('#expImgType').value==='png'?'png':'jpg';
+function expBlTarget(){const root=EXP.root,par=root&&(isParent(root)?root:parentOf(root));if(!par)return root||null;const kids=childrenOf(par.id);return kids.find(c=>c.id===EXP.childId)||kids[0]||null}
+function syncExpBaseline(){
+  const bt=expBlTarget(),bls=(bt&&bt.bls)||[];
+  const tid=bt?bt.id:null;
+  if(EXP.blTarget!==tid){EXP.blTarget=tid;EXP.blId=bt&&bt.bsel?bt.bsel:''}
+  if(EXP.blId&&!bls.some(b=>b.id===EXP.blId))EXP.blId='';
+  const sel=$('#expBaseline');
+  if(!sel)return {name:''};
+  sel.innerHTML=bls.length?`<option value="">Tanpa baseline</option>`+bls.map(b=>`<option value="${esc(b.id)}">${esc(b.name||'Baseline')} · ${esc(stamp(b.t))}</option>`).join(''):`<option value="">Belum ada baseline</option>`;
+  sel.value=EXP.blId||'';sel.disabled=!bls.length;
+  const cur=bls.find(b=>b.id===EXP.blId);
+  return {name:cur?(cur.name||'Baseline'):''};
+}
+if($('#expBaseline'))$('#expBaseline').onchange=e=>{EXP.blId=e.target.value;EXP.detailOpen=true;syncExportModalUI()};
 function syncExportModalUI(){
+  const blInfo=syncExpBaseline();
   const root=EXP.root,par=root&&(isParent(root)?root:parentOf(root)),kids=par?childrenOf(par.id):[];
   const isPdf=EXP.fmt==='pdf';
   document.querySelectorAll('#expFmts .exp-fmt').forEach(b=>b.classList.toggle('on',b.dataset.expfmt===EXP.fmt));
@@ -359,7 +374,8 @@ function syncExportModalUI(){
   }else{
     critLabel=EXP.showPhase?'Kustom (dengan fase, tanpa milestone)':(showCons&&EXP.consMode==='header'?'Kustom (header Child & milestone)':'Kustom (tanpa fase, dengan milestone)');
   }
-  const fltLabel=(!isPdf?(EXP.statFilter==='late'?' · Filter: Terlambat saja':EXP.statFilter==='open_only'?' · Filter: Belum selesai saja':''):'')+(!isPdf&&EXP.showStatus===false?' · Progres & status disembunyikan':'');
+  const blLabel=!isPdf&&blInfo.name?' · Baseline: '+blInfo.name:'';
+  const fltLabel=(!isPdf?(EXP.statFilter==='late'?' · Filter: Terlambat saja':EXP.statFilter==='open_only'?' · Filter: Belum selesai saja':''):'')+(!isPdf&&EXP.showStatus===false?' · Progres & status disembunyikan':'')+blLabel;
   let warnMsg='',countTxt='';
   if(canGo&&!isPdf){
     try{
@@ -383,6 +399,7 @@ function openExportModal(defaultFmt){
   const cur=proj();if(!cur)return;
   const par=isParent(cur)?cur:parentOf(cur);
   EXP.root=par||cur;
+  EXP.blTarget=null;
   EXP.fmt=defaultFmt||'ppt-timeline';
   EXP.detailOpen=(EXP.showPhase!==EXP.showMs||EXP.statFilter!=='all');
   if(EXP.fmt!=='png'&&EXP.fmt!=='pdf')loadPptx().catch(()=>{});
