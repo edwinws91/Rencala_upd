@@ -8241,3 +8241,17 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 
 /* v137: Simpan nonaktif saat belum ada perubahan */
 #ovTask #saveTask:disabled{opacity:.45;cursor:default;box-shadow:none}
+
+/* v138: form aktivitas lebih ringkas */
+#ovTask .tk-adv{margin:0 0 12px}
+#ovTask .tk-adv>summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#475569;list-style:none}
+#ovTask .tk-adv>summary::-webkit-details-marker{display:none}
+#ovTask .tk-adv>summary::before{content:"▸"}
+#ovTask .tk-adv[open]>summary::before{content:"▾"}
+#ovTask .tk-adv:not(:has(.f:not([hidden]))){display:none}
+@media (max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px){
+  #ovTask .tk-pane>.two{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:10px!important}
+  #ovTask .tk-pane>.two>.f{min-width:0}
+  #ovTask .tk-pane>.two input,#ovTask .tk-pane>.two select{width:100%;min-width:0}
+  #ovTask .ov-qexact{display:none!important}
+}

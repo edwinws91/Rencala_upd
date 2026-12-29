@@ -306,3 +306,11 @@ test('v136-v137: menu aksi, penjaga perubahan, dan label sidebar', () => {
   const hg = fs.readFileSync(path.join(pub, '02-home-gantt.js'), 'utf8');
   assert.equal(hg.includes('<div class="side-sub">Proyek</div>'), false);
 });
+
+test('v138: form aktivitas ringkas & tanpa hover-peek', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('id="tkAdv"'));
+  assert.ok(html.indexOf('id="tkAdv"') < html.indexOf('id="fPred"'), 'Predecessor ada di Opsi lanjutan');
+  const js = fs.readFileSync(path.join(pub, '13-digest-modals.js'), 'utf8');
+  assert.equal(js.includes("classList.add('side-peek')"), false);
+});

@@ -51,6 +51,7 @@ function openTask(id,status){
   $('#fPred').dataset.taskNum=String(t?t.num:((proj()&&proj().n)||0)+1);
   $('#fPred').dataset.taskId=t?String(t.id):'';
   syncFields();syncTaskModalUI(false);
+  if($('#tkAdv'))$('#tkAdv').open=!!($('#fPred').value||$('#fParent').value);
   if(typeof drawTaskRisks==='function')drawTaskRisks(t);
   if(typeof window.setTaskTab==='function')window.setTaskTab('detail');
   $("#delTask").style.display=t?"":"none";$('#dupTask').style.display=$('#shiftFrom').style.display=t?'':'none';
@@ -684,4 +685,20 @@ $('#view').addEventListener('change',e=>{if(e.target&&e.target.id==='pdF'){PDF=e
   window.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&ov.classList.contains('on')&&!document.querySelector('.rcdlg.on'))guard(e,closeAll);
   },true);
+})();
+
+/* HP: Status & Progres naik ke bawah Judul; tanggal dipilih dari kalender tanpa memunculkan keyboard */
+(()=>{
+  const card=$('#ovTask .ov-prog-card'),title=$('#fTitle')&&$('#fTitle').closest('label'),adv=$('#tkAdv');
+  if(!card||!title)return;
+  const home=card.parentNode,marker=document.createComment('status');
+  home.insertBefore(marker,card);
+  const mq=matchMedia('(max-width:760px),(orientation:landscape) and (max-height:520px) and (max-width:1000px)');
+  const place=()=>{
+    if(mq.matches)title.after(card);else marker.after(card);
+    ['fStart','fEnd'].forEach(id=>$('#'+id).setAttribute('inputmode',mq.matches?'none':'numeric'));
+  };
+  mq.addEventListener('change',place);place();
+  /* pesan error Predecessor: buka Opsi lanjutan agar isiannya terlihat */
+  if(adv)new MutationObserver(()=>{if($('#tErr').textContent.includes('Predecessor'))adv.open=true}).observe($('#tErr'),{childList:true,characterData:true,subtree:true});
 })();

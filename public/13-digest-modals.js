@@ -328,8 +328,8 @@ try{
     closeTlPops();
   });
 
-  /* 4. Smart Sidebar: Ctrl+B, auto-collapse <1100px, hover-peek */
-  let _sbAutoMin=false,_sbManualNarrow=false,_sbPeekIn=0,_sbPeekOut=0;
+  /* 4. Smart Sidebar: Ctrl+B, auto-collapse <1100px */
+  let _sbAutoMin=false,_sbManualNarrow=false;
   const isNarrowDesk=()=>innerWidth>760&&innerWidth<1100;
   const applySmartSide=()=>{
     if(isMobDrawer()){document.body.classList.remove('side-peek');return}
@@ -371,18 +371,6 @@ try{
   });
   const sideEl=document.getElementById('side');
   if(sideEl){
-    const canPeek=()=>!isMobDrawer()&&document.body.classList.contains('side-min')&&!document.querySelector('.ov.on,.rcdlg.on,#rencalaHelpBackdrop.is-open')&&matchMedia('(hover:hover) and (pointer:fine)').matches;
-    sideEl.addEventListener('mouseenter',()=>{
-      clearTimeout(_sbPeekOut);
-      if(!canPeek())return;
-      clearTimeout(_sbPeekIn);
-      _sbPeekIn=setTimeout(()=>{if(canPeek())document.body.classList.add('side-peek')},150);
-    });
-    sideEl.addEventListener('mouseleave',()=>{
-      clearTimeout(_sbPeekIn);
-      clearTimeout(_sbPeekOut);
-      _sbPeekOut=setTimeout(()=>document.body.classList.remove('side-peek'),180);
-    });
     sideEl.addEventListener('click',e=>{
       if(e.target.closest('#sideMinBtn'))document.body.classList.remove('side-peek');
     });
