@@ -314,3 +314,11 @@ test('v138: form aktivitas ringkas & tanpa hover-peek', () => {
   const js = fs.readFileSync(path.join(pub, '13-digest-modals.js'), 'utf8');
   assert.equal(js.includes("classList.add('side-peek')"), false);
 });
+
+test('v139: baseline putus-putus di unduhan, opsi JPG & Hari ini', () => {
+  const ppt = fs.readFileSync(path.join(pub, '03-export-ppt.js'), 'utf8');
+  assert.ok(ppt.includes("dashType:'dash'") && ppt.includes('!P.noToday'));
+  assert.ok(fs.readFileSync(path.join(pub, '07-collab-logs.js'), 'utf8').includes("'image/jpeg'"));
+  assert.ok(fs.readFileSync(path.join(pub, '06-auth-print.js'), 'utf8').includes('pr-g-bl'));
+  assert.ok(fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('id="expToday"'));
+});

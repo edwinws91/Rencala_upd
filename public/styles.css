@@ -8255,3 +8255,11 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
   #ovTask .tk-pane>.two input,#ovTask .tk-pane>.two select{width:100%;min-width:0}
   #ovTask .ov-qexact{display:none!important}
 }
+
+/* v139: opsi gambar dan baseline pada cetak PDF */
+.exp-img{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 12px}
+.exp-img[hidden]{display:none}
+.exp-img label{display:flex;align-items:center;gap:8px;min-height:44px}
+.pr-g-bl{position:absolute;top:3px;height:16px;border:1.5px dashed #172B4D;border-radius:3px;box-sizing:border-box;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-g-bl.ms{top:5px;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);border-radius:1px}
+.pr-g-bl.late{border-color:#C2410C}

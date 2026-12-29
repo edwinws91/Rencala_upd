@@ -474,7 +474,7 @@
             if(o.shadow){const sh=o.shadow,a=(sh.angle==null?90:sh.angle)*Math.PI/180,off=pt(sh.offset||0,k),al=sh.opacity==null?.3:sh.opacity;
               c.shadowColor='rgba(0,0,0,'+al+')';c.shadowBlur=pt(sh.blur||0,k);c.shadowOffsetX=Math.cos(a)*off;c.shadowOffsetY=Math.sin(a)*off}
             c.fillStyle=hex(o.fill.color);c.fill();c.shadowColor='transparent'}
-          if(lw>0&&ln.color){c.strokeStyle=hex(ln.color);c.lineWidth=lw;c.lineJoin='round';c.stroke()}
+          if(lw>0&&ln.color){c.strokeStyle=hex(ln.color);c.lineWidth=lw;c.lineJoin='round';c.setLineDash(ln.dashType==='dash'?[lw*4,lw*3]:[]);c.stroke()}
         }
         c.restore();
       }else{
@@ -498,18 +498,20 @@
     if(!P){toast('Belum ada aktivitas untuk diunduh');return}
     if(P.empty){toast('Tidak ada aktivitas yang cocok dengan kriteria ekspor.');return}
     if(P.lockedTarget){toast('Proyek "'+P.lockedTarget.name+'" sedang terkunci. Buka kuncinya dulu.');return}
-    if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(true,'Menyiapkan PNG…');
+    if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(true,'Menyiapkan gambar…');
     try{
+      P.noToday=!!(expOpts&&expOpts.noToday);
+      const ext=expOpts&&expOpts.imgType==='png'?'png':'jpg';
       const lyt=calcTimelineLayout(P),pres={sl:null,addSlide(){return this.sl=new Slide()}};
       addTimelineSlide(pres,P,{layout:lyt,pageLabel:'1'});
-      const cv=await draw(13.33,lyt.H,pres.sl),blob=await new Promise(r=>cv.toBlob(r,'image/png')),fn='Timeline - '+(P.fileBase||safeName())+'.png',
+      const cv=await draw(13.33,lyt.H,pres.sl),blob=await new Promise(r=>cv.toBlob(r,ext==='png'?'image/png':'image/jpeg',.95)),fn='Timeline - '+(P.fileBase||safeName())+'.'+ext,
         dl=window.claude&&claude.use?await claude.use('downloads'):null;
       if(dl)await dl.save({filename:fn,data:blob});
       else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
       if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(false);
     }catch(e){
       if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(false);
-      if(!(e&&e.code==='declined'))toast('Gagal mengekspor PNG. Silakan coba lagi.');
+      if(!(e&&e.code==='declined'))toast('Gagal mengekspor gambar. Silakan coba lagi.');
     }
   }
   window.rcRunPng=runPng;

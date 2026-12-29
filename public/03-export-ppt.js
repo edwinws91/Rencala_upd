@@ -14,7 +14,7 @@ function addTimelineSlide(pres,P,opts){
   const hasPhRows=typeof LYT.hasPhRows==='boolean'?LYT.hasPhRows:list.some(it=>it.ph);
   const hasMsRows=typeof LYT.hasMsRows==='boolean'?LYT.hasMsRows:msAll.length>0;
   const wk=i=>a+i*7*D,wn=i=>Math.floor((u(wk(i)).getUTCDate()-1)/7)+1,mk=i=>u(wk(i)).getUTCFullYear()*12+u(wk(i)).getUTCMonth();
-  const ti=Math.floor((P.today-a)/(7*D)),hasToday=ti>=0&&ti<nw;
+  const ti=Math.floor((P.today-a)/(7*D)),hasToday=!P.noToday&&ti>=0&&ti<nw;
   const LX=.45,RX=12.88,TW=RX-LX,CI=0,CN=3.1,CDu=.62,CM=.88,CS=.88,CP=0,CSt=.98,LW=CI+CN+CDu+CM+CS+CP,GX=LX+LW,GW=TW-LW-CSt,GR=GX+GW,ww=GW/nw;
   const cI=LX,cN=cI+CI,cDu=cN+CN,cM=cDu+CDu,cS=cM+CM,cP=cS+CS;
   const fs=rh>=.28?9:rh>=.24?8.5:rh>=.2?8:7.5,fm=fs-.5,cw=fs*.0078,xo=t=>GX+(t-a)/D/(nw*7)*GW,yEnd=LY+n*rh;
@@ -74,7 +74,10 @@ function addTimelineSlide(pres,P,opts){
       if(r===lastMs){const sz=Math.min(.24,rh*.8),hz=sz*1.75;B(s,'ellipse',cx-hz/2,cy-hz/2,hz,hz,'FDE7A6');B(s,'diamond',cx-sz/2,cy-sz/2,sz,sz,GOLD,{line:{color:'FFFFFF',width:1.25},shadow:SH()})}
       else{const sz=Math.max(.15,rh*.6);B(s,'diamond',cx-sz/2,cy-sz/2,sz,sz,c,{line:{color:'FFFFFF',width:1.25},shadow:SH()})}}
     else{const bh=Math.min(rh*.5,.16);B(s,'roundRect',x1,cy-bh/2,w,bh,c,{rectRadius:bh/2,shadow:SH()})}
-    if(r.bs!=null&&!ph){const b1=xo(r.bs),b2=xo(r.be+D);B(s,'roundRect',b1,cy+rh*.3,Math.max(b2-b1,.06),.03,r.e>r.be?'E56910':'9AA5B5',{rectRadius:.015})}});
+    // baseline: kotak putus-putus, hanya sedikit lebih besar dari bar
+    if(r.bs!=null&&!ph){const b1=xo(r.bs),b2=xo(r.be+D),o={fill:{type:'none'},line:{color:r.e>r.be?'C2410C':'172B4D',width:.85,dashType:'dash'}};
+      if(ms){const sz=Math.max(.15,rh*.6)+.03;B(s,'diamond',b1+(b2-b1)/2-sz/2,cy-sz/2,sz,sz,'FFFFFF',o)}
+      else{const bh=Math.min(rh*.5,.16)+.02;B(s,'roundRect',b1,cy-bh/2,Math.max(b2-b1,.08),bh,'FFFFFF',Object.assign({rectRadius:.03},o))}}});
   // ---- legenda
   {let lx=LX;const ly=yEnd+.14;
     const items=[];
@@ -82,11 +85,12 @@ function addTimelineSlide(pres,P,opts){
     if(hasMsRows)items.push(['dia',NAVY,'Milestone',.58,.2]);
     if(hasMsRows&&lastMs)items.push(['last',GOLD,'Milestone akhir',.98,.2]);
     if(P.crit)items.push(['bar',RED,'Jalur kritis',.7,.28]);
-    if(P.bl)items.push(['bar','9AA5B5','Baseline',.55,.28]);
+    if(P.bl)items.push(['bl','172B4D','Baseline',.55,.28]);
     if(items.length&&hasToday)items.push(['now','0B1F44','Hari ini',.5,.1]);
     items.forEach(([k,c,t,w,mw])=>{
       if(k==='dot')B(s,'ellipse',lx,ly+.06,.12,.12,c);
       else if(k==='bar')B(s,'roundRect',lx,ly+.07,.28,.1,c,{rectRadius:.05});
+      else if(k==='bl')B(s,'roundRect',lx,ly+.05,.28,.14,'FFFFFF',{rectRadius:.03,fill:{type:'none'},line:{color:c,width:.85,dashType:'dash'}});
       else if(k==='ph'){B(s,'rect',lx,ly+.06,.28,.06,c);B(s,'triangle',lx,ly+.11,.08,.07,c,{flipV:true});B(s,'triangle',lx+.2,ly+.11,.08,.07,c,{flipV:true})}
       else if(k==='dia')B(s,'diamond',lx+.02,ly+.04,.16,.16,c);
       else if(k==='last'){B(s,'ellipse',lx-.02,ly,.24,.24,'FDE7A6');B(s,'diamond',lx+.03,ly+.05,.14,.14,c)}
@@ -298,6 +302,7 @@ let EXP={root:null,fmt:'ppt-timeline',scope:'parent',childId:'',showPhase:typeof
 function currentExpOpts(){
   return {root:EXP.root,scope:EXP.scope,childId:EXP.childId,showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'};
 }
+const imgType=()=>$('#expImgType')&&$('#expImgType').value==='png'?'png':'jpg';
 function syncExportModalUI(){
   const root=EXP.root,par=root&&(isParent(root)?root:parentOf(root)),kids=par?childrenOf(par.id):[];
   const isPdf=EXP.fmt==='pdf';
@@ -311,6 +316,7 @@ function syncExportModalUI(){
   const showChildSel=!!(par&&EXP.scope==='child');
   if($('#expChildWrap'))$('#expChildWrap').hidden=!showChildSel;
   if($('#expCriteria'))$('#expCriteria').hidden=isPdf;
+  if($('#expImg'))$('#expImg').hidden=EXP.fmt!=='png';
   const presetKey=(!EXP.showPhase&&!EXP.showMs)?'compact':(EXP.showPhase&&EXP.showMs)?'full':'custom';
   document.querySelectorAll('#expPresets .exp-preset').forEach(b=>b.classList.toggle('on',b.dataset.exppreset===presetKey));
   if($('#expShowPhase'))$('#expShowPhase').checked=!!EXP.showPhase;
@@ -325,7 +331,7 @@ function syncExportModalUI(){
   const showCons=!!(!isPdf&&par&&EXP.scope==='consolidated'&&!EXP.showPhase);
   if($('#expConsWrap'))$('#expConsWrap').hidden=!showCons;
   document.querySelectorAll('#expConsMode .exp-seg-btn').forEach(b=>b.classList.toggle('on',b.dataset.expcons===EXP.consMode));
-  const fmtLabel=isPdf?'PDF (Laporan A4 Landscape)':EXP.fmt==='ppt-progress'?'PPT (Progress keseluruhan)':EXP.fmt==='png'?'PNG (Gambar Timeline)':'PPT (Timeline saja)';
+  const fmtLabel=isPdf?'PDF (Laporan A4 Landscape)':EXP.fmt==='ppt-progress'?'PPT (Progress keseluruhan)':EXP.fmt==='png'?'Gambar Timeline ('+imgType().toUpperCase()+')':'PPT (Timeline saja)';
   let tgtLabel='–',canGo=true;
   if(!par){
     tgtLabel=root?root.name:'Proyek aktif';
@@ -367,7 +373,7 @@ function syncExportModalUI(){
   const go=$('#expGo');
   if(go){
     go.disabled=!canGo;
-    go.textContent=isPdf?'Cetak / Simpan PDF':EXP.fmt==='png'?'Unduh PNG':'Unduh PPT';
+    go.textContent=isPdf?'Cetak / Simpan PDF':EXP.fmt==='png'?'Unduh '+imgType().toUpperCase():'Unduh PPT';
   }
 }
 function openExportModal(defaultFmt){
@@ -426,8 +432,9 @@ if($('#expGo'))$('#expGo').onclick=()=>{
     const cleanup=()=>{document.body.classList.remove('rc-printing')};
     window.addEventListener('afterprint',cleanup,{once:true});
     setTimeout(()=>{try{window.print()}catch(_){}setTimeout(cleanup,600)},40);
-  }else if(fmt==='png'){if(typeof window.rcRunPng==='function')window.rcRunPng(opts)}
+  }else if(fmt==='png'){if(typeof window.rcRunPng==='function')window.rcRunPng(Object.assign(opts,{imgType:imgType(),noToday:!!($('#expToday')&&!$('#expToday').checked)}))}
   else runPpt(fmt==='ppt-progress'?'progress':'timeline',opts);
 };
 if($('#dlExport'))$('#dlExport').onclick=()=>{loadPptx().catch(()=>{});openExportModal('ppt-timeline')};
 
+if($('#expImgType'))$('#expImgType').onchange=()=>syncExportModalUI();

@@ -493,7 +493,11 @@ function buildChildPrintSection(c,par){
     const bar=ms
       ?`<div class="pr-g-ms" style="left:${x}%;background:${col}"></div>`
       :`<div class="pr-g-bar" style="left:${x}%;width:${w}%;background:${col}"><i style="width:${f.p}%"></i></div>`;
-    return `<div class="pr-g-row${ph?' ph':''}"><div class="pr-g-lbl" title="${esc(t.title)}">${esc(c.key+'-'+t.num)} ${esc(tr(t.title))}</div><div class="pr-g-trk">${bar}<div class="pr-today" style="left:${todayP}%"></div></div></div>`;
+    const BB=(c.bls||[]).find(b=>b.id===c.bsel),bm=BB&&!ph&&BB.m[t.id];
+    let base='';
+    if(bm){const bs=pd(bm[0]),be=pd(bm[1]),cls=f.e>be?' late':'';
+      base=ms?`<div class="pr-g-bl ms${cls}" style="left:${pctX(bs)}%"></div>`:`<div class="pr-g-bl${cls}" style="left:${pctX(bs)}%;width:${pctW(bs,be)}%"></div>`}
+    return `<div class="pr-g-row${ph?' ph':''}"><div class="pr-g-lbl" title="${esc(t.title)}">${esc(c.key+'-'+t.num)} ${esc(tr(t.title))}</div><div class="pr-g-trk">${bar}${base}<div class="pr-today" style="left:${todayP}%"></div></div></div>`;
   }).join('');
   return `<section class="pr-page">
     <div class="pr-head">
@@ -509,7 +513,7 @@ function buildChildPrintSection(c,par){
     ${msList.length?`<div class="pr-sec-t">Milestone (${msList.length})</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${msList.map(m=>`<span class="pr-badge" style="background:${SC[m.stat]}20;color:${SC[m.stat]};border:1px solid ${SC[m.stat]}44">◆ ${esc(m.title)} (${dmy(pd(m.end))})</span>`).join('')}</div>`:''}
     <div class="pr-sec-t">Daftar Aktivitas &amp; Fase</div>
     ${all.length?`<table class="pr-tbl"><thead><tr><th>ID</th><th>Aktivitas</th><th>PIC</th><th>Mulai</th><th>Selesai</th><th>%</th><th>Status</th></tr></thead><tbody>${tRows}</tbody></table>`:`<p style="font-size:11px;color:#626F86">Belum ada aktivitas.</p>`}
-    ${all.length?`<div class="pr-sec-t">Gantt Chart (${per})</div><div class="pr-gantt"><div class="pr-g-row hd"><div class="pr-g-lbl">Aktivitas</div><div class="pr-g-trk"><span>${dmy(sA)}</span><span>${dmy(Math.round((sA+eB)/2))}</span><span>${dmy(eB)}</span></div></div>${gRows}</div>`:''}
+    ${all.length?`<div class="pr-sec-t">Gantt Chart (${per})${(c.bls||[]).some(b=>b.id===c.bsel)?' · kotak putus-putus = baseline':''}</div><div class="pr-gantt"><div class="pr-g-row hd"><div class="pr-g-lbl">Aktivitas</div><div class="pr-g-trk"><span>${dmy(sA)}</span><span>${dmy(Math.round((sA+eB)/2))}</span><span>${dmy(eB)}</span></div></div>${gRows}</div>`:''}
   </section>`;
 }
 function buildParentPrintSection(p){
