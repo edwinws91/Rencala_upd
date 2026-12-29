@@ -1709,13 +1709,13 @@ select:not(.sx):not([multiple]):not([style*="padding-left"]){padding-left:12px!i
 .exp-preset.on{border-color:#1D4ED8;background:#EFF6FF;box-shadow:0 0 0 2px rgba(29,78,216,0.12)}
 .exp-preset b{font-size:12px;color:var(--text)}
 .exp-preset small{font-size:12px;color:var(--muted);line-height:1.3}
-.exp-inline{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:8px;padding:8px 10px;border-radius:9px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12px;color:#334155}
-.exp-inline label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;font-weight:500}
+.exp-inline{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));align-items:center;gap:8px 16px;margin-top:8px;padding:8px 10px;border-radius:9px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12px;color:#334155}
+.exp-inline label{display:flex;align-items:center;gap:8px;min-height:32px;min-width:0;cursor:pointer;user-select:none;font-weight:500}
 .exp-inline input[type=checkbox]{margin:0;width:14px;height:14px;accent-color:#1D4ED8;cursor:pointer}
-.exp-stat-f{margin-left:auto;gap:7px!important}
+.exp-stat-f{justify-content:space-between;gap:8px!important}
 .exp-stat-f span{font-size:12px;color:#64748B;font-weight:600}
 .exp-stat-f select{font:inherit;font-size:12px;font-weight:500;color:#0F172A;background:#fff;border:1px solid #CBD5E1;border-radius:7px;padding:4px 8px;cursor:pointer}
-@media(max-width:640px){.exp-stat-f{margin-left:0;width:100%;justify-content:space-between}}
+@media(max-width:640px){.exp-inline{grid-template-columns:1fr 1fr}}
 .bl-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
 .bl-card-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .bl-card-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
@@ -8257,9 +8257,10 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
 }
 
 /* v139: opsi gambar dan baseline pada cetak PDF */
-.exp-img{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 12px}
+.exp-img{display:contents}
 .exp-img[hidden]{display:none}
-.exp-img label{display:flex;align-items:center;gap:8px;min-height:44px}
+.exp-img label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.exp-img select{font:inherit;font-size:12px;font-weight:500;color:#0F172A;background:#fff;border:1px solid #CBD5E1;border-radius:7px;padding:4px 8px;cursor:pointer}
 .pr-g-bl{position:absolute;top:3px;height:16px;border:1.5px dashed #172B4D;border-radius:3px;box-sizing:border-box;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pr-g-bl.ms{top:5px;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);border-radius:1px}
 .pr-g-bl.late{border-color:#C2410C}

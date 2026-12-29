@@ -16,7 +16,7 @@ function addTimelineSlide(pres,P,opts){
   const hasMsRows=typeof LYT.hasMsRows==='boolean'?LYT.hasMsRows:msAll.length>0;
   const wk=i=>a+i*7*D,wn=i=>Math.floor((u(wk(i)).getUTCDate()-1)/7)+1,mk=i=>u(wk(i)).getUTCFullYear()*12+u(wk(i)).getUTCMonth();
   const ti=Math.floor((P.today-a)/(7*D)),hasToday=!P.noToday&&ti>=0&&ti<nw;
-  const LX=.45,RX=12.88,TW=RX-LX,CI=0,CN=3.1,CDu=.62,CM=.88,CS=.88,CP=0,CSt=.98,LW=CI+CN+CDu+CM+CS+CP,GX=LX+LW,GW=TW-LW-CSt,GR=GX+GW,ww=GW/nw;
+  const LX=.45,RX=12.88,TW=RX-LX,CI=0,CN=3.1,CDu=.62,CM=.88,CS=.88,CP=0,CSt=P.noStatus?0:.98,LW=CI+CN+CDu+CM+CS+CP,GX=LX+LW,GW=TW-LW-CSt,GR=GX+GW,ww=GW/nw;
   const cI=LX,cN=cI+CI,cDu=cN+CN,cM=cDu+CDu,cS=cM+CM,cP=cS+CS;
   const fs=rh>=.28?9:rh>=.24?8.5:rh>=.2?8:7.5,fm=fs-.5,cw=fs*.0078,xo=t=>GX+(t-a)/D/(nw*7)*GW,yEnd=LY+n*rh;
   const s=pres.addSlide();s.background={color:'FFFFFF'};
