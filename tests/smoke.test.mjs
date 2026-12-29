@@ -286,3 +286,23 @@ test('regresi v133: field search HP (.rc-info #q) proporsional 44px dan tidak ko
   assert.ok(css.includes('flex:1 1 170px;') && css.includes('min-width:150px;'), 'field search HP harus punya lebar minimum 150px agar tidak mengecil');
   assert.ok(css.includes('padding:0 12px 0 34px;'), 'field search HP harus punya ruang ikon kaca pembesar');
 });
+
+test('v134: link Editor wajib berbatas waktu & jumlah orang', () => {
+  const sql = fs.readFileSync(path.join(root, 'supabase/migrations/004_link_share_editor.sql'), 'utf8');
+  assert.ok(sql.includes("role = 'viewer' or expires_at is not null"));
+  assert.ok(sql.includes('max_uses between 1 and 50'));
+  assert.ok(sql.includes('for update'), 'kuota link harus dikunci saat redeem');
+});
+
+test('v137: persetujuan manual melepas via_link', () => {
+  const sql = fs.readFileSync(path.join(root, 'supabase/migrations/005_admin_approve_reset_via_link.sql'), 'utf8');
+  assert.ok(sql.includes("via_link   = case when p_status = 'approved' then null else via_link end"));
+});
+
+test('v136-v137: menu aksi, penjaga perubahan, dan label sidebar', () => {
+  const tm = fs.readFileSync(path.join(pub, '04-task-modal.js'), 'utf8');
+  assert.ok(tm.includes("btn.id='tkMoreBtn'"));
+  assert.ok(tm.includes("rcConfirm('Buang perubahan?'"));
+  const hg = fs.readFileSync(path.join(pub, '02-home-gantt.js'), 'utf8');
+  assert.equal(hg.includes('<div class="side-sub">Proyek</div>'), false);
+});

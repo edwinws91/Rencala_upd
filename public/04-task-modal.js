@@ -652,3 +652,36 @@ $('#view').addEventListener('change',e=>{if(e.target&&e.target.id==='pdF'){PDF=e
   const sync=()=>{btn.hidden=$('#delTask').style.display==='none'};
   new MutationObserver(sync).observe($('#delTask'),{attributes:true,attributeFilter:['style']});sync();
 })();
+
+/* Simpan aktif hanya bila ada perubahan; perubahan yang belum disimpan tidak dibuang tanpa konfirmasi */
+(()=>{
+  const ov=$('#ovTask'),save=$('#saveTask');
+  if(!ov||!save)return;
+  const snap=()=>JSON.stringify([['fTitle','fStatus','fPrio','fStart','fEnd','fType','fParent','fPred','fProg','fWho','fNote','ckNew','cmNew'].map(id=>{const el=document.getElementById(id);return el?el.value.trim():''}),CKL,CMT]);
+  let base='',wasOn=false;
+  const dirty=()=>wasOn&&base!==''&&snap()!==base;
+  const sync=()=>{save.disabled=!!editing&&base!==''&&!dirty()};
+  new MutationObserver(()=>{
+    const on=ov.classList.contains('on');
+    if(on===wasOn)return;
+    wasOn=on;base='';save.disabled=false;
+    if(on)setTimeout(()=>{base=snap();sync()},0);
+  }).observe(ov,{attributes:true,attributeFilter:['class']});
+  ['input','change','click','keyup','drop','pointerup'].forEach(t=>ov.addEventListener(t,()=>setTimeout(sync,0)));
+
+  let asking=false;
+  const guard=(e,proceed)=>{
+    if(!dirty()||ov.classList.contains('ro-ov'))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(asking)return;asking=true;
+    rcConfirm('Buang perubahan?','Perubahan pada aktivitas ini belum disimpan.','Buang',true).then(ok=>{asking=false;if(ok)proceed()});
+  };
+  window.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('#ovTask [data-close],#dupTask,#shiftFrom,#taskRiskBox button');
+    if(b)guard(e,()=>{base=snap();b.click()});
+  },true);
+  window.addEventListener('mousedown',e=>{if(e.target===ov)guard(e,closeAll)},true);
+  window.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&ov.classList.contains('on')&&!document.querySelector('.rcdlg.on'))guard(e,closeAll);
+  },true);
+})();

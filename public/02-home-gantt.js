@@ -140,7 +140,7 @@ function sideHTML(){
   const smp=top.filter(isSmp),pin=top.filter(p=>p.pin&&!isSmp(p)),rest=top.filter(p=>!p.pin&&!isSmp(p));
   rest.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'id',{numeric:true,sensitivity:'base'}))   // urutan tetap A–Z (tidak loncat saat proyek dibuka)
   let h='';
-  if(smp.length){h+='<div class="side-sub">Contoh</div>'+smp.map(sideGroup).join('');if(pin.length||rest.length)h+='<div class="side-sep"></div>'+(pin.length?'':'<div class="side-sub">Proyek</div>')}
+  if(smp.length){h+='<div class="side-sub">Contoh</div>'+smp.map(sideGroup).join('');if(pin.length||rest.length)h+='<div class="side-sep"></div>'}
   if(pin.length){h+='<div class="side-sub">Disematkan</div>'+pin.map(sideGroup).join('');if(rest.length)h+='<div class="side-sub">Semua proyek</div>'}
   h+=rest.map(sideGroup).join('');
   if(archP.length){

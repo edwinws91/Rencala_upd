@@ -8238,3 +8238,6 @@ html body main>#view:has(.rk-mx-card){background:var(--bg)!important}
   #ovTask .modal h3 .acts-util .btn{justify-content:flex-start!important;text-align:left;width:100%;background:#fff;border-color:transparent}
   #ovTask .modal h3 .acts-util .btn.danger{border:0;border-top:1px solid #FECACA;border-radius:0}
 }
+
+/* v137: Simpan nonaktif saat belum ada perubahan */
+#ovTask #saveTask:disabled{opacity:.45;cursor:default;box-shadow:none}
