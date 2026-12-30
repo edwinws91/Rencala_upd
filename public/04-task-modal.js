@@ -706,7 +706,7 @@ $('#view').addEventListener('change',e=>{if(e.target&&e.target.id==='pdF'){PDF=e
 
 /* ---------- Editor predecessor per baris (ala Microsoft Project) ----------
    #fPred tetap menjadi sumber nilai; baris di bawah hanya cara mengisinya. */
-const PRED_TYPES=[['FS','FS · Selesai–Mulai'],['SS','SS · Mulai–Mulai'],['FF','FF · Selesai–Selesai'],['SF','SF · Mulai–Selesai']];
+const PRED_TYPES=[['FS','Selesai → Mulai (FS)'],['SS','Mulai → Mulai (SS)'],['FF','Selesai → Selesai (FF)'],['SF','Mulai → Selesai (SF)']];
 let PRED_LIST=[];
 function renderPredRows(t){
   const box=$('#predRows');if(!box)return;
@@ -719,7 +719,7 @@ function renderPredRows(t){
 function addPredRow(num,type,lag){
   const row=document.createElement('div');row.className='pred-row';
   const known=PRED_LIST.some(x=>x.num===num);
-  row.innerHTML=`<select class='pred-id' aria-label='Aktivitas pendahulu'><option value=''>Pilih aktivitas…</option>${num&&!known?`<option value='${num}'>${num} · (tidak ditemukan)</option>`:''}${PRED_LIST.map(x=>`<option value='${x.num}'>${x.num} · ${esc(x.title)}</option>`).join('')}</select><select class='pred-type' aria-label='Tipe hubungan'>${PRED_TYPES.map(([v,l])=>`<option value='${v}'>${l}</option>`).join('')}</select><label class='pred-lag'><span>Lag (hari kerja)</span><input type='number' step='1' inputmode='numeric'></label><button type='button' class='pred-del' aria-label='Hapus predecessor' title='Hapus'>×</button>`;
+  row.innerHTML=`<select class='pred-id' aria-label='Aktivitas pendahulu'><option value=''>Pilih aktivitas…</option>${num&&!known?`<option value='${num}'>${num} · (tidak ditemukan)</option>`:''}${PRED_LIST.map(x=>`<option value='${x.num}'>${x.num} · ${esc(x.title)}</option>`).join('')}</select><select class='pred-type' aria-label='Tipe hubungan'>${PRED_TYPES.map(([v,l])=>`<option value='${v}'>${l}</option>`).join('')}</select><label class='pred-lag' title='Jeda dalam hari kerja. Angka negatif = mulai lebih awal'><span>Lag</span><input type='number' step='1' inputmode='numeric' aria-label='Lag dalam hari kerja'><span>hari</span></label><button type='button' class='pred-del' aria-label='Hapus predecessor' title='Hapus'>×</button>`;
   row.querySelector('.pred-id').value=num||'';
   row.querySelector('.pred-type').value=type||'FS';
   row.querySelector('input').value=lag||0;

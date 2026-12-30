@@ -8502,16 +8502,29 @@ header .title-row .more-btn .hcaret{display:none!important}
   html body #view .dash .ov-st-card .ov-st-rows{flex:none;justify-content:flex-start;gap:10px}
 }
 
-/* v156: predecessor per baris */
-#ovTask #tkAdv .two>.pred-field{grid-column:1/-1;min-width:0}
-#ovTask .pred-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(0,1fr) 44px;gap:8px;align-items:end;margin-bottom:8px}
-#ovTask .pred-row select,#ovTask .pred-row input{width:100%;height:44px;min-width:0;margin:0}
-#ovTask .pred-lag{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#64748B}
-#ovTask .pred-del{height:44px;border:1px solid #CBD5E1;border-radius:8px;background:transparent;color:#B91C1C;font-size:20px;cursor:pointer}
-#ovTask #predAdd{width:100%;height:44px;justify-content:center}
+/* v157: Opsi lanjutan dan predecessor per kartu */
+#ovTask #tkAdv .two{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0}
+#ovTask #tkAdv .two>.f{min-width:0}
+#ovTask #fParent{width:100%}
+#ovTask .pred-field{margin-bottom:0}
+#ovTask #predRows{display:flex;flex-direction:column;gap:8px}
+#ovTask #predRows:not(:empty){margin-bottom:8px}
+#ovTask .pred-row{display:grid;grid-template-columns:minmax(0,1fr) 128px 44px;grid-template-areas:"id id del" "type lag lag";gap:8px;padding:10px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC}
+#ovTask .pred-row select,#ovTask .pred-row input{height:44px;min-width:0;margin:0;background-color:#fff;font-weight:500}
+#ovTask .pred-row select{width:100%;text-overflow:ellipsis}
+#ovTask .pred-id{grid-area:id}
+#ovTask .pred-type{grid-area:type}
+#ovTask .pred-lag{grid-area:lag;display:flex;align-items:center;gap:6px;height:44px;margin:0;padding:0 10px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;cursor:text}
+#ovTask .pred-lag:focus-within{border-color:#2563EB;box-shadow:0 0 0 3px #2563EB26}
+#ovTask .pred-lag span{margin:0;font-size:12px;font-weight:600;color:#64748B}
+#ovTask .pred-row .pred-lag input{flex:1;width:100%;height:40px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:0;text-align:right}
+#ovTask .pred-del{grid-area:del;height:44px;border:0;border-radius:8px;background:transparent;color:#64748B;font-size:22px;cursor:pointer}
+#ovTask .pred-del:hover,#ovTask .pred-del:focus-visible{background:#FEE2E2;color:#B91C1C}
+#ovTask #predAdd{width:100%;height:44px;justify-content:center;border:1px dashed #94A3B8;border-radius:10px;background:transparent;color:#1D4ED8;font-weight:600}
+#ovTask #predAdd:hover{border-color:#2563EB;background:#EFF6FF}
+#ovTask #predHint{display:block;margin-top:6px;line-height:1.4}
+/* desktop: persentase cukup lewat tombol cepat dan angka tepat; HP tetap pakai geser */
+@media (min-width:761px){#ovTask .ov-prog-slider{display:none!important}}
+@media (max-width:760px){#ovTask .pred-row{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"id del" "type type" "lag lag"}}
 #ovTask.ro-ov #predAdd,#ovTask.ro-ov .pred-del{display:none}
 #ovTask.ro-ov .pred-row{pointer-events:none}
-@media (max-width:760px){
-  #ovTask .pred-row{grid-template-columns:minmax(0,1fr) 90px 44px;padding-bottom:10px;border-bottom:1px solid #E2E8F0}
-  #ovTask .pred-row .pred-id{grid-column:1/-1}
-}
