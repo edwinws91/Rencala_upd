@@ -450,7 +450,7 @@ test('v151: istilah aktivitas seragam, Timeline Parent dShort & class CSS, Klik/
   assert.ok(css.includes('transform:none!important;height:22px!important'), 'aturan transform:none badge persen HP (v146) wajib dipertahankan agar tidak menumpuk badge risiko');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v153'), 'CACHE_NAME sw.js harus dinaikkan ke v153');
+  assert.ok(Number(sw.match(/rencala-static-v(\d+)/)[1]) >= 153, 'CACHE_NAME sw.js minimal v153');
 });
 
 test('v153: header bersih seragam (Opsi 2) & guard isMobDrawer di 13-digest-modals.js', () => {

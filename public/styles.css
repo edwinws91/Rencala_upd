@@ -8495,3 +8495,9 @@ header .title-row .more-btn .hcaret{display:none!important}
   .rc-info #addChildBtn .acb-long{display:none!important}
   .rc-info>#backParentBtn.htrigger{background:var(--surface-3)!important;color:var(--text-2)!important}
 }
+
+/* v154: Sebaran status setinggi isinya dan ikut terlihat saat daftar fase panjang */
+@media screen and (min-width:761px){
+  html body #view .dash .grid2>section.ov-st-card{align-self:start;position:sticky;top:12px;height:auto;min-height:0}
+  html body #view .dash .ov-st-card .ov-st-rows{flex:none;justify-content:flex-start;gap:10px}
+}
