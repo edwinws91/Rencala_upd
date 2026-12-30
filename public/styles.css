@@ -8532,3 +8532,9 @@ header .title-row .more-btn .hcaret{display:none!important}
 /* revisi 5: teks tanggal, status, dan jumlah di tabel Timeline & kartu Beranda 13px */
 .tl-row .c-st input,.tl-row .c-en input,.tl-row .c-dur input,.tl-row .c-pc input,.tl-row .c-sx select,.tl-row .mm,
 .bn-tr-sf small,.kpi small,.kpi-top small,.bn-cd{font-size:13px!important}
+
+/* fix: kolom progres (%) cukup lebar untuk "100%" di font 13px */
+.l3 .tl-left{grid-template-columns:54px 1fr 52px 96px 96px 56px 46px 96px}
+.l2 .tl-left{grid-template-columns:54px 1fr 96px 96px 56px 96px}
+.tl.bulk-on .l3 .tl-left{grid-template-columns:64px 1fr 52px 96px 96px 56px 46px 96px}
+.tl.bulk-on .l2 .tl-left{grid-template-columns:64px 1fr 96px 96px 56px 96px}
