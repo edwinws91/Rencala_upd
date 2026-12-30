@@ -196,7 +196,7 @@ function bnWarn(p){
 function bnProdChip(s){
   if(s.st==='done')return '<span class="bn-cd ok">Done</span>';
   const d=Math.round((s.prodDate-today)/DAY);
-  if(d<0)return `<span class="bn-cd bad">Lewat ${-d} hari</span>`;
+  if(d<0)return `<span class="bn-cd bad">Terlambat ${-d} hari</span>`;
   if(d===0)return '<span class="bn-cd warn">Hari ini</span>';
   if(d<=14)return `<span class="bn-cd warn">H-${d}</span>`;
   return `<span class="bn-cd info">${d} hari lagi</span>`;
@@ -454,7 +454,7 @@ function home(){
   const rkHi=rkL.filter(([p,r])=>r.i==='tinggi').length,rkP=new Set(rkL.map(([p])=>p.id)).size;
   const rli=rkL.length?rkL.slice(0,5).map(([p,r])=>{const c=RK_I[r.i]||RK_I.sedang;const scCls=r.i==='tinggi'?'is-high':r.i==='rendah'?'is-low':'is-med';return `<li class="att-li-risk" data-bnr="${p.id}" title="${qa(p.name)}"><div class="bn-ai-main"><b>${esc(p.key)}</b><em class="bn-tt">${esc(r.t)}</em></div><span class="bn-rkl ${scCls}">${c[0]}</span></li>`}).join('')+(rkL.length>5?`<li class="mut">+${rkL.length-5} lainnya di tab Risiko &amp; isu</li>`:''):`<li class="mut">Tidak ada</li>`;
   const chips=sc==='arch'?'':bnF.filter(([k])=>!['late','soon','risk'].includes(k)).filter(([k])=>k==='all'||k===hp.f||n(k)).map(([k,l])=>`<button type="button" class="bn-chip${hp.f===k?' on':''}" data-bnf="${k}" aria-pressed="${hp.f===k}">${l}<b>${n(k)}</b></button>`).join('');
-  const sortO=[['prod','Target rilis terdekat'],['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Tenggat terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
+  const sortO=[['prod','Target rilis terdekat'],['recent','Terakhir dibuka'],['name','Nama A–Z'],['late','Paling banyak terlambat'],['due','Jatuh tempo terdekat']].map(([v,l])=>`<option value="${v}"${hp.sort===v?' selected':''}>${l}</option>`).join('');
   const scopeBtn=archList.length?`<div class="bn-scope" role="tablist" aria-label="Cakupan proyek"><button type="button" data-bnscope="active" class="${sc==='active'?'on':''}">Aktif <b>${actList.length}</b></button><button type="button" data-bnscope="arch" class="${sc==='arch'?'on':''}">Arsip <b>${archList.length}</b></button></div>`:'';
   const sumLine=bnHeroLine(sc);
   const attCols=(od?1:0)+(soon?1:0)+(rkL.length?1:0);
@@ -483,7 +483,7 @@ function home(){
       const [p,k]=nx,em=pd(k.end),hasD=Number.isFinite(em),hari=hasD?Math.round((em-today)/DAY):0;
       const tgl=hasD?dShort(em):'';
       const hLbl=hari===0?'hari ini':hari===1?'besok':hari<0?`terlambat ${Math.abs(hari)} hari`:`${hari} hari lagi`;
-      info=`<button type="button" class="bn-clear-next" data-bnp="${p.id}" data-bnt="${k.id}"><small>Tenggat terdekat${hasD?` · ${tgl} (${hLbl})`:''}</small><b>${esc(k.title)}</b><span>${esc(p.name)}</span></button>`;
+      info=`<button type="button" class="bn-clear-next" data-bnp="${p.id}" data-bnt="${k.id}"><small>Jatuh tempo terdekat${hasD?` · ${tgl} (${hLbl})`:''}</small><b>${esc(k.title)}</b><span>${esc(p.name)}</span></button>`;
     }else if(jml&&beres===jml)info=`Semua ${jml} aktivitas sudah selesai.`;
     clearHTML=`<div class="bn-att bn-att-clear bn-clear" role="region" aria-label="Status perhatian"><span class="mk-face bn-clear-mk" aria-hidden="true"><img class="base on" src="${f}.webp" alt=""></span><div class="bn-clear-body"><em>${who==='cala'?'Cala':'Renca'}</em><h3>Semua terkendali</h3><p>Tidak ada yang terlambat atau berisiko.${jml&&beres<jml?` <span>${beres} dari ${jml} aktivitas selesai.</span>`:''}</p><div class="bn-clear-info">${info}</div></div></div>`;
   }

@@ -156,7 +156,7 @@ function buildPPT(P,mode){
     S.ms.slice(0,6).forEach((m,i)=>{const y=3.75+i*.48;B(s,'diamond',7.1,y+.1,.22,.22,COL[m.stat]);T(s,m.title.length>30?m.title.slice(0,29)+'…':m.title,7.45,y,2.75,.42,{fontSize:11,bold:true,color:NAVY});T(s,dm(m.date),10.1,y,1.5,.42,{fontSize:9,color:MUT,align:'right'});B(s,'roundRect',11.7,y+.09,.85,.24,COL[m.stat],{rectRadius:.12});T(s,NM[m.stat],11.7,y+.09,.85,.24,{fontSize:7,bold:true,color:'FFFFFF',align:'center'})});
   }else{
     const upList=S.upcoming||[];
-    T(s,P.upTitle||'Tenggat terdekat',7.1,3.2,5,.35,{fontSize:14,bold:true,color:NAVY});
+    T(s,P.upTitle||'Jatuh tempo terdekat',7.1,3.2,5,.35,{fontSize:14,bold:true,color:NAVY});
     if(!upList.length)T(s,'Semua '+unit+' sudah selesai atau belum ada tenggat.',7.1,3.8,5,.4,{fontSize:11,color:MUT});
     upList.slice(0,6).forEach((m,i)=>{const y=3.75+i*.48;B(s,'ellipse',7.13,y+.12,.16,.16,COL[m.stat]);T(s,m.title.length>32?m.title.slice(0,31)+'…':m.title,7.45,y,2.75,.42,{fontSize:10.5,bold:true,color:NAVY});T(s,dm(m.date),10.1,y,1.5,.42,{fontSize:9,color:m.date<P.today?RED:MUT,align:'right'});B(s,'roundRect',11.7,y+.09,.85,.24,COL[m.stat],{rectRadius:.12});T(s,NM[m.stat],11.7,y+.09,.85,.24,{fontSize:7,bold:true,color:'FFFFFF',align:'center'})});
   }

@@ -8528,3 +8528,7 @@ header .title-row .more-btn .hcaret{display:none!important}
 @media (max-width:760px){#ovTask .pred-row{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"id del" "type type" "lag lag"}}
 #ovTask.ro-ov #predAdd,#ovTask.ro-ov .pred-del{display:none}
 #ovTask.ro-ov .pred-row{pointer-events:none}
+
+/* revisi 5: teks tanggal, status, dan jumlah di tabel Timeline & kartu Beranda 13px */
+.tl-row .c-st input,.tl-row .c-en input,.tl-row .c-dur input,.tl-row .c-pc input,.tl-row .c-sx select,.tl-row .mm,
+.bn-tr-sf small,.kpi small,.kpi-top small,.bn-cd{font-size:13px!important}
