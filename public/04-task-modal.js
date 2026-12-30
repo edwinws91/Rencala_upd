@@ -50,6 +50,7 @@ function openTask(id,status){
   $('#fProg').value=t?pg(t):0; $('#fPred').value=t?(t.pred||''):'';
   $('#fPred').dataset.taskNum=String(t?t.num:((proj()&&proj().n)||0)+1);
   $('#fPred').dataset.taskId=t?String(t.id):'';
+  renderPredRows(t);
   syncFields();syncTaskModalUI(false);
   if($('#tkAdv'))$('#tkAdv').open=!!($('#fPred').value||$('#fParent').value);
   if(typeof drawTaskRisks==='function')drawTaskRisks(t);
@@ -64,7 +65,7 @@ $("#saveTask").onclick=()=>{
   if(!s||!e){if(typeof window.setTaskTab==='function')window.setTaskTab('detail');return $("#tErr").textContent="Isi tanggal mulai dan selesai dengan format dd/mm/yyyy."}
   if(e<s){if(typeof window.setTaskTab==='function')window.setTaskTab('detail');return $("#tErr").textContent="Tanggal selesai tidak boleh sebelum tanggal mulai."}
   const who=$("#fWho")?$("#fWho").value.trim():(editing?(editing.who||""):"");
-  const v={type,title,stat:$("#fStatus").value,prio:$("#fPrio").value,start:s,end:e,who,parent:type==='phase'?'':$('#fParent').value,pred:$('#fPred').value.replace(/[^A-Za-z0-9,+\- ]/g,''),prog:Math.max(0,Math.min(100,parseInt($('#fProg').value)||0)),note:$('#fNote').value.trim(),chk:CKL.filter(x=>x.t),cm:CMT};
+  const v={type,title,stat:$("#fStatus").value,prio:$("#fPrio").value,start:s,end:e,who,parent:type==='phase'?'':$('#fParent').value,pred:normPred($('#fPred').value),prog:Math.max(0,Math.min(100,parseInt($('#fProg').value)||0)),note:$('#fNote').value.trim(),chk:CKL.filter(x=>x.t),cm:CMT};
   if(type==='phase'){v.pred='';v.prog=0}
   v.status=v.prog>=100?'done':v.prog>0?'doing':'todo';
   v.dur=type==='milestone'?0:Math.max(1,workdays(pd(s),pd(e)));
@@ -702,3 +703,49 @@ $('#view').addEventListener('change',e=>{if(e.target&&e.target.id==='pdF'){PDF=e
   /* pesan error Predecessor: buka Opsi lanjutan agar isiannya terlihat */
   if(adv)new MutationObserver(()=>{if($('#tErr').textContent.includes('Predecessor'))adv.open=true}).observe($('#tErr'),{childList:true,characterData:true,subtree:true});
 })();
+
+/* ---------- Editor predecessor per baris (ala Microsoft Project) ----------
+   #fPred tetap menjadi sumber nilai; baris di bawah hanya cara mengisinya. */
+const PRED_TYPES=[['FS','FS · Selesai–Mulai'],['SS','SS · Mulai–Mulai'],['FF','FF · Selesai–Selesai'],['SF','SF · Mulai–Selesai']];
+let PRED_LIST=[];
+function renderPredRows(t){
+  const box=$('#predRows');if(!box)return;
+  const pid=t?t.pid:S.cur;
+  PRED_LIST=S.tasks.filter(x=>x.pid===pid&&x.type!=='phase'&&x!==t).sort((a,b)=>a.num-b.num);
+  box.innerHTML='';
+  preds({pred:normPred($('#fPred').value)}).forEach(([n,l,y])=>addPredRow(n,y,l));
+  predHint();
+}
+function addPredRow(num,type,lag){
+  const row=document.createElement('div');row.className='pred-row';
+  const known=PRED_LIST.some(x=>x.num===num);
+  row.innerHTML=`<select class='pred-id' aria-label='Aktivitas pendahulu'><option value=''>Pilih aktivitas…</option>${num&&!known?`<option value='${num}'>${num} · (tidak ditemukan)</option>`:''}${PRED_LIST.map(x=>`<option value='${x.num}'>${x.num} · ${esc(x.title)}</option>`).join('')}</select><select class='pred-type' aria-label='Tipe hubungan'>${PRED_TYPES.map(([v,l])=>`<option value='${v}'>${l}</option>`).join('')}</select><label class='pred-lag'><span>Lag (hari kerja)</span><input type='number' step='1' inputmode='numeric'></label><button type='button' class='pred-del' aria-label='Hapus predecessor' title='Hapus'>×</button>`;
+  row.querySelector('.pred-id').value=num||'';
+  row.querySelector('.pred-type').value=type||'FS';
+  row.querySelector('input').value=lag||0;
+  $('#predRows').appendChild(row);
+  return row;
+}
+function syncPred(){
+  const v=[...document.querySelectorAll('#predRows .pred-row')].map(r=>{
+    const n=r.querySelector('.pred-id').value;if(!n)return '';
+    const y=r.querySelector('.pred-type').value,l=parseInt(r.querySelector('input').value,10)||0;
+    return n+(y!=='FS'||l?y:'')+(l?(l>0?'+':'')+l:'');
+  }).filter(Boolean).join(', ');
+  const inp=$('#fPred');
+  if(inp.value!==v){inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}
+  predHint();
+}
+/* Perkiraan tanggal mulai, memakai rumus yang sama dengan penjadwal */
+function predHint(){
+  const el=$('#predHint');if(!el)return;
+  const type=$('#fType').value,s0=pDMY($('#fStart').value),e0=pDMY($('#fEnd').value);
+  const me={type,dur:type==='milestone'?0:(s0!=null&&e0!=null&&e0>=s0?Math.max(1,workdays(s0,e0)):1)};
+  const at=preds({pred:$('#fPred').value}).map(([n,l,y])=>{const p=PRED_LIST.find(x=>x.num===n);return p?pcon(me,p,l,y):null}).filter(x=>x!=null);
+  el.textContent=at.length?'Perkiraan mulai setelah disimpan: '+dmy(nextWork(Math.max(...at))):'Angka lag negatif berarti boleh mulai lebih awal (lead).';
+}
+$('#predAdd').onclick=()=>{const r=addPredRow(0,'FS',0);r.querySelector('.pred-id').focus()};
+$('#predRows').addEventListener('input',syncPred);
+$('#predRows').addEventListener('change',syncPred);
+$('#predRows').addEventListener('click',e=>{const b=e.target.closest('.pred-del');if(b){b.closest('.pred-row').remove();syncPred()}});
+['fStart','fEnd','fType'].forEach(i=>$('#'+i).addEventListener('change',predHint));

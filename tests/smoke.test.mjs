@@ -467,3 +467,12 @@ test('v153: header bersih seragam (Opsi 2) & guard isMobDrawer di 13-digest-moda
   assert.ok(css.includes('overflow-wrap:normal!important'), 'judul proyek HP tidak boleh terpotong di tengah kata');
   assert.ok(css.includes('transform:none!important;height:22px!important'), 'aturan v146 badge Timeline HP tetap harus aman');
 });
+
+test('v156: lag predecessor menerima d/hari dan w/minggu', () => {
+  const src = fs.readFileSync(new URL('../public/01-core-sync.js', import.meta.url), 'utf8');
+  const line = src.split('\n').find(l => l.startsWith('const normPred='));
+  const normPred = new Function('S', line + '; return normPred;')({ par: { work: [1,2,3,4,5] } });
+  assert.strictEqual(normPred('13FS+6d'), '13FS+6');
+  assert.strictEqual(normPred('13FS +1w, 4SS-2 hari'), '13FS +5, 4SS-2');
+  assert.strictEqual(normPred('2, 3SS+1'), '2, 3SS+1');
+});

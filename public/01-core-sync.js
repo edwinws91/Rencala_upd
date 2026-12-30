@@ -689,6 +689,8 @@ const pDMY=s=>{const m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/.exec(s.
 const durTxt=n=>n+' '+'hari';
 const nextWork=t=>{for(let i=0;i<400&&isOff(t);i++)t+=DAY;return t};
 const stepWork=(t,n)=>{const g=n<0?-1:1;for(let i=0,k=Math.abs(n);k>0&&i<4000;i++){t+=g*DAY;if(!isOff(t))k--}return t};
+/* Samakan penulisan lag: "+6d"/"+6 hari" -> "+6", "+1w"/"+1 minggu" -> hari kerja seminggu */
+const normPred=v=>String(v||'').replace(/([+-])\s*(\d+)\s*(minggu|mg|w|hari|hr|d)?(?![a-z0-9])/gi,(m,sg,n,u)=>{const wk=/^(minggu|mg|w)$/i.test(u||'');const k=+n*(wk?((S.par&&S.par.work&&S.par.work.length)||5):1);return k?sg+k:''}).replace(/[^A-Za-z0-9,+\- ]/g,'');
 const preds=t=>String(t.pred||'').split(',').map(x=>/^(\d+)\s*(FS|SS|FF|SF)?\s*([+-]\d+)?$/i.exec(x.trim())).filter(Boolean).map(m=>[+m[1],+(m[3]||0),(m[2]||'FS').toUpperCase()]);
 function pcon(t,p,l,y){const ms=t.type==='milestone';
   if(y==='SS')return stepWork(pd(p.start),l);
@@ -747,7 +749,7 @@ $('#view').addEventListener('focusout',e=>{
     else if(f==='start'){const d=pDMY(v);if(d==null)return bad();t.start=fd(d);if(t.type==='milestone')t.end=t.start}
     else if(f==='end'){const d=pDMY(v),s=pd(t.start);if(d==null||d<s)return bad();t.dur=Math.max(1,workdays(s,d))}
     else if(f==='prog'){const n=parseInt(v);if(isNaN(n))return bad();t.prog=Math.max(0,Math.min(100,n));t.status=t.prog>=100?'done':t.prog>0?'doing':'todo';delete t.sm;applyAuto(t,true)}
-    else if(f==='pred')t.pred=v.replace(/[^A-Za-z0-9,+\- ]/g,'');
+    else if(f==='pred')t.pred=normPred(v);
     NEXT=nxt;DID=1;CM=1;render();CM=0;
   };
   /* sama seperti di popup detail: kalau tanggal berubah dan ada aktivitas turunan, minta konfirmasi dulu */
@@ -786,7 +788,7 @@ function quickAdd(){
   const par=type==='phase'?'':last?(last.type==='phase'?last.id:last.parent||''):'';
   if(par)S.collapsed[par]=false;
   p.n=(p.n||0)+1;
-  S.tasks.push({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1,type,title:name,status:prog>=100?'done':prog>0?'doing':'todo',stat,prio:'sedang',start:fd(s),end:fd(dur>0?stepWork(s,dur-1):s),dur,who:'',prog,pred:type==='phase'?'':g('qaPred').replace(/[^A-Za-z0-9,+\- ]/g,''),parent:par});
+  S.tasks.push({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1,type,title:name,status:prog>=100?'done':prog>0?'doing':'todo',stat,prio:'sedang',start:fd(s),end:fd(dur>0?stepWork(s,dur-1):s),dur,who:'',prog,pred:type==='phase'?'':normPred(g('qaPred')),parent:par});
   {const nt=S.tasks[S.tasks.length-1];if(nt&&nt.stat!=='open')nt.sm=true}
   BOT=1;render();$('#qaName').focus();
 }
