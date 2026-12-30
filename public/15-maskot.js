@@ -451,7 +451,7 @@ function overviewBuddy(){
   const allT=!par&&typeof tasks==='function'?tasks().filter(t=>t.type!=='phase'):[];
   const odList=allT.filter(t=>t.stat!=='done'&&typeof pd==='function'&&typeof today!=='undefined'&&pd(t.end)<today);
   const soonList=allT.filter(t=>t.stat!=='done'&&typeof pd==='function'&&typeof today!=='undefined'&&typeof DAY!=='undefined'&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY);
-  const progVal=par?(st.prog||0):(allT.length&&typeof projProg==='function'?projProg():(st.prog||0));
+  const progVal=par?(st.prog||0):(typeof projectProgress==='function'?projectProgress():(st.prog||0));
   const odCount=par?(st.od||0):odList.length;
   const nTotal=par?(st.n||0):allT.length;
   /* Proyek masih kosong: cukup satu kartu (empty state), tanpa pendamping ganda */
