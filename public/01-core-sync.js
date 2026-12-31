@@ -875,8 +875,9 @@ function eff(t){
   return{s:s0,e:e0,p:pg(t||{})}}
 function syncFields(){
   const ty=$('#fType').value,kids=editing&&S.tasks.some(x=>x.parent===editing.id);
-  const hide={task:[],milestone:['end','prog'],phase:['status','prio','prog','pred','parent'].concat(kids?['start','end']:[])}[ty];
+  const hide={task:[],milestone:['end','prog'],phase:['ms','status','prio','prog','pred','parent'].concat(kids?['start','end']:[])}[ty];
   document.querySelectorAll('#ovTask [data-k]').forEach(l=>l.hidden=hide.includes(l.dataset.k));
+  const sl=document.querySelector('#ovTask [data-k="start"] span');if(sl)sl.textContent=ty==='milestone'?'Tanggal':'Mulai';
   if(ty==='phase'){const er=$('#tErr');if(er&&er.textContent.startsWith('Predecessor melingkar'))er.textContent=''}
 }
 $('#fType').addEventListener('change',syncFields);
