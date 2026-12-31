@@ -112,6 +112,7 @@
 <label class="f"><span>Judul</span><input id="fTitle" maxLength="120"/></label>
 <div class="two"><label class="f" data-k="start"><span>Mulai</span><input id="fStart" placeholder="dd/mm/yyyy" maxLength="10" inputMode="numeric"/></label><label class="f" data-k="end"><span>Selesai</span><input id="fEnd" placeholder="dd/mm/yyyy" maxLength="10" inputMode="numeric"/></label></div>
 <div class="two"><label class="f" data-k="prio"><span>Prioritas</span><select id="fPrio"><option value="tinggi">Tinggi</option><option value="sedang">Sedang</option><option value="rendah">Rendah</option></select></label><label class="f"><span>Tipe</span><select id="fType"><option value="task">Aktivitas</option><option value="milestone">Milestone</option><option value="phase">Fase (ringkasan)</option></select></label></div>
+<label class="f ms-toggle" style="flex-direction:row;align-items:center;gap:8px;margin-top:2px"><input type="checkbox" id="fMs"/><span>Tandai sebagai milestone (durasi 0 hari)</span></label>
 <details class="tk-adv" id="tkAdv"><summary>Opsi lanjutan</summary><div class="two"><label class="f" data-k="parent"><span>Masuk ke fase</span><select id="fParent"></select></label><div class="f pred-field" data-k="pred"><span title="Aktivitas yang harus selesai dulu sebelum aktivitas ini bisa mulai">Predecessor</span><input type="hidden" id="fPred"/><div id="predRows"></div><button type="button" class="btn ghost" id="predAdd">+ Tambah predecessor</button><small class="hint" id="predHint"></small></div></div></details>
 <div class="ov-prog-card" data-k="status">
   <div class="f" style="margin-bottom:10px"><span>Status</span><select id="fStatus" aria-label="Status aktivitas" hidden=""><option value="open">Open</option><option value="prog">On Progress</option><option value="pend">Pending</option><option value="done">Done</option></select><div class="ov-seg" id="fStatSeg"><button type="button" class="ov-seg-btn" data-fs="open">Open</button><button type="button" class="ov-seg-btn" data-fs="prog">On Progress</button><button type="button" class="ov-seg-btn" data-fs="pend">Pending</button><button type="button" class="ov-seg-btn" data-fs="done">Done</button></div></div>
@@ -307,6 +308,7 @@
 </div>
 <div class="exp-inline" id="expDetailWrap" hidden="">
 <div id="expImg" class="exp-img" hidden><label>Format <select id="expImgType"><option value="jpg">JPG</option><option value="png">PNG</option></select></label><label><input type="checkbox" id="expToday" checked> Tampilkan garis “Hari ini”</label></div>
+<div id="expTlWrap" class="exp-stat-f exp-bl-f" hidden><span>Gaya timeline</span><select id="expTlStyle" aria-label="Gaya timeline saat ekspor"><option value="std">Timeline Standar</option><option value="report">Timeline Pelaporan</option></select></div>
 <label><input type="checkbox" id="expShowPhase"/><span>Sertakan fase</span></label>
 <label><input type="checkbox" id="expShowMs"/><span>Sertakan milestone</span></label>
 <label><input type="checkbox" id="expShowStatus" checked/><span>Tampilkan progres &amp; status</span></label>

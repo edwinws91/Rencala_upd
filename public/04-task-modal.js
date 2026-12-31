@@ -45,6 +45,7 @@ function openTask(id,status){
   if($("#fWho"))$("#fWho").value=t?(t.who||""):"";
   $('#fNote').value=t?(t.note||''):'';CKL=t?JSON.parse(JSON.stringify(t.chk||[])):[];CMT=t?JSON.parse(JSON.stringify(t.cm||[])):[];drawCK(); $("#tErr").textContent="";
   $('#fType').value=t?(t.type||'task'):'task';
+  syncMsToggle();
   $('#fParent').innerHTML=`<option value=''>(Tanpa fase)</option>`+tasks().filter(x=>x.type==='phase'&&x!==t).map(x=>`<option value='${x.id}'>${esc(x.title)}</option>`).join('');
   $('#fParent').value=t?(t.parent||''):'';
   $('#fProg').value=t?pg(t):0; $('#fPred').value=t?(t.pred||''):'';
@@ -749,3 +750,6 @@ $('#predRows').addEventListener('input',syncPred);
 $('#predRows').addEventListener('change',syncPred);
 $('#predRows').addEventListener('click',e=>{const b=e.target.closest('.pred-del');if(b){b.closest('.pred-row').remove();syncPred()}});
 ['fStart','fEnd','fType'].forEach(i=>$('#'+i).addEventListener('change',predHint));
+function syncMsToggle(){const c=document.getElementById('fMs'),ty=document.getElementById('fType');if(c&&ty)c.checked=ty.value==='milestone'}
+if(document.getElementById('fMs'))document.getElementById('fMs').addEventListener('change',e=>{const ty=document.getElementById('fType');if(!ty)return;ty.value=e.target.checked?'milestone':'task';ty.dispatchEvent(new Event('change'))});
+if(document.getElementById('fType'))document.getElementById('fType').addEventListener('change',syncMsToggle);

@@ -105,9 +105,9 @@ function addTimelineSlide(pres,P,opts){
 }
 function buildTimelinePPT(P){
   const pres=new PptxGenJS();pres.title='Timeline — '+P.name;pres.author='Rencala';
-  const lyt=calcTimelineLayout(P);
+  const lyt=calcTimelineLayout(P);if(P.tlStyle==='report')lyt.H=7.5;
   pres.defineLayout({name:'TL',width:13.33,height:lyt.H});pres.layout='TL';
-  addTimelineSlide(pres,P,{layout:lyt,pageLabel:'1'});
+  renderTimelineSlide(pres,P,{layout:lyt,pageLabel:'1'});
   return pres;
 }
 function buildPPT(P,mode){
@@ -277,6 +277,7 @@ window.setExpBtnBusy=setExpBtnBusy;
 async function runPpt(mode,expOpts){
   const P=pptData(expOpts);
   if(P)P.noStatus=!(expOpts&&expOpts.showStatus!==false);
+  if(P)P.tlStyle=expOpts&&expOpts.tlStyle==='report'?'report':'std';
   if(!P){toast('Belum ada aktivitas terjadwal untuk diekspor.');return}
   if(P.empty){toast('Tidak ada aktivitas yang cocok dengan kriteria ekspor.');return}
   if(P.lockedTarget){toast('Proyek "'+P.lockedTarget.name+'" sedang terkunci. Buka kuncinya dulu.');return}
@@ -303,7 +304,7 @@ function saveExpPrefs(){
 const _expPref=loadExpPrefs();
 let EXP={blId:null,blTarget:null,root:null,fmt:'ppt-timeline',scope:'parent',childId:'',showPhase:typeof _expPref.showPhase==='boolean'?_expPref.showPhase:false,showMs:typeof _expPref.showMs==='boolean'?_expPref.showMs:false,showStatus:_expPref.showStatus!==false,consMode:_expPref.consMode==='prefix'?'prefix':'header',statFilter:_expPref.statFilter==='open_only'||_expPref.statFilter==='late'?_expPref.statFilter:'all',detailOpen:false};
 function currentExpOpts(){
-  return {root:EXP.root,scope:EXP.scope,childId:EXP.childId,blId:typeof EXP.blId==='string'?EXP.blId:'',showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,showStatus:EXP.showStatus!==false,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'};
+  return {root:EXP.root,tlStyle:EXP.tlStyle==='report'?'report':'std',scope:EXP.scope,childId:EXP.childId,blId:typeof EXP.blId==='string'?EXP.blId:'',showPhase:!!EXP.showPhase,showMs:!!EXP.showMs,showStatus:EXP.showStatus!==false,consMode:EXP.consMode==='prefix'?'prefix':'header',statFilter:EXP.statFilter==='open_only'||EXP.statFilter==='late'?EXP.statFilter:'all'};
 }
 const imgType=()=>$('#expImgType')&&$('#expImgType').value==='png'?'png':'jpg';
 function expBlTarget(){const root=EXP.root,par=root&&(isParent(root)?root:parentOf(root));if(!par)return root||null;const kids=childrenOf(par.id);return kids.find(c=>c.id===EXP.childId)||kids[0]||null}
@@ -326,6 +327,7 @@ function syncExpBaseline(){
   const cur=bls.find(b=>b.id===EXP.blId);
   return {name:cur?(cur.name||'Baseline'):''};
 }
+if($('#expTlStyle'))$('#expTlStyle').onchange=e=>{EXP.tlStyle=e.target.value;EXP.detailOpen=true;syncExportModalUI()};
 if($('#expBaseline'))$('#expBaseline').onchange=e=>{EXP.blId=e.target.value;EXP.detailOpen=true;syncExportModalUI()};
 function syncExportModalUI(){
   const blInfo=syncExpBaseline();
@@ -342,6 +344,8 @@ function syncExportModalUI(){
   if($('#expChildWrap'))$('#expChildWrap').hidden=!showChildSel;
   if($('#expCriteria'))$('#expCriteria').hidden=isPdf;
   if($('#expImg'))$('#expImg').hidden=EXP.fmt!=='png';
+  if($('#expTlWrap'))$('#expTlWrap').hidden=!(EXP.fmt==='png'||EXP.fmt==='ppt-timeline');
+  if($('#expTlStyle'))$('#expTlStyle').value=EXP.tlStyle==='report'?'report':'std';
   const presetKey=(!EXP.showPhase&&!EXP.showMs)?'compact':(EXP.showPhase&&EXP.showMs)?'full':'custom';
   document.querySelectorAll('#expPresets .exp-preset').forEach(b=>b.classList.toggle('on',b.dataset.exppreset===presetKey));
   if($('#expShowPhase'))$('#expShowPhase').checked=!!EXP.showPhase;
@@ -409,7 +413,7 @@ function openExportModal(defaultFmt){
   EXP.root=par||cur;
   EXP.blTarget=null;
   EXP.fmt=defaultFmt||'ppt-timeline';
-  EXP.detailOpen=(EXP.showPhase!==EXP.showMs||EXP.statFilter!=='all'||defaultFmt==='png');
+  EXP.detailOpen=(EXP.showPhase!==EXP.showMs||EXP.statFilter!=='all'||defaultFmt==='png'||defaultFmt==='ppt-timeline');
   if(EXP.fmt!=='png'&&EXP.fmt!=='pdf')loadPptx().catch(()=>{});
   if(par){
     const kids=childrenOf(par.id);
@@ -433,7 +437,7 @@ function openExportModal(defaultFmt){
   if($('#ovExport'))$('#ovExport').classList.add('on');
 }
 window.openExportModal=openExportModal;
-if($('#expFmts'))$('#expFmts').onclick=e=>{const b=e.target.closest('[data-expfmt]');if(!b)return;EXP.fmt=b.dataset.expfmt;if(EXP.fmt==='png')EXP.detailOpen=true;if(EXP.fmt!=='png'&&EXP.fmt!=='pdf')loadPptx().catch(()=>{});syncExportModalUI()};
+if($('#expFmts'))$('#expFmts').onclick=e=>{const b=e.target.closest('[data-expfmt]');if(!b)return;EXP.fmt=b.dataset.expfmt;if(EXP.fmt==='png'||EXP.fmt==='ppt-timeline')EXP.detailOpen=true;if(EXP.fmt!=='png'&&EXP.fmt!=='pdf')loadPptx().catch(()=>{});syncExportModalUI()};
 if($('#expScopes'))$('#expScopes').onclick=e=>{const b=e.target.closest('[data-expscope]');if(!b)return;EXP.scope=b.dataset.expscope;syncExportModalUI()};
 if($('#expChildSel'))$('#expChildSel').onchange=e=>{EXP.childId=e.target.value;syncExportModalUI()};
 if($('#expPresets'))$('#expPresets').onclick=e=>{
@@ -467,3 +471,76 @@ if($('#expGo'))$('#expGo').onclick=()=>{
 if($('#dlExport'))$('#dlExport').onclick=()=>{loadPptx().catch(()=>{});openExportModal('ppt-timeline')};
 
 if($('#expImgType'))$('#expImgType').onchange=()=>syncExportModalUI();
+
+/* ===== Timeline Pelaporan: gaya laporan (label di batang, milestone berlabel di atas/bawah sumbu, Mulai/Selesai, hari ini) ===== */
+function addReportTimelineSlide(pres,P,opts){
+  const D=864e5,MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const pad=n=>String(n).padStart(2,'0'),dm=t=>{const d=new Date(t);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
+  const NAVY='172B4D',ACC='1D4ED8',GREEN='22A06B',RED='C9372C',MUT='475569',AX='94A3B8',GRID='E2E8F0',GREY='B4BCCB',F='Inter';
+  const T=(s,t,x,y,w,h,o)=>s.addText(t,Object.assign({x,y,w,h,margin:0,fontFace:F,valign:'middle',isTextBox:true},o));
+  const B=(s,k,x,y,w,h,c,o)=>s.addShape(k,Object.assign({x,y,w,h,fill:{color:c},line:{color:c,width:0}},o));
+  const L=(s,x,y,w,h,c,wd,dash)=>s.addShape('line',{x,y,w,h,line:{color:c,width:wd,dashType:dash}});
+  const s=pres.addSlide(); s.background={color:'FFFFFF'};
+  const W=13.33,H=7.5,LX=.5,RX=W-.5,GW=RX-LX,a=P.a,b=P.b,span=Math.max(1,b-a),ns=!!P.noStatus,today=P.today;
+  const xo=t=>LX+(t-a)/span*GW;
+  const late=r=>r.stat!=='done'&&r.e<today;
+  const colOf=r=>ns?GREY:r.type==='phase'?NAVY:r.stat==='done'?GREEN:late(r)?RED:ACC;
+  // judul
+  B(s,'rect',0,0,W,.08,ACC);
+  T(s,P.name||'Timeline',LX,.22,GW,.46,{fontSize:22,bold:true,color:NAVY});
+  T(s,`Timeline pelaporan · Progres ${P.prog||0}%${P.bl?' · Baseline: '+P.bl:''} · Per ${dm(today)}`,LX,.7,GW,.28,{fontSize:11,color:MUT});
+  // area milestone (atas & bawah sumbu) + strip bulan + bar
+  const msAll=(P.rows||[]).filter(r=>r.type==='milestone').sort((x,y)=>x.s-y.s);
+  const hasMs=msAll.length>0,axisY=hasMs?2.55:1.75,monthY=axisY+(hasMs?1.32:.42),barsTop=monthY+.36,footY=H-.42,barsBot=footY-.14;
+  const bars=(P.rows||[]).filter(r=>r.type!=='milestone');
+  const maxRows=Math.max(1,Math.floor((barsBot-barsTop)/.22));
+  const shown=bars.slice(0,maxRows), hidden=bars.length-shown.length;
+  const rowH=shown.length?Math.min(.5,(barsBot-barsTop)/shown.length):.22;
+  // sumbu & Mulai/Selesai
+  L(s,LX,axisY,GW,0,AX,1);
+  B(s,'ellipse',LX-.05,axisY-.05,.1,.1,NAVY); B(s,'ellipse',RX-.05,axisY-.05,.1,.1,NAVY);
+  T(s,'Mulai '+dm(P.min),LX,axisY-.34,1.6,.26,{fontSize:8,color:MUT});
+  T(s,'Selesai '+dm(P.max),RX-1.6,axisY-.34,1.6,.26,{fontSize:8,color:MUT,align:'right'});
+  // milestone berlabel: selang-seling atas/bawah, bertumpuk per dua level bila berdekatan
+  const lastX={up:[-99,-99],down:[-99,-99]};
+  msAll.forEach((m,i)=>{
+    const x=xo(m.s),side=i%2?'down':'up',arr=lastX[side];
+    let lv=arr.findIndex(v=>x-v>1.7); if(lv<0)lv=0; arr[lv]=x;
+    const c=ns?GREY:late(m)?RED:NAVY, lw=1.6, lh=.42;
+    const ly=side==='up'?axisY-.3-lv*.5-lh:axisY+.3+lv*.5;
+    L(s,x,side==='up'?ly+lh:axisY,0,side==='up'?axisY-(ly+lh):ly-axisY,AX,.6);
+    B(s,'diamond',x-.09,axisY-.09,.18,.18,c);
+    T(s,m.title.length>26?m.title.slice(0,25)+'…':m.title,x-lw/2,ly,lw,lh-.18,{fontSize:9,bold:true,color:NAVY,align:'center',valign:'bottom'});
+    T(s,dm(m.s),x-lw/2,ly+lh-.18,lw,.18,{fontSize:8,color:MUT,align:'center',valign:'top'});
+  });
+  // strip bulan
+  const d0=new Date(a); d0.setUTCDate(1);
+  for(let t=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),1);t<=b;){
+    const d=new Date(t),x=xo(t),first=d.getUTCMonth()===0||t===Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),1);
+    if(x>=LX-.01&&x<=RX){
+      L(s,x,monthY,0,barsBot-monthY,GRID,.5);
+      T(s,MON[d.getUTCMonth()]+(first?' '+d.getUTCFullYear():''),x+.03,monthY,1.2,.24,{fontSize:8,color:MUT});
+    }
+    t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);
+  }
+  // batang aktivitas (label di dalam batang bila muat, selain itu di kanan batang)
+  shown.forEach((r,i)=>{
+    const y=barsTop+i*rowH,bh=Math.max(.12,Math.min(.3,rowH*.6)),x1=xo(r.s),x2=xo(r.e+D),w=Math.max(.06,x2-x1);
+    const fs=rowH>=.3?9:rowH>=.22?8:7.5,label=r.title+'  ·  '+dm(r.s)+' – '+dm(r.e);
+    B(s,'rect',x1,y+(rowH-bh)/2,w,bh,colOf(r));
+    const inside=label.length*fs*.0075<w-.1;
+    if(inside)T(s,label,x1+.06,y,w-.1,rowH,{fontSize:fs,bold:r.type==='phase',color:r.type==='phase'||!ns&&r.stat!=='done'&&!late(r)?'FFFFFF':NAVY});
+    else T(s,label,x2+.06,y,Math.min(5,label.length*fs*.0075+.2),rowH,{fontSize:fs,color:NAVY});
+  });
+  if(hidden>0)T(s,`… ${hidden} aktivitas lain tidak ditampilkan. Pakai Timeline Standar untuk daftar lengkap.`,LX,barsBot-.2,GW,.2,{fontSize:8,color:MUT});
+  // garis hari ini
+  if(!P.noToday&&today>=a&&today<=b){
+    const x=xo(today);
+    L(s,x,axisY,0,barsBot-axisY,RED,1,'dash');
+    T(s,'Hari ini',x+.06,axisY+.02,1,.2,{fontSize:8,bold:true,color:RED,align:'left'});
+  }
+  // legenda kaki
+  T(s,'Biru: aktivitas · Hijau: selesai · Merah: terlambat · Gelap: fase · ◆ milestone',LX,footY,GW-2.2,.28,{fontSize:9,color:MUT});
+  T(s,'Dicetak '+dm(Date.now()),RX-2.2,footY,2.2,.28,{fontSize:9,color:MUT,align:'right'});
+}
+function renderTimelineSlide(pres,P,opts){return P.tlStyle==='report'?addReportTimelineSlide(pres,P,opts):addTimelineSlide(pres,P,opts)}

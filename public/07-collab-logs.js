@@ -502,9 +502,10 @@
     if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(true,'Menyiapkan gambar…');
     try{
       P.noToday=!!(expOpts&&expOpts.noToday);
+      P.tlStyle=expOpts&&expOpts.tlStyle==='report'?'report':'std';
       const ext=expOpts&&expOpts.imgType==='png'?'png':'jpg';
-      const lyt=calcTimelineLayout(P),pres={sl:null,addSlide(){return this.sl=new Slide()}};
-      addTimelineSlide(pres,P,{layout:lyt,pageLabel:'1'});
+      const lyt=calcTimelineLayout(P),pres={sl:null,addSlide(){return this.sl=new Slide()}};if(P.tlStyle==='report')lyt.H=7.5;
+      renderTimelineSlide(pres,P,{layout:lyt,pageLabel:'1'});
       const cv=await draw(13.33,lyt.H,pres.sl),blob=await new Promise(r=>cv.toBlob(r,ext==='png'?'image/png':'image/jpeg',.95)),fn='Timeline - '+(P.fileBase||safeName())+'.'+ext,
         dl=window.claude&&claude.use?await claude.use('downloads'):null;
       if(dl)await dl.save({filename:fn,data:blob});
