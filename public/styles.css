@@ -8538,9 +8538,12 @@ header .title-row .more-btn .hcaret{display:none!important}
   .tl-left .c-st input,.tl-left .c-en input,.tl-left .c-dur input,.tl-left .c-pc input{min-height:44px!important}
 }
 
-/* v164: baris milestone, kotak dan teks sejajar */
-#ovTask label.f.ms-toggle{display:flex;flex-direction:row;align-items:flex-start;gap:10px;padding:8px 0;cursor:pointer}
+/* v165: baris milestone mengikuti gaya kolom input */
+#ovTask label.f.ms-toggle{display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 12px;border:1px solid #D7DEE8;border-radius:8px;background:#FAFBFD;cursor:pointer;transition:border-color .15s,background .15s}
 #ovTask label.f.ms-toggle[hidden]{display:none}
-#ovTask label.f.ms-toggle input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:1px 0 0;padding:0;box-shadow:none;accent-color:#1D4ED8}
-#ovTask label.f.ms-toggle span{margin:0;font-size:14px;font-weight:600;line-height:20px;color:var(--text)}
+#ovTask label.f.ms-toggle:has(input:checked){border-color:#1D4ED8;background:#EFF4FF}
+#ovTask label.f.ms-toggle input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:0;padding:0;border:1.5px solid #B6C2D4;border-radius:5px;background:#fff center/12px no-repeat;box-shadow:none;cursor:pointer}
+#ovTask label.f.ms-toggle input[type=checkbox]:checked{border-color:#1D4ED8;background-color:#1D4ED8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#ovTask label.f.ms-toggle input[type=checkbox]:focus-visible{outline:2px solid #2684FF;outline-offset:2px}
+#ovTask label.f.ms-toggle span{margin:0;font-size:13px;font-weight:600;line-height:18px;color:var(--text)}
 #ovTask label.f.ms-toggle small{display:block;font-size:12px;font-weight:400;color:#64748B}
