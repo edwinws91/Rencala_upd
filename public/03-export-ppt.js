@@ -615,7 +615,7 @@ function addReportTimelineSlide(pres,P,opts){
     B(s,'rect',fx,edge+.06,.68,.2,TODAY);
     T(s,'Hari ini',fx,edge+.06,.68,.2,{fontSize:8,bold:true,color:'FFFFFF',align:'center'});
   }
-  const lost=ms.filter(o=>o.lv<0).length;
+  const lost=ms.filter(o=>o.d<0).length;
   if(hidden||lost)T(s,`${hidden?hidden+' aktivitas':''}${hidden&&lost?' dan ':''}${lost?lost+' label milestone':''} tidak ditampilkan. Pakai Timeline Standar untuk daftar lengkap.`,.45,footY-.2,W-.9,.2,{fontSize:8,color:MUT});
   T(s,(ns?'Biru: aktivitas':'Biru: aktivitas · Abu: selesai · Merah muda: terlambat')+' · Abu tua: fase · ◆ milestone'+(P.bl?' · Panah merah: mundur dari baseline, hijau: lebih cepat':''),.45,footY,W-3.4,.28,{fontSize:9,color:MUT});
   T(s,'Dicetak '+dm(Date.now()),W-2.65,footY,2.2,.28,{fontSize:9,color:MUT,align:'right'});
