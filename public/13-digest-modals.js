@@ -480,8 +480,20 @@ try{
       else f++;
     });
     render();
-    toast(`${d} aktivitas digeser ${n>0?'+':''}${n} hari kerja${f?', '+f+' ikut lewat predecessor':''}. Tekan Ctrl+Z untuk membatalkan.`);
+    const msg=`${d} aktivitas digeser ${n>0?'+':''}${n} hari kerja${f?', '+f+' ikut lewat predecessor':''}`;
+    if(typeof window.showUndoBar==='function')window.showUndoBar(msg);else toast(msg+'. Tekan Ctrl+Z untuk membatalkan.');
   };
+  window.updateShiftPreview=function(){
+    const inp=document.getElementById('bkShiftN'),btn=document.getElementById('bkShiftGo');
+    if(!inp||!btn)return;
+    let box=document.getElementById('bkShiftPreview');
+    if(!box){box=document.createElement('p');box.id='bkShiftPreview';box.setAttribute('aria-live','polite');box.style.cssText='margin:6px 0 8px;font-size:12px;color:#475569;line-height:1.4';btn.parentNode.insertBefore(box,btn)}
+    const n=parseInt(inp.value,10),sel=tasks().filter(t=>t.type!=='phase'&&BULK_SEL.has(t.id));
+    if(!n||!sel.length){box.textContent=sel.length?'Isi jumlah hari kerja (bukan nol).':'Pilih aktivitas dulu untuk melihat pratinjau.';return}
+    const K=shiftKinds(sel);let d=0,f=0;K.forEach(({k})=>{if(k==='start'||k==='lag')d++;else f++});
+    box.textContent=`${d} aktivitas akan bergeser ${n>0?'+':''}${n} hari kerja`+(f?` · ${f} ikut lewat predecessor`:'')+'.';
+  };
+  if(!window.__shiftPreviewBound){window.__shiftPreviewBound=true;document.addEventListener('input',e=>{if(e.target&&e.target.id==='bkShiftN'&&window.updateShiftPreview)window.updateShiftPreview()});document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-bksh]'))setTimeout(()=>window.updateShiftPreview&&window.updateShiftPreview(),0)})}
   window.bulkDeleteSelected=async function(){
     try{if(typeof ROLE!=='undefined'&&ROLE.canEdit&&!ROLE.canEdit(S.cur))return toast('Mode lihat saja. Tidak bisa hapus massal.')}catch(_){}
     if(!BULK_SEL.size)return toast('Pilih minimal satu aktivitas dulu.');

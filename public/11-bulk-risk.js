@@ -207,6 +207,7 @@ function bulkSyncUI(){
     sh.disabled=n===0;
     sh.textContent=n>0?`Geser ${n} aktivitas`:'Geser tanggal';
   }
+  if(typeof window.updateShiftPreview==='function')window.updateShiftPreview();
   const dl=document.getElementById('bkDel');if(dl)dl.disabled=n===0;
   if(n===0){
     document.querySelectorAll('#bulkBar .tl-pop-wrap.open').forEach(w=>{

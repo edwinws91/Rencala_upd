@@ -378,6 +378,7 @@
     el.querySelector('button').onclick=()=>{try{undo(false)}catch(e){}hide()};
     document.body.appendChild(el);requestAnimationFrame(()=>el&&el.classList.add('on'));tm=setTimeout(hide,6000);
   }
+  window.showUndoBar=show;
   try{last=H.length}catch(e){}
   function checkUndo(){try{
     const n=H.length;if(n<=last){last=n;return}

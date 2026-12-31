@@ -1098,7 +1098,7 @@ function parentTimeline(p){
   const ob=$('#tl'),sk=ob&&!RESET?[ob.scrollLeft,ob.scrollTop]:null,Z=S.zoom||'day',FIT=S.fitAll==null?true:!!S.fitAll,RH=ROWH(),LW=curLW();
   const st=parentStats(p),kids=st.children;
   if(!kids.length){
-    $('#view').innerHTML=`<div class='empty'><h3>Belum ada Child Project di ${esc(p.name)}</h3><p>Tambahkan Child Project terlebih dahulu untuk melihat Consolidated Gantt Chart.</p><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div>`;
+    $('#view').innerHTML=`<div class='empty'><h3>Belum ada Child Project di ${esc(p.name)}</h3><p>Tambahkan Child Project terlebih dahulu untuk melihat Consolidated Gantt Chart.</p><p style='font-size:12px;color:#64748B'>Child Project adalah proyek di bawah Parent. Setiap Child punya aktivitas dan jadwalnya sendiri, lalu digabung di sini.</p><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div>`;
     return;
   }
   const cRows=[],childRows=[],ef={};let minD=Infinity,maxD=-Infinity;
@@ -1207,6 +1207,7 @@ function emptyTimelineHTML(){
   return `<section class="tl-empty" role="status" style="margin:32px auto;max-width:480px;padding:24px;text-align:center;border:1px dashed #CBD5E1;border-radius:14px;background:#fff">
     <h3 style="margin:0 0 6px;font-size:16px;color:#0F172A">Belum ada aktivitas di proyek ini</h3>
     <p style="margin:0 0 14px;font-size:13px;color:#475569;line-height:1.5">Tambahkan aktivitas pertama. Setiap aktivitas punya tanggal, durasi, dan predecessor, lalu muncul otomatis di Gantt.</p>
+    <p style="margin:0 0 14px;font-size:12px;color:#64748B;line-height:1.5">Setelah ada aktivitas, kontrol zoom (Hari, Minggu, Bulan, Fit semua) dan mode Split / Grafik / Daftar muncul di atas Gantt.</p>
     ${act}
   </section>`;
 }
