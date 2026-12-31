@@ -546,6 +546,15 @@ document.getElementById('view').addEventListener('click',e=>{
   else if(f==='clear'){KB_WHO='';KB_HI=KB_LATE=false}
   renderLite();
 });
+function emptyBoardHTML(){
+  const ro=document.body.classList.contains('ro');
+  const act=ro?'<p style="margin:0;font-size:13px;color:#64748B">Anda hanya bisa melihat. Minta editor untuk menambahkan aktivitas.</p>':'<button type="button" class="btn primary" onclick="var a=document.getElementById(\'addTask\');if(a)a.click()">+ Tambah aktivitas pertama</button>';
+  return `<section class="kb-empty-proj" role="status" style="margin:32px auto;max-width:480px;padding:24px;text-align:center;border:1px dashed #CBD5E1;border-radius:14px;background:#fff">
+    <h3 style="margin:0 0 6px;font-size:16px;color:#0F172A">Papan Kanban masih kosong</h3>
+    <p style="margin:0 0 14px;font-size:13px;color:#475569;line-height:1.5">Kanban menampilkan aktivitas per status (Open, On Progress, Pending, Done). Tambahkan aktivitas pertama, lalu geser kartunya antar kolom.</p>
+    ${act}
+  </section>`;
+}
 function board(){
   const T=tasks(),PH={},RKM=typeof rkByTask==='function'?rkByTask(proj()):{};
   T.filter(t=>t.type==='phase').sort(byOrd).forEach((t,i)=>PH[t.id]={n:t.title,c:COLORS[i%COLORS.length]});
@@ -576,6 +585,7 @@ function board(){
   const keyG=t=>KB_GRP==='ph'?(PH[t.parent]?PH[t.parent].n:'Tanpa fase'):KB_GRP==='who'?(whoOf(t)||'Belum ada PIC'):'';
   const lanes=KB_GRP?[...new Set(T.filter(t=>cols.some(c=>c.L.includes(t))).map(keyG))]:[''];
   if(!lanes.length)lanes.push('');
+  if(!T.some(t=>t.type!=='phase'&&t.type!=='milestone')){$('#view').innerHTML=emptyBoardHTML();return}
   $("#view").innerHTML=mobBar+tools+lanes.map(k=>(KB_GRP&&k?`<h4 class="kb-lane">${esc(k)}</h4>`:'')+`<div class="board">`+cols.map(({s,L:all})=>{
     const L=KB_GRP?all.filter(t=>keyG(t)===k):all,hide=KB_MOB_COL!=='all'&&KB_MOB_COL!==s;
     return `<div class="col${hide?' kb-hide':''}${KB_MOB_COL==='all'&&tot&&!L.length?' kb-empty':''}" data-s="${s}"><h3><i class="kd" style="background:${SC[s]}"></i>${ST[s]}<span class="cnt">${L.length}</span></h3>${L.map(card).join("")||'<div class="kc-empty">Belum ada aktivitas</div>'}${KB_GRP?'':`<button type="button" class="addcard" data-add="${s}">+ Aktivitas</button>`}</div>`}).join("")+`</div>`).join('');

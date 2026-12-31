@@ -8538,3 +8538,9 @@ header .title-row .more-btn .hcaret{display:none!important}
 .l2 .tl-left{grid-template-columns:54px 1fr 96px 96px 56px 96px}
 .tl.bulk-on .l3 .tl-left{grid-template-columns:64px 1fr 52px 96px 96px 56px 46px 96px}
 .tl.bulk-on .l2 .tl-left{grid-template-columns:64px 1fr 96px 96px 56px 96px}
+
+/* revisi: target sentuh tabel Timeline di HP minimal 44px */
+@media (max-width:760px){
+  .tl-left input[type=checkbox],.tl-left .bk-chk{width:24px!important;height:24px!important;min-width:24px;min-height:24px}
+  .tl-left .c-st input,.tl-left .c-en input,.tl-left .c-dur input,.tl-left .c-pc input{min-height:44px!important}
+}

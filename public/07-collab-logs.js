@@ -510,6 +510,7 @@
       if(dl)await dl.save({filename:fn,data:blob});
       else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
       if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(false);
+      toast('Berhasil diunduh: '+fn);
     }catch(e){
       if(typeof window.setExpBtnBusy==='function')window.setExpBtnBusy(false);
       if(!(e&&e.code==='declined'))toast('Gagal mengekspor gambar. Silakan coba lagi.');

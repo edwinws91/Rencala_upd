@@ -287,6 +287,7 @@ async function runPpt(mode,expOpts){
       dl=window.claude&&claude.use?await claude.use('downloads'):null;
     if(dl)await dl.save({filename:fn,data:await pres.write({outputType:'blob'})});else await pres.writeFile({fileName:fn});
     setExpBtnBusy(false);
+    toast('Berhasil diunduh: '+fn);
   }catch(e){
     setExpBtnBusy(false);
     if(!(e&&e.code==='declined'))toast('Gagal mengekspor PPT. Silakan coba lagi.');
