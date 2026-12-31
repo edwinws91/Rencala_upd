@@ -8563,3 +8563,13 @@ header .title-row .more-btn .hcaret{display:none!important}
 .mk-mhead .mk-tipdots button.on{width:26px}
 .mk-mhead .mk-tipdots button.on::after{width:18px;background:#1D4ED8}
 .mk-mhead.is-cala .mk-tipdots button.on::after{background:#047857}
+
+/* v170: kotak bantuan dialog seukuran banner halaman (tinggi 146px, maskot 3:4) */
+.ov .mk-mhead{min-height:146px;align-items:stretch;gap:16px;padding:0 16px 0 8px}
+.ov .mk-mhead .mk-face{width:102px!important;height:136px!important;aspect-ratio:3/4;align-self:flex-end}
+.ov .mk-mhead .mk-face img{object-fit:contain;object-position:bottom center}
+.ov .mk-mhead .mk-mhtx{display:flex;flex-direction:column;justify-content:center;align-self:stretch;padding:14px 0 8px;font-size:14px;line-height:1.5}
+.ov .mk-mhead .mk-mhtx b{font-size:13px;margin-bottom:4px}
+.ov .mk-mhead .mk-mhtx strong{font-size:16px;line-height:1.35;margin-bottom:2px}
+.ov .mk-mhead .mk-tipdots{margin-top:8px}
+@media (max-width:420px){.ov .mk-mhead{gap:10px;padding-right:12px}.ov .mk-mhead .mk-face{width:84px!important;height:112px!important}}
