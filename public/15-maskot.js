@@ -791,48 +791,69 @@ function adminBuddy(){
 }
 
 const MODAL_TIPS=[
-  ['#ovRisk','renca','renca-catat','Renca',[
-    ['Jenis','Risiko belum terjadi. Isu sudah terjadi dan perlu ditangani.'],
-    ['Dampak','Pilih seberapa besar pengaruhnya ke jadwal atau hasil proyek.'],
-    ['Uraian','Tulis singkat dan jelas, misalnya “Server UAT belum siap”.'],
-    ['Tindak lanjut','Tulis langkah yang akan dilakukan.'],
-    ['PIC & target','Tentukan satu penanggung jawab dan tanggal target selesai.'],
-    ['Aktivitas terkait','Hubungkan ke aktivitas yang terdampak, kalau ada.']
-  ],'h3'],
-  ['#ovProj','renca','renca-semangat','Renca',[
-    ['ID proyek','Beri Project ID dan CR ID yang unik supaya mudah dipantau.'],
-    ['PIC','Isi nama penanggung jawab proyek.'],
-    ['Template','Pilih template untuk mulai dari susunan aktivitas siap pakai.']
-  ],'h3'],
-  ['#ovEdReq','cala','cala-tablet','Cala','Isi nama dan alasan singkat agar Admin lebih cepat menyetujui permintaan editmu.','h3'],
-  ['#ovViewReq','cala','cala-panduan','Cala','Cantumkan nama yang dikenali tim supaya akses lihat proyek bisa segera dibuka.','h3'],
-  ['#ovAdminLogin','renca','renca-kunci','Renca','Area khusus Admin untuk mengatur visibilitas, kode akses, dan keamanan proyek.','h3'],
-  ['#ovExport','cala','cala-unduh','Cala','Pilih format laporan dan opsi tampilan yang paling pas sebelum dibagikan.','h3'],
-  ['#ovPrint','renca','renca-catat','Renca','Cek pratinjau agar orientasi halaman dan kolom tabel sudah rapi saat dicetak.','h3'],
-  ['#ovDigest','cala','cala-diskusi','Cala','Ringkasan mingguan siap ditempel ke WhatsApp, Email, atau Teams.','.gs-bar'],
-  ['#ovName','renca','renca-sapa','Renca','Pakai nama panggilan yang jelas supaya riwayat perubahan tim mudah dilacak.','h3'],
   ['#ovTask','cala','cala-panduan','Cala',[
     ['Judul','Tulis pekerjaan yang spesifik, misalnya “Buat CR Form”.'],
-    ['Tanggal','Isi Mulai dan Selesai. Durasi dihitung mengikuti hari kerja di kalender proyek.'],
-    ['Prioritas','Pilih Tinggi untuk pekerjaan yang paling perlu didahulukan.'],
-    ['Milestone','Centang untuk penanda capaian penting yang cukup satu tanggal.'],
-    ['Opsi lanjutan','Masukkan aktivitas ke fase dan pilih predecessor, yaitu yang harus selesai dulu.'],
-    ['Status & progres','Perbarui keduanya. Status Done mengisi progres menjadi 100%.'],
-    ['PIC & catatan','Isi nama penanggung jawab. Catatan dipakai untuk konteks tambahan.']
+    ['Tanggal','Durasi dihitung dari hari kerja di kalender proyek.'],
+    ['Prioritas','Pilih Tinggi untuk pekerjaan yang harus didahulukan.'],
+    ['Milestone','Centang untuk capaian penting pada satu tanggal.'],
+    ['Opsi lanjutan','Atur fase dan aktivitas yang harus selesai dulu.'],
+    ['Status & progres','Status Done mengisi progres menjadi 100%.'],
+    ['PIC & catatan','Isi penanggung jawab dan konteks tambahan.']
+  ],'h3'],
+  ['#ovRisk','renca','renca-catat','Renca',[
+    ['Jenis','Risiko belum terjadi. Isu sudah terjadi.'],
+    ['Dampak','Nilai pengaruhnya ke jadwal atau hasil proyek.'],
+    ['Uraian','Tulis singkat, misalnya “Server UAT belum siap”.'],
+    ['Tindak lanjut','Tulis langkah yang akan dilakukan.'],
+    ['PIC & target','Tentukan penanggung jawab dan tanggal target.'],
+    ['Aktivitas terkait','Hubungkan ke aktivitas yang terdampak.']
+  ],'h3'],
+  ['#ovProj','renca','renca-semangat','Renca',[
+    ['ID proyek','Beri Project ID dan CR ID yang unik.'],
+    ['PIC','Isi nama penanggung jawab proyek.'],
+    ['Template','Pilih template untuk susunan aktivitas siap pakai.']
+  ],'h3'],
+  ['#ovProjInfo','renca','renca-sapa','Renca',[
+    ['Identitas','Isi nama, Project ID, dan CR ID proyek.'],
+    ['PIC & prioritas','Tentukan penanggung jawab dan tingkat prioritas.'],
+    ['Deskripsi','Ringkas ruang lingkup proyek.']
   ],'h3'],
   ['#ovShift','renca','renca-catat','Renca',[
     ['Jumlah hari','Dihitung hari kerja. Angka negatif memajukan jadwal.'],
-    ['Cakupan','Pilih semua aktivitas atau mulai dari urutan tertentu.'],
+    ['Cakupan','Pilih semua aktivitas atau dari urutan tertentu.'],
     ['Predecessor','Aktivitas yang terhubung bisa ikut bergeser.']
   ],'h3'],
   ['#ovVer','cala','cala-tablet','Cala',[
     ['Baseline','Simpan baseline sebelum mengubah jadwal.'],
-    ['Pembanding','Baseline dipakai untuk melihat jadwal yang bergeser dari rencana.']
+    ['Pembanding','Lihat jadwal yang bergeser dari rencana.']
   ],'h3'],
-  ['#ovProjInfo','renca','renca-sapa','Renca',[
-    ['Identitas','Isi nama, Project ID, dan CR ID supaya proyek mudah dicari.'],
-    ['PIC & prioritas','Tentukan penanggung jawab dan tingkat prioritas proyek.'],
-    ['Deskripsi','Ringkas ruang lingkupnya. Catatan bisa diisi kendala atau referensi.']
+  ['#ovExport','cala','cala-unduh','Cala',[
+    ['Format','Pilih format laporan yang sesuai kebutuhan.'],
+    ['Opsi tampilan','Cek pilihan tampilan sebelum dibagikan.']
+  ],'h3'],
+  ['#ovPrint','renca','renca-catat','Renca',[
+    ['Pratinjau','Cek orientasi halaman sebelum dicetak.'],
+    ['Kolom tabel','Pastikan semua kolom terlihat rapi.']
+  ],'h3'],
+  ['#ovDigest','cala','cala-diskusi','Cala',[
+    ['Ringkasan','Ringkasan mingguan proyek siap dibagikan.'],
+    ['Bagikan','Tempel ke WhatsApp, Email, atau Teams.']
+  ],'.gs-bar'],
+  ['#ovEdReq','cala','cala-tablet','Cala',[
+    ['Nama','Isi nama yang dikenali Admin.'],
+    ['Alasan','Alasan singkat membantu Admin menyetujui.']
+  ],'h3'],
+  ['#ovViewReq','cala','cala-panduan','Cala',[
+    ['Nama','Cantumkan nama yang dikenali tim.'],
+    ['Akses lihat','Permintaanmu perlu disetujui lebih dulu.']
+  ],'h3'],
+  ['#ovAdminLogin','renca','renca-kunci','Renca',[
+    ['Area Admin','Khusus untuk Admin Rencala.'],
+    ['Pengaturan','Atur visibilitas, kode akses, dan keamanan.']
+  ],'h3'],
+  ['#ovName','renca','renca-sapa','Renca',[
+    ['Nama panggilan','Pakai nama yang jelas dan dikenali tim.'],
+    ['Riwayat','Nama ini tercatat di riwayat perubahan.']
   ],'h3']
 ];
 /* pose yang hanya dimiliki satu tokoh, diganti pose lain untuk tokoh satunya */

@@ -8573,3 +8573,6 @@ header .title-row .more-btn .hcaret{display:none!important}
 .ov .mk-mhead .mk-mhtx strong{font-size:16px;line-height:1.35;margin-bottom:2px}
 .ov .mk-mhead .mk-tipdots{margin-top:8px}
 @media (max-width:420px){.ov .mk-mhead{gap:10px;padding-right:12px}.ov .mk-mhead .mk-face{width:84px!important;height:112px!important}}
+
+/* v171: tinggi kotak bantuan sama di semua dialog, mengikuti Proyek baru */
+.ov .mk-mhead{height:146px;flex:0 0 auto}
