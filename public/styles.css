@@ -8548,9 +8548,18 @@ header .title-row .more-btn .hcaret{display:none!important}
 #ovTask label.f.ms-toggle span{margin:0;font-size:13px;font-weight:600;line-height:18px;color:var(--text)}
 #ovTask label.f.ms-toggle small{display:block;font-size:12px;font-weight:400;color:#64748B}
 
-/* v168: tips bergeser di kotak bantuan dialog */
+/* v169: kotak bantuan dialog ringkas, tips berganti sendiri dengan titik */
+#ovTask .mk-mhead,.ov .mk-mhead{min-height:0;gap:12px;padding:8px 14px 0 8px}
+.ov .mk-mhead .mk-face{width:66px!important;align-self:flex-end}
+.ov .mk-mhead .mk-mhtx{font-size:13px;line-height:1.45;padding:2px 0 10px}
+.mk-mhead .mk-mhtx>span{display:grid}
+.mk-mhead .mk-tip{grid-area:1/1;visibility:hidden}
+.mk-mhead .mk-tip.on{visibility:visible}
+.mk-mhead .mk-mhtx>span:not(:has(.mk-tip)){display:block}
 .mk-mhead .mk-mhtx strong{display:block;color:var(--text)}
-.mk-mhead .mk-mhtx>span{display:block;min-height:5.6em}
-.mk-mhead .mk-tipnav{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:8px}
-.mk-mhead .mk-tipnav button{width:32px;height:32px;padding:0;border:1px solid #D7DEE8;border-radius:8px;background:#fff;color:var(--text);font-size:18px;line-height:1;cursor:pointer}
-.mk-mhead .mk-tipnav small{font-size:12px;color:#64748B;min-width:28px;text-align:center}
+.mk-mhead .mk-tipdots{display:flex;justify-content:flex-end;margin-top:4px}
+.mk-mhead .mk-tipdots button{position:relative;width:14px;min-width:0;min-height:0;height:18px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer}
+.mk-mhead .mk-tipdots button::after{content:"";position:absolute;left:4px;top:6px;width:6px;height:6px;border-radius:3px;background:#CBD5E1;transition:width .2s}
+.mk-mhead .mk-tipdots button.on{width:26px}
+.mk-mhead .mk-tipdots button.on::after{width:18px;background:#1D4ED8}
+.mk-mhead.is-cala .mk-tipdots button.on::after{background:#047857}

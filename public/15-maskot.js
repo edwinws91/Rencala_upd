@@ -838,21 +838,35 @@ const MODAL_TIPS=[
 /* pose yang hanya dimiliki satu tokoh, diganti pose lain untuk tokoh satunya */
 const POSE_GANTI={renca:{panduan:'sapa',tablet:'catat',unduh:'semangat'},cala:{kunci:'catat'}};
 const poseUntuk=(who,pose)=>{const p=pose.slice(pose.indexOf('-')+1);return who+'-'+(POSE_GANTI[who][p]||p)};
-/* tips per isian: mulai acak, bisa digeser dengan tombol atau usapan */
+/* tips per isian: mulai acak, ganti sendiri tiap 5 detik, titik atau usapan untuk pindah */
 function geserTips(strip,isi,tips){
-  let i=Math.floor(Math.random()*tips.length),x0=null;
-  const nav=document.createElement('div');nav.className='mk-tipnav';
-  nav.innerHTML="<button type='button' aria-label='Tips sebelumnya'>‹</button><small></small><button type='button' aria-label='Tips berikutnya'>›</button>";
-  const no=nav.querySelector('small'),[prev,next]=nav.querySelectorAll('button');
+  let i=Math.floor(Math.random()*tips.length),x0=null,timer=0,tahan=false;
+  strip.classList.add('has-tips');
+  /* semua tips ditumpuk di satu sel supaya tinggi kotak tidak berubah saat berganti */
+  const item=tips.map(([judul,teks])=>{
+    const d=document.createElement('span'),h=document.createElement('strong');
+    d.className='mk-tip';h.textContent=judul;d.append(h,teks);isi.appendChild(d);return d;
+  });
+  const nav=document.createElement('div');nav.className='mk-tipdots';
+  const titik=tips.map((t,n)=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Tips '+t[0]);
+    b.onclick=()=>{tampil(n);jalan()};nav.appendChild(b);return b;
+  });
   const tampil=n=>{
     i=(n+tips.length)%tips.length;
-    const judul=document.createElement('strong');judul.textContent=tips[i][0];
-    isi.textContent=tips[i][1];isi.prepend(judul);no.textContent=(i+1)+'/'+tips.length;
+    item.forEach((d,k)=>d.classList.toggle('on',k===i));
+    titik.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'true':'false')});
   };
-  prev.onclick=()=>tampil(i-1);next.onclick=()=>tampil(i+1);
+  const jalan=()=>{
+    clearInterval(timer);
+    timer=setInterval(()=>{if(!strip.isConnected)return clearInterval(timer);if(!tahan)tampil(i+1)},5000);
+  };
+  /* berhenti sebentar selama kotak disorot, supaya sempat dibaca */
+  strip.addEventListener('mouseenter',()=>{tahan=true});
+  strip.addEventListener('mouseleave',()=>{tahan=false});
   strip.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-  strip.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)tampil(i+(d<0?1:-1))});
-  isi.parentNode.appendChild(nav);tampil(i);
+  strip.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40){tampil(i+(d<0?1:-1));jalan()}});
+  isi.parentNode.appendChild(nav);tampil(i);jalan();
 }
 function modalDecor(){
   for(const [sel,,pose,,msg,anchorSel] of MODAL_TIPS){
