@@ -390,9 +390,18 @@ css.textContent+=`
 @media(prefers-reduced-motion:reduce){.mk-buddy-ava .mk-face,.mk-buddy-ava.pop .mk-face,.mk-pulse{animation:none!important;transition:none!important}}
 @media print{.mk-buddy,.mk-buddy-pill{display:none!important}}`;
 
+const slideTerakhir={};
+function tokohSlide(id,idx,who){
+  const l=slideTerakhir[id];
+  if(!l)slideTerakhir[id]={idx,who};
+  else if(l.idx!==idx)slideTerakhir[id]={idx,who:l.who==='cala'?'renca':'cala'};
+  return slideTerakhir[id].who;
+}
 function buildBuddyDOM(opts){
   const {id,who,tone,tag,mood,title,sub,acts,count,activeIdx,onAva,onDot,onHide,pop}=opts;
-  const name=who==='cala'?'Cala':'Renca';
+  /* banner halaman: tiap pindah slide, tokohnya berganti. Slide proyek terkunci tetap Renca. */
+  const tokoh=count>1&&mood!=='lock'?tokohSlide(id,activeIdx,who):who;
+  const name=tokoh==='cala'?'Cala':'Renca';
   const el=document.createElement('section');
   el.className=`mk-buddy is-${tone}`;
   el.id=id;
@@ -400,8 +409,8 @@ function buildBuddyDOM(opts){
   const dotsHtml=count>1?`<div class="mk-buddy-dots" role="tablist" aria-label="Pilih catatan">${Array.from({length:count},(_,i)=>`<button type="button" class="mk-bdot${i===activeIdx?' on':''}" data-mkdot="${i}" aria-label="Catatan ${i+1} dari ${count}" aria-selected="${i===activeIdx}"></button>`).join('')}</div>`:'';
   const actsHtml=(acts||[]).map((a,i)=>`<button type="button" class="mk-bact${a.pri?' pri':''}" data-mkact="${i}">${escMk(a.label)}</button>`).join('');
   const avaInner=count>1&&onAva
-    ?`<button type="button" class="mk-buddy-ava is-click${pop?' pop':''}" data-mkava="1" title="${tapVerb()} untuk melihat catatan berikutnya" aria-label="Catatan berikutnya dari ${name}">${face(poseFor(who,mood),108)}</button>`
-    :`<div class="mk-buddy-ava${pop?' pop':''}" aria-hidden="true">${face(poseFor(who,mood),108)}</div>`;
+    ?`<button type="button" class="mk-buddy-ava is-click${pop?' pop':''}" data-mkava="1" title="${tapVerb()} untuk melihat catatan berikutnya" aria-label="Catatan berikutnya dari ${name}">${face(poseFor(tokoh,mood),108)}</button>`
+    :`<div class="mk-buddy-ava${pop?' pop':''}" aria-hidden="true">${face(poseFor(tokoh,mood),108)}</div>`;
   el.innerHTML=`${avaInner}
     <div class="mk-buddy-body">
       <div class="mk-buddy-top"><span class="mk-buddy-name">${name}</span><span class="mk-buddy-tag">${escMk(tag)}</span></div>
@@ -859,6 +868,17 @@ const MODAL_TIPS=[
 /* pose yang hanya dimiliki satu tokoh, diganti pose lain untuk tokoh satunya */
 const POSE_GANTI={renca:{panduan:'sapa',tablet:'catat',unduh:'semangat'},cala:{kunci:'catat'}};
 const poseUntuk=(who,pose)=>{const p=pose.slice(pose.indexOf('-')+1);return who+'-'+(POSE_GANTI[who][p]||p)};
+/* maskot berganti acak tiap pindah slide; semua pose ini tersedia untuk Renca dan Cala */
+const POSE_ACAK=['catat','diskusi','sapa','semangat','cari','kopi','tunjuk'];
+function gantiMaskot(strip){
+  const lama=strip.querySelector('.mk-face'),asal=lama.querySelector('img').getAttribute('src');
+  let who,nama;
+  do{who=randWho();nama=who+'-'+POSE_ACAK[Math.floor(Math.random()*POSE_ACAK.length)]}while(asal==='/'+nama+'.webp');
+  lama.outerHTML=face(nama,48);
+  strip.classList.toggle('is-cala',who==='cala');
+  strip.querySelector('.mk-mhtx>b').textContent=who==='cala'?'Cala':'Renca';
+  gerak(strip.querySelector('.mk-face'));
+}
 /* tips per isian: mulai acak, ganti sendiri tiap 5 detik, titik atau usapan untuk pindah */
 function geserTips(strip,isi,tips){
   let i=Math.floor(Math.random()*tips.length),x0=null,timer=0,tahan=false;
@@ -873,8 +893,11 @@ function geserTips(strip,isi,tips){
     const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Tips '+t[0]);
     b.onclick=()=>{tampil(n);jalan()};nav.appendChild(b);return b;
   });
+  let awal=true;
   const tampil=n=>{
     i=(n+tips.length)%tips.length;
+    if(!awal)gantiMaskot(strip);
+    awal=false;
     item.forEach((d,k)=>d.classList.toggle('on',k===i));
     titik.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'true':'false')});
   };

@@ -76,3 +76,15 @@ test('pendamping dialog acak: kedua tokoh punya gambar untuk setiap pose', () =>
     assert.ok(fs.existsSync(new URL(`../public/${nama}.webp`, import.meta.url)), nama);
   }
 });
+
+test('maskot acak per slide: semua gambar pose tersedia', () => {
+  const src = read('15-maskot.js');
+  const poses = vm.runInNewContext(cut(src, 'const POSE_ACAK=', 'function gantiMaskot') + 'POSE_ACAK');
+  for (const who of ['renca', 'cala']) for (const p of poses)
+    assert.ok(fs.existsSync(new URL(`../public/${who}-${p}.webp`, import.meta.url)), `${who}-${p}`);
+});
+
+test('banner halaman: tokoh berganti hanya saat slide berpindah', () => {
+  const f = vm.runInNewContext(cut(read('15-maskot.js'), 'const slideTerakhir', 'function buildBuddyDOM') + 'tokohSlide');
+  assert.deepEqual([f('a', 0, 'renca'), f('a', 0, 'renca'), f('a', 1, 'renca'), f('a', 0, 'renca')], ['renca', 'renca', 'cala', 'renca']);
+});
