@@ -798,17 +798,31 @@ const MODAL_TIPS=[
   ['#ovExport','cala','cala-unduh','Cala','Pilih format laporan dan opsi tampilan yang paling pas sebelum dibagikan.','h3'],
   ['#ovPrint','renca','renca-catat','Renca','Cek pratinjau agar orientasi halaman dan kolom tabel sudah rapi saat dicetak.','h3'],
   ['#ovDigest','cala','cala-diskusi','Cala','Ringkasan mingguan siap ditempel ke WhatsApp, Email, atau Teams.','.gs-bar'],
-  ['#ovName','renca','renca-sapa','Renca','Pakai nama panggilan yang jelas supaya riwayat perubahan tim mudah dilacak.','h3']
+  ['#ovName','renca','renca-sapa','Renca','Pakai nama panggilan yang jelas supaya riwayat perubahan tim mudah dilacak.','h3'],
+  ['#ovTask','cala','cala-panduan','Cala','Predecessor adalah aktivitas yang harus selesai dulu sebelum aktivitas ini dimulai.','#predHint'],
+  ['#ovShift','renca','renca-catat','Renca','Aktivitas yang terhubung lewat predecessor bisa ikut bergeser. Cek cakupannya sebelum lanjut.','h3'],
+  ['#ovVer','cala','cala-tablet','Cala','Simpan baseline sebelum mengubah jadwal, supaya ada rencana pembanding.','h3'],
+  ['#ovProjInfo','renca','renca-sapa','Renca','Lengkapi PIC dan deskripsi supaya tim cepat memahami proyek ini.','h3']
 ];
+/* pose yang hanya dimiliki satu tokoh, diganti pose lain untuk tokoh satunya */
+const POSE_GANTI={renca:{panduan:'sapa',tablet:'catat',unduh:'semangat'},cala:{kunci:'catat'}};
+const poseUntuk=(who,pose)=>{const p=pose.slice(pose.indexOf('-')+1);return who+'-'+(POSE_GANTI[who][p]||p)};
 function modalDecor(){
-  for(const [sel,who,pose,name,msg,anchorSel] of MODAL_TIPS){
-    const ov=$q(sel);if(!ov||!ov.classList.contains('on'))continue;
-    const modal=ov.querySelector('.modal');if(!modal||modal.dataset.mkHead)continue;
+  for(const [sel,,pose,,msg,anchorSel] of MODAL_TIPS){
+    const ov=$q(sel);if(!ov)continue;
+    const modal=ov.querySelector('.modal');if(!modal)continue;
+    /* dialog ditutup: buang kotaknya supaya pendamping diacak lagi saat dibuka berikutnya */
+    if(!ov.classList.contains('on')){
+      if(modal.dataset.mkHead){const lama=modal.querySelector('.mk-mhead');if(lama)lama.remove();delete modal.dataset.mkHead}
+      continue;
+    }
+    if(modal.dataset.mkHead)continue;
     const anchor=modal.querySelector(anchorSel);if(!anchor)continue;
     modal.dataset.mkHead='1';
+    const who=randWho();
     const strip=document.createElement('div');
     strip.className='mk-mhead'+(who==='cala'?' is-cala':'');
-    strip.innerHTML=`${face(pose,48)}<div class="mk-mhtx"><b>${name}</b><span>${msg}</span></div>`;
+    strip.innerHTML=`${face(poseUntuk(who,pose),48)}<div class="mk-mhtx"><b>${who==='cala'?'Cala':'Renca'}</b><span>${msg}</span></div>`;
     anchor.insertAdjacentElement('afterend',strip);
     gerak(strip.querySelector('.mk-face'));
   }

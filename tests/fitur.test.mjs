@@ -58,3 +58,21 @@ test('Urungkan: geser massal memakai pita yang sama', () => {
   assert.match(read('09-admin-welcome.js'), /window\.showUndoBar=show;/);
   assert.match(read('13-digest-modals.js'), /window\.showUndoBar\(msg\)/);
 });
+
+test('bantuan Renca & Cala: dialog dan titik tempelnya ada di index.html', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const src = cut(read('15-maskot.js'), 'const MODAL_TIPS=', 'function modalDecor');
+  const tips = vm.runInNewContext(src + 'MODAL_TIPS');
+  for (const id of ['ovTask', 'ovShift', 'ovVer', 'ovProjInfo']) assert.ok(tips.some((t) => t[0] === '#' + id), id);
+  for (const t of tips.filter((x) => x[0] !== '#ovName')) assert.ok(html.includes(`id="${t[0].slice(1)}"`), t[0]);
+  assert.ok(html.includes('id="predHint"'));
+});
+
+test('pendamping dialog acak: kedua tokoh punya gambar untuk setiap pose', () => {
+  const src = cut(read('15-maskot.js'), 'const MODAL_TIPS=', 'function modalDecor');
+  const { tips, poseUntuk } = vm.runInNewContext(src + '({tips:MODAL_TIPS,poseUntuk})');
+  for (const t of tips) for (const who of ['renca', 'cala']) {
+    const nama = poseUntuk(who, t[2]);
+    assert.ok(fs.existsSync(new URL(`../public/${nama}.webp`, import.meta.url)), nama);
+  }
+});
