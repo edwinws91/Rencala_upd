@@ -791,7 +791,19 @@ function adminBuddy(){
 }
 
 const MODAL_TIPS=[
-  ['#ovProj','renca','renca-semangat','Renca','Beri Project ID & CR ID yang unik supaya proyek mudah dicari dan dipantau.','h3'],
+  ['#ovRisk','renca','renca-catat','Renca',[
+    ['Jenis','Risiko belum terjadi. Isu sudah terjadi dan perlu ditangani.'],
+    ['Dampak','Pilih seberapa besar pengaruhnya ke jadwal atau hasil proyek.'],
+    ['Uraian','Tulis singkat dan jelas, misalnya “Server UAT belum siap”.'],
+    ['Tindak lanjut','Tulis langkah yang akan dilakukan.'],
+    ['PIC & target','Tentukan satu penanggung jawab dan tanggal target selesai.'],
+    ['Aktivitas terkait','Hubungkan ke aktivitas yang terdampak, kalau ada.']
+  ],'h3'],
+  ['#ovProj','renca','renca-semangat','Renca',[
+    ['ID proyek','Beri Project ID dan CR ID yang unik supaya mudah dipantau.'],
+    ['PIC','Isi nama penanggung jawab proyek.'],
+    ['Template','Pilih template untuk mulai dari susunan aktivitas siap pakai.']
+  ],'h3'],
   ['#ovEdReq','cala','cala-tablet','Cala','Isi nama dan alasan singkat agar Admin lebih cepat menyetujui permintaan editmu.','h3'],
   ['#ovViewReq','cala','cala-panduan','Cala','Cantumkan nama yang dikenali tim supaya akses lihat proyek bisa segera dibuka.','h3'],
   ['#ovAdminLogin','renca','renca-kunci','Renca','Area khusus Admin untuk mengatur visibilitas, kode akses, dan keamanan proyek.','h3'],
@@ -799,14 +811,49 @@ const MODAL_TIPS=[
   ['#ovPrint','renca','renca-catat','Renca','Cek pratinjau agar orientasi halaman dan kolom tabel sudah rapi saat dicetak.','h3'],
   ['#ovDigest','cala','cala-diskusi','Cala','Ringkasan mingguan siap ditempel ke WhatsApp, Email, atau Teams.','.gs-bar'],
   ['#ovName','renca','renca-sapa','Renca','Pakai nama panggilan yang jelas supaya riwayat perubahan tim mudah dilacak.','h3'],
-  ['#ovTask','cala','cala-panduan','Cala','Predecessor adalah aktivitas yang harus selesai dulu sebelum aktivitas ini dimulai.','#predHint'],
-  ['#ovShift','renca','renca-catat','Renca','Aktivitas yang terhubung lewat predecessor bisa ikut bergeser. Cek cakupannya sebelum lanjut.','h3'],
-  ['#ovVer','cala','cala-tablet','Cala','Simpan baseline sebelum mengubah jadwal, supaya ada rencana pembanding.','h3'],
-  ['#ovProjInfo','renca','renca-sapa','Renca','Lengkapi PIC dan deskripsi supaya tim cepat memahami proyek ini.','h3']
+  ['#ovTask','cala','cala-panduan','Cala',[
+    ['Judul','Tulis pekerjaan yang spesifik, misalnya “Buat CR Form”.'],
+    ['Tanggal','Isi Mulai dan Selesai. Durasi dihitung mengikuti hari kerja di kalender proyek.'],
+    ['Prioritas','Pilih Tinggi untuk pekerjaan yang paling perlu didahulukan.'],
+    ['Milestone','Centang untuk penanda capaian penting yang cukup satu tanggal.'],
+    ['Opsi lanjutan','Masukkan aktivitas ke fase dan pilih predecessor, yaitu yang harus selesai dulu.'],
+    ['Status & progres','Perbarui keduanya. Status Done mengisi progres menjadi 100%.'],
+    ['PIC & catatan','Isi nama penanggung jawab. Catatan dipakai untuk konteks tambahan.']
+  ],'h3'],
+  ['#ovShift','renca','renca-catat','Renca',[
+    ['Jumlah hari','Dihitung hari kerja. Angka negatif memajukan jadwal.'],
+    ['Cakupan','Pilih semua aktivitas atau mulai dari urutan tertentu.'],
+    ['Predecessor','Aktivitas yang terhubung bisa ikut bergeser.']
+  ],'h3'],
+  ['#ovVer','cala','cala-tablet','Cala',[
+    ['Baseline','Simpan baseline sebelum mengubah jadwal.'],
+    ['Pembanding','Baseline dipakai untuk melihat jadwal yang bergeser dari rencana.']
+  ],'h3'],
+  ['#ovProjInfo','renca','renca-sapa','Renca',[
+    ['Identitas','Isi nama, Project ID, dan CR ID supaya proyek mudah dicari.'],
+    ['PIC & prioritas','Tentukan penanggung jawab dan tingkat prioritas proyek.'],
+    ['Deskripsi','Ringkas ruang lingkupnya. Catatan bisa diisi kendala atau referensi.']
+  ],'h3']
 ];
 /* pose yang hanya dimiliki satu tokoh, diganti pose lain untuk tokoh satunya */
 const POSE_GANTI={renca:{panduan:'sapa',tablet:'catat',unduh:'semangat'},cala:{kunci:'catat'}};
 const poseUntuk=(who,pose)=>{const p=pose.slice(pose.indexOf('-')+1);return who+'-'+(POSE_GANTI[who][p]||p)};
+/* tips per isian: mulai acak, bisa digeser dengan tombol atau usapan */
+function geserTips(strip,isi,tips){
+  let i=Math.floor(Math.random()*tips.length),x0=null;
+  const nav=document.createElement('div');nav.className='mk-tipnav';
+  nav.innerHTML="<button type='button' aria-label='Tips sebelumnya'>‹</button><small></small><button type='button' aria-label='Tips berikutnya'>›</button>";
+  const no=nav.querySelector('small'),[prev,next]=nav.querySelectorAll('button');
+  const tampil=n=>{
+    i=(n+tips.length)%tips.length;
+    const judul=document.createElement('strong');judul.textContent=tips[i][0];
+    isi.textContent=tips[i][1];isi.prepend(judul);no.textContent=(i+1)+'/'+tips.length;
+  };
+  prev.onclick=()=>tampil(i-1);next.onclick=()=>tampil(i+1);
+  strip.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  strip.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)tampil(i+(d<0?1:-1))});
+  isi.parentNode.appendChild(nav);tampil(i);
+}
 function modalDecor(){
   for(const [sel,,pose,,msg,anchorSel] of MODAL_TIPS){
     const ov=$q(sel);if(!ov)continue;
@@ -819,10 +866,12 @@ function modalDecor(){
     if(modal.dataset.mkHead)continue;
     const anchor=modal.querySelector(anchorSel);if(!anchor)continue;
     modal.dataset.mkHead='1';
-    const who=randWho();
+    const who=randWho(),tips=Array.isArray(msg)?msg:null;
     const strip=document.createElement('div');
     strip.className='mk-mhead'+(who==='cala'?' is-cala':'');
-    strip.innerHTML=`${face(poseUntuk(who,pose),48)}<div class="mk-mhtx"><b>${who==='cala'?'Cala':'Renca'}</b><span>${msg}</span></div>`;
+    strip.innerHTML=`${face(poseUntuk(who,pose),48)}<div class="mk-mhtx"><b>${who==='cala'?'Cala':'Renca'}</b><span></span></div>`;
+    const isi=strip.querySelector('.mk-mhtx span');
+    if(tips)geserTips(strip,isi,tips);else isi.textContent=msg;
     anchor.insertAdjacentElement('afterend',strip);
     gerak(strip.querySelector('.mk-face'));
   }

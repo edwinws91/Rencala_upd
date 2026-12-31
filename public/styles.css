@@ -8547,3 +8547,10 @@ header .title-row .more-btn .hcaret{display:none!important}
 #ovTask label.f.ms-toggle input[type=checkbox]:focus-visible{outline:2px solid #2684FF;outline-offset:2px}
 #ovTask label.f.ms-toggle span{margin:0;font-size:13px;font-weight:600;line-height:18px;color:var(--text)}
 #ovTask label.f.ms-toggle small{display:block;font-size:12px;font-weight:400;color:#64748B}
+
+/* v168: tips bergeser di kotak bantuan dialog */
+.mk-mhead .mk-mhtx strong{display:block;color:var(--text)}
+.mk-mhead .mk-mhtx>span{display:block;min-height:5.6em}
+.mk-mhead .mk-tipnav{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:8px}
+.mk-mhead .mk-tipnav button{width:32px;height:32px;padding:0;border:1px solid #D7DEE8;border-radius:8px;background:#fff;color:var(--text);font-size:18px;line-height:1;cursor:pointer}
+.mk-mhead .mk-tipnav small{font-size:12px;color:#64748B;min-width:28px;text-align:center}
