@@ -487,23 +487,31 @@ function addReportTimelineSlide(pres,P,opts){
     String(t).split(/\s+/).forEach(wd=>{const nx=cur?cur+' '+wd:wd;if(nx.length<=n)cur=nx;else{if(cur)out.push(cur);cur=wd}});if(cur)out.push(cur);
     const cut=out.length>max;return out.slice(0,max).map((l,i)=>l.length>n||(cut&&i===max-1)?l.slice(0,n-1)+'…':l)};
   const s=pres.addSlide(); s.background={color:'FFFFFF'};
-  const W=13.33,H=7.5,LX=1.15,RX=W-1.15,GW=RX-LX,ns=!!P.noStatus,today=P.today;
+  const W=13.33,H=7.5,LX=1.3,RX=W-1.3,GW=RX-LX,ns=!!P.noStatus,today=P.today;
   const a=P.min,b=P.max+D,span=Math.max(D,b-a),xo=t=>LX+(Math.min(b,Math.max(a,t))-a)/span*GW;
   const late=r=>!ns&&r.stat!=='done'&&r.e<today;
   T(s,P.name||'Timeline',.45,.2,W-.9,.46,{fontSize:22,bold:true,color:NAVY});
   T(s,`Timeline pelaporan · Progres ${P.prog||0}%${P.bl?' · Baseline: '+P.bl:''} · Per ${dm(today)}`,.45,.68,W-.9,.26,{fontSize:11,color:MUT});
 
-  /* milestone: selang-seling atas/bawah, naik satu tingkat bila berdekatan */
-  const CW=1.45,CH=.5,used={up:[],down:[]};
+  /* milestone: keterangan besar di atas/bawah pita; baseline yang bergeser diberi panah */
+  const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],yy=t=>String(new Date(t).getUTCFullYear()).slice(2),long=t=>HARI[new Date(t).getUTCDay()]+', '+sd(t)+' '+yy(t);
+  const DONEMS='15803D',LATE='B91C3C',EARLY='0F766E',CW=1.65,used={up:[],down:[]};
+  const SIDE_MAX=2.15,showToday=!P.noToday&&today>=a&&today<b;
+  if(showToday)used.down.push({cx:Math.max(LX+.34,Math.min(RX-.34,xo(today))),d:0,h:.3});
   const ms=(P.rows||[]).filter(r=>r.type==='milestone').sort((x,y)=>x.s-y.s).map((m,i)=>{
-    const x=xo(m.s),cx=Math.min(W-CW/2-.05,Math.max(CW/2+.05,x));let side=i%2?'down':'up',lv=0;
-    const free=(sd_,l)=>used[sd_].every(u=>u.lv!==l||Math.abs(u.cx-cx)>=CW);
-    while(lv<3&&!free(side,lv)){const other=side==='up'?'down':'up';if(free(other,lv)){side=other;break}lv++}
-    if(lv>2)return{m,x,cx,side,lv:-1};
-    used[side].push({cx,lv});return{m,x,cx,side,lv};
+    const x=xo(m.s),cx=Math.min(W-CW/2-.05,Math.max(CW/2+.05,x));
+    const moved=P.bl&&m.be!=null&&m.be!==m.e,done=!ns&&m.stat==='done';
+    const head=fit((done?'✓ ':'')+m.title,CW-.1,12,2),base=moved?fit('Baseline: '+m.title,CW-.1,8.5,2):[];
+    const h=head.length*.2+.2+(moved?base.length*.15+.2:0),start=moved?.34:.16;
+    const at=side=>used[side].filter(u=>Math.abs(u.cx-cx)<CW-.05).sort((p,q)=>p.d-q.d).reduce((d,u)=>d<u.d+u.h+.05&&d+h+.05>u.d?u.d+u.h+.08:d,start);
+    let side=i%2?'down':'up',d=at(side);const other=side==='up'?'down':'up';
+    if(d>start&&at(other)<d){side=other;d=at(other)}
+    const o={m,x,cx,side,d,h,head,base,moved,done};
+    if(d+h>SIDE_MAX)o.d=-1;else used[side].push(o);
+    return o;
   });
-  const levels=k=>ms.reduce((n,o)=>o.side===k&&o.lv>=0?Math.max(n,o.lv+1):n,0);
-  const upH=Math.max(.3,levels('up')*CH+.12),downH=levels('down')?levels('down')*CH+.12:0;
+  const reach=k=>used[k].reduce((n,u)=>Math.max(n,u.d+u.h),0);
+  const upH=Math.max(.3,reach('up')+.04),downH=Math.max(.1,reach('down')+.04);
 
   /* batang: satu lajur dipakai terus selama tanggalnya tidak bertabrakan; hanya yang paralel turun.
      Fase di lajur atas, aktivitas di bawahnya. Lebar label tidak ikut menentukan lajur. */
@@ -532,19 +540,19 @@ function addReportTimelineSlide(pres,P,opts){
       if(nm&&dt&&nm.length+dt.length<=maxL){it.fs=fs;it.name=nm;it.date=dt;it.gap=gap;return}}
     it.no=notes.push(`${r.title} (${range(r)})`);
   };
-  const top0=1.05,footY=H-.4,MONTH=.3,room=footY-.1-top0-upH-downH-MONTH-.2;
+  const top0=1.05,footY=H-.4,MONTH=.28,TODAYH=.08,room=footY-.1-top0-upH-downH-MONTH-TODAYH-.1;
   let noteLines=[],n=0,laneH=.5;
   /* tinggi catatan memengaruhi tinggi lajur, jadi dihitung dua putaran */
   for(let pass=0;pass<2;pass++){
     const avail=room-noteLines.length*.18;
-    n=Math.min(lanes.length,Math.max(1,Math.floor(avail/.36)));laneH=n?Math.min(.95,avail/n):.5;
+    n=Math.min(lanes.length,Math.max(1,Math.floor(avail/.3)));laneH=n?Math.min(.6,avail/n):.4;
     notes.length=0;items.forEach(it=>{delete it.inside;delete it.gap;delete it.no;if(it.i<n)place(it,laneH-.04)});
     noteLines=[];let cur='';
     notes.forEach((t,k)=>{const piece=`[${k+1}] ${t}`,nx=cur?cur+'    '+piece:piece;if(tw(nx,8.5)<=W-.9||!cur)cur=nx;else{noteLines.push(cur);cur=piece}});
     if(cur)noteLines.push(cur);
   }
-  const boxH=MONTH+Math.max(1,n)*laneH+.08,noteH=noteLines.length*.18;
-  const spare=Math.max(0,footY-.1-top0-upH-downH-boxH-noteH),boxY=top0+spare*.4+upH,boxB=boxY+boxH;
+  const boxH=MONTH+Math.max(1,n)*laneH+TODAYH,noteH=noteLines.length*.18;
+  const spare=Math.max(0,footY-.1-top0-upH-downH-boxH-noteH),boxY=top0+spare*.45+upH,boxB=boxY+boxH;
 
   /* kotak waktu, bulan, Mulai/Selesai */
   s.addShape('rect',{x:LX,y:boxY,w:GW,h:boxH,fill:{color:'FFFFFF'},line:{color:AX,width:1}});
@@ -554,11 +562,12 @@ function addReportTimelineSlide(pres,P,opts){
   months.forEach((mm,i)=>{
     const x=xo(mm.t),next=xo(mm.nx);
     if(mm.t>a){L(s,x,boxY,0,.14,AX,.75);L(s,x,boxY+MONTH,0,boxH-MONTH,GRID,.5)}
-    const yr=i===0||mm.d.getUTCMonth()===0;if(i%step===0&&next-x>(yr?.75:.35))T(s,MON[mm.d.getUTCMonth()]+(yr?' '+mm.d.getUTCFullYear():''),x+.06,boxY+.04,Math.max(.6,next-x-.08),.22,{fontSize:8,color:MUT});
+    const yr=i===0||mm.d.getUTCMonth()===0;if(i%step===0&&next-x>(yr?.75:.35))T(s,MON[mm.d.getUTCMonth()]+" '"+yy(mm.t),x+.06,boxY+.04,Math.max(.6,next-x-.08),.22,{fontSize:8,color:MUT});
   });
-  [['Mulai',P.min,.08,'right'],['Selesai',P.max,RX+.1,'left']].forEach(([l,t,x,al])=>{
-    T(s,l,x,boxY-.02,.97,.2,{fontSize:9,bold:true,color:NAVY,align:al});
-    T(s,dm(t),x,boxY+.18,.97,.2,{fontSize:9,color:MUT,align:al});
+  [['Mulai',P.min,.1,'right'],['Selesai',P.max,RX+.1,'left']].forEach(([l,t,x,al])=>{
+    const cy=boxY+boxH/2;
+    T(s,l,x,cy-.2,1.1,.2,{fontSize:11,bold:true,color:NAVY,align:al});
+    T(s,long(t),x,cy,1.1,.2,{fontSize:9,color:MUT,align:al});
   });
 
   /* batang */
@@ -566,41 +575,49 @@ function addReportTimelineSlide(pres,P,opts){
   items.forEach(it=>{
     if(it.i>=n){hidden++;return}
     const r=it.r,y=boxY+MONTH+it.i*laneH+.02,h=laneH-.04,ph=r.type==='phase';
-    const c=ph?PHASE:late(r)?RED:!ns&&r.stat==='done'?DONE:ns&&it.i%2?SOFT:BLUE,dark=c!==DONE&&c!==SOFT;
+    const c=ph?PHASE:late(r)?'F4B6B1':!ns&&r.stat==='done'?DONE:it.i%2?'DCEAF7':'A9CBEA',dark=ph;
     s.addShape('rect',{x:it.x1,y,w:it.w,h,fill:{color:c},line:{color:'FFFFFF',width:1}});
     if(it.no){const bw=Math.max(.2,it.w),bx=it.x1+it.w/2-bw/2;B(s,'rect',bx,y+h/2-.09,bw,.18,c);
       T(s,String(it.no),bx,y+h/2-.09,bw,.18,{fontSize:8,bold:true,color:dark?'FFFFFF':NAVY,align:'center'});return}
-    const LH=.155,lines=[...it.name.map(l=>({l,b:true,f:it.fs})),...it.date.map(l=>({l,b:false,f:7.5}))];
+    const LH=.14,lines=[...it.name.map(l=>({l,b:true,f:it.fs})),...it.date.map(l=>({l,b:false,f:7.5}))];
     const tx=it.inside?it.x1+.04:it.x1+it.w+.06,wd=it.inside?it.w-.06:it.gap,ink=it.inside&&dark?'FFFFFF':NAVY;
     let ty=y+(h-lines.length*LH)/2;
     lines.forEach(o=>{T(s,o.l,tx,ty,wd,LH,{fontSize:o.f,bold:o.b,color:ink,align:'left'});ty+=LH});
   });
-  noteLines.forEach((l,k)=>T(s,l,.45,boxB+downH+.1+k*.18,W-.9,.18,{fontSize:8.5,color:NAVY}));
+  noteLines.forEach((l,k)=>T(s,l,.45,boxB+downH+.08+k*.18,W-.9,.18,{fontSize:8.5,color:NAVY}));
 
-  /* milestone: wajik di garis kotak, keterangan di luar */
+  /* milestone: wajik di garis pita, panah baseline, keterangan di luar */
   ms.forEach(o=>{
-    const c=late(o.m)?RED:NAVY,up=o.side==='up',edge=up?boxY:boxB;
-    if(o.lv>=0){
-      const ty=up?boxY-.12-(o.lv+1)*CH:boxB+.12+o.lv*CH;
-      const ls=[...fit(o.m.title,CW-.08,8.5,2).map(l=>({l,b:true})),{l:sd(o.m.s),b:false}],LH=.15;
-      let y=up?ty+CH-ls.length*LH-.02:ty+.02;
-      L(s,o.x,up?ty+CH:edge,0,up?boxY-(ty+CH):ty-boxB,'94A3B8',.6);
-      ls.forEach(k=>{T(s,k.l,o.cx-CW/2,y,CW,LH,{fontSize:k.b?8.5:8,bold:k.b,color:k.b?NAVY:MUT,align:'center'});y+=LH});
+    const up=o.side==='up',dir=up?-1:1,edge=up?boxY:boxY+boxH;
+    const c=ns?NAVY:o.done?DONEMS:late(o.m)?LATE:o.m.stat==='done'?DONEMS:NAVY;
+    if(o.moved){
+      const bx=xo(o.m.be),later=o.m.e>o.m.be,ay=edge+dir*.18;
+      B(s,'diamond',bx-.06,edge-.06,.12,.12,'64748B');
+      L(s,bx,Math.min(edge,ay),0,.18,'94A3B8',.6);
+      if(Math.abs(o.x-bx)>.05)s.addShape('line',{x:Math.min(bx,o.x),y:ay,w:Math.abs(o.x-bx),h:0,flipH:o.x<bx,line:{color:later?LATE:EARLY,width:2.5,endArrowType:'triangle'}});
     }
-    B(s,'diamond',o.x-.09,edge-.09,.18,.18,c);
+    if(o.d>=0){
+      const far=edge+dir*o.d;
+      L(s,o.x,Math.min(edge,far),0,Math.abs(far-edge),'94A3B8',.6);
+      const blocks=[];
+      if(o.moved){o.base.forEach(l=>blocks.push({l,h:.15,f:8.5,col:MUT}));blocks.push({l:long(o.m.be),h:.2,f:8.5,col:MUT})}
+      const main=[...o.head.map(l=>({l,h:.2,f:12,col:c,b:true})),{l:long(o.m.s),h:.2,f:11,col:c,b:true}];
+      let y=up?far-o.h:far;
+      (up?[...main,...blocks]:[...blocks,...main]).forEach(k=>{T(s,k.l,o.cx-CW/2,y,CW,k.h,{fontSize:k.f,bold:!!k.b,color:k.col,align:'center'});y+=k.h});
+    }
+    B(s,'diamond',o.x-.08,edge-.08,.16,.16,'3F3F46');
   });
 
-  /* hari ini */
-  if(!P.noToday&&today>=a&&today<b){
-    const x=xo(today);
-    L(s,x,boxY,0,boxH,TODAY,1.25,'dash');
-    const fx=Math.min(RX-.72,Math.max(LX,x-.36)),busy=side=>ms.some(o=>o.side===side&&o.lv===0&&Math.abs(o.cx-(fx+.36))<CW/2+.36),fy=busy('up')&&!busy('down')?boxB:boxY-.24;
-    B(s,'rect',fx,fy,.72,.22,TODAY);
-    T(s,'Hari ini',fx,fy,.72,.22,{fontSize:8,bold:true,color:'FFFFFF',align:'center'});
+  /* hari ini: garis putus-putus menembus pita, labelnya di luar kotak (ruangnya sudah dipesan dari milestone) */
+  if(showToday){
+    const x=xo(today),fx=Math.max(LX,Math.min(RX-.68,x-.34)),edge=boxY+boxH;
+    L(s,x,boxY,0,boxH+.06,TODAY,1.25,'dash');
+    B(s,'rect',fx,edge+.06,.68,.2,TODAY);
+    T(s,'Hari ini',fx,edge+.06,.68,.2,{fontSize:8,bold:true,color:'FFFFFF',align:'center'});
   }
   const lost=ms.filter(o=>o.lv<0).length;
   if(hidden||lost)T(s,`${hidden?hidden+' aktivitas':''}${hidden&&lost?' dan ':''}${lost?lost+' label milestone':''} tidak ditampilkan. Pakai Timeline Standar untuk daftar lengkap.`,.45,footY-.2,W-.9,.2,{fontSize:8,color:MUT});
-  T(s,(ns?'Biru: aktivitas':'Biru: aktivitas · Abu muda: selesai · Merah: terlambat')+' · Abu tua: fase · ◆ milestone',.45,footY,W-3.4,.28,{fontSize:9,color:MUT});
+  T(s,(ns?'Biru: aktivitas':'Biru: aktivitas · Abu: selesai · Merah muda: terlambat')+' · Abu tua: fase · ◆ milestone'+(P.bl?' · Panah merah: mundur dari baseline, hijau: lebih cepat':''),.45,footY,W-3.4,.28,{fontSize:9,color:MUT});
   T(s,'Dicetak '+dm(Date.now()),W-2.65,footY,2.2,.28,{fontSize:9,color:MUT,align:'right'});
 }
 function renderTimelineSlide(pres,P,opts){return P.tlStyle==='report'?addReportTimelineSlide(pres,P,opts):addTimelineSlide(pres,P,opts)}
