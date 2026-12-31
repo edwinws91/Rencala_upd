@@ -472,75 +472,135 @@ if($('#dlExport'))$('#dlExport').onclick=()=>{loadPptx().catch(()=>{});openExpor
 
 if($('#expImgType'))$('#expImgType').onchange=()=>syncExportModalUI();
 
-/* ===== Timeline Pelaporan: gaya laporan (label di batang, milestone berlabel di atas/bawah sumbu, Mulai/Selesai, hari ini) ===== */
+/* ===== Timeline Pelaporan: gaya Timeline MS Project (kotak waktu, batang bertumpuk berlabel, milestone di luar kotak, Mulai/Selesai, hari ini) ===== */
 function addReportTimelineSlide(pres,P,opts){
-  const D=864e5,MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const D=864e5,MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],F='Inter';
   const pad=n=>String(n).padStart(2,'0'),dm=t=>{const d=new Date(t);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
-  const NAVY='172B4D',ACC='1D4ED8',GREEN='22A06B',RED='C9372C',MUT='475569',AX='94A3B8',GRID='E2E8F0',GREY='B4BCCB',F='Inter';
-  const T=(s,t,x,y,w,h,o)=>s.addText(t,Object.assign({x,y,w,h,margin:0,fontFace:F,valign:'middle',isTextBox:true},o));
+  const sd=t=>{const d=new Date(t);return d.getUTCDate()+' '+MON[d.getUTCMonth()]},range=r=>r.s===r.e?sd(r.s):sd(r.s)+' – '+sd(r.e);
+  const NAVY='172B4D',PHASE='53565A',BLUE='2E75B6',SOFT='BDD7EE',DONE='C5C9CE',RED='C9372C',TODAY='2F7D32',MUT='475569',AX='64748B',GRID='E2E8F0';
+  const T=(s,t,x,y,w,h,o)=>s.addText(t,Object.assign({x,y,w,h,margin:0,fontFace:F,valign:'middle',isTextBox:true,wrap:false},o));
   const B=(s,k,x,y,w,h,c,o)=>s.addShape(k,Object.assign({x,y,w,h,fill:{color:c},line:{color:c,width:0}},o));
   const L=(s,x,y,w,h,c,wd,dash)=>s.addShape('line',{x,y,w,h,line:{color:c,width:wd,dashType:dash}});
+  /* perkiraan lebar teks (inci) dan pemotongan per baris */
+  const tw=(t,fs)=>t.length*fs*.0082;
+  const fit=(t,w,fs,max)=>{const n=Math.max(3,Math.floor(w/(fs*.0082))),out=[];let cur='';
+    String(t).split(/\s+/).forEach(wd=>{const nx=cur?cur+' '+wd:wd;if(nx.length<=n)cur=nx;else{if(cur)out.push(cur);cur=wd}});if(cur)out.push(cur);
+    const cut=out.length>max;return out.slice(0,max).map((l,i)=>l.length>n||(cut&&i===max-1)?l.slice(0,n-1)+'…':l)};
   const s=pres.addSlide(); s.background={color:'FFFFFF'};
-  const W=13.33,H=7.5,LX=.5,RX=W-.5,GW=RX-LX,a=P.a,b=P.b,span=Math.max(1,b-a),ns=!!P.noStatus,today=P.today;
-  const xo=t=>LX+(t-a)/span*GW;
-  const late=r=>r.stat!=='done'&&r.e<today;
-  const colOf=r=>ns?GREY:r.type==='phase'?NAVY:r.stat==='done'?GREEN:late(r)?RED:ACC;
-  // judul
-  B(s,'rect',0,0,W,.08,ACC);
-  T(s,P.name||'Timeline',LX,.22,GW,.46,{fontSize:22,bold:true,color:NAVY});
-  T(s,`Timeline pelaporan · Progres ${P.prog||0}%${P.bl?' · Baseline: '+P.bl:''} · Per ${dm(today)}`,LX,.7,GW,.28,{fontSize:11,color:MUT});
-  // area milestone (atas & bawah sumbu) + strip bulan + bar
-  const msAll=(P.rows||[]).filter(r=>r.type==='milestone').sort((x,y)=>x.s-y.s);
-  const hasMs=msAll.length>0,axisY=hasMs?2.55:1.75,monthY=axisY+(hasMs?1.32:.42),barsTop=monthY+.36,footY=H-.42,barsBot=footY-.14;
-  const bars=(P.rows||[]).filter(r=>r.type!=='milestone');
-  const maxRows=Math.max(1,Math.floor((barsBot-barsTop)/.22));
-  const shown=bars.slice(0,maxRows), hidden=bars.length-shown.length;
-  const rowH=shown.length?Math.min(.5,(barsBot-barsTop)/shown.length):.22;
-  // sumbu & Mulai/Selesai
-  L(s,LX,axisY,GW,0,AX,1);
-  B(s,'ellipse',LX-.05,axisY-.05,.1,.1,NAVY); B(s,'ellipse',RX-.05,axisY-.05,.1,.1,NAVY);
-  T(s,'Mulai '+dm(P.min),LX,axisY-.34,1.6,.26,{fontSize:8,color:MUT});
-  T(s,'Selesai '+dm(P.max),RX-1.6,axisY-.34,1.6,.26,{fontSize:8,color:MUT,align:'right'});
-  // milestone berlabel: selang-seling atas/bawah, bertumpuk per dua level bila berdekatan
-  const lastX={up:[-99,-99],down:[-99,-99]};
-  msAll.forEach((m,i)=>{
-    const x=xo(m.s),side=i%2?'down':'up',arr=lastX[side];
-    let lv=arr.findIndex(v=>x-v>1.7); if(lv<0)lv=0; arr[lv]=x;
-    const c=ns?GREY:late(m)?RED:NAVY, lw=1.6, lh=.42;
-    const ly=side==='up'?axisY-.3-lv*.5-lh:axisY+.3+lv*.5;
-    L(s,x,side==='up'?ly+lh:axisY,0,side==='up'?axisY-(ly+lh):ly-axisY,AX,.6);
-    B(s,'diamond',x-.09,axisY-.09,.18,.18,c);
-    T(s,m.title.length>26?m.title.slice(0,25)+'…':m.title,x-lw/2,ly,lw,lh-.18,{fontSize:9,bold:true,color:NAVY,align:'center',valign:'bottom'});
-    T(s,dm(m.s),x-lw/2,ly+lh-.18,lw,.18,{fontSize:8,color:MUT,align:'center',valign:'top'});
+  const W=13.33,H=7.5,LX=1.15,RX=W-1.15,GW=RX-LX,ns=!!P.noStatus,today=P.today;
+  const a=P.min,b=P.max+D,span=Math.max(D,b-a),xo=t=>LX+(Math.min(b,Math.max(a,t))-a)/span*GW;
+  const late=r=>!ns&&r.stat!=='done'&&r.e<today;
+  T(s,P.name||'Timeline',.45,.2,W-.9,.46,{fontSize:22,bold:true,color:NAVY});
+  T(s,`Timeline pelaporan · Progres ${P.prog||0}%${P.bl?' · Baseline: '+P.bl:''} · Per ${dm(today)}`,.45,.68,W-.9,.26,{fontSize:11,color:MUT});
+
+  /* milestone: selang-seling atas/bawah, naik satu tingkat bila berdekatan */
+  const CW=1.45,CH=.5,used={up:[],down:[]};
+  const ms=(P.rows||[]).filter(r=>r.type==='milestone').sort((x,y)=>x.s-y.s).map((m,i)=>{
+    const x=xo(m.s),cx=Math.min(W-CW/2-.05,Math.max(CW/2+.05,x));let side=i%2?'down':'up',lv=0;
+    const free=(sd_,l)=>used[sd_].every(u=>u.lv!==l||Math.abs(u.cx-cx)>=CW);
+    while(lv<3&&!free(side,lv)){const other=side==='up'?'down':'up';if(free(other,lv)){side=other;break}lv++}
+    if(lv>2)return{m,x,cx,side,lv:-1};
+    used[side].push({cx,lv});return{m,x,cx,side,lv};
   });
-  // strip bulan
-  const d0=new Date(a); d0.setUTCDate(1);
-  for(let t=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),1);t<=b;){
-    const d=new Date(t),x=xo(t),first=d.getUTCMonth()===0||t===Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),1);
-    if(x>=LX-.01&&x<=RX){
-      L(s,x,monthY,0,barsBot-monthY,GRID,.5);
-      T(s,MON[d.getUTCMonth()]+(first?' '+d.getUTCFullYear():''),x+.03,monthY,1.2,.24,{fontSize:8,color:MUT});
+  const levels=k=>ms.reduce((n,o)=>o.side===k&&o.lv>=0?Math.max(n,o.lv+1):n,0);
+  const upH=Math.max(.3,levels('up')*CH+.12),downH=levels('down')?levels('down')*CH+.12:0;
+
+  /* batang: satu lajur dipakai terus selama tanggalnya tidak bertabrakan; hanya yang paralel turun.
+     Fase di lajur atas, aktivitas di bawahnya. Lebar label tidak ikut menentukan lajur. */
+  const bars=(P.rows||[]).filter(r=>r.type!=='milestone').sort((x,y)=>(y.type==='phase')-(x.type==='phase')||x.s-y.s||x.e-y.e);
+  const lanes=[];let floor=0,sawTask=false;
+  const items=bars.map(r=>{
+    if(r.type!=='phase'&&!sawTask){sawTask=true;floor=lanes.length}
+    let i=floor;while(i<lanes.length&&!lanes[i].every(q=>r.s>q.e||r.e<q.s))i++;
+    (lanes[i]=lanes[i]||[]).push(r);
+    const x1=xo(r.s);return{r,i,x1,w:Math.max(.05,xo(r.e+D)-x1)};
+  });
+  /* label: di dalam batang bila muat utuh; kalau tidak, di ruang kosong lajur yang sama; kalau tidak ada, jadi catatan bernomor */
+  const words=(t,w,fs)=>{const n=Math.floor(w/(fs*.0082)),out=[];let cur='';
+    for(const wd of String(t).split(/\s+/)){if(wd.length>n)return null;const nx=cur?cur+' '+wd:wd;if(nx.length<=n)cur=nx;else{out.push(cur);cur=wd}}
+    if(cur)out.push(cur);return out};
+  const dates=(r,w)=>{const x=new Date(r.s),y=new Date(r.e),one=r.s!==r.e&&x.getUTCMonth()===y.getUTCMonth()&&x.getUTCFullYear()===y.getUTCFullYear()?x.getUTCDate()+'–'+sd(r.e):range(r);
+    if(tw(one,7.5)<=w)return[one];
+    const two=r.s===r.e?[sd(r.s)]:[sd(r.s)+' –',sd(r.e)];return two.every(l=>tw(l,7.5)<=w)?two:null};
+  const notes=[];
+  const place=(it,h)=>{
+    const r=it.r,maxL=Math.floor((h-.04)/.155);
+    for(const fs of[9,8,7]){const nm=words(r.title,it.w-.08,fs),dt=dates(r,it.w-.08);
+      if(nm&&dt&&nm.length+dt.length<=maxL){it.fs=fs;it.name=nm;it.date=dt;it.inside=true;return}}
+    const next=lanes[it.i].filter(q=>q.s>r.e).reduce((m,q)=>Math.min(m,xo(q.s)),W-.1),gap=next-(it.x1+it.w)-.1;
+    for(const fs of[9,8]){const nm=words(r.title,gap,fs),dt=dates(r,gap);
+      if(nm&&dt&&nm.length+dt.length<=maxL){it.fs=fs;it.name=nm;it.date=dt;it.gap=gap;return}}
+    it.no=notes.push(`${r.title} (${range(r)})`);
+  };
+  const top0=1.05,footY=H-.4,MONTH=.3,room=footY-.1-top0-upH-downH-MONTH-.2;
+  let noteLines=[],n=0,laneH=.5;
+  /* tinggi catatan memengaruhi tinggi lajur, jadi dihitung dua putaran */
+  for(let pass=0;pass<2;pass++){
+    const avail=room-noteLines.length*.18;
+    n=Math.min(lanes.length,Math.max(1,Math.floor(avail/.36)));laneH=n?Math.min(.95,avail/n):.5;
+    notes.length=0;items.forEach(it=>{delete it.inside;delete it.gap;delete it.no;if(it.i<n)place(it,laneH-.04)});
+    noteLines=[];let cur='';
+    notes.forEach((t,k)=>{const piece=`[${k+1}] ${t}`,nx=cur?cur+'    '+piece:piece;if(tw(nx,8.5)<=W-.9||!cur)cur=nx;else{noteLines.push(cur);cur=piece}});
+    if(cur)noteLines.push(cur);
+  }
+  const boxH=MONTH+Math.max(1,n)*laneH+.08,noteH=noteLines.length*.18;
+  const spare=Math.max(0,footY-.1-top0-upH-downH-boxH-noteH),boxY=top0+spare*.4+upH,boxB=boxY+boxH;
+
+  /* kotak waktu, bulan, Mulai/Selesai */
+  s.addShape('rect',{x:LX,y:boxY,w:GW,h:boxH,fill:{color:'FFFFFF'},line:{color:AX,width:1}});
+  const d0=new Date(a),months=[];
+  for(let t=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),1);t<b;){const d=new Date(t),nx=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);months.push({t,nx,d});t=nx}
+  const step=Math.max(1,Math.ceil(months.length/14));
+  months.forEach((mm,i)=>{
+    const x=xo(mm.t),next=xo(mm.nx);
+    if(mm.t>a){L(s,x,boxY,0,.14,AX,.75);L(s,x,boxY+MONTH,0,boxH-MONTH,GRID,.5)}
+    const yr=i===0||mm.d.getUTCMonth()===0;if(i%step===0&&next-x>(yr?.75:.35))T(s,MON[mm.d.getUTCMonth()]+(yr?' '+mm.d.getUTCFullYear():''),x+.06,boxY+.04,Math.max(.6,next-x-.08),.22,{fontSize:8,color:MUT});
+  });
+  [['Mulai',P.min,.08,'right'],['Selesai',P.max,RX+.1,'left']].forEach(([l,t,x,al])=>{
+    T(s,l,x,boxY-.02,.97,.2,{fontSize:9,bold:true,color:NAVY,align:al});
+    T(s,dm(t),x,boxY+.18,.97,.2,{fontSize:9,color:MUT,align:al});
+  });
+
+  /* batang */
+  let hidden=0;
+  items.forEach(it=>{
+    if(it.i>=n){hidden++;return}
+    const r=it.r,y=boxY+MONTH+it.i*laneH+.02,h=laneH-.04,ph=r.type==='phase';
+    const c=ph?PHASE:late(r)?RED:!ns&&r.stat==='done'?DONE:ns&&it.i%2?SOFT:BLUE,dark=c!==DONE&&c!==SOFT;
+    s.addShape('rect',{x:it.x1,y,w:it.w,h,fill:{color:c},line:{color:'FFFFFF',width:1}});
+    if(it.no){const bw=Math.max(.2,it.w),bx=it.x1+it.w/2-bw/2;B(s,'rect',bx,y+h/2-.09,bw,.18,c);
+      T(s,String(it.no),bx,y+h/2-.09,bw,.18,{fontSize:8,bold:true,color:dark?'FFFFFF':NAVY,align:'center'});return}
+    const LH=.155,lines=[...it.name.map(l=>({l,b:true,f:it.fs})),...it.date.map(l=>({l,b:false,f:7.5}))];
+    const tx=it.inside?it.x1+.04:it.x1+it.w+.06,wd=it.inside?it.w-.06:it.gap,ink=it.inside&&dark?'FFFFFF':NAVY;
+    let ty=y+(h-lines.length*LH)/2;
+    lines.forEach(o=>{T(s,o.l,tx,ty,wd,LH,{fontSize:o.f,bold:o.b,color:ink,align:'left'});ty+=LH});
+  });
+  noteLines.forEach((l,k)=>T(s,l,.45,boxB+downH+.1+k*.18,W-.9,.18,{fontSize:8.5,color:NAVY}));
+
+  /* milestone: wajik di garis kotak, keterangan di luar */
+  ms.forEach(o=>{
+    const c=late(o.m)?RED:NAVY,up=o.side==='up',edge=up?boxY:boxB;
+    if(o.lv>=0){
+      const ty=up?boxY-.12-(o.lv+1)*CH:boxB+.12+o.lv*CH;
+      const ls=[...fit(o.m.title,CW-.08,8.5,2).map(l=>({l,b:true})),{l:sd(o.m.s),b:false}],LH=.15;
+      let y=up?ty+CH-ls.length*LH-.02:ty+.02;
+      L(s,o.x,up?ty+CH:edge,0,up?boxY-(ty+CH):ty-boxB,'94A3B8',.6);
+      ls.forEach(k=>{T(s,k.l,o.cx-CW/2,y,CW,LH,{fontSize:k.b?8.5:8,bold:k.b,color:k.b?NAVY:MUT,align:'center'});y+=LH});
     }
-    t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);
-  }
-  // batang aktivitas (label di dalam batang bila muat, selain itu di kanan batang)
-  shown.forEach((r,i)=>{
-    const y=barsTop+i*rowH,bh=Math.max(.12,Math.min(.3,rowH*.6)),x1=xo(r.s),x2=xo(r.e+D),w=Math.max(.06,x2-x1);
-    const fs=rowH>=.3?9:rowH>=.22?8:7.5,label=r.title+'  ·  '+dm(r.s)+' – '+dm(r.e);
-    B(s,'rect',x1,y+(rowH-bh)/2,w,bh,colOf(r));
-    const inside=label.length*fs*.0075<w-.1;
-    if(inside)T(s,label,x1+.06,y,w-.1,rowH,{fontSize:fs,bold:r.type==='phase',color:r.type==='phase'||!ns&&r.stat!=='done'&&!late(r)?'FFFFFF':NAVY});
-    else T(s,label,x2+.06,y,Math.min(5,label.length*fs*.0075+.2),rowH,{fontSize:fs,color:NAVY});
+    B(s,'diamond',o.x-.09,edge-.09,.18,.18,c);
   });
-  if(hidden>0)T(s,`… ${hidden} aktivitas lain tidak ditampilkan. Pakai Timeline Standar untuk daftar lengkap.`,LX,barsBot-.2,GW,.2,{fontSize:8,color:MUT});
-  // garis hari ini
-  if(!P.noToday&&today>=a&&today<=b){
+
+  /* hari ini */
+  if(!P.noToday&&today>=a&&today<b){
     const x=xo(today);
-    L(s,x,axisY,0,barsBot-axisY,RED,1,'dash');
-    T(s,'Hari ini',x+.06,axisY+.02,1,.2,{fontSize:8,bold:true,color:RED,align:'left'});
+    L(s,x,boxY,0,boxH,TODAY,1.25,'dash');
+    const fx=Math.min(RX-.72,Math.max(LX,x-.36)),busy=side=>ms.some(o=>o.side===side&&o.lv===0&&Math.abs(o.cx-(fx+.36))<CW/2+.36),fy=busy('up')&&!busy('down')?boxB:boxY-.24;
+    B(s,'rect',fx,fy,.72,.22,TODAY);
+    T(s,'Hari ini',fx,fy,.72,.22,{fontSize:8,bold:true,color:'FFFFFF',align:'center'});
   }
-  // legenda kaki
-  T(s,'Biru: aktivitas · Hijau: selesai · Merah: terlambat · Gelap: fase · ◆ milestone',LX,footY,GW-2.2,.28,{fontSize:9,color:MUT});
-  T(s,'Dicetak '+dm(Date.now()),RX-2.2,footY,2.2,.28,{fontSize:9,color:MUT,align:'right'});
+  const lost=ms.filter(o=>o.lv<0).length;
+  if(hidden||lost)T(s,`${hidden?hidden+' aktivitas':''}${hidden&&lost?' dan ':''}${lost?lost+' label milestone':''} tidak ditampilkan. Pakai Timeline Standar untuk daftar lengkap.`,.45,footY-.2,W-.9,.2,{fontSize:8,color:MUT});
+  T(s,(ns?'Biru: aktivitas':'Biru: aktivitas · Abu muda: selesai · Merah: terlambat')+' · Abu tua: fase · ◆ milestone',.45,footY,W-3.4,.28,{fontSize:9,color:MUT});
+  T(s,'Dicetak '+dm(Date.now()),W-2.65,footY,2.2,.28,{fontSize:9,color:MUT,align:'right'});
 }
 function renderTimelineSlide(pres,P,opts){return P.tlStyle==='report'?addReportTimelineSlide(pres,P,opts):addTimelineSlide(pres,P,opts)}
