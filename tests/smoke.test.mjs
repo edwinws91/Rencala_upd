@@ -494,5 +494,20 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v191-peta-header'), 'CACHE_NAME sw.js harus dinaikkan ke v191');
+  assert.ok(sw.includes('rencala-static-v192-peta-balance'), 'CACHE_NAME sw.js harus dinaikkan ke v192');
+});
+
+test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  assert.equal(pm.includes('pm-ticker'), false, 'bar ringkasan bawah .pm-ticker yang berulang harus dihapus');
+  assert.equal(pm.includes('summaryText'), false, 'variabel summaryText untuk .pm-ticker harus dibersihkan');
+  const railL = pm.match(/<aside class='pm-rail-l'[\s\S]*?<\/aside>/)?.[0] || '';
+  const railR = pm.match(/<aside class='pm-rail-r'[\s\S]*?<\/aside>/)?.[0] || '';
+  assert.ok(railL.includes('pm-sdlc-card') && railL.includes('pm-ms-card'), 'panel kiri harus berisi kartu TAHAP SDLC dan MILESTONE');
+  assert.ok(railR.includes('pm-sheet-card') && railR.includes('pm-risk-card'), 'panel kanan harus berisi kartu Detail tahap dan RISIKO & ISU');
+
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.equal(css.includes('.pm-ticker'), false, 'CSS .pm-ticker yang tidak dipakai harus dihapus');
+  assert.ok(css.includes('.pm-stage-3{display:grid;grid-template-columns:240px minmax(0,1fr) 240px'), 'kolom kiri dan kanan .pm-stage-3 harus simetris 240px');
+  assert.ok(css.includes('.pm-rail-l .pm-sdlc-card .pm-panel-h'), 'aturan mobile tidak boleh menyembunyikan judul MILESTONE');
 });

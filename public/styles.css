@@ -8616,13 +8616,13 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-tree-item .pm-ti-t,.pm-tree-item strong,.pm-tree-item small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pm-q-person>.pm-q-badge{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;font-size:10px;line-height:1.3;padding:2px 7px;pointer-events:none}
 .pm-q-person:hover>.pm-q-badge,.pm-q-person:focus-visible>.pm-q-badge{z-index:8}
-.pm-stage-3>.pm-rail,.pm-stage-3>.pm-rail-r>.pm-rcard{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
-.pm-stage-3>.pm-rail-l{overflow:hidden}
+.pm-stage-3>.pm-rail,.pm-stage-3>.pm-rail-l>.pm-rcard,.pm-stage-3>.pm-rail-r>.pm-rcard{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+.pm-stage-3>.pm-rail-l .pm-sdlc-card{overflow:hidden}
 .pm-stage-3>.pm-rail-l .pm-tree-item{max-width:100%}
-/* 3-column HQ diorama stage */
-.pm-stage-3{display:grid;grid-template-columns:204px minmax(0,1fr) 246px;gap:12px;align-items:start}
+/* 3-column HQ diorama stage — symmetric left & right rails */
+.pm-stage-3{display:grid;grid-template-columns:240px minmax(0,1fr) 240px;gap:12px;align-items:start}
 .pm-rail,.pm-rcard{background:rgba(255,255,255,.97);border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 4px 14px rgba(15,39,68,.05);padding:13px;min-width:0}
-.pm-rail-r{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pm-rail-l,.pm-rail-r{display:flex;flex-direction:column;gap:10px;min-width:0}
 .pm-rail-note{margin-top:10px;padding-top:9px;border-top:1px solid #EEF2F7;font-size:11px;color:#64748B;font-weight:600;line-height:1.4}
 
 .pm-panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -8810,9 +8810,6 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-empty h3,.pm-ins-empty h4{margin:0;color:#0F2744}
 .pm-empty p,.pm-ins-empty p{margin:0 0 6px;color:#64748B;font-size:13px;max-width:340px;line-height:1.45}
 
-/* Bottom live summary ticker */
-.pm-ticker{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:600;color:#334155;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.97);border:1px solid #E2E8F0;box-shadow:0 2px 8px rgba(15,39,68,.04);font-variant-numeric:tabular-nums;text-align:center}
-
 /* Smooth miniature life animations */
 @keyframes pmSitBreath{0%,100%{transform:translate(-50%,-62%) scaleY(1)}50%{transform:translate(-50%,-63.2%) scaleY(1.015)}}
 @keyframes pmSitCheer{0%,100%{transform:translate(-50%,-62%) rotate(0)}30%{transform:translate(-50%,-65%) rotate(-2deg)}70%{transform:translate(-50%,-63.5%) rotate(2deg)}}
@@ -8836,19 +8833,20 @@ header .title-row .more-btn .hcaret{display:none!important}
 @keyframes pmAngBR{0%,87%{opacity:0}91%,96%{opacity:1}100%{opacity:0}}
 
 @media (max-width:1240px){
-  .pm-stage-3{grid-template-columns:minmax(0,1fr) 246px}
-  .pm-rail-l{grid-column:1 / -1}
+  .pm-stage-3{grid-template-columns:minmax(0,1fr) 240px}
+  .pm-rail-l{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
   .pm-tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
 }
 @media (max-width:980px){
   .pm-stage-3{grid-template-columns:1fr}
+  .pm-rail-l{grid-template-columns:1fr}
   .pm-hud-right{width:100%;align-items:stretch}
   .pm-hud-acts{justify-content:flex-start}
   .pm-dio-hint{display:block}
 }
 @media (max-width:760px){
   .pm-rail-l,.pm-rail-r{position:static!important;transform:none!important;visibility:visible!important;z-index:auto!important;width:100%!important;max-width:100%;inset:auto!important;flex-direction:column;align-items:stretch;gap:10px;box-shadow:none}
-  .pm-rail-l{display:block}
+  .pm-rail-l{display:flex}
   .pm-rail-l .pm-tree{display:flex;flex-direction:column;gap:5px}
 }
 @media (max-width:760px){
@@ -8869,9 +8867,9 @@ header .title-row .more-btn .hcaret{display:none!important}
 /* ===== Patch polish Peta Proyek (v2) ===== */
 /* Status offline/sinkron tampil di header, tidak menutupi konten */
 .title-row #cloudBadge{position:static;left:auto;bottom:auto;transform:none;max-width:max-content;margin-left:8px;box-shadow:none;font-size:11px;padding:3px 9px 3px 8px}
-/* Panel kanan peta: kartu terang seperti gaya Rencala, bukan blok navy */
-.pm-stage-3>.pm-rail-r{background:transparent;border:0;box-shadow:none;padding:0;color:inherit}
-.pm-stage-3>.pm-rail-r>.pm-rcard{background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 4px 14px rgba(15,39,68,.05)}
+/* Panel kiri & kanan peta: kartu terang seragam seperti gaya Rencala */
+.pm-stage-3>.pm-rail-l,.pm-stage-3>.pm-rail-r{background:transparent;border:0;box-shadow:none;padding:0;color:inherit}
+.pm-stage-3>.pm-rail-l>.pm-rcard,.pm-stage-3>.pm-rail-r>.pm-rcard{background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 4px 14px rgba(15,39,68,.05)}
 /* Ruang kosong: jelas terlihat sengaja kosong */
 .pm-room-empty small{display:block;font-size:10px;font-weight:600;color:#64748B;margin-top:2px}
 /* Mobile: peta tidak perlu digeser samping, skalakan mengikuti lebar layar */
@@ -8903,8 +8901,9 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-wrap>.pm-stage-3,.pm-wrap .pm-hud{order:2}
   .pm-wrap>.pm-stage-3{display:flex!important;flex-direction:column;order:1}
   .pm-stage-3>.pm-dio-card{order:1}
-  .pm-stage-3>.pm-rail-l{order:2;padding:8px!important}
-  .pm-rail-l .pm-panel-h,.pm-rail-l .pm-rail-note{display:none}
+  .pm-stage-3>.pm-rail-l{order:2;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .pm-rail-l .pm-sdlc-card{padding:8px!important}
+  .pm-rail-l .pm-sdlc-card .pm-panel-h,.pm-rail-l .pm-sdlc-card .pm-rail-note{display:none}
   .pm-rail-l .pm-tree{flex-direction:row!important;overflow-x:auto}
   .pm-rail-l .pm-tree li{flex:0 0 auto;max-width:210px}
   .pm-rail-l .pm-tree-item{min-height:44px}
@@ -8915,7 +8914,6 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-sheet-close{min-height:44px!important;min-width:72px;justify-content:center}
 }
 .pm-q-person::after{content:'';position:absolute;inset:-6px -12px}
-@media (max-width:760px){.pm-wrap>.pm-ticker{order:3}}
 
 /* v184: pejalan di koridor pakai strip frame */
 .pm-wk-ang>.pm-sp{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:100/192;transform:translateX(-50%);background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%;animation:pmFrames calc(var(--n)*.14s) steps(var(--n),jump-none) infinite}
@@ -9002,6 +9000,5 @@ header .title-row .more-btn .hcaret{display:none!important}
   .dash.pm-wrap>.pm-toolbar{order:2}
   .dash.pm-wrap>.pm-strip{order:3}
   .dash.pm-wrap>.kpis{order:4}
-  .dash.pm-wrap>.pm-ticker{order:5}
   .pm-filter-chip{min-height:44px;padding:0 14px;font-size:13px}
 }

@@ -659,15 +659,6 @@
       }).join('')}</ul>`
       :`<p class='pm-ins-more'>Tidak ada risiko terbuka.</p>`;
 
-    const curRun=data.stages.find(s=>s.state==='prog'||s.state==='late');
-    const summaryText=[
-      `${safeEsc(p.name)} ${data.prog}%`,
-      `${doneStages}/${data.stages.length} fase disetujui`,
-      curRun?`Aktif: ${safeEsc(curRun.title)}`:projDone?'Semua ruang selesai':'Belum ada tahap aktif',
-      `${waitStages} menunggu`,
-      `${data.risks.length} risiko terbuka`
-    ].join(' · ');
-
     const dgActs=!LOCKED()?`<button type='button' class='dg-btn' data-dg-quick='${safeEsc(p.id)}' title='Salin ringkasan mingguan siap tempel ke WhatsApp/Email/Teams'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin ringkasan</span></button><button type='button' class='dg-prev-btn' data-dg-prev='${safeEsc(p.id)}' title='Pratinjau &amp; pilih format ringkasan'>Pratinjau</button>`:'';
 
     const ids=[p.projectId&&'ID: '+p.projectId,p.crId&&'CR: '+p.crId,p.prio&&'Prioritas: '+p.prio,p.pic&&'PIC: '+p.pic,p.key&&'Key: '+p.key].filter(Boolean);
@@ -716,32 +707,29 @@
       </div>
 
       <div class='pm-stage-3${window.__pmSheet?' is-sheet-open':''}'>
-        <aside class='pm-rail pm-rail-l' aria-label='Alur SDLC dan daftar tahap'>
-          <div class='pm-panel-h'><h4>TAHAP SDLC</h4><span>${roomGroups.filter(g=>g.length).length}/5 tahap</span></div>
-          ${treeHTML}
-          <div class='pm-rail-note'>${doneStages} fase disetujui · ${data.stages.filter(s=>s.state==='prog').length} aktif · ${waitStages} menunggu · ${data.stages.filter(s=>s.state==='late').length} terlambat</div>
+        <aside class='pm-rail-l' aria-label='Alur SDLC dan milestone'>
+          <div class='pm-rcard pm-sdlc-card'>
+            <div class='pm-panel-h'><h4>TAHAP SDLC</h4><span>${roomGroups.filter(g=>g.length).length}/5 tahap</span></div>
+            ${treeHTML}
+            <div class='pm-rail-note'>${doneStages} fase disetujui · ${data.stages.filter(s=>s.state==='prog').length} aktif · ${waitStages} menunggu · ${data.stages.filter(s=>s.state==='late').length} terlambat</div>
+          </div>
+          <div class='pm-rcard pm-ms-card'>
+            <div class='pm-panel-h'><h4>MILESTONE</h4><span>${data.milestones.filter(m=>m.done).length}/${data.milestones.length}</span></div>
+            ${msHTML}
+          </div>
         </aside>
 
         <section class='pm-dio-card' aria-label='Peta diorama kantor SDLC'>
           ${dioramaHTML}
         </section>
 
-        <aside class='pm-rail-r' aria-label='Detail tahap, risiko, dan milestone'>
+        <aside class='pm-rail-r' aria-label='Detail tahap dan risiko'>
           <div class='pm-rcard pm-sheet-card'><button type='button' class='pm-sheet-close' data-pm-sheet-close aria-label='Tutup detail ruang'>Tutup ✕</button>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
-          <div class='pm-rcard'>
+          <div class='pm-rcard pm-risk-card'>
             <div class='pm-panel-h'><h4>RISIKO &amp; ISU</h4><button type='button' class='pm-lnk' data-pm-tab='risk'>Semua</button></div>
             ${allRiskHTML}
           </div>
-          <div class='pm-rcard'>
-            <div class='pm-panel-h'><h4>MILESTONE</h4><span>${data.milestones.filter(m=>m.done).length}/${data.milestones.length}</span></div>
-            ${msHTML}
-          </div>
         </aside>
-      </div>
-
-      <div class='pm-ticker'>
-        <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='#2563EB' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/></svg>
-        <span>${summaryText}</span>
       </div>
     </div>`;
   }
