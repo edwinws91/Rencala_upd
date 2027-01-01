@@ -101,10 +101,13 @@
     }
   }));
 
-  // Jalur oval 3D di koridor putih bebas halangan (gerak searah kompas: Kanan → Depan → Kiri → Belakang!)
+  // 5 jalur pejalan koridor terikat per ruangan SDLC (0..4) — bebas halangan & tidak lagi menumpuk di tengah!
   const WALK_PATHS=[
-    {x1:32.2,y1:64.6,x2:43.4,y2:58.0,x3:42.2,y3:59.0,x4:33.4,y4:65.4},
-    {x1:59.0,y1:58.4,x2:66.8,y2:62.6,x3:65.8,y3:63.4,x4:58.0,y4:59.2}
+    {x1:31.4,y1:58.6,x2:36.8,y2:55.4,x3:36.0,y3:56.0,x4:32.0,y4:59.0}, // Ruang 1 Perencanaan
+    {x1:41.0,y1:58.8,x2:47.0,y2:55.2,x3:46.2,y3:55.8,x4:41.6,y4:59.2}, // Ruang 2 Desain
+    {x1:58.4,y1:59.6,x2:67.4,y2:64.6,x3:66.4,y3:65.2,x4:57.6,y4:60.4}, // Ruang 3 Implementasi
+    {x1:28.8,y1:64.8,x2:34.4,y2:61.6,x3:33.6,y3:62.2,x4:29.4,y4:65.2}, // Ruang 4 Pengujian
+    {x1:32.2,y1:66.8,x2:38.8,y2:62.6,x3:38.0,y3:63.2,x4:33.0,y4:67.2}  // Ruang 5 Deployment
   ];
 
   const LOUNGE_POS={x:76.0,y:66.2};
@@ -484,29 +487,20 @@
 
   function renderCorridorWalkers(slottedStages){
     const walkers=[];
-    slottedStages.forEach(s=>{
-      if(!s)return;
+    slottedStages.forEach((s,i)=>{
+      if(!s||!WALK_PATHS[i])return;
       if((s.state==='prog'||s.state==='late')&&walkers.length<2){
-        const path=WALK_PATHS[walkers.length%WALK_PATHS.length];
-        walkers.push(walkerMarkup(path,(10.4+walkers.length*2.0).toFixed(1),(-walkers.length*4.2).toFixed(1),walkers.length?'f':'m'));
+        walkers.push(walkerMarkup(WALK_PATHS[i],(10.4+walkers.length*2.0).toFixed(1),(-walkers.length*4.2).toFixed(1),walkers.length?'f':'m'));
       }
     });
-    if(!walkers.length&&slottedStages.some(s=>s&&s.state==='done')){
-      walkers.push(walkerMarkup(WALK_PATHS[0],'11.2','0','m'));
+    if(!walkers.length){
+      const doneSlots=slottedStages.map((s,i)=>(s&&s.state==='done'?i:-1)).filter(i=>i>=0);
+      const lastDone=doneSlots.length?doneSlots[doneSlots.length-1]:-1;
+      if(lastDone>=0&&WALK_PATHS[lastDone]){
+        walkers.push(walkerMarkup(WALK_PATHS[lastDone],'11.2','0','m'));
+      }
     }
     return walkers.join('');
-  }
-
-  /* Jalur lantai koridor lurus warna putih (viewBox asli 1376×768, tidak melengkung & tidak menembus ruangan) */
-  function renderFlowConnectors(slottedStages){
-    const W=1376,H=768;
-    const line=(x1,y1,x2,y2)=>`M ${(W*x1/100).toFixed(1)} ${(H*y1/100).toFixed(1)} L ${(W*x2/100).toFixed(1)} ${(H*y2/100).toFixed(1)}`;
-    const active=slottedStages.some(s=>s&&(s.state==='prog'||s.state==='late'));
-    const segs=[
-      line(30.5,65.5,44.6,57.4),
-      line(58.2,57.6,68.0,63.2)
-    ];
-    return `<svg class='pm-flow-svg' viewBox='0 0 1376 768' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><defs><marker id='pmArrWhite' viewBox='0 0 10 10' refX='7.5' refY='5' markerWidth='4.5' markerHeight='4.5' orient='auto'><path d='M1 1L8.5 5L1 9z' fill='#FFFFFF' stroke='#94A3B8' stroke-width='1.1' stroke-linejoin='round'/></marker></defs>${segs.map(d=>`<path class='pm-flow-halo' d='${d}'/><path class='pm-flow-line${active?' is-move':''}' d='${d}'/>`).join('')}</svg>`;
   }
 
   /* Papan Peringatan Risiko / CR di samping Ruang 3 (muncul HANYA jika ada risiko terbuka) */
@@ -642,7 +636,6 @@
           <div class='pm-map-wrap'>
             <img class='pm-map-img' src='peta-hq.jpg' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
             ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.jpg' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
-            ${renderFlowConnectors(slottedStages)}
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
             ${renderRiskBoulder(data.risks)}

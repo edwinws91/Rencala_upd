@@ -494,7 +494,7 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(/rencala-static-v19[678]-/.test(sw), 'CACHE_NAME sw.js harus minimal v196');
+  assert.ok(/rencala-static-v19[6-9]-/.test(sw), 'CACHE_NAME sw.js harus minimal v196');
 });
 
 test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
@@ -593,27 +593,35 @@ test('v197: perbaikan bug pejalan Ruang 3-5, hapus duplikat & PNG lama, konektor
   const leftPng = fs.readdirSync(pub).filter(f => /^pm-.*\.png$/.test(f));
   assert.deepEqual(leftPng, [], 'file pm-*.png lama harus sudah dihapus');
   assert.equal(/\.\/pm-[^']+\.png/.test(sw), false, 'sw.js tidak boleh lagi mem-precache pm-*.png lama');
-  assert.ok(/rencala-static-v19[78]-/.test(sw), 'CACHE_NAME sw.js harus minimal v197');
+  assert.ok(/rencala-static-v19[7-9]-/.test(sw), 'CACHE_NAME sw.js harus minimal v197');
   assert.equal(pm.includes('i>=WALK_PATHS.length'), false, 'renderCorridorWalkers harus mengecek seluruh 5 ruang SDLC');
   assert.equal(pm.includes('floorByPid'), false, 'dead code floorByPid harus dibersihkan');
-  assert.ok(pm.includes('renderFlowConnectors'), 'konektor SDLC harus tersedia');
-  assert.ok(pm.includes('data-pm-pause'), 'tombol jeda animasi harus tersedia');
+    assert.ok(pm.includes('data-pm-pause'), 'tombol jeda animasi harus tersedia');
   assert.ok(pm.includes('data-pm-add-phase'), 'tombol tambah fase SDLC langsung harus tersedia');
   assert.ok(pm.includes('pm-ins-unlinked'), 'risiko umum belum terhubung fase harus ditampilkan');
-  assert.ok(css.includes('.pm-wrap.is-paused') && css.includes('.pm-flow-svg'), 'styles.css harus punya gaya pause dan flow SVG');
+  assert.ok(css.includes('.pm-wrap.is-paused'), 'styles.css harus punya gaya pause');
 });
 
-test('v198: jalur koridor lurus putih (tanpa lengkung/tembus ruang) & posisi karakter/risiko/lounge presisi', () => {
+test('v198: posisi karakter, papan risiko & lounge presisi', () => {
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v198-peta-lanes'), 'CACHE_NAME sw.js harus naik ke v198');
-  assert.ok(pm.includes("viewBox='0 0 1376 768'"), 'pm-flow-svg harus memakai viewBox asli 1376x768');
-  const fn = (pm.match(/function renderFlowConnectors[\s\S]*?\n  \}/) || [''])[0];
-  assert.ok(fn.length > 0, 'renderFlowConnectors harus ada');
-  assert.equal(/Q\s+\d/.test(fn), false, 'jalur koridor tidak boleh memakai kurva Q');
-  assert.ok(pm.includes('pmArrWhite'), 'marker panah harus putih bersih');
+  assert.ok(/rencala-static-v19[89]-/.test(sw), 'CACHE_NAME sw.js harus minimal v198');
   assert.ok(pm.includes('BOULDER_POS={x:70.0,y:56.8}'), 'papan risiko harus berdiri di koridor kanan');
   assert.ok(pm.includes('LOUNGE_POS={x:76.0,y:66.2}'), 'badge piala harus tepat di atas ruang kopi');
-  assert.ok(css.includes('.pm-flow-halo') && css.includes('touch-action:manipulation'), 'CSS v198 harus terpasang');
+  assert.ok(css.includes('touch-action:manipulation'), 'CSS v198 harus terpasang');
+});
+
+test('v199: hapus jalur koridor & pejalan mengikuti posisi ruangan SDLC aktif (1-5)', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v199-peta-walk'), 'CACHE_NAME sw.js harus naik ke v199');
+  assert.equal(pm.includes('renderFlowConnectors'), false, 'jalur koridor harus sudah dihapus');
+  assert.equal(css.includes('pm-flow-'), false, 'CSS jalur koridor harus sudah dihapus');
+  assert.ok(pm.includes('WALK_PATHS[i]'), 'pejalan harus memilih jalur sesuai indeks ruangan aktif');
+  assert.equal(pm.includes('WALK_PATHS[walkers.length%WALK_PATHS.length]'), false, 'pejalan tidak boleh selalu memakai WALK_PATHS[0]');
+  const walkBlock = (pm.match(/const WALK_PATHS=\[([\s\S]*?)\];/) || ['', ''])[1];
+  const count = (walkBlock.match(/x1:/g) || []).length;
+  assert.equal(count, 5, 'WALK_PATHS harus memiliki 5 jalur (satu per ruangan SDLC)');
 });
