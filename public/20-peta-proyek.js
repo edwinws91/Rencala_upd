@@ -9,7 +9,7 @@
   // Definisi urutan ruang SDLC persis standar proyek
   const SDLC_META=[
     {num:1,name:'Perencanaan',en:'Planning',desc:'Menentukan ruang lingkup, tujuan, anggaran, jadwal, tim, dan risiko awal.',rx:/rencana|plan|scope|brd|inisiasi|analisis|analisa|req|kick|survey|discover|tujuan/i},
-    {num:2,name:'Desain',en:'Design',desc:'Menyusun arsitektur sistem, basis data, keamanan, dan UI/UX.',rx:/desain|design|rancang|arsitek|blueprint|\bui\b|\bux\b|wireframe|basis data|database|skema|\bfs\b|spesifikasi|prototip/i},
+    {num:2,name:'Desain',en:'Design',desc:'Menyusun arsitektur sistem, basis data, keamanan, dan UI/UX.',rx:/desain|design|rancang|arsitek|architect|blueprint|\bui\b|\bux\b|wireframe|basis data|database|skema|\bfs\b|spesifikasi|prototip/i},
     {num:3,name:'Implementasi',en:'Implementation',desc:'Menulis kode dan membangun komponen sistem sesuai spesifikasi.',rx:/kembang|pengembang|pembangun|pengode|pembuat|develop|\bdev\b|build|cod|prog|implem|buat|konfig|integrasi|konstruksi|\bapi\b|backend|frontend/i},
     {num:4,name:'Pengujian',en:'Testing',desc:'Mengecek fungsi, bug, performa, dan keamanan sebelum dipakai pengguna.',rx:/uji|test|\bqa\b|uat|sit|bug|verif|valid|review|audit|performa|keamanan|sec/i},
     {num:5,name:'Deployment',en:'Penerapan',desc:'Merilis sistem ke lingkungan produksi dan mengintegrasikannya dengan layanan lain.',rx:/luncur|deploy|rilis|release|go.?live|prod|migras|serah|handover|operas|cut.?over|launch|\blive\b/i}
@@ -125,29 +125,36 @@
   }
   function fmtShort(ms){return Number.isFinite(ms)&&typeof dShort==='function'?dShort(ms):'–'}
 
-  /* Petakan tahap lantai 1 ke slot SDLC 1–5 yang paling cocok secara semantik! */
-  function assignToSDLC(floorStages,floorIdx){
-    const out=[null,null,null,null,null];
-    if(floorIdx>0){
-      floorStages.slice(0,5).forEach((s,i)=>{out[i]=s});
-      return out;
-    }
-    const leftovers=[];
-    // Pass 1: cocokkan berdasarkan kata kunci nama tahap
-    floorStages.forEach(s=>{
-      let hit=-1;
-      for(let i=0;i<SDLC_META.length;i++){
-        if(!out[i]&&SDLC_META[i].rx.test(s.title)){hit=i;break}
+  /* Aturan prioritas: sub-aktivitas masuk ke tahap induknya sesuai daftar yang disepakati */
+  const ROOM_PRIORITY=[
+    {room:4,rx:/\b(deployment|deploy|go.?live|ptr|production readiness|peluncuran|rilis|release)\b/i},
+    {room:2,rx:/\b(fsd|tsd)\b|functional spec|technical spec|development|develipment/i},
+    {room:3,rx:/\b(sit|uat|security|sast|dast)\b|testing|pengujian/i}
+  ];
+
+  /* Kelompokkan SEMUA tahap ke 5 ruangan (satu ruangan boleh berisi banyak tahap, tanpa lantai) */
+  function groupStagesToRooms(stages){
+    const groups=[[],[],[],[],[]];
+    let last=0;
+    stages.forEach(s=>{
+      let r=-1;
+      for(const pr of ROOM_PRIORITY){if(pr.rx.test(s.title)){r=pr.room;break}}
+      if(r<0){
+        for(let i=0;i<SDLC_META.length;i++){if(SDLC_META[i].rx.test(s.title)){r=i;break}}
       }
-      if(hit>=0)out[hit]=s;
-      else leftovers.push(s);
+      if(r<0)r=last;
+      groups[r].push(s);
+      last=r;
     });
-    // Pass 2: sisanya isi slot kosong berurutan
-    leftovers.forEach(s=>{
-      const free=out.findIndex(x=>x===null);
-      if(free>=0)out[free]=s;
-    });
-    return out;
+    return groups;
+  }
+
+  /* Tahap yang ditampilkan di kartu ruangan: prioritas yang paling perlu perhatian */
+  function pickPrimaryStage(group){
+    if(!group.length)return null;
+    const order=['late','prog','pend','open','locked','done'];
+    for(const st of order){const hit=group.find(x=>x.state===st);if(hit)return hit}
+    return group[group.length-1];
   }
 
   /* Data nyata proyek → tahap (Fase, Child Project, atau kelompok status) */
@@ -355,7 +362,7 @@
   }
 
   /* Overlay satu ruangan interaktif — SEMUA ruang 1–5 (termasuk yang kosong!) BISA DIKLIK */
-  function renderRoomOverlay(slotDef,stage,isSel,isEmptySel,floorIdx){
+  function renderRoomOverlay(slotDef,stage,isSel,isEmptySel,floorIdx,groupCount){
     const sdlc=slotDef.sdlc;
     const stemCls=slotDef.stem.up?' is-up':'';
 
@@ -375,7 +382,7 @@
     const isLock=stage.state==='locked';
     const barCol=isDone?'#16A34A':isLate?'#DC2626':isPend?'#D97706':isProg?'#2563EB':'#94A3B8';
     const stTag=isDone?'ACC ✓':isLate?`${stage.late} Delay`:isPend?'Menunggu':isProg?'Aktif':isLock?'Terkunci':'Antre';
-    const sdlcSub=floorIdx===0?`${sdlc.name} (${sdlc.en})`:`Tahap ${stage.idx}`;
+    const sdlcSub=(floorIdx===0?`${sdlc.name} (${sdlc.en})`:`Tahap ${stage.idx}`)+(groupCount>1?` · +${groupCount-1} tahap`:'');
 
     return `<button type='button' class='pm-room-hit${isSel?' is-sel':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' style='left:${slotDef.hit.l}%;top:${slotDef.hit.t}%;width:${slotDef.hit.w}%;height:${slotDef.hit.h}%' aria-label='Ruang ${sdlc.num} ${sdlc.name}: ${safeEsc(stage.title)}, ${pct}% (${stTag})' aria-pressed='${isSel}'></button>
     <span class='pm-card-stem${stemCls}' style='left:${slotDef.stem.x}%;top:${slotDef.stem.y}%;height:${slotDef.stem.h}%;background:${barCol}' aria-hidden='true'></span>
@@ -444,7 +451,7 @@
     </button>`;
   }
 
-  function renderInspector(p,data,stage,emptySdlcNum,slotIdxOfStage){
+  function renderInspector(p,data,stage,emptySdlcNum,slotIdxOfStage,group){
     if(emptySdlcNum){
       const meta=SDLC_META[emptySdlcNum-1];
       return `<div class='pm-ins-kicker'>RUANG ${meta.num} · ${meta.name.toUpperCase()} (${meta.en.toUpperCase()})</div>
@@ -491,6 +498,7 @@
         return `<li><button type='button' class='pm-risk-row${r.i==='tinggi'?' is-high':''}' data-pm-risk='${safeEsc(r.id)}'><span>${safeEsc(r.t)}</span><small>${safeEsc(imp)}</small></button></li>`;
       }).join('')}</ul></div>`:'';
 
+    const checklist=(group&&group.length>1)?`<div class='pm-ins-sec'><h5>Tahap dalam ruang ini (${group.length})</h5><ul class='pm-task-list'>${group.map(x=>`<li><button type='button' class='pm-task-row${x.id===stage.id?' is-sel':''}' data-pm-stage='${safeEsc(x.id)}'><span class='pm-tk-main'><b>${safeEsc(x.title)}</b><span>${STATE_LABEL[x.state]||'Antre'}</span></span><span class='pm-tk-meta${x.state==='done'?' is-done':x.state==='late'?' is-late':''}'>${x.pct}%</span></button></li>`).join('')}</ul></div>`:'';
     return `<div class='pm-ins-kicker'>${sdlc?`RUANG ${sdlc.num} · ${sdlc.name.toUpperCase()} (${sdlc.en.toUpperCase()})`:`TAHAP ${stage.idx}`} · ${STATE_LABEL[stage.state]||'Antre'}</div>
       <h4 class='pm-ins-title'>${safeEsc(stage.title)}</h4>
       ${sdlc?`<p class='pm-ins-sdlc'>${safeEsc(sdlc.desc)}</p>`:''}
@@ -498,6 +506,7 @@
       <div class='pm-ins-bar'><i style='width:${stage.pct}%;background:${barCol}'></i></div>
       ${queueNote}
       <div class='pm-ins-sec'><h5>${stage.kind==='child'?'Tindakan':'Aktivitas di tahap ini'}</h5>${taskRows}</div>
+      ${checklist}
       ${riskSec}
       ${stage.kind==='child'?'':`<div class='pm-ins-foot'><button type='button' class='btn ghost' data-pm-tab='timeline'>Buka di Timeline</button></div>`}`;
   }
@@ -518,20 +527,17 @@
     }
     const activeStage=emptySdlcNum?null:(data.stages.find(s=>s.id===activeId)||null);
 
-    const totalFloors=Math.max(1,Math.ceil(data.stages.length/5));
-    let curFloor=floorByPid[p.id]??0;
-    if(curFloor>=totalFloors)curFloor=totalFloors-1;
-    if(curFloor<0)curFloor=0;
-    floorByPid[p.id]=curFloor;
-    const floorStages=data.stages.slice(curFloor*5,curFloor*5+5);
-    const slottedStages=assignToSDLC(floorStages,curFloor);
-    const slotIdxOfStage=activeStage?slottedStages.findIndex(x=>x&&x.id===activeStage.id):-1;
+    const curFloor=0;
+    floorByPid[p.id]=0;
+    const roomGroups=groupStagesToRooms(data.stages);
+    const slottedStages=roomGroups.map(pickPrimaryStage);
+    const slotIdxOfStage=activeStage?roomGroups.findIndex(g=>g.some(x=>x.id===activeStage.id)):-1;
 
     // Peta stage.id → slot SDLC (untuk daftar kiri)
     const stageSlotMap={};
-    slottedStages.forEach((s,i)=>{if(s)stageSlotMap[s.id]=i});
+    roomGroups.forEach((g,i)=>g.forEach(s=>{stageSlotMap[s.id]=i}));
 
-    const floorTabs=totalFloors>1
+    const floorTabs=false
       ?`<div class='pm-floors' role='tablist' aria-label='Lantai tahap proyek'>${Array.from({length:totalFloors},(_,fi)=>{
         const a=fi*5+1,b=Math.min((fi+1)*5,data.stages.length);
         return `<button type='button' class='pm-floor-btn${fi===curFloor?' is-on':''}' data-pm-floor='${fi}' role='tab' aria-selected='${fi===curFloor}'>Lantai ${fi+1} (${a}–${b})</button>`;
@@ -539,7 +545,8 @@
 
     const roomOverlays=ROOM_SLOTS.map((slotDef,i)=>{
       const st=slottedStages[i]||null;
-      return renderRoomOverlay(slotDef,st,st&&st.id===activeId&&!emptySdlcNum,emptySdlcNum===slotDef.sdlc.num,curFloor);
+      const inRoom=roomGroups[i].some(x=>x.id===activeId)&&!emptySdlcNum;
+      return renderRoomOverlay(slotDef,st,inRoom,emptySdlcNum===slotDef.sdlc.num,curFloor,roomGroups[i].length);
     }).join('');
 
     const legendHTML=`<div class='pm-legend' aria-label='Legenda peta'>
@@ -572,27 +579,22 @@
         </div>`;
 
     // Hierarki SDLC kiri — tampilkan selalu urutan SDLC 1–5 yang jelas & bisa diklik
-    const treeHTML=curFloor===0
-      ?`<ul class='pm-tree'>${SDLC_META.map((meta,idx)=>{
-        const s=slottedStages[idx];
-        if(!s){
+    const treeHTML=`<ul class='pm-tree'>${SDLC_META.map((meta,idx)=>{
+        const g=roomGroups[idx]||[];
+        if(!g.length){
           return `<li><button type='button' class='pm-tree-item is-empty${emptySdlcNum===meta.num?' is-sel':''}' data-pm-sdlc='${meta.num}'>
             <span class='pm-ti-ic' aria-hidden='true'>${meta.num}</span>
             <span class='pm-ti-txt'><strong>${meta.name}</strong><small>Belum ada fase</small></span>
           </button></li>`;
         }
-        const icon=s.state==='done'?'✓':s.state==='late'?'!':s.state==='prog'?'▸':s.state==='pend'?'◷':s.state==='locked'?'🔒':'•';
-        return `<li><button type='button' class='pm-tree-item ${s.state}${s.id===activeId&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
+        return g.map((s,j)=>{
+          const icon=s.state==='done'?'✓':s.state==='late'?'!':s.state==='prog'?'▸':s.state==='pend'?'◷':s.state==='locked'?'🔒':'•';
+          const lbl=j===0?`${meta.num}. ${safeEsc(s.title)}`:`&nbsp;&nbsp;↳ ${safeEsc(s.title)}`;
+          return `<li><button type='button' class='pm-tree-item ${s.state}${s.id===activeId&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
           <span class='pm-ti-ic' aria-hidden='true'>${icon}</span>
-          <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${meta.name} · ${s.pct}% · ${STATE_LABEL[s.state]||'Antre'}</small></span>
+          <span class='pm-ti-txt'><strong>${lbl}</strong><small>${meta.name} · ${s.pct}% · ${STATE_LABEL[s.state]||'Antre'}</small></span>
         </button></li>`;
-      }).join('')}</ul>`
-      :`<ul class='pm-tree'>${data.stages.map(s=>{
-        const icon=s.state==='done'?'✓':s.state==='late'?'!':s.state==='prog'?'▸':s.state==='pend'?'◷':s.state==='locked'?'🔒':'•';
-        return `<li><button type='button' class='pm-tree-item ${s.state}${s.id===activeId&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
-          <span class='pm-ti-ic' aria-hidden='true'>${icon}</span>
-          <span class='pm-ti-txt'><strong>${s.idx}. ${safeEsc(s.title)}</strong><small>${s.pct}% · ${STATE_LABEL[s.state]||'Antre'}</small></span>
-        </button></li>`;
+        }).join('');
       }).join('')}</ul>`;
 
     const msHTML=data.milestones.length
@@ -661,7 +663,7 @@
         </section>
 
         <aside class='pm-rail-r' aria-label='Detail tahap, risiko, dan milestone'>
-          <div class='pm-rcard'>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage)}</div>
+          <div class='pm-rcard'>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
           <div class='pm-rcard'>
             <div class='pm-panel-h'><h4>RISIKO &amp; ISU</h4><button type='button' class='pm-lnk' data-pm-tab='risk'>Semua</button></div>
             ${allRiskHTML}
