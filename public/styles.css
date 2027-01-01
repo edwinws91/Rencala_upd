@@ -1081,8 +1081,8 @@ code.rc-code{
 .tabrow{display:flex;gap:4px}
 @media (max-width:760px){
   body,#root{flex-direction:column}
-  aside{position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);flex-direction:column;align-items:stretch;gap:2px;padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px));border-bottom:0;overflow-x:hidden;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;z-index:70}
-  body.drawer aside{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s;box-shadow:0 0 48px rgba(15,23,42,0.6)}
+  aside:not(.pm-rail):not(.pm-rail-l):not(.pm-rail-r){position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);flex-direction:column;align-items:stretch;gap:2px;padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px));border-bottom:0;overflow-x:hidden;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;z-index:70}
+  body.drawer aside:not(.pm-rail):not(.pm-rail-l):not(.pm-rail-r){transform:none;visibility:visible;transition:transform .22s ease,visibility 0s;box-shadow:0 0 48px rgba(15,23,42,0.6)}
   .brand{display:block;max-width:210px;padding:8px 12px}.side-label{display:block}
   .proj{width:100%;white-space:normal}.add-proj{margin:8px 0;white-space:normal}
   #scrim{position:fixed;inset:0;background:rgba(15,23,42,0.5);z-index:65}
@@ -2311,8 +2311,8 @@ header{padding:10px 12px 0}.view{padding:12px}
 .rc-kpis{grid-template-columns:repeat(2,1fr)}
 
   body,#root{flex-direction:column}
-  aside{position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);flex-direction:column;align-items:stretch;gap:2px;padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px));border-bottom:0;overflow-x:hidden;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;z-index:70}
-  body.drawer aside{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s;box-shadow:0 0 48px rgba(15,23,42,0.6)}
+  aside:not(.pm-rail):not(.pm-rail-l):not(.pm-rail-r){position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);flex-direction:column;align-items:stretch;gap:2px;padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px));border-bottom:0;overflow-x:hidden;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;z-index:70}
+  body.drawer aside:not(.pm-rail):not(.pm-rail-l):not(.pm-rail-r){transform:none;visibility:visible;transition:transform .22s ease,visibility 0s;box-shadow:0 0 48px rgba(15,23,42,0.6)}
   .brand{display:block;max-width:210px;padding:8px 12px}.side-label{display:block}
   .proj{width:100%;white-space:normal}.add-proj{margin:8px 0;white-space:normal}
   #scrim{position:fixed;inset:0;background:rgba(15,23,42,0.5);z-index:65}
@@ -8845,6 +8845,11 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-hud-right{width:100%;align-items:stretch}
   .pm-hud-acts{justify-content:flex-start}
   .pm-dio-hint{display:block}
+}
+@media (max-width:760px){
+  .pm-rail-l,.pm-rail-r{position:static!important;transform:none!important;visibility:visible!important;z-index:auto!important;width:100%!important;max-width:100%;inset:auto!important;flex-direction:column;align-items:stretch;gap:10px;box-shadow:none}
+  .pm-rail-l{display:block}
+  .pm-rail-l .pm-tree{display:flex;flex-direction:column;gap:5px}
 }
 @media (max-width:760px){
   .pm-wrap{padding:8px;border-radius:14px}
