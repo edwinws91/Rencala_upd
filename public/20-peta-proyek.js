@@ -52,10 +52,10 @@
       seats:[
         {x:67.7,y:43.8,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:m-back',cheer:'sp:m-cheer'},
         {x:72.1,y:47.0,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:f2-back',cheer:'sp:f2-cheer'},
-        {x:75.2,y:39.2,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:f-back',cheer:'sp:f-cheer'},
+        {x:74.6,y:42.4,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:f-back',cheer:'sp:f-cheer'},
         {x:80.5,y:42.6,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:m2-back',cheer:'sp:m2-cheer'}
       ],
-      qline:[{x:59.6,y:57.8},{x:62.6,y:59.4},{x:65.6,y:61.0}],
+      qline:[{x:58.4,y:62.6},{x:62.2,y:64.4},{x:66.0,y:66.2}],
       accent:'#16A34A'
     },
     {
@@ -67,7 +67,7 @@
         {x:12.2,y:68.4,h:11.2,mode:'sit',clipB:35,flip:false,inspect:true,pose:'sp:f-read',cheer:'sp:f-cheer'},
         {x:16.5,y:65.8,h:10.6,mode:'sit',clipB:36,flip:true,inspect:true,pose:'sp:m2-read',cheer:'sp:m2-cheer'}
       ],
-      qline:[{x:30.8,y:63.0},{x:33.4,y:61.4}],
+      qline:[{x:28.6,y:61.8},{x:31.6,y:60.0}],
       accent:'#DC2626'
     },
     {
@@ -79,7 +79,7 @@
         {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'},
         {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-cheer-f.webp'}
       ],
-      qline:[{x:33.0,y:66.2},{x:35.8,y:64.4}],
+      qline:[{x:34.0,y:68.8},{x:36.6,y:66.8}],
       accent:'#7C3AED'
     }
   ];
@@ -506,7 +506,7 @@
     const walkers=[];
     slottedStages.forEach((s,i)=>{
       if(!s||!WALK_PATHS[i])return;
-      if((s.state==='prog'||s.state==='late')&&walkers.length<2){
+      if(s.state==='prog'&&walkers.length<2){
         walkers.push(walkerMarkup(WALK_PATHS[i],(10.4+walkers.length*2.0).toFixed(1),(-walkers.length*4.2).toFixed(1),walkers.length?'f':'m'));
       }
     });
@@ -656,7 +656,7 @@
       ?`<div class='pm-dio-scroll'>
           <div class='pm-map-wrap'>
             <img class='pm-map-img' src='peta-hq.webp' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
-            ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<div class='pm-room-off' aria-hidden='true' style='clip-path:polygon(${shape})'></div>`).join('')}
+            ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.webp' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
             ${renderRiskBoulder(data.risks)}

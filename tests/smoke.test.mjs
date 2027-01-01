@@ -494,7 +494,7 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(/rencala-static-(v19[6-9]|v200)-/.test(sw), 'CACHE_NAME sw.js harus minimal v196');
+  assert.ok(/rencala-static-(v19[6-9]|v20[01])-/.test(sw), 'CACHE_NAME sw.js harus minimal v196');
 });
 
 test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
@@ -593,7 +593,7 @@ test('v197: perbaikan bug pejalan Ruang 3-5, hapus duplikat & PNG lama, konektor
   const leftPng = fs.readdirSync(pub).filter(f => /^pm-.*\.png$/.test(f));
   assert.deepEqual(leftPng, [], 'file pm-*.png lama harus sudah dihapus');
   assert.equal(/\.\/pm-[^']+\.png/.test(sw), false, 'sw.js tidak boleh lagi mem-precache pm-*.png lama');
-  assert.ok(/rencala-static-(v19[7-9]|v200)-/.test(sw), 'CACHE_NAME sw.js harus minimal v197');
+  assert.ok(/rencala-static-(v19[7-9]|v20[01])-/.test(sw), 'CACHE_NAME sw.js harus minimal v197');
   assert.equal(pm.includes('i>=WALK_PATHS.length'), false, 'renderCorridorWalkers harus mengecek seluruh 5 ruang SDLC');
   assert.equal(pm.includes('floorByPid'), false, 'dead code floorByPid harus dibersihkan');
     assert.ok(pm.includes('data-pm-pause'), 'tombol jeda animasi harus tersedia');
@@ -606,7 +606,7 @@ test('v198: posisi karakter, papan risiko & lounge presisi', () => {
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(/rencala-static-(v19[89]|v200)-/.test(sw), 'CACHE_NAME sw.js harus minimal v198');
+  assert.ok(/rencala-static-(v19[89]|v20[01])-/.test(sw), 'CACHE_NAME sw.js harus minimal v198');
   assert.ok(pm.includes('BOULDER_POS={x:70.0,y:56.8}'), 'papan risiko harus berdiri di koridor kanan');
   assert.ok(pm.includes('LOUNGE_POS={x:76.0,y:66.2}'), 'badge piala harus tepat di atas ruang kopi');
   assert.ok(css.includes('touch-action:manipulation'), 'CSS v198 harus terpasang');
@@ -616,7 +616,7 @@ test('v199: hapus jalur koridor & pejalan mengikuti posisi ruangan SDLC aktif (1
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(/rencala-static-(v199|v200)-/.test(sw), 'CACHE_NAME sw.js harus minimal v199');
+  assert.ok(/rencala-static-(v199|v20[01])-/.test(sw), 'CACHE_NAME sw.js harus minimal v199');
   assert.equal(pm.includes('renderFlowConnectors'), false, 'jalur koridor harus sudah dihapus');
   assert.equal(css.includes('pm-flow-'), false, 'CSS jalur koridor harus sudah dihapus');
   assert.ok(pm.includes('WALK_PATHS[i]'), 'pejalan harus memilih jalur sesuai indeks ruangan aktif');
@@ -632,11 +632,21 @@ test('v200: optimasi peta-hq.webp (-89%), fix scroll mobile, navigasi ruang, pri
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
   assert.equal(fs.existsSync(path.join(pub, 'peta-hq.jpg')), false, 'peta-hq.jpg lama harus diganti webp');
   assert.ok(fs.existsSync(path.join(pub, 'peta-hq.webp')), 'peta-hq.webp harus tersedia');
-  assert.ok(sw.includes('rencala-static-v200-peta-opt') && sw.includes('./peta-hq.webp'), 'sw.js harus naik ke v200 dan precache peta-hq.webp');
+  assert.ok(/rencala-static-v20[01]-/.test(sw) && sw.includes('./peta-hq.webp'), 'sw.js harus minimal v200 dan precache peta-hq.webp');
   assert.equal(pm.includes('peta-hq.jpg'), false, 'tidak boleh ada sisa referensi peta-hq.jpg');
-  assert.ok(pm.includes("<div class='pm-room-off'"), 'overlay ruang kosong tidak boleh menduplikasi tag img');
   assert.ok(pm.includes('data-pm-step'), 'navigasi ruangan sebelumnya/berikutnya harus tersedia');
   assert.ok(pm.includes('data-pm-jump-late'), 'tombol loncat ke fase terlambat harus tersedia');
   assert.ok(css.includes('.pm-room-nav') && css.includes('@media print'), 'CSS v200 harus memuat navigasi ruang & aturan print');
   assert.equal(css.includes('.pm-floor-btn'), false, 'CSS mati .pm-floor-btn harus dibersihkan');
+});
+
+test('v201: hapus kotak abu backdrop-filter di ruang kosong, rapikan antrean R3-R5, kursi R3 & pejalan', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v201-peta-fix'), 'CACHE_NAME sw.js harus naik ke v201');
+  assert.equal(css.includes('backdrop-filter:grayscale'), false, 'backdrop-filter + clip-path tidak boleh dipakai di .pm-room-off');
+  assert.ok(pm.includes("<img class='pm-map-img pm-room-off' src='peta-hq.webp'"), 'ruang kosong harus memakai cutout img peta-hq.webp yang presisi');
+  assert.ok(pm.includes('x:74.6,y:42.4'), 'kursi ke-3 Ruang 3 harus turun pas ke bantalan kursi');
+  assert.ok(pm.includes("if(s.state==='prog'&&walkers.length<2)"), 'pejalan koridor tidak boleh menabrak antrean late di depan pintu');
 });

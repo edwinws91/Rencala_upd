@@ -9014,7 +9014,7 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-wrap.is-paused .pm-char-pin,.pm-wrap.is-paused .pm-q-person,.pm-wrap.is-paused .pm-work-dots>i,.pm-wrap.is-paused .pm-qa-badge,.pm-wrap.is-paused .pm-cheer-pop,.pm-wrap.is-paused .pm-q-badge.is-late,.pm-wrap.is-paused .pm-walker,.pm-wrap.is-paused .pm-wk-3d,.pm-wrap.is-paused .pm-wk-ang,.pm-wrap.is-paused .pm-wk-shad,.pm-wrap.is-paused .pm-boulder,.pm-wrap.is-paused .pm-wk-ang>.pm-sp,.pm-wrap.is-paused .pm-char-img.pm-sit-sp{animation-play-state:paused!important}
 
 /* v200: optimasi overlay ruang kosong, laptop 13", navigasi ruang mobile, print */
-.pm-room-off{position:absolute;inset:0;background:rgba(15,23,42,.32);backdrop-filter:grayscale(1) brightness(.72);-webkit-backdrop-filter:grayscale(1) brightness(.72);pointer-events:none;z-index:1}
+.pm-map-img.pm-room-off{position:absolute;inset:0;filter:grayscale(1) brightness(.65) contrast(.92);pointer-events:none;z-index:1}
 .pm-tb-late.is-btn{background:none;border:0;padding:0;font:inherit;color:#B91C1C;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .pm-tb-late.is-btn:hover{color:#991B1B}
 .pm-room-nav{display:none;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:rgba(255,255,255,.92);border-top:1px solid #DDE5F4}
