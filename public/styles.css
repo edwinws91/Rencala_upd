@@ -8916,3 +8916,8 @@ header .title-row .more-btn .hcaret{display:none!important}
 }
 .pm-q-person::after{content:'';position:absolute;inset:-6px -12px}
 @media (max-width:760px){.pm-wrap>.pm-ticker{order:3}}
+
+/* v184: pejalan di koridor pakai strip frame */
+.pm-wk-ang>.pm-sp{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:100/192;transform:translateX(-50%);background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%;animation:pmFrames calc(var(--n)*.14s) steps(var(--n),jump-none) infinite}
+@keyframes pmFrames{from{background-position:0 0}to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.pm-wk-ang>.pm-sp{animation:none}}

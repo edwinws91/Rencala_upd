@@ -66,7 +66,7 @@
         {x:12.2,y:68.4,h:11.2,mode:'sit',clipB:35,flip:false,inspect:true,pose:'pm-test-inspect.png',cheer:'pm-test-inspect.png'},
         {x:16.5,y:65.8,h:10.6,mode:'sit',clipB:36,flip:true,inspect:true,pose:'pm-sit-front-m.png',cheer:'pm-sit-front-m.png'}
       ],
-      qline:[{x:31.2,y:69.4},{x:34.2,y:67.4},{x:37.2,y:65.4}],
+      qline:[{x:28.8,y:68.6},{x:31.4,y:66.4}],
       accent:'#DC2626'
     },
     {
@@ -78,7 +78,7 @@
         {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.png',cheer:'pm-char-cheer.png'},
         {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.png',cheer:'pm-char-work-f.png'}
       ],
-      qline:[{x:35.4,y:71.2},{x:38.4,y:68.8},{x:41.4,y:66.6}],
+      qline:[{x:38.6,y:71.4},{x:41.2,y:69}],
       accent:'#7C3AED'
     }
   ];
@@ -402,15 +402,13 @@
   }
 
   /* Walker 3D clay full-body dengan putaran 360° mulus (Kanan → Depan → Kiri → Belakang → Kanan) */
-  function walkerMarkup(path,dur,delay){
+  /* who: 'm' atau 'f'. Tiap arah satu strip frame (pm-w-<who>-<arah>.webp) */
+  const WALK_FRAMES={m:{f:6,b:6},f:{f:4,b:6}};
+  function walkerMarkup(path,dur,delay,who){
+    const ang=(cls,dir)=>{const n=WALK_FRAMES[who][dir[0]==='f'?'f':'b'];
+      return `<span class='pm-wk-ang ${cls}'><i class='pm-sp' style='--n:${n};background-image:url(pm-w-${who}-${dir}.webp)'></i></span>`};
     return `<span class='pm-walker' style='--x1:${path.x1}%;--y1:${path.y1}%;--x2:${path.x2}%;--y2:${path.y2}%;--x3:${path.x3}%;--y3:${path.y3}%;--x4:${path.x4}%;--y4:${path.y4}%;--dur:${dur}s;--delay:${delay}s' aria-hidden='true'>`+
-      `<span class='pm-wk-3d'>`+
-        `<img class='pm-wk-ang is-fr' src='pm-walk-m.png' alt='' draggable='false'>`+
-        `<img class='pm-wk-ang is-f0' src='pm-walk-front.png' alt='' draggable='false'>`+
-        `<img class='pm-wk-ang is-fl' src='pm-walk-left.png' alt='' draggable='false'>`+
-        `<img class='pm-wk-ang is-bl' src='pm-walk-back.png' alt='' draggable='false'>`+
-        `<img class='pm-wk-ang is-br' src='pm-walk-back-r.png' alt='' draggable='false'>`+
-      `</span>`+
+      `<span class='pm-wk-3d'>`+ang('is-fr','fr')+ang('is-f0','fl')+ang('is-fl','fl')+ang('is-bl','bl')+ang('is-br','br')+`</span>`+
       `<span class='pm-shoe-shadow pm-wk-shad'></span>`+
     `</span>`;
   }
@@ -421,11 +419,11 @@
       if(!s||i>=WALK_PATHS.length)return;
       if((s.state==='prog'||s.state==='late')&&walkers.length<2){
         const path=WALK_PATHS[walkers.length%WALK_PATHS.length];
-        walkers.push(walkerMarkup(path,(10.4+walkers.length*2.0).toFixed(1),(-walkers.length*4.2).toFixed(1)));
+        walkers.push(walkerMarkup(path,(10.4+walkers.length*2.0).toFixed(1),(-walkers.length*4.2).toFixed(1),walkers.length?'f':'m'));
       }
     });
     if(!walkers.length&&slottedStages.some(s=>s&&s.state==='done')){
-      walkers.push(walkerMarkup(WALK_PATHS[0],'11.2','0'));
+      walkers.push(walkerMarkup(WALK_PATHS[0],'11.2','0','m'));
     }
     return walkers.join('');
   }
