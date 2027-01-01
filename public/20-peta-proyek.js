@@ -60,8 +60,8 @@
     {
       slot:4,sdlc:SDLC_META[3],
       hit:{l:5.8,t:48.8,w:25.2,h:34.5},
-      card:{x:11.6,y:42.2},
-      stem:{x:13.6,y:46.8,h:3.6},
+      card:{x:16,y:87},
+      stem:{x:16,y:83,h:0},
       seats:[
         {x:12.2,y:68.4,h:11.2,mode:'sit',clipB:35,flip:false,inspect:true,pose:'pm-test-inspect.png',cheer:'pm-test-inspect.png'},
         {x:16.5,y:65.8,h:10.6,mode:'sit',clipB:36,flip:true,inspect:true,pose:'pm-sit-front-m.png',cheer:'pm-sit-front-m.png'}
@@ -72,8 +72,8 @@
     {
       slot:5,sdlc:SDLC_META[4],
       hit:{l:35.0,t:51.5,w:26.2,h:37.5},
-      card:{x:66.5,y:88.2},
-      stem:{x:66.5,y:86.0,h:1.6,up:true},
+      card:{x:49,y:92},
+      stem:{x:49,y:89,h:0,up:true},
       seats:[
         {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.png',cheer:'pm-char-cheer.png'},
         {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.png',cheer:'pm-char-work-f.png'}
@@ -279,11 +279,11 @@
   }
 
   const STATE_LABEL={
-    done:'ACC',
+    done:'Disetujui',
     prog:'Berjalan',
-    late:'Delay',
+    late:'Terlambat',
     pend:'Menunggu',
-    open:'Antre',
+    open:'Menunggu',
     locked:'Terkunci'
   };
 
@@ -345,8 +345,8 @@
       const qCount=Math.min(slotDef.qline.length,Math.max(2,stage.late||2));
       const poses=['pm-char-delay.png','pm-char-wait.png','pm-char-delay.png'];
       const queueHTML=slotDef.qline.slice(0,qCount).map((pt,i)=>{
-        const badge=i===0?`<span class='pm-q-badge is-late'>! Antre ${stage.late||qCount}</span>`:'';
-        return `<button type='button' class='pm-q-person is-rush' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.22).toFixed(2)}s' title='Ada antrean delay (${stage.late} terlambat) — klik untuk detail'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
+        const badge=i===0?`<span class='pm-q-badge is-late'>! Terlambat ${stage.late||qCount}</span>`:'';
+        return `<button type='button' class='pm-q-person is-rush' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.22).toFixed(2)}s' title='Ada antrean terlambat (${stage.late} terlambat) — klik untuk detail'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
       }).join('');
       return insideHTML+queueHTML;
     }
@@ -354,7 +354,7 @@
     // 4. OPEN / PENDING / LOCKED → antrean full-body sabar menunggu di jalur koridor kosong
     const qCount=Math.min(slotDef.qline.length,Math.max(2,(stage.total-stage.done)||2));
     const poses=['pm-char-wait.png','pm-char-work-f.png','pm-char-wait.png'];
-    const qTxt=st==='locked'?'Terkunci':st==='pend'?'Menunggu':'Antre';
+    const qTxt=st==='locked'?'Terkunci':'Menunggu';
     return slotDef.qline.slice(0,qCount).map((pt,i)=>{
       const badge=i===0?`<span class='pm-q-badge'>${qTxt}</span>`:'';
       return `<button type='button' class='pm-q-person is-wait' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.36).toFixed(2)}s' title='${qTxt} di ${safeEsc(stage.title)} — klik untuk detail'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
@@ -369,8 +369,8 @@
     // Ruang kosong SDLC tetap bisa diklik untuk melihat penjelasan & tambah fase!
     if(!stage){
       return `<button type='button' class='pm-room-hit is-empty${isEmptySel?' is-sel':''}' data-pm-sdlc='${sdlc.num}' style='left:${slotDef.hit.l}%;top:${slotDef.hit.t}%;width:${slotDef.hit.w}%;height:${slotDef.hit.h}%' aria-label='Ruang ${sdlc.num} ${sdlc.name} (belum ada fase) — klik untuk detail' aria-pressed='${isEmptySel}'></button>
-      <button type='button' class='pm-room-empty${isEmptySel?' is-sel':''}' data-pm-sdlc='${sdlc.num}' style='left:${slotDef.card.x}%;top:${slotDef.card.y}%' title='${safeEsc(sdlc.name+': '+sdlc.desc)}'>
-        <b>${sdlc.num}</b><span>${sdlc.name}</span><small>Belum ada fase</small>
+      <button type='button' class='pm-room-empty${isEmptySel?' is-sel':''}' data-pm-sdlc='${sdlc.num}' style='left:${slotDef.hit.l+slotDef.hit.w/2}%;top:${slotDef.hit.t+slotDef.hit.h*.84}%' title='${safeEsc(sdlc.name+': '+sdlc.desc)}'>
+        <b>${sdlc.num}</b><span>${sdlc.name}</span><small>${LOCKED()?'Belum ada fase':'+ Tambah fase'}</small>
       </button>`;
     }
 
@@ -381,7 +381,7 @@
     const isProg=stage.state==='prog';
     const isLock=stage.state==='locked';
     const barCol=isDone?'#16A34A':isLate?'#DC2626':isPend?'#D97706':isProg?'#2563EB':'#94A3B8';
-    const stTag=isDone?'ACC ✓':isLate?`${stage.late} Delay`:isPend?'Menunggu':isProg?'Aktif':isLock?'Terkunci':'Antre';
+    const stTag=isDone?'Disetujui ✓':isLate?`${stage.late} terlambat`:isPend?'Menunggu':isProg?'Aktif':isLock?'Terkunci':'Menunggu';
     const sdlcSub=(floorIdx===0?`${sdlc.name} (${sdlc.en})`:`Tahap ${stage.idx}`)+(groupCount>1?` · +${groupCount-1} tahap`:'');
 
     return `<button type='button' class='pm-room-hit${isSel?' is-sel':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' style='left:${slotDef.hit.l}%;top:${slotDef.hit.t}%;width:${slotDef.hit.w}%;height:${slotDef.hit.h}%' aria-label='Ruang ${sdlc.num} ${sdlc.name}: ${safeEsc(stage.title)}, ${pct}% (${stTag})' aria-pressed='${isSel}'></button>
@@ -389,7 +389,7 @@
     <button type='button' class='pm-top-card${isSel?' is-sel':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' style='left:${slotDef.card.x}%;top:${slotDef.card.y}%' title='${safeEsc(sdlc.name+': '+sdlc.desc)}' tabindex='-1'>
       <span class='pm-tc-sdlc'>${safeEsc(sdlcSub)}</span>
       <span class='pm-tc-head'>
-        <b class='pm-tc-num' style='background:${barCol}'>${stage.idx}</b>
+        <b class='pm-tc-num' style='background:${barCol}'>${sdlc.num}</b>
         <span class='pm-tc-title'>${safeEsc(shortTxt(stage.title,18))}</span>
         <em class='pm-tc-st is-${stage.state}'>${stTag}</em>
       </span>
@@ -458,7 +458,7 @@
         <h4 class='pm-ins-title'>Belum ada fase di tahap ini</h4>
         <p class='pm-ins-sdlc'>${safeEsc(meta.desc)}</p>
         <div class='pm-ins-note'>Proyek ini belum memiliki fase khusus untuk tahap <b>${safeEsc(meta.name)}</b>. Kamu bisa menambahkannya di tab Timeline agar ruangan ini langsung terisi.</div>
-        <div class='pm-ins-foot'><button type='button' class='pm-ins-act' data-pm-tab='timeline'>Tambah di Timeline</button></div>`;
+        <div class='pm-ins-foot'><button type='button' class='pm-ins-act' data-pm-tab='timeline'>+ Tambah fase di Timeline</button></div>`;
     }
 
     if(!stage){
@@ -477,19 +477,20 @@
       :stage.state==='prog'
       ?`<div class='pm-ins-note is-prog'>Tahap aktif — tim sedang bekerja di dalam ruangan.</div>`
       :stage.state==='done'
-      ?`<div class='pm-ins-note is-done'>Semua tugas selesai dan ter-ACC.</div>`
+      ?`<div class='pm-ins-note is-done'>Semua tugas selesai dan disetujui.</div>`
       :`<div class='pm-ins-note'>Masih menunggu giliran di antrean depan ruangan.</div>`;
 
+    const held=window.__pmStuck?stage.tasks.filter(t=>t.stat!=='done'&&(stage.state!=='late'||(Number.isFinite(pd(t.end))&&pd(t.end)<today))):stage.tasks;
     const taskRows=stage.kind==='child'
       ?`<button type='button' class='pm-ins-act' data-pdopen='${safeEsc(stage.childId)}'>Buka Child Project</button>`
-      :(stage.tasks.length
-        ?`<ul class='pm-task-list'>${stage.tasks.slice(0,5).map(t=>{
+      :(held.length
+        ?`<ul class='pm-task-list'>${held.slice(0,5).map(t=>{
           const late=t.stat!=='done'&&Number.isFinite(pd(t.end))&&pd(t.end)<today;
           return `<li><button type='button' class='pm-task-row' data-pm-task='${safeEsc(t.id)}'>
             <span class='pm-tk-main'><b>${safeEsc(keyOf(t))}</b><span>${safeEsc(t.title)}</span></span>
             <span class='pm-tk-meta${late?' is-late':t.stat==='done'?' is-done':''}'>${pg(t)}%</span>
           </button></li>`;
-        }).join('')}</ul>${stage.tasks.length>5?`<p class='pm-ins-more'>+${stage.tasks.length-5} aktivitas lainnya</p>`:''}`
+        }).join('')}</ul>${held.length>5?`<p class='pm-ins-more'>+${held.length-5} aktivitas lainnya</p>`:''}`
         :`<p class='pm-ins-more'>Belum ada aktivitas di tahap ini.</p>`);
 
     const riskSec=stage.risks.length
@@ -498,14 +499,14 @@
         return `<li><button type='button' class='pm-risk-row${r.i==='tinggi'?' is-high':''}' data-pm-risk='${safeEsc(r.id)}'><span>${safeEsc(r.t)}</span><small>${safeEsc(imp)}</small></button></li>`;
       }).join('')}</ul></div>`:'';
 
-    const checklist=(group&&group.length>1)?`<div class='pm-ins-sec'><h5>Tahap dalam ruang ini (${group.length})</h5><ul class='pm-task-list'>${group.map(x=>`<li><button type='button' class='pm-task-row${x.id===stage.id?' is-sel':''}' data-pm-stage='${safeEsc(x.id)}'><span class='pm-tk-main'><b>${safeEsc(x.title)}</b><span>${STATE_LABEL[x.state]||'Antre'}</span></span><span class='pm-tk-meta${x.state==='done'?' is-done':x.state==='late'?' is-late':''}'>${x.pct}%</span></button></li>`).join('')}</ul></div>`:'';
-    return `<div class='pm-ins-kicker'>${sdlc?`RUANG ${sdlc.num} · ${sdlc.name.toUpperCase()} (${sdlc.en.toUpperCase()})`:`TAHAP ${stage.idx}`} · ${STATE_LABEL[stage.state]||'Antre'}</div>
+    const checklist=(group&&group.length>1)?`<div class='pm-ins-sec'><h5>Tahap dalam ruang ini (${group.length})</h5><ul class='pm-task-list'>${group.map(x=>`<li><button type='button' class='pm-task-row${x.id===stage.id?' is-sel':''}' data-pm-stage='${safeEsc(x.id)}'><span class='pm-tk-main'><b>${safeEsc(x.title)}</b><span>${STATE_LABEL[x.state]||'Menunggu'}</span></span><span class='pm-tk-meta${x.state==='done'?' is-done':x.state==='late'?' is-late':''}'>${x.pct}%</span></button></li>`).join('')}</ul></div>`:'';
+    return `<div class='pm-ins-kicker'>${sdlc?`RUANG ${sdlc.num} · ${sdlc.name.toUpperCase()} (${sdlc.en.toUpperCase()})`:`TAHAP ${stage.idx}`} · ${STATE_LABEL[stage.state]||'Menunggu'}</div>
       <h4 class='pm-ins-title'>${safeEsc(stage.title)}</h4>
       ${sdlc?`<p class='pm-ins-sdlc'>${safeEsc(sdlc.desc)}</p>`:''}
       <div class='pm-ins-sub'>${safeEsc(per)} · ${stage.pct}%</div>
       <div class='pm-ins-bar'><i style='width:${stage.pct}%;background:${barCol}'></i></div>
       ${queueNote}
-      <div class='pm-ins-sec'><h5>${stage.kind==='child'?'Tindakan':'Aktivitas di tahap ini'}</h5>${taskRows}</div>
+      <div class='pm-ins-sec'><h5>${stage.kind==='child'?'Tindakan':window.__pmStuck?'Aktivitas yang tertahan':'Aktivitas di tahap ini'}</h5>${taskRows}</div>
       ${checklist}
       ${riskSec}
       ${stage.kind==='child'?'':`<div class='pm-ins-foot'><button type='button' class='btn ghost' data-pm-tab='timeline'>Buka di Timeline</button></div>`}`;
@@ -543,17 +544,22 @@
         return `<button type='button' class='pm-floor-btn${fi===curFloor?' is-on':''}' data-pm-floor='${fi}' role='tab' aria-selected='${fi===curFloor}'>Lantai ${fi+1} (${a}–${b})</button>`;
       }).join('')}</div>`:'';
 
+    const here=data.stages.find(s=>s.state==='prog')||data.stages.find(s=>s.state==='late');
+    const bad=s=>s&&(s.state==='late'||s.risks.length);
+
     const roomOverlays=ROOM_SLOTS.map((slotDef,i)=>{
       const st=slottedStages[i]||null;
       const inRoom=roomGroups[i].some(x=>x.id===activeId)&&!emptySdlcNum;
-      return renderRoomOverlay(slotDef,st,inRoom,emptySdlcNum===slotDef.sdlc.num,curFloor,roomGroups[i].length);
+      let h=renderRoomOverlay(slotDef,st,inRoom,emptySdlcNum===slotDef.sdlc.num,curFloor,roomGroups[i].length);
+      if(here&&roomGroups[i].includes(here))h+=`<span class='pm-here' style='left:${slotDef.hit.l+slotDef.hit.w/2}%;top:${slotDef.hit.t+slotDef.hit.h*.45}%'>📍 Kamu di sini</span>`;
+      return `<div class='pm-slot${window.__pmBad&&!roomGroups[i].some(bad)?' is-dim':''}'>${h}</div>`;
     }).join('');
 
     const legendHTML=`<div class='pm-legend' aria-label='Legenda peta'>
-      <span><i class='is-done'></i>ACC</span>
+      <span><i class='is-done'></i>Selesai disetujui</span>
       <span><i class='is-prog'></i>Aktif (di dalam)</span>
-      <span><i class='is-wait'></i>Antre / Menunggu</span>
-      <span><i class='is-late'></i>Delay</span>
+      <span><i class='is-wait'></i>Menunggu</span>
+      <span><i class='is-late'></i>Terlambat</span>
     </div>`;
 
     const dioramaHTML=data.stages.length
@@ -565,7 +571,7 @@
             ${roomOverlays}
             ${renderRiskBoulder(data.risks)}
             <div class='pm-lounge-tag' style='left:${LOUNGE_POS.x}%;top:${LOUNGE_POS.y}%' aria-label='Piala tahap selesai'>
-              <span>🏆</span><b>${doneStages}/${data.stages.length}</b><small>ACC</small>
+              <span>🏆</span><b>${doneStages}/${data.stages.length}</b><small>fase</small>
             </div>
           </div>
         </div>
@@ -590,9 +596,9 @@
         const s=pickPrimaryStage(g);
         const icon=s.state==='done'?'✓':s.state==='late'?'!':s.state==='prog'?'▸':s.state==='pend'?'◷':s.state==='locked'?'🔒':'•';
         const more=g.length>1?` · +${g.length-1} sub`:'';
-        return `<li><button type='button' class='pm-tree-item ${s.state}${g.some(x=>x.id===activeId)&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
+        return `<li class='${window.__pmBad&&!g.some(bad)?'is-dim':''}'><button type='button' class='pm-tree-item ${s.state}${g.some(x=>x.id===activeId)&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
           <span class='pm-ti-ic' aria-hidden='true'>${icon}</span>
-          <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${s.pct}% · ${STATE_LABEL[s.state]||'Antre'}${more}</small></span>
+          <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${s.pct}% · ${STATE_LABEL[s.state]||'Menunggu'}${more}</small></span>
         </button></li>`;
       }).join('')}</ul>`;
 
@@ -615,9 +621,9 @@
     const curRun=data.stages.find(s=>s.state==='prog'||s.state==='late');
     const summaryText=[
       `${safeEsc(p.name)} ${data.prog}%`,
-      `${doneStages}/${data.stages.length} ruang ACC`,
+      `${doneStages}/${data.stages.length} fase disetujui`,
       curRun?`Aktif: ${safeEsc(curRun.title)}`:projDone?'Semua ruang selesai':'Belum ada tahap aktif',
-      `${waitStages} antre`,
+      `${waitStages} menunggu`,
       `${data.risks.length} risiko terbuka`
     ].join(' · ');
 
@@ -641,20 +647,20 @@
         <div class='pm-hud-right'>
           <div class='pm-hud-stats'>
             <div><small>PROGRES</small><strong>${data.prog}%</strong></div>
-            <div><small>ANTRE</small><strong>${waitStages}</strong></div>
-            <div><small>DELAY</small><strong class='${data.lateTasks?'is-late':''}'>${data.lateTasks}</strong></div>
+            <div><small>MENUNGGU</small><strong>${waitStages} fase</strong></div>
+            <div><small>TERLAMBAT</small><strong class='${data.lateTasks?'is-late':''}'>${data.lateTasks} tugas</strong></div>
             <button type='button' class='pm-stat-btn' data-pm-tab='risk'><small>RISIKO</small><strong class='${data.risks.length?'is-warn':''}'>${data.risks.length}</strong></button>
-            <div><small>ACC</small><strong class='${doneStages===data.stages.length&&data.stages.length>0?'is-done':''}'>${doneStages}/${data.stages.length}</strong></div>
+            <div><small>DISETUJUI</small><strong class='${doneStages===data.stages.length&&data.stages.length>0?'is-done':''}'>${doneStages}/${data.stages.length} fase</strong></div>
           </div>
-          <div class='pm-hud-acts'>${toggleHTML()}<button type='button' class='dg-prev-btn' data-pm-tab='timeline'>Timeline</button><button type='button' class='dg-prev-btn' data-pm-tab='risk'>Risiko</button>${dgActs}</div>
+          <div class='pm-hud-acts'>${toggleHTML()}<button type='button' class='dg-prev-btn pm-filter' data-pm-filter aria-pressed='${!!window.__pmBad}'>Hanya bermasalah</button><button type='button' class='dg-prev-btn' data-pm-tab='timeline'>Timeline</button><button type='button' class='dg-prev-btn' data-pm-tab='risk'>Risiko</button>${dgActs}</div>
         </div>
       </header>
 
       <div class='pm-stage-3${window.__pmSheet?' is-sheet-open':''}'>
         <aside class='pm-rail pm-rail-l' aria-label='Alur SDLC dan daftar tahap'>
-          <div class='pm-panel-h'><h4>TAHAP SDLC</h4><span>${roomGroups.filter(g=>g.length).length}/5</span></div>
+          <div class='pm-panel-h'><h4>TAHAP SDLC</h4><span>${roomGroups.filter(g=>g.length).length}/5 tahap</span></div>
           ${treeHTML}
-          <div class='pm-rail-note'>${doneStages} ACC · ${data.stages.filter(s=>s.state==='prog').length} aktif · ${waitStages} antre · ${data.stages.filter(s=>s.state==='late').length} delay</div>
+          <div class='pm-rail-note'>${doneStages} fase disetujui · ${data.stages.filter(s=>s.state==='prog').length} aktif · ${waitStages} menunggu · ${data.stages.filter(s=>s.state==='late').length} terlambat</div>
         </aside>
 
         <section class='pm-dio-card' aria-label='Peta diorama kantor SDLC'>
@@ -710,6 +716,7 @@
         else{S.view='risk';if(typeof window.render==='function')window.render();}
         return;
       }
+      if(e.target.closest&&e.target.closest('[data-pm-filter]')){window.__pmBad=!window.__pmBad;const p=proj();if(p)render(p);return}
       const sc=e.target.closest&&e.target.closest('[data-pm-sheet-close]');
       if(sc){window.__pmSheet=false;const p=proj();if(p)render(p);return}
       const em=e.target.closest&&e.target.closest('[data-pm-sdlc]');
@@ -725,6 +732,7 @@
       }
       const st=e.target.closest&&e.target.closest('[data-pm-stage]');
       if(st){
+        window.__pmStuck=!!e.target.closest('.pm-q-person');
         window.__pmSheet=true;
         const p=proj();if(!p)return;
         const id=st.dataset.pmStage;

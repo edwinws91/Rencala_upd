@@ -8890,3 +8890,29 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-stage-3>aside.pm-rail-r>.pm-sheet-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;max-height:68vh!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;border-radius:18px 18px 0 0!important;box-shadow:0 -10px 30px rgba(15,39,68,.18)!important;padding:40px 16px calc(16px + env(safe-area-inset-bottom,0px))!important;position:relative!important;background:#fff!important}
   .pm-sheet-close{display:inline-flex!important;position:absolute;top:10px;right:12px;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;border:1px solid #E2E8F0;background:#F8FAFC;color:#0F2744;font:600 12px/1 'Inter',system-ui,sans-serif;cursor:pointer}
 }
+
+/* v183: Peta Proyek — label, filter, penanda, urutan HP */
+.pm-slot{display:contents}
+.pm-slot.is-dim>*{opacity:.28}
+.pm-tree li.is-dim{opacity:.35}
+.pm-filter[aria-pressed="true"]{background:#0F2744!important;color:#fff!important}
+.pm-room-empty{opacity:.75}
+.pm-here{position:absolute;transform:translate(-50%,-50%);z-index:7;pointer-events:none;background:#0F2744;color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+@media (max-width:760px){
+  .pm-wrap{display:flex!important;flex-direction:column;gap:10px}
+  .pm-wrap>.pm-stage-3,.pm-wrap .pm-hud{order:2}
+  .pm-wrap>.pm-stage-3{display:flex!important;flex-direction:column;order:1}
+  .pm-stage-3>.pm-dio-card{order:1}
+  .pm-stage-3>.pm-rail-l{order:2;padding:8px!important}
+  .pm-rail-l .pm-panel-h,.pm-rail-l .pm-rail-note{display:none}
+  .pm-rail-l .pm-tree{flex-direction:row!important;overflow-x:auto}
+  .pm-rail-l .pm-tree li{flex:0 0 auto;max-width:210px}
+  .pm-rail-l .pm-tree-item{min-height:44px}
+  .pm-wrap .pm-hud-emblem,.pm-wrap .pm-hud-info{display:none}
+  .pm-wrap .pm-hud-left{display:none}
+  .pm-wrap .pm-hud-stats{display:flex!important;overflow-x:auto;gap:14px!important}
+  .pm-wrap .pm-hud-acts>*{min-height:44px}
+  .pm-sheet-close{min-height:44px!important;min-width:72px;justify-content:center}
+}
+.pm-q-person::after{content:'';position:absolute;inset:-6px -12px}
+@media (max-width:760px){.pm-wrap>.pm-ticker{order:3}}
