@@ -8935,3 +8935,6 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-soon p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 .ov .modal.pm-soon>.acts{display:flex;justify-content:center;border-top:0;box-shadow:none}
 .pm-soon>.acts .btn{flex:1;min-height:44px}
+
+/* Peta Proyek: ruangan tanpa fase tampil seperti lampu mati */
+.pm-map-img.pm-room-off{position:absolute;inset:0;filter:grayscale(1) brightness(.52) contrast(.92)}

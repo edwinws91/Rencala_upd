@@ -155,6 +155,15 @@
   function fmtShort(ms){return Number.isFinite(ms)&&typeof dShort==='function'?dShort(ms):'–'}
 
   /* Aturan prioritas: sub-aktivitas masuk ke tahap induknya sesuai daftar yang disepakati */
+  /* Bentuk tiap ruangan (% dari peta-hq.jpg) untuk efek lampu mati */
+  const ROOM_SHAPE=[
+    '15.8% 31.7%,26.7% 22.3%,36.6% 31.2%,36.6% 46.3%,26.2% 55.5%,15.8% 46.3%',
+    '37.5% 30.7%,50.0% 19.2%,62.4% 30.7%,62.4% 43.3%,50.0% 54.8%,37.5% 43.3%',
+    '63.1% 31.2%,74.6% 21.0%,86.4% 31.7%,86.4% 45.3%,74.3% 56.3%,63.1% 45.8%',
+    '4.7% 59.7%,16.2% 48.5%,26.2% 57.6%,28.3% 64.4%,31.7% 66.5%,32.2% 75.4%,19.7% 87.6%,4.7% 73.3%',
+    '35.7% 68.8%,50.0% 54.9%,64.5% 68.8%,64.5% 79.2%,50.0% 92.8%,35.7% 79.2%'
+  ];
+
   const ROOM_PRIORITY=[
     {room:4,rx:/\b(deployment|deploy|go.?live|ptr|production readiness|peluncuran|rilis|release)\b/i},
     {room:2,rx:/\b(fsd|tsd)\b|functional spec|technical spec|development|develipment/i},
@@ -598,6 +607,7 @@
         <div class='pm-dio-scroll'>
           <div class='pm-map-wrap'>
             <img class='pm-map-img' src='peta-hq.jpg' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
+            ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.jpg' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
             ${renderRiskBoulder(data.risks)}
