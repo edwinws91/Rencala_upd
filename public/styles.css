@@ -9073,3 +9073,5 @@ header .title-row .more-btn .hcaret{display:none!important}
 /* Meja di depan karakter duduk; karakter berdiri tetap di atas meja */
 .pm-map-img.pm-desk-front{position:absolute;inset:0;z-index:6;pointer-events:none}
 .pm-char-pin.is-standing{z-index:7}
+
+.pm-lock{position:absolute;z-index:3;height:auto;pointer-events:none}

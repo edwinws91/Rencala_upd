@@ -119,6 +119,12 @@
     3:'11.4% 71.9%,21.1% 62.9%,22.8% 64.6%,22.8% 68.8%,13.5% 77.9%,11.4% 75.8%'
   };
 
+  /* Gembok pagar ruang 4 & 5: terbuka begitu ada tahap di ruang itu yang sudah mulai */
+  const LOCKS=[
+    {room:3,left:24.35,top:72.45,topBuka:72.04,width:2.32},
+    {room:4,left:42.59,top:77.03,topBuka:76.59,width:2.45}
+  ];
+
   // 5 jalur pejalan koridor terikat per ruangan SDLC (0..4) — bebas halangan & tidak lagi menumpuk di tengah!
   const WALK_PATHS=[
     {x1:31.4,y1:58.6,x2:36.8,y2:55.4,x3:36.0,y3:56.0,x4:32.0,y4:59.0}, // Ruang 1 Perencanaan
@@ -675,6 +681,8 @@
           <div class='pm-map-wrap'>
             <img class='pm-map-img' src='peta-hq.webp' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
             ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.webp' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
+            ${LOCKS.map(L=>{const buka=roomGroups[L.room].some(x=>x.state!=='open'&&x.state!=='locked');
+              return `<img class='pm-lock' src='pm-lock-${buka?'buka':'tutup'}-${L.room+1}.webp' alt='${buka?'Gembok terbuka':'Gembok terkunci'}, ruang ${L.room+1}' draggable='false' style='left:${L.left}%;top:${buka?L.topBuka:L.top}%;width:${L.width}%'>`}).join('')}
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
             ${Object.entries(DESK_FRONT).map(([n,shape])=>roomGroups[n].length?`<img class='pm-map-img pm-desk-front' src='peta-hq.webp' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`:'').join('')}
