@@ -465,7 +465,7 @@
     const isProg=stage.state==='prog';
     const isLock=stage.state==='locked';
     const barCol=isDone?'#16A34A':isLate?'#DC2626':isPend?'#D97706':isProg?'#2563EB':'#94A3B8';
-    const stTag=isDone?'Disetujui ✓':isLate?`${stage.late} terlambat`:isPend?'Menunggu':isProg?'Aktif':isLock?'Terkunci':'Menunggu';
+    const stTag=isDone?(pct<100&&stage.total>0?`${stage.done}/${stage.total} selesai`:'Disetujui ✓'):isLate?`${stage.late} terlambat`:isPend?'Menunggu':isProg?'Aktif':isLock?'Terkunci':'Menunggu';
     const grpSummary=groupCount>1&&grpTot?` (${grpDone}/${grpTot})`:'';
     const sdlcSub=(floorIdx===0?sdlc.name:`Tahap ${stage.idx}`)+(groupCount>1?` · +${groupCount-1} sub${grpSummary}`:'');
     const doneNote=isDone&&pct<100&&stage.total>0?` (${stage.done}/${stage.total} aktivitas selesai)`:'';
@@ -892,13 +892,15 @@
       }
       const st=e.target.closest&&e.target.closest('[data-pm-stage]');
       if(st){
+        const fromTree=!!e.target.closest('.pm-tree-item');
         window.__pmStuck=!!e.target.closest('.pm-q-person.is-rush');
         window.__pmSheet=true;
         const p=proj();if(!p)return;
         const id=st.dataset.pmStage;
         selEmptySdlcByPid[p.id]=0;
         selStageByPid[p.id]=id;
-        render(p,true);
+        if(fromTree)needAutoScroll=true;
+        render(p,!fromTree);
         return;
       }
       const tk=e.target.closest&&e.target.closest('[data-pm-task]');
@@ -914,8 +916,30 @@
     document.addEventListener('keydown',e=>{
       if(e.key==='Escape'&&window.__pmSheet){
         window.__pmSheet=false;
-        const p=proj();if(p)render(p);
+        if(window.innerWidth<=760){const p=proj();if(p)render(p,true);}
         return;
+      }
+      if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&getMode()==='peta'){
+        const tg=e.target;
+        const inField=tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||'');
+        const inMap=tg&&tg.closest&&tg.closest('.pm-wrap');
+        if(!inField&&inMap&&!document.querySelector('.ov.on')){
+          e.preventDefault();
+          const p=proj();if(!p)return;
+          const dir=e.key==='ArrowRight'?1:-1;
+          const data=buildStages(p);
+          const groups=groupStagesToRooms(data.stages);
+          const curEmpty=selEmptySdlcByPid[p.id]||0;
+          let curIdx=curEmpty?curEmpty-1:groups.findIndex(g=>g.some(x=>x.id===selStageByPid[p.id]));
+          if(curIdx<0)curIdx=0;
+          const nextIdx=(curIdx+dir+5)%5;
+          const g=groups[nextIdx]||[];
+          if(g.length){const pick=pickPrimaryStage(g);selEmptySdlcByPid[p.id]=0;selStageByPid[p.id]=pick.id;}
+          else{selEmptySdlcByPid[p.id]=nextIdx+1;}
+          needAutoScroll=true;
+          render(p);
+          return;
+        }
       }
       if(e.key!=='Enter'&&e.key!==' ')return;
       const rk=e.target.closest&&e.target.closest('[data-pm-risk]');
