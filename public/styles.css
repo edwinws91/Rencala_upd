@@ -8616,6 +8616,9 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-tree-item .pm-ti-t,.pm-tree-item strong,.pm-tree-item small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pm-q-person>.pm-q-badge{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;font-size:10px;line-height:1.3;padding:2px 7px;pointer-events:none}
 .pm-q-person:hover>.pm-q-badge,.pm-q-person:focus-visible>.pm-q-badge{z-index:8}
+.pm-stage-3>.pm-rail,.pm-stage-3>.pm-rail-r>.pm-rcard{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+.pm-stage-3>.pm-rail-l{overflow:hidden}
+.pm-stage-3>.pm-rail-l .pm-tree-item{max-width:100%}
 /* 3-column HQ diorama stage */
 .pm-stage-3{display:grid;grid-template-columns:204px minmax(0,1fr) 246px;gap:12px;align-items:start}
 .pm-rail,.pm-rcard{background:rgba(255,255,255,.97);border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 4px 14px rgba(15,39,68,.05);padding:13px;min-width:0}

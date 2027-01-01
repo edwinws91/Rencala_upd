@@ -72,8 +72,8 @@
     {
       slot:5,sdlc:SDLC_META[4],
       hit:{l:35.0,t:51.5,w:26.2,h:37.5},
-      card:{x:48.5,y:92.6},
-      stem:{x:48.5,y:87.8,h:1.4,up:true},
+      card:{x:66.5,y:88.2},
+      stem:{x:66.5,y:86.0,h:1.6,up:true},
       seats:[
         {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.png',cheer:'pm-char-cheer.png'},
         {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.png',cheer:'pm-char-work-f.png'}
@@ -587,14 +587,13 @@
             <span class='pm-ti-txt'><strong>${meta.name}</strong><small>Belum ada fase</small></span>
           </button></li>`;
         }
-        return g.map((s,j)=>{
-          const icon=s.state==='done'?'✓':s.state==='late'?'!':s.state==='prog'?'▸':s.state==='pend'?'◷':s.state==='locked'?'🔒':'•';
-          const lbl=j===0?`${meta.num}. ${safeEsc(s.title)}`:`&nbsp;&nbsp;↳ ${safeEsc(s.title)}`;
-          return `<li><button type='button' class='pm-tree-item ${s.state}${s.id===activeId&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
+        const s=pickPrimaryStage(g);
+        const icon=s.state==='done'?'✓':s.state==='late'?'!':s.state==='prog'?'▸':s.state==='pend'?'◷':s.state==='locked'?'🔒':'•';
+        const more=g.length>1?` · +${g.length-1} sub`:'';
+        return `<li><button type='button' class='pm-tree-item ${s.state}${g.some(x=>x.id===activeId)&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
           <span class='pm-ti-ic' aria-hidden='true'>${icon}</span>
-          <span class='pm-ti-txt'><strong>${lbl}</strong><small>${meta.name} · ${s.pct}% · ${STATE_LABEL[s.state]||'Antre'}</small></span>
+          <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${meta.name} · ${s.pct}% · ${STATE_LABEL[s.state]||'Antre'}${more}</small></span>
         </button></li>`;
-        }).join('');
       }).join('')}</ul>`;
 
     const msHTML=data.milestones.length
