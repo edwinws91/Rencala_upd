@@ -16,7 +16,7 @@
     {num:5,name:'Deployment',en:'Penerapan',desc:'Merilis sistem ke lingkungan produksi dan mengintegrasikannya dengan layanan lain.',rx:/luncur|deploy|rilis|release|go.?live|prod|migras|serah|handover|operas|cut.?over|launch|\blive\b/i}
   ];
 
-  // Koordinat % terverifikasi visual pada peta-hq.jpg (diorama 3D clay SDLC, 1376x768)
+  // Koordinat % terverifikasi visual pada peta-hq.webp (diorama 3D clay SDLC, 1376x768)
   // Kursi memakai anchor pinggul (mode:'sit', translate(-50%,-62%)) + clipB utk kaki di balik meja
   // Karakter berdiri/jalan memakai anchor telapak kaki (mode:'stand', translate(-50%,-95%))
   const ROOM_SLOTS=[
@@ -169,7 +169,7 @@
   function fmtShort(ms){return Number.isFinite(ms)&&typeof dShort==='function'?dShort(ms):'–'}
 
   /* Aturan prioritas: sub-aktivitas masuk ke tahap induknya sesuai daftar yang disepakati */
-  /* Bentuk tiap ruangan (% dari peta-hq.jpg) untuk efek lampu mati */
+  /* Bentuk tiap ruangan (% dari peta-hq.webp) untuk efek lampu mati */
   const ROOM_SHAPE=[
     '15.8% 31.7%,26.7% 22.3%,36.6% 31.2%,36.6% 46.3%,26.2% 55.5%,15.8% 46.3%',
     '37.5% 30.7%,50.0% 19.2%,62.4% 30.7%,62.4% 43.3%,50.0% 54.8%,37.5% 43.3%',
@@ -382,6 +382,7 @@
     // 2. SELESAI (100% ACC) → tetap DUDUK/berdiri merayakan dengan centang hijau!
     if(st==='done'){
       const doneCap=Math.min(slotDef.seats.length,Math.max(1,Math.min(2,stage.total||2)));
+      const doneTasks=(stage.tasks||[]).filter(t=>t.stat==='done');
       return slotDef.seats.slice(0,doneCap).map((pt,i)=>{
         const isSit=pt.mode==='sit';
         const pop=i===0?`<span class='pm-cheer-pop' aria-hidden='true'>✓</span>`:'';
@@ -390,7 +391,10 @@
         const showFlip=isSit?pt.flip:false;
         const showClip=isSit?pt.clipB:0;
         const anim=isSit?'is-seated is-sit-cheer':'is-standing is-cheer';
-        return `<div class='pm-char-pin ${anim}' style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.24).toFixed(2)}s' aria-hidden='true'>${pop}${charImg(cheerSrc,{flip:showFlip,clipB:showClip})}${shadow}</div>`;
+        const dt=doneTasks[i]||doneTasks[0];
+        const dTip=dt?safeEsc(dt.title+' (Selesai) — klik untuk buka'):safeEsc(stage.title+' (Selesai) — klik untuk detail');
+        const dAttr=dt&&stage.kind!=='child'?`data-pm-task='${safeEsc(dt.id)}'`:`data-pm-stage='${safeEsc(stage.id)}'`;
+        return `<button type='button' class='pm-char-pin is-btn ${anim}' ${dAttr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.24).toFixed(2)}s' title='${dTip}' aria-label='${dTip}'>${pop}${charImg(cheerSrc,{flip:showFlip,clipB:showClip})}${shadow}</button>`;
       }).join('');
     }
 
@@ -401,7 +405,13 @@
       const insideHTML=insideSeats.slice(0,insideCount).map((pt,i)=>{
         const anim=pt.inspect?'is-inspect':pt.type?'is-type':'is-sit';
         const dot=i===0?`<span class='pm-work-dots is-late' aria-hidden='true'><i></i><i></i><i></i></span>`:'';
-        const lateList=(stage.tasks||[]).filter(t=>t.stat!=='done');
+        const rawLate=(stage.tasks||[]).filter(t=>t.stat!=='done');
+        const lateList=rawLate.slice().sort((a,b)=>{
+          const ao=Number.isFinite(pd(a.end))&&pd(a.end)<today?0:1;
+          const bo=Number.isFinite(pd(b.end))&&pd(b.end)<today?0:1;
+          if(ao!==bo)return ao-bo;
+          return (Number.isFinite(pd(a.end))?pd(a.end):9e15)-(Number.isFinite(pd(b.end))?pd(b.end):9e15);
+        });
         const lt=lateList[i]||lateList[0];
         const lTip=lt?safeEsc(lt.title+' ('+pg(lt)+'%) — klik untuk buka'):safeEsc(stage.title+' — klik untuk detail');
         const lAttr=lt&&stage.kind!=='child'?`data-pm-task='${safeEsc(lt.id)}'`:`data-pm-stage='${safeEsc(stage.id)}'`;
@@ -412,7 +422,10 @@
       const poses=['pm-char-delay.webp','pm-char-delay-m.webp','pm-char-delay.webp'];
       const queueHTML=slotDef.qline.slice(0,qCount).map((pt,i)=>{
         const badge=i===0?`<span class='pm-q-badge is-late'>! Terlambat ${lateN}</span>`:'';
-        return `<button type='button' class='pm-q-person is-rush' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.22).toFixed(2)}s' title='Ada ${lateN} aktivitas terlambat — klik untuk lihat yang tertahan'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
+        const qOverdue=(stage.tasks||[]).filter(t=>t.stat!=='done'&&Number.isFinite(pd(t.end))&&pd(t.end)<today).sort((a,b)=>pd(a.end)-pd(b.end));
+        const qt=qOverdue[i]||qOverdue[0];
+        const qTitle=qt?`${qt.title} (terlambat) — klik untuk buka`:(`Ada ${lateN} aktivitas terlambat — klik untuk lihat yang tertahan`);
+        return `<button type='button' class='pm-q-person is-rush' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.22).toFixed(2)}s' title='${safeEsc(qTitle)}'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
       }).join('');
       return insideHTML+queueHTML;
     }
@@ -430,7 +443,10 @@
   }
 
   /* Overlay satu ruangan interaktif — SEMUA ruang 1–5 (termasuk yang kosong!) BISA DIKLIK */
-  function renderRoomOverlay(slotDef,stage,isSel,isEmptySel,floorIdx,groupCount,isHere){
+  function renderRoomOverlay(slotDef,stage,isSel,isEmptySel,floorIdx,group,isHere){
+    const groupCount=Array.isArray(group)?group.length:(group||0);
+    const grpDone=Array.isArray(group)?group.reduce((s,x)=>s+(x.done||0),0):0;
+    const grpTot=Array.isArray(group)?group.reduce((s,x)=>s+(x.total||0),0):0;
     const sdlc=slotDef.sdlc;
     const stemCls=slotDef.stem.up?' is-up':'';
 
@@ -450,7 +466,8 @@
     const isLock=stage.state==='locked';
     const barCol=isDone?'#16A34A':isLate?'#DC2626':isPend?'#D97706':isProg?'#2563EB':'#94A3B8';
     const stTag=isDone?'Disetujui ✓':isLate?`${stage.late} terlambat`:isPend?'Menunggu':isProg?'Aktif':isLock?'Terkunci':'Menunggu';
-    const sdlcSub=(floorIdx===0?sdlc.name:`Tahap ${stage.idx}`)+(groupCount>1?` · +${groupCount-1} sub`:'');
+    const grpSummary=groupCount>1&&grpTot?` (${grpDone}/${grpTot})`:'';
+    const sdlcSub=(floorIdx===0?sdlc.name:`Tahap ${stage.idx}`)+(groupCount>1?` · +${groupCount-1} sub${grpSummary}`:'');
     const doneNote=isDone&&pct<100&&stage.total>0?` (${stage.done}/${stage.total} aktivitas selesai)`:'';
 
     return `<button type='button' class='pm-room-hit${isSel?' is-sel':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' style='left:${slotDef.hit.l}%;top:${slotDef.hit.t}%;width:${slotDef.hit.w}%;height:${slotDef.hit.h}%' aria-label='Ruang ${sdlc.num} ${sdlc.name}: ${safeEsc(stage.title)}, ${pct}% (${stTag}${doneNote})' aria-pressed='${isSel}'></button>
@@ -506,9 +523,13 @@
   /* Papan Peringatan Risiko / CR di samping Ruang 3 (muncul HANYA jika ada risiko terbuka) */
   function renderRiskBoulder(risks){
     if(!risks||!risks.length)return '';
-    const r0=risks[0];
-    const hi=risks.some(r=>r.i==='tinggi');
-    return `<button type='button' class='pm-boulder${hi?' is-high':''}' data-pm-risk='${safeEsc(r0.id)}' style='left:${BOULDER_POS.x}%;top:${BOULDER_POS.y}%' title='${safeEsc(r0.t)} — klik untuk detail risiko'>
+    const rank=r=>r.i==='tinggi'?0:r.i==='sedang'?1:2;
+    const sorted=risks.slice().sort((a,b)=>rank(a)-rank(b));
+    const r0=sorted[0];
+    const hi=r0.i==='tinggi';
+    const actAttr=risks.length>1?`data-pm-tab='risk'`:`data-pm-risk='${safeEsc(r0.id)}'`;
+    const tip=risks.length>1?`${risks.length} risiko terbuka (tertinggi: ${r0.t}) — klik untuk lihat semua`:`${r0.t} — klik untuk detail risiko`;
+    return `<button type='button' class='pm-boulder${hi?' is-high':''}' ${actAttr} style='left:${BOULDER_POS.x}%;top:${BOULDER_POS.y}%' title='${safeEsc(tip)}' aria-label='${safeEsc(tip)}'>
       <img class='pm-risk-img' src='pm-risk-sign.webp' width='48' height='48' alt='' draggable='false' aria-hidden='true'>
       <span class='pm-boulder-tag'>${risks.length} RISIKO</span>
     </button>`;
@@ -620,7 +641,7 @@
       const st=slottedStages[i]||null;
       const inRoom=roomGroups[i].some(x=>x.id===activeId)&&!emptySdlcNum;
       const isHere=!!(here&&roomGroups[i].includes(here));
-      const h=renderRoomOverlay(slotDef,st,inRoom,emptySdlcNum===slotDef.sdlc.num,0,roomGroups[i].length,isHere);
+      const h=renderRoomOverlay(slotDef,st,inRoom,emptySdlcNum===slotDef.sdlc.num,0,roomGroups[i],isHere);
       return `<div class='pm-slot${window.__pmBad&&!roomGroups[i].some(bad)?' is-dim':''}'>${h}</div>`;
     }).join('');
 
@@ -634,8 +655,8 @@
     const dioramaHTML=data.stages.length
       ?`<div class='pm-dio-scroll'>
           <div class='pm-map-wrap'>
-            <img class='pm-map-img' src='peta-hq.jpg' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
-            ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.jpg' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
+            <img class='pm-map-img' src='peta-hq.webp' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
+            ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<div class='pm-room-off' aria-hidden='true' style='clip-path:polygon(${shape})'></div>`).join('')}
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
             ${renderRiskBoulder(data.risks)}
@@ -645,7 +666,12 @@
           </div>
         </div>
         ${legendHTML}
-        <div class='pm-dio-hint'>Geser peta ke samping di layar kecil untuk melihat seluruh ruangan.</div>`
+        <div class='pm-room-nav' aria-label='Navigasi ruangan SDLC'>
+          <button type='button' class='pm-rnav-btn' data-pm-step='-1' aria-label='Ruangan sebelumnya'>‹ Sebelumnya</button>
+          <span class='pm-rnav-pos'>Ruang ${(emptySdlcNum||(slotIdxOfStage>=0?slotIdxOfStage+1:1))}/5</span>
+          <button type='button' class='pm-rnav-btn' data-pm-step='1' aria-label='Ruangan berikutnya'>Berikutnya ›</button>
+        </div>
+        <div class='pm-dio-hint'>Geser peta ke samping atau gunakan tombol di atas untuk berpindah ruang.</div>`
       :`<div class='pm-empty'>
           <div class='pm-empty-ic lg' aria-hidden='true'><svg width='34' height='34' viewBox='0 0 24 24' fill='none' stroke='#1D4ED8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg></div>
           <h3>Peta SDLC siap diisi</h3>
@@ -717,7 +743,7 @@
       `${doneStages}/${data.stages.length} fase disetujui`,
       activeStages?`${activeStages} fase aktif`:'',
       waitStages?`${waitStages} fase menunggu`:'',
-      lateStages?`<span class='pm-tb-late'>${lateStages} fase terlambat (${data.lateTasks} aktivitas)</span>`:(data.lateTasks?`<span class='pm-tb-late'>${data.lateTasks} aktivitas terlambat</span>`:'')
+      lateStages?`<button type='button' class='pm-tb-late is-btn' data-pm-jump-late title='Loncat ke fase terlambat pertama'>${lateStages} fase terlambat (${data.lateTasks} aktivitas)</button>`:(data.lateTasks?`<button type='button' class='pm-tb-late is-btn' data-pm-jump-late title='Loncat ke fase terlambat pertama'>${data.lateTasks} aktivitas terlambat</button>`:'')
     ].filter(Boolean);
     const tbMeta=tbParts.join(' · ');
 
@@ -806,6 +832,30 @@
       const mBtn=e.target.closest&&e.target.closest('[data-ovmode]');
       if(mBtn){setMode(mBtn.dataset.ovmode);return}
       if(e.target.closest&&e.target.closest('[data-pm-pause]')){togglePause();return}
+      if(e.target.closest&&e.target.closest('[data-pm-jump-late]')){
+        const p=proj();if(!p)return;
+        const data=buildStages(p);
+        const lateSt=data.stages.find(s=>s.state==='late');
+        if(lateSt){selEmptySdlcByPid[p.id]=0;selStageByPid[p.id]=lateSt.id;window.__pmSheet=true;needAutoScroll=true;render(p);}
+        return;
+      }
+      const stepBtn=e.target.closest&&e.target.closest('[data-pm-step]');
+      if(stepBtn){
+        const p=proj();if(!p)return;
+        const dir=parseInt(stepBtn.dataset.pmStep,10)||1;
+        const data=buildStages(p);
+        const groups=groupStagesToRooms(data.stages);
+        const curEmpty=selEmptySdlcByPid[p.id]||0;
+        let curIdx=curEmpty?curEmpty-1:groups.findIndex(g=>g.some(x=>x.id===selStageByPid[p.id]));
+        if(curIdx<0)curIdx=0;
+        const nextIdx=(curIdx+dir+5)%5;
+        const g=groups[nextIdx]||[];
+        if(g.length){const pick=pickPrimaryStage(g);selEmptySdlcByPid[p.id]=0;selStageByPid[p.id]=pick.id;}
+        else{selEmptySdlcByPid[p.id]=nextIdx+1;}
+        needAutoScroll=true;
+        render(p);
+        return;
+      }
       const ap=e.target.closest&&e.target.closest('[data-pm-add-phase]');
       if(ap){
         const phName=ap.dataset.pmAddPhase||'';

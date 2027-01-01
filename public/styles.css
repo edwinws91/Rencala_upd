@@ -8587,28 +8587,12 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-wrap{display:flex;flex-direction:column;gap:12px;background:#EEF1FA;padding:12px;border-radius:18px;border:1px solid #DDE4F4}
 
 /* Top HUD bar */
-.pm-hud{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.97);border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(15,39,68,.06)}
-.pm-hud-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 260px}
-.pm-hud-emblem{width:48px;height:48px;flex:none;border-radius:13px;background:linear-gradient(135deg,#EFF6FF,#E0E7FF);border:1.5px solid #C7D2FE;display:flex;align-items:center;justify-content:center}
-.pm-hud-info{min-width:0;flex:1}
-.pm-hud-kick{font-size:10.5px;letter-spacing:.04em;color:#64748B;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pm-hud-info h3{margin:2px 0 6px;font-size:17px;line-height:1.18;font-weight:800;color:#0F2744;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pm-hud-prog{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;color:#334155;font-variant-numeric:tabular-nums}
-.pm-hud-bar{flex:1;max-width:210px;height:8px;border-radius:999px;background:#E8EEF6;overflow:hidden}
 .pm-hud-bar>i{display:block;height:100%;border-radius:999px;transition:width .35s ease}
 
-.pm-hud-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.pm-hud-stats{display:flex;align-items:stretch;gap:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:6px 4px}
-.pm-hud-stats>div,.pm-stat-btn{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 13px;border-left:1px solid #E2E8F0;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;font:inherit}
+.pm-stat-btn{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 13px;border-left:1px solid #E2E8F0;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;font:inherit}
 .pm-hud-stats>div:first-child{border-left:0}
-.pm-hud-stats small{font-size:9.5px;letter-spacing:.04em;color:#64748B;font-weight:700;white-space:nowrap}
-.pm-hud-stats strong{font-size:14.5px;line-height:1.2;color:#0F2744;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pm-hud-stats .is-done{color:#15803D}
-.pm-hud-stats .is-late{color:#B91C1C}
-.pm-hud-stats .is-warn{color:#B45309}
 .pm-stat-btn{cursor:pointer;border-radius:8px}
 .pm-stat-btn:hover{background:#EEF2FF}
-.pm-hud-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 
 /* Rapikan tata letak: item tahap tidak melebar keluar panel, badge antrean melayang di atas kepala */
 .pm-rail,.pm-rcard,.pm-tree-item,.pm-tree-item *{box-sizing:border-box}
@@ -8647,9 +8631,6 @@ header .title-row .more-btn .hcaret{display:none!important}
 
 /* Center illustrated HQ diorama card */
 .pm-dio-card{background:#EAEFFB;border:1px solid #D5DEF2;border-radius:16px;box-shadow:0 6px 20px rgba(15,39,68,.07);overflow:hidden;min-width:0;position:relative}
-.pm-floors{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;background:rgba(255,255,255,.82);border-bottom:1px solid #DDE5F4}
-.pm-floor-btn{min-height:28px;padding:0 12px;border:1px solid #CBD5E1;border-radius:999px;background:#FFFFFF;color:#475569;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
-.pm-floor-btn.is-on{background:#1D4ED8;border-color:#1D4ED8;color:#FFFFFF}
 
 .pm-dio-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .pm-map-wrap{position:relative;width:100%;aspect-ratio:1376/768;min-width:660px;user-select:none;overflow:hidden;background:#EBEEF9}
@@ -8859,8 +8840,6 @@ header .title-row .more-btn .hcaret{display:none!important}
 }
 @media (max-width:980px){
   .pm-stage-3{grid-template-columns:1fr}
-  .pm-hud-right{width:100%;align-items:stretch}
-  .pm-hud-acts{justify-content:flex-start}
   .pm-dio-hint{display:block}
 }
 @media (max-width:760px){
@@ -8872,16 +8851,14 @@ header .title-row .more-btn .hcaret{display:none!important}
 @media (max-width:760px){
   .pm-wrap{padding:8px;border-radius:14px}
   .pm-seg-btn{min-height:44px;padding:0 14px;font-size:13px}
-  .pm-hud{padding:12px}
-  .pm-hud-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px}
-  .pm-hud-stats>div,.pm-stat-btn{border-left:0;padding:0}
+  .pm-stat-btn{border-left:0;padding:0}
   .pm-map-wrap{min-width:740px}
-  .pm-task-row,.pm-ms-row,.pm-risk-row,.pm-tree-item,.pm-stat-btn,.pm-lnk,.pm-ins-act,.pm-ins-act-sec,.pm-floor-btn{min-height:44px}
+  .pm-task-row,.pm-ms-row,.pm-risk-row,.pm-tree-item,.pm-stat-btn,.pm-lnk,.pm-ins-act,.pm-ins-act-sec{min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){
   .pm-char-pin,.pm-q-person,.pm-work-dots>i,.pm-qa-badge,.pm-cheer-pop,.pm-q-badge.is-late,.pm-walker,.pm-wk-3d,.pm-wk-ang,.pm-wk-shad,.pm-boulder{animation:none!important}
   .pm-wk-ang.is-fr{opacity:1}
-  .pm-top-card,.pm-hit-ring,.pm-hud-bar>i,.pm-tc-bar>i{transition:none}
+  .pm-top-card,.pm-hit-ring,.pm-tc-bar>i{transition:none}
 }
 
 /* ===== Patch polish Peta Proyek (v2) ===== */
@@ -8892,10 +8869,9 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-stage-3>.pm-rail-l>.pm-rcard,.pm-stage-3>.pm-rail-r>.pm-rcard{background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 4px 14px rgba(15,39,68,.05)}
 /* Mobile: peta tidak perlu digeser samping, skalakan mengikuti lebar layar */
 @media (max-width:760px){
-  .pm-map-wrap{min-width:0;aspect-ratio:1376/768}
-  .pm-dio-scroll{overflow:visible}
-  .pm-walker,.pm-lounge-tag,.pm-dio-hint{display:none}
-  .pm-room-empty{display:none}
+  .pm-map-wrap{min-width:680px;aspect-ratio:1376/768}
+  .pm-dio-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .pm-lounge-tag{display:none}
 }
 
 /* ===== Bottom sheet inspector (mobile) ===== */
@@ -8917,7 +8893,7 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-room-empty{opacity:.75}
 @media (max-width:760px){
   .pm-wrap{display:flex!important;flex-direction:column;gap:10px}
-  .pm-wrap>.pm-stage-3,.pm-wrap .pm-hud{order:2}
+  .pm-wrap>.pm-stage-3{order:2}
   .pm-wrap>.pm-stage-3{display:flex!important;flex-direction:column;order:1}
   .pm-stage-3>.pm-dio-card{order:1}
   .pm-stage-3>.pm-rail-l{order:2;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
@@ -8927,9 +8903,6 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-rail-l .pm-tree li{flex:0 0 auto;max-width:210px}
   .pm-rail-l .pm-tree-item{min-height:44px}
   .pm-wrap .pm-hud-emblem,.pm-wrap .pm-hud-info{display:none}
-  .pm-wrap .pm-hud-left{display:none}
-  .pm-wrap .pm-hud-stats{display:flex!important;overflow-x:auto;gap:14px!important}
-  .pm-wrap .pm-hud-acts>*{min-height:44px}
   .pm-sheet-close{min-height:44px!important;min-width:72px;justify-content:center}
 }
 .pm-q-person::after{content:'';position:absolute;inset:-6px -12px}
@@ -8954,7 +8927,6 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-soon>.acts .btn{flex:1;min-height:44px}
 
 /* Peta Proyek: ruangan tanpa fase tampil seperti lampu mati */
-.pm-map-img.pm-room-off{position:absolute;inset:0;filter:grayscale(1) brightness(.52) contrast(.92)}
 
 /* v191: Header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar filter terpisah */
 .dash.pm-wrap{
@@ -9040,3 +9012,30 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-ins-subsec{margin:0 0 8px}
 .pm-ins-subsec h6{margin:0 0 4px;font-size:10.5px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.03em}
 .pm-wrap.is-paused .pm-char-pin,.pm-wrap.is-paused .pm-q-person,.pm-wrap.is-paused .pm-work-dots>i,.pm-wrap.is-paused .pm-qa-badge,.pm-wrap.is-paused .pm-cheer-pop,.pm-wrap.is-paused .pm-q-badge.is-late,.pm-wrap.is-paused .pm-walker,.pm-wrap.is-paused .pm-wk-3d,.pm-wrap.is-paused .pm-wk-ang,.pm-wrap.is-paused .pm-wk-shad,.pm-wrap.is-paused .pm-boulder,.pm-wrap.is-paused .pm-wk-ang>.pm-sp,.pm-wrap.is-paused .pm-char-img.pm-sit-sp{animation-play-state:paused!important}
+
+/* v200: optimasi overlay ruang kosong, laptop 13", navigasi ruang mobile, print */
+.pm-room-off{position:absolute;inset:0;background:rgba(15,23,42,.32);backdrop-filter:grayscale(1) brightness(.72);-webkit-backdrop-filter:grayscale(1) brightness(.72);pointer-events:none;z-index:1}
+.pm-tb-late.is-btn{background:none;border:0;padding:0;font:inherit;color:#B91C1C;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.pm-tb-late.is-btn:hover{color:#991B1B}
+.pm-room-nav{display:none;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:rgba(255,255,255,.92);border-top:1px solid #DDE5F4}
+.pm-rnav-btn{min-height:36px;padding:0 12px;border:1px solid #CBD5E1;border-radius:8px;background:#FFFFFF;color:#0F2744;font:inherit;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.pm-rnav-btn:hover{background:#F1F5F9;border-color:#94A3B8}
+.pm-rnav-pos{font-size:11.5px;font-weight:700;color:#475569;font-variant-numeric:tabular-nums}
+@media (max-width:1380px){
+  .pm-top-card{min-width:128px;max-width:168px;padding:4px 7px 5px}
+  .pm-tc-title{font-size:9.2px}
+}
+@media (max-width:1240px){
+  .pm-top-card{min-width:122px;max-width:154px}
+}
+@media (max-width:980px){
+  .pm-room-nav{display:flex}
+}
+@media (max-width:760px){
+  .pm-rnav-btn{min-height:42px}
+  .pm-room-empty{padding:3px 8px 3px 4px;font-size:9.5px}
+}
+@media print{
+  .pm-walker,.pm-toolbar,.pm-room-nav,.pm-dio-hint,.pm-sheet-close,.pm-sheet-backdrop{display:none!important}
+  .pm-char-pin,.pm-q-person,.pm-work-dots>i,.pm-qa-badge,.pm-cheer-pop,.pm-boulder,.pm-wk-ang>.pm-sp,.pm-char-img.pm-sit-sp{animation:none!important}
+}
