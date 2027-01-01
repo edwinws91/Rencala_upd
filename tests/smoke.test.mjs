@@ -494,7 +494,7 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(/rencala-static-v19[67]-/.test(sw), 'CACHE_NAME sw.js harus minimal v196');
+  assert.ok(/rencala-static-v19[678]-/.test(sw), 'CACHE_NAME sw.js harus minimal v196');
 });
 
 test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
@@ -593,7 +593,7 @@ test('v197: perbaikan bug pejalan Ruang 3-5, hapus duplikat & PNG lama, konektor
   const leftPng = fs.readdirSync(pub).filter(f => /^pm-.*\.png$/.test(f));
   assert.deepEqual(leftPng, [], 'file pm-*.png lama harus sudah dihapus');
   assert.equal(/\.\/pm-[^']+\.png/.test(sw), false, 'sw.js tidak boleh lagi mem-precache pm-*.png lama');
-  assert.ok(sw.includes('rencala-static-v197-peta-clean'), 'CACHE_NAME sw.js harus naik ke v197');
+  assert.ok(/rencala-static-v19[78]-/.test(sw), 'CACHE_NAME sw.js harus minimal v197');
   assert.equal(pm.includes('i>=WALK_PATHS.length'), false, 'renderCorridorWalkers harus mengecek seluruh 5 ruang SDLC');
   assert.equal(pm.includes('floorByPid'), false, 'dead code floorByPid harus dibersihkan');
   assert.ok(pm.includes('renderFlowConnectors'), 'konektor SDLC harus tersedia');
@@ -601,4 +601,19 @@ test('v197: perbaikan bug pejalan Ruang 3-5, hapus duplikat & PNG lama, konektor
   assert.ok(pm.includes('data-pm-add-phase'), 'tombol tambah fase SDLC langsung harus tersedia');
   assert.ok(pm.includes('pm-ins-unlinked'), 'risiko umum belum terhubung fase harus ditampilkan');
   assert.ok(css.includes('.pm-wrap.is-paused') && css.includes('.pm-flow-svg'), 'styles.css harus punya gaya pause dan flow SVG');
+});
+
+test('v198: jalur koridor lurus putih (tanpa lengkung/tembus ruang) & posisi karakter/risiko/lounge presisi', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v198-peta-lanes'), 'CACHE_NAME sw.js harus naik ke v198');
+  assert.ok(pm.includes("viewBox='0 0 1376 768'"), 'pm-flow-svg harus memakai viewBox asli 1376x768');
+  const fn = (pm.match(/function renderFlowConnectors[\s\S]*?\n  \}/) || [''])[0];
+  assert.ok(fn.length > 0, 'renderFlowConnectors harus ada');
+  assert.equal(/Q\s+\d/.test(fn), false, 'jalur koridor tidak boleh memakai kurva Q');
+  assert.ok(pm.includes('pmArrWhite'), 'marker panah harus putih bersih');
+  assert.ok(pm.includes('BOULDER_POS={x:70.0,y:56.8}'), 'papan risiko harus berdiri di koridor kanan');
+  assert.ok(pm.includes('LOUNGE_POS={x:76.0,y:66.2}'), 'badge piala harus tepat di atas ruang kopi');
+  assert.ok(css.includes('.pm-flow-halo') && css.includes('touch-action:manipulation'), 'CSS v198 harus terpasang');
 });

@@ -29,7 +29,7 @@
         {x:31.1,y:41.2,h:10.6,mode:'sit',clipB:36,flip:false,pose:'sp:m-type',cheer:'sp:m-cheer'},
         {x:23.2,y:46.8,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-cheer-f.webp'}
       ],
-      qline:[{x:35.2,y:56.8},{x:38.5,y:58.6},{x:41.8,y:60.4}],
+      qline:[{x:33.8,y:57.6},{x:36.4,y:56.0},{x:31.6,y:59.0}],
       accent:'#2563EB'
     },
     {
@@ -41,7 +41,7 @@
         {x:56.1,y:40.4,h:10.6,mode:'sit',clipB:38,flip:false,pose:'sp:f2-type',cheer:'sp:f2-cheer'},
         {x:48.8,y:44.4,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'}
       ],
-      qline:[{x:47.2,y:55.6},{x:50.4,y:54.2},{x:53.6,y:52.8}],
+      qline:[{x:42.2,y:57.6},{x:44.8,y:56.0},{x:47.4,y:54.4}],
       accent:'#D97706'
     },
     {
@@ -55,31 +55,31 @@
         {x:75.2,y:39.2,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:f-back',cheer:'sp:f-cheer'},
         {x:80.5,y:42.6,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:m2-back',cheer:'sp:m2-cheer'}
       ],
-      qline:[{x:60.0,y:56.8},{x:63.2,y:55.2},{x:66.4,y:53.6}],
+      qline:[{x:59.6,y:57.8},{x:62.6,y:59.4},{x:65.6,y:61.0}],
       accent:'#16A34A'
     },
     {
       slot:4,sdlc:SDLC_META[3],
       hit:{l:5.8,t:48.8,w:25.2,h:34.5},
-      card:{x:16,y:87},
-      stem:{x:16,y:83,h:0},
+      card:{x:16,y:88.5},
+      stem:{x:16,y:84,h:0},
       seats:[
         {x:12.2,y:68.4,h:11.2,mode:'sit',clipB:35,flip:false,inspect:true,pose:'sp:f-read',cheer:'sp:f-cheer'},
         {x:16.5,y:65.8,h:10.6,mode:'sit',clipB:36,flip:true,inspect:true,pose:'sp:m2-read',cheer:'sp:m2-cheer'}
       ],
-      qline:[{x:27.0,y:67.2},{x:30.0,y:65.2}],
+      qline:[{x:30.8,y:63.0},{x:33.4,y:61.4}],
       accent:'#DC2626'
     },
     {
       slot:5,sdlc:SDLC_META[4],
-      hit:{l:35.0,t:51.5,w:26.2,h:37.5},
+      hit:{l:35.0,t:55.2,w:26.2,h:35.0},
       card:{x:49,y:92},
       stem:{x:49,y:89,h:0,up:true},
       seats:[
         {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'},
         {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-cheer-f.webp'}
       ],
-      qline:[{x:40.8,y:72.0},{x:43.4,y:69.4}],
+      qline:[{x:33.0,y:66.2},{x:35.8,y:64.4}],
       accent:'#7C3AED'
     }
   ];
@@ -103,12 +103,12 @@
 
   // Jalur oval 3D di koridor putih bebas halangan (gerak searah kompas: Kanan → Depan → Kiri → Belakang!)
   const WALK_PATHS=[
-    {x1:40.6,y1:59.6,x2:52.6,y2:56.0,x3:50.4,y3:59.4,x4:41.0,y4:62.6},
-    {x1:49.8,y1:56.8,x2:57.6,y2:54.4,x3:56.0,y3:56.8,x4:50.4,y4:58.8}
+    {x1:32.2,y1:64.6,x2:43.4,y2:58.0,x3:42.2,y3:59.0,x4:33.4,y4:65.4},
+    {x1:59.0,y1:58.4,x2:66.8,y2:62.6,x3:65.8,y3:63.4,x4:58.0,y4:59.2}
   ];
 
-  const LOUNGE_POS={x:77.8,y:62.5};
-  const BOULDER_POS={x:89.5,y:54.5};
+  const LOUNGE_POS={x:76.0,y:66.2};
+  const BOULDER_POS={x:70.0,y:56.8};
 
   let selStageByPid={};
   let selEmptySdlcByPid={};
@@ -497,20 +497,16 @@
     return walkers.join('');
   }
 
-  /* Konektor alur SDLC 1→2→3→4→5 di lantai koridor (tanpa menutupi kartu ruangan) */
+  /* Jalur lantai koridor lurus warna putih (viewBox asli 1376×768, tidak melengkung & tidak menembus ruangan) */
   function renderFlowConnectors(slottedStages){
+    const W=1376,H=768;
+    const line=(x1,y1,x2,y2)=>`M ${(W*x1/100).toFixed(1)} ${(H*y1/100).toFixed(1)} L ${(W*x2/100).toFixed(1)} ${(H*y2/100).toFixed(1)}`;
+    const active=slottedStages.some(s=>s&&(s.state==='prog'||s.state==='late'));
     const segs=[
-      {from:0,d:'M 34.5 49.5 Q 38 47.5 41.5 46'},
-      {from:1,d:'M 58.5 48.5 Q 62.5 49.8 66.5 51'},
-      {from:2,d:'M 65.5 56 Q 48 64.5 30.5 61.5'},
-      {from:3,d:'M 29.5 72.5 Q 33.5 74.5 37.5 74.8'}
+      line(30.5,65.5,44.6,57.4),
+      line(58.2,57.6,68.0,63.2)
     ];
-    const paths=segs.map(seg=>{
-      const s=slottedStages[seg.from];
-      const st=s?(s.state==='done'?'done':s.state==='late'?'late':s.state==='prog'?'prog':'wait'):'empty';
-      return `<path class='pm-flow-line is-${st}' d='${seg.d}'/>`;
-    }).join('');
-    return `<svg class='pm-flow-svg' viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'><defs><marker id='pmArrDone' viewBox='0 0 8 8' refX='6' refY='4' markerWidth='4.2' markerHeight='4.2' orient='auto'><path d='M0 0L8 4L0 8z' fill='#16A34A'/></marker><marker id='pmArrProg' viewBox='0 0 8 8' refX='6' refY='4' markerWidth='4.2' markerHeight='4.2' orient='auto'><path d='M0 0L8 4L0 8z' fill='#2563EB'/></marker><marker id='pmArrLate' viewBox='0 0 8 8' refX='6' refY='4' markerWidth='4.2' markerHeight='4.2' orient='auto'><path d='M0 0L8 4L0 8z' fill='#DC2626'/></marker><marker id='pmArrWait' viewBox='0 0 8 8' refX='6' refY='4' markerWidth='4.2' markerHeight='4.2' orient='auto'><path d='M0 0L8 4L0 8z' fill='#94A3B8'/></marker></defs>${paths}</svg>`;
+    return `<svg class='pm-flow-svg' viewBox='0 0 1376 768' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><defs><marker id='pmArrWhite' viewBox='0 0 10 10' refX='7.5' refY='5' markerWidth='4.5' markerHeight='4.5' orient='auto'><path d='M1 1L8.5 5L1 9z' fill='#FFFFFF' stroke='#94A3B8' stroke-width='1.1' stroke-linejoin='round'/></marker></defs>${segs.map(d=>`<path class='pm-flow-halo' d='${d}'/><path class='pm-flow-line${active?' is-move':''}' d='${d}'/>`).join('')}</svg>`;
   }
 
   /* Papan Peringatan Risiko / CR di samping Ruang 3 (muncul HANYA jika ada risiko terbuka) */
