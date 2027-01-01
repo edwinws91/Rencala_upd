@@ -8610,6 +8610,12 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-stat-btn:hover{background:#EEF2FF}
 .pm-hud-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 
+/* Rapikan tata letak: item tahap tidak melebar keluar panel, badge antrean melayang di atas kepala */
+.pm-rail,.pm-rcard,.pm-tree-item,.pm-tree-item *{box-sizing:border-box}
+.pm-tree-item{min-width:0}
+.pm-tree-item .pm-ti-t,.pm-tree-item strong,.pm-tree-item small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-q-person>.pm-q-badge{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;font-size:10px;line-height:1.3;padding:2px 7px;pointer-events:none}
+.pm-q-person:hover>.pm-q-badge,.pm-q-person:focus-visible>.pm-q-badge{z-index:8}
 /* 3-column HQ diorama stage */
 .pm-stage-3{display:grid;grid-template-columns:204px minmax(0,1fr) 246px;gap:12px;align-items:start}
 .pm-rail,.pm-rcard{background:rgba(255,255,255,.97);border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 4px 14px rgba(15,39,68,.05);padding:13px;min-width:0}
