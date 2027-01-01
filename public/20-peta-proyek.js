@@ -513,11 +513,11 @@
     const per=(Number.isFinite(stage.s0)&&Number.isFinite(stage.e0))?`${fmtShort(stage.s0)} – ${fmtShort(stage.e0)}`:'Belum dijadwalkan';
     const barCol=stage.state==='done'?'#16A34A':stage.state==='late'?'#DC2626':stage.state==='pend'?'#D97706':'#1D4ED8';
     const queueNote=stage.state==='late'
-      ?`<div class='pm-ins-note is-late'>${stage.late} tugas terlambat — antrean tertahan di pintu ruang ini.</div>`
+      ?`<div class='pm-ins-note is-late'>${stage.late} aktivitas terlambat — antrean tertahan di pintu ruang ini.</div>`
       :stage.state==='prog'
       ?`<div class='pm-ins-note is-prog'>Tahap aktif — tim sedang bekerja di dalam ruangan.</div>`
       :stage.state==='done'
-      ?`<div class='pm-ins-note is-done'>Semua tugas selesai dan disetujui.</div>`
+      ?`<div class='pm-ins-note is-done'>Semua aktivitas selesai dan disetujui.</div>`
       :`<div class='pm-ins-note'>Masih menunggu giliran di antrean depan ruangan.</div>`;
 
     const held=window.__pmStuck?stage.tasks.filter(t=>t.stat!=='done'&&(stage.state!=='late'||(Number.isFinite(pd(t.end))&&pd(t.end)<today))):stage.tasks;
@@ -670,30 +670,32 @@
 
     const dgActs=!LOCKED()?`<button type='button' class='dg-btn' data-dg-quick='${safeEsc(p.id)}' title='Salin ringkasan'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin</span></button>`:'';
 
+    const pKey=(typeof p.key==='string'&&p.key.trim())?`<span class='ov-tag'>Key: ${safeEsc(p.key.trim())}</span>`:'';
+    const pStat=(typeof projectStatusBadge==='function')?projectStatusBadge(p):'';
+    const pBarCol=data.lateTasks>0?'#DC2626':projDone?'#16A34A':'#1D4ED8';
+
     view.innerHTML=`<div class='dash pm-wrap'>
       <header class='pm-hud'>
-        <div class='pm-hud-left'>
-          <div class='pm-hud-emblem' aria-hidden='true'>
-            <svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='#1D4ED8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>
-          </div>
-          <div class='pm-hud-info'>
-            <div class='pm-hud-kick'>${data.isParent?'PARENT PROJECT · SDLC':'PETA PROYEK · SDLC'} · PIC: ${safeEsc(p.pic||'Belum diatur')}</div>
+        <div class='pm-hud-top'>
+          <div class='pm-hud-left'>
             <h3>${safeEsc(p.name)}</h3>
-            <div class='pm-hud-prog'>
-              <div class='pm-hud-bar'><i style='width:${data.prog}%;background:${data.lateTasks>0?'#DC2626':projDone?'#16A34A':'#2563EB'}'></i></div>
-              <span>${data.prog}% · ${data.doneCount}/${data.totalTasks} tugas selesai</span>
+            <div class='ov-meta pm-hud-meta'>
+              <span class='ov-tag'>${data.isParent?'Parent Project':'Peta Proyek'}</span>${pKey}${pStat}
+              <span class='pm-hud-pic'>PIC: <b>${safeEsc(p.pic||'Belum diatur')}</b></span>
             </div>
           </div>
-        </div>
-        <div class='pm-hud-right'>
-          <div class='pm-hud-stats'>
-            <div><small>PROGRES</small><strong>${data.prog}%</strong></div>
-            <div><small>MENUNGGU</small><strong>${waitStages} fase</strong></div>
-            <div><small>TERLAMBAT</small><strong class='${data.lateTasks?'is-late':''}'>${data.lateTasks} tugas</strong></div>
-            <button type='button' class='pm-stat-btn' data-pm-tab='risk'><small>RISIKO</small><strong class='${data.risks.length?'is-warn':''}'>${data.risks.length}</strong></button>
-            <div><small>DISETUJUI</small><strong class='${doneStages===data.stages.length&&data.stages.length>0?'is-done':''}'>${doneStages}/${data.stages.length} fase</strong></div>
-          </div>
           <div class='pm-hud-acts'>${toggleHTML()}<button type='button' class='dg-prev-btn pm-filter' data-pm-filter aria-pressed='${!!window.__pmBad}'>Hanya bermasalah</button><button type='button' class='dg-prev-btn' data-pm-tab='timeline'>Timeline</button><button type='button' class='dg-prev-btn' data-pm-tab='risk'>Risiko</button>${dgActs}</div>
+        </div>
+        <div class='pm-hud-stats' role='region' aria-label='Ringkasan Peta Proyek'>
+          <div class='pm-stat-prog'>
+            <div class='pm-stat-row'><small>Progres</small><strong>${data.prog}%</strong></div>
+            <div class='pm-hud-bar'><i style='width:${data.prog}%;background:${pBarCol}'></i></div>
+            <span class='pm-stat-sub'>${data.doneCount}/${data.totalTasks} aktivitas selesai</span>
+          </div>
+          <div><small>Menunggu</small><strong>${waitStages} fase</strong></div>
+          <div class='${data.lateTasks?'is-late-tile':''}'><small>Terlambat</small><strong class='${data.lateTasks?'is-late':''}'>${data.lateTasks} aktivitas</strong></div>
+          <button type='button' class='pm-stat-btn' data-pm-tab='risk'><small>Risiko terbuka</small><strong class='${data.risks.length?'is-warn':''}'>${data.risks.length}</strong></button>
+          <div><small>Disetujui</small><strong class='${doneStages===data.stages.length&&data.stages.length>0?'is-done':''}'>${doneStages}/${data.stages.length} fase</strong></div>
         </div>
       </header>
 
