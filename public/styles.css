@@ -8939,23 +8939,17 @@ header .title-row .more-btn .hcaret{display:none!important}
 /* Peta Proyek: ruangan tanpa fase tampil seperti lampu mati */
 .pm-map-img.pm-room-off{position:absolute;inset:0;filter:grayscale(1) brightness(.52) contrast(.92)}
 
-/* v189: Header Peta Proyek selaras gaya & tinggi Ringkasan proyek Rencala */
+/* v191: Header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar filter terpisah */
 .dash.pm-wrap{
   background:transparent!important;
   border:0!important;
   border-radius:0!important;
   padding:0!important;
 }
-.dash.pm-wrap>.pm-hud{margin:0}
-.dash.pm-wrap>.pm-hud .pm-sched{font-size:12px}
-.dash.pm-wrap>.pm-hud .pm-hud-acts{gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.dash.pm-wrap>.pm-hud .pm-filter[aria-pressed="true"]{
-  background:#EFF6FF!important;
-  border-color:#93C5FD!important;
-  color:#1D4ED8!important;
-}
-.dash.pm-wrap>.pm-hud .pm-ov-done{color:#15803D!important}
-.dash.pm-wrap>.pm-hud .pm-ov-lnk{
+.dash.pm-wrap>.pm-strip{display:block;width:100%;box-sizing:border-box;margin:0}
+.dash.pm-wrap>.pm-strip .pm-sched{font-size:12px}
+.dash.pm-wrap>.pm-strip .pm-ov-done{color:#15803D!important}
+.dash.pm-wrap>.pm-strip .pm-ov-lnk{
   padding:0;
   border:0;
   background:none;
@@ -8963,15 +8957,51 @@ header .title-row .more-btn .hcaret{display:none!important}
   font:inherit;
   cursor:pointer;
 }
-.dash.pm-wrap>.pm-hud .pm-ov-lnk:hover{color:#1D4ED8;text-decoration:underline}
+.dash.pm-wrap>.pm-strip .pm-ov-lnk:hover{color:#1D4ED8;text-decoration:underline}
 .dash.pm-wrap>.kpis{margin-bottom:0}
-@media (max-width:980px){
-  .dash.pm-wrap>.pm-hud .pm-hud-acts{width:100%;justify-content:flex-start}
+.pm-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:2px 2px 0;
+}
+.pm-tb-info{
+  font-size:12.5px;
+  font-weight:600;
+  color:#475569;
+  font-variant-numeric:tabular-nums;
+}
+.pm-tb-late{color:#B91C1C;font-weight:700}
+.pm-tb-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pm-filter-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:32px;
+  padding:0 12px;
+  border:1px solid #CBD5E1;
+  border-radius:8px;
+  background:#FFFFFF;
+  color:#334155;
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background-color .13s ease,border-color .13s ease,color .13s ease;
+}
+.pm-filter-chip:hover{background:#F8FAFC;border-color:#94A3B8;color:#0F172A}
+.pm-filter-chip[aria-pressed="true"]{
+  background:#EFF6FF;
+  border-color:#93C5FD;
+  color:#1D4ED8;
 }
 @media (max-width:760px){
   .dash.pm-wrap{padding:0!important;gap:10px}
-  .dash.pm-wrap>.pm-hud{order:2}
-  .dash.pm-wrap>.kpis{order:3}
-  .dash.pm-wrap>.pm-hud .pm-hud-acts{gap:6px}
-  .dash.pm-wrap>.pm-hud .pm-hud-acts>*{min-height:44px}
+  .dash.pm-wrap>.pm-toolbar{order:2}
+  .dash.pm-wrap>.pm-strip{order:3}
+  .dash.pm-wrap>.kpis{order:4}
+  .dash.pm-wrap>.pm-ticker{order:5}
+  .pm-filter-chip{min-height:44px;padding:0 14px;font-size:13px}
 }

@@ -477,19 +477,22 @@ test('v156: lag predecessor menerima d/hari dan w/minggu', () => {
   assert.strictEqual(normPred('2, 3SS+1'), '2, 3SS+1');
 });
 
-test('v190: header Peta Proyek selaras gaya & tinggi Ringkasan proyek Rencala tanpa judul ganda', () => {
+test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar filter terpisah', () => {
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   assert.equal(/\btugas\b/i.test(pm), false, 'Peta Proyek tidak boleh memakai kata tugas (gunakan aktivitas)');
   assert.equal(pm.includes('pm-hud-emblem'), false, 'ikon kotak besar pm-hud-emblem harus dihapus');
+  assert.equal(pm.includes("ov-strip pm-hud"), false, 'jangan campur class .pm-hud (display:flex) pada .ov-strip');
   assert.equal(pm.includes('<h3>${safeEsc(p.name)}</h3>'), false, 'judul proyek tidak boleh diulang di kartu Peta');
-  assert.ok(pm.includes("class='ov-strip pm-hud'") && pm.includes("class='ov-grid'"), 'header Peta Proyek harus memakai struktur .ov-strip gaya Standar Overview');
-  assert.ok(pm.includes("class='kpis'") && pm.includes('Persentase selesai') && pm.includes('Jatuh tempo 7 hari'), 'baris KPI Peta Proyek harus memakai 4 kartu .kpis yang identik dengan Standar');
-  assert.ok(pm.includes("safeEsc(p.pic||'–')"), 'PIC kosong harus ditampilkan sebagai tanda pisah – seperti Standar Overview');
+  assert.ok(pm.includes("class='ov-strip pm-strip'") && pm.includes("class='ov-grid'"), 'header Peta Proyek harus memakai .ov-strip.pm-strip');
+  assert.ok(pm.includes("class='ov-head-acts'>${toggleHTML()}${dgActs}</div>"), 'tombol kanan header Peta harus identik 1:1 dengan Standar Overview');
+  assert.ok(pm.includes('data-dg-prev='), 'tombol Pratinjau harus ada agar posisi tombol sama persis dengan Standar');
+  assert.ok(pm.includes("class='pm-toolbar'") && pm.includes("class='pm-filter-chip'"), 'filter Hanya bermasalah harus berada di .pm-toolbar di atas diorama');
+  assert.ok(pm.includes("safeEsc(p.pic||'–')"), 'PIC kosong harus ditampilkan sebagai – seperti Standar Overview');
 
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
-  assert.ok(css.includes('/* v189: Header Peta Proyek selaras gaya & tinggi Ringkasan proyek Rencala */'), 'blok CSS v189/v190 harus ada di styles.css');
-  assert.ok(css.includes('.dash.pm-wrap>.pm-hud .pm-filter[aria-pressed="true"]'), 'tombol filter bermasalah aktif harus memakai aksen biru Rencala');
+  assert.ok(css.includes('.dash.pm-wrap>.pm-strip{display:block;width:100%'), '.pm-strip harus display:block lebar penuh');
+  assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v190-peta-header'), 'CACHE_NAME sw.js harus dinaikkan ke v190');
+  assert.ok(sw.includes('rencala-static-v191-peta-header'), 'CACHE_NAME sw.js harus dinaikkan ke v191');
 });
