@@ -668,36 +668,42 @@
       `${data.risks.length} risiko terbuka`
     ].join(' · ');
 
-    const dgActs=!LOCKED()?`<button type='button' class='dg-btn' data-dg-quick='${safeEsc(p.id)}' title='Salin ringkasan'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin</span></button>`:'';
+    const dgActs=!LOCKED()?`<button type='button' class='dg-btn' data-dg-quick='${safeEsc(p.id)}' title='Salin ringkasan mingguan siap tempel ke WhatsApp/Email/Teams'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin ringkasan</span></button>`:'';
 
-    const pKey=(typeof p.key==='string'&&p.key.trim())?`<span class='ov-tag'>Key: ${safeEsc(p.key.trim())}</span>`:'';
+    const ids=[p.projectId&&'ID: '+p.projectId,p.crId&&'CR: '+p.crId,p.prio&&'Prioritas: '+p.prio,p.pic&&'PIC: '+p.pic,p.key&&'Key: '+p.key].filter(Boolean);
+    const parRef=typeof parentOf==='function'?parentOf(p):null;
+    const pSt=typeof pstats==='function'&&!data.isParent?pstats(p):null;
+    const schedHTML=(typeof bnBdg==='function'&&pSt)?`<span class='mut pm-sched'>Jadwal: ${bnBdg(pSt)}</span>`:'';
     const pStat=(typeof projectStatusBadge==='function')?projectStatusBadge(p):'';
-    const pBarCol=data.lateTasks>0?'#DC2626':projDone?'#16A34A':'#1D4ED8';
+    const pBarCol=data.lateTasks>0?'#C9372C':projDone?'var(--done)':'var(--accent)';
+    const allLeaf=data.isParent
+      ?((typeof childrenOf==='function'?childrenOf(p):[]).filter(c=>!(typeof LK!=='undefined'&&LK[c.id]&&LK[c.id].locked&&!LK[c.id].ok)).flatMap(c=>S.tasks.filter(t=>t.pid===c.id&&t.type!=='phase')))
+      :(typeof tasks==='function'?tasks().filter(t=>t.type!=='phase'):[]);
+    const soonCnt=allLeaf.filter(t=>t.stat!=='done'&&Number.isFinite(pd(t.end))&&pd(t.end)>=today&&pd(t.end)<=today+7*DAY).length;
+    const headTitle=data.isParent?'Peta Parent Project':parRef?'Peta Child Project':'Peta proyek';
 
     view.innerHTML=`<div class='dash pm-wrap'>
-      <header class='pm-hud'>
-        <div class='pm-hud-top'>
-          <div class='pm-hud-left'>
-            <h3>${safeEsc(p.name)}</h3>
-            <div class='ov-meta pm-hud-meta'>
-              <span class='ov-tag'>${data.isParent?'Parent Project':'Peta Proyek'}</span>${pKey}${pStat}
-              <span class='pm-hud-pic'>PIC: <b>${safeEsc(p.pic||'Belum diatur')}</b></span>
-            </div>
+      <section class='ov-strip pm-hud'>
+        <div class='ov-strip-h'>
+          <div class='ov-head-l'>
+            <h3>${headTitle}</h3>
+            <div class='ov-meta'>${parRef?`<span class='ov-tag ov-induk'>Induk: ${safeEsc(parRef.name)}</span>`:''}${ids.map(x=>`<span class='ov-tag'>${safeEsc(x)}</span>`).join('')}${pStat}${schedHTML}</div>
           </div>
-          <div class='pm-hud-acts'>${toggleHTML()}<button type='button' class='dg-prev-btn pm-filter' data-pm-filter aria-pressed='${!!window.__pmBad}'>Hanya bermasalah</button><button type='button' class='dg-prev-btn' data-pm-tab='timeline'>Timeline</button><button type='button' class='dg-prev-btn' data-pm-tab='risk'>Risiko</button>${dgActs}</div>
+          <div class='ov-head-acts pm-hud-acts'>${toggleHTML()}<button type='button' class='dg-prev-btn pm-filter' data-pm-filter aria-pressed='${!!window.__pmBad}'>Hanya bermasalah</button><button type='button' class='dg-prev-btn' data-pm-tab='timeline'>Timeline</button><button type='button' class='dg-prev-btn' data-pm-tab='risk'>Risiko</button>${dgActs}</div>
         </div>
-        <div class='pm-hud-stats' role='region' aria-label='Ringkasan Peta Proyek'>
-          <div class='pm-stat-prog'>
-            <div class='pm-stat-row'><small>Progres</small><strong>${data.prog}%</strong></div>
-            <div class='pm-hud-bar'><i style='width:${data.prog}%;background:${pBarCol}'></i></div>
-            <span class='pm-stat-sub'>${data.doneCount}/${data.totalTasks} aktivitas selesai</span>
-          </div>
-          <div><small>Menunggu</small><strong>${waitStages} fase</strong></div>
-          <div class='${data.lateTasks?'is-late-tile':''}'><small>Terlambat</small><strong class='${data.lateTasks?'is-late':''}'>${data.lateTasks} aktivitas</strong></div>
-          <button type='button' class='pm-stat-btn' data-pm-tab='risk'><small>Risiko terbuka</small><strong class='${data.risks.length?'is-warn':''}'>${data.risks.length}</strong></button>
-          <div><small>Disetujui</small><strong class='${doneStages===data.stages.length&&data.stages.length>0?'is-done':''}'>${doneStages}/${data.stages.length} fase</strong></div>
+        <div class='ov-grid'>
+          <div class='ov-item'><small>Menunggu</small><b>${waitStages} fase</b></div>
+          <div class='ov-item'><small>Disetujui</small><b class='${doneStages===data.stages.length&&data.stages.length>0?'pm-ov-done':''}'>${doneStages}/${data.stages.length} fase</b></div>
+          <div class='ov-item'><small>PIC proyek</small><b>${safeEsc(p.pic||'–')}</b></div>
+          <div class='ov-item'><small>Risiko &amp; isu terbuka</small><b><button type='button' class='pm-ov-lnk' data-pm-tab='risk'>${data.risks.length} terbuka</button></b></div>
         </div>
-      </header>
+      </section>
+      <div class='kpis' role='region' aria-label='Ringkasan Peta Proyek'>
+        <div class='kpi'><small>Persentase selesai</small><strong>${data.prog}%</strong><div class='pbar'><i style='width:${data.prog}%;background:${pBarCol}'></i></div><span class='kpi-note'>${data.doneCount} dari ${data.totalTasks} selesai</span></div>
+        <div class='kpi'><small>Total aktivitas</small><strong>${data.totalTasks}</strong></div>
+        <div class='kpi${data.lateTasks?' bad':''}'><small>Terlambat</small><strong>${data.lateTasks}</strong></div>
+        <div class='kpi'><small>Jatuh tempo 7 hari</small><strong>${soonCnt}</strong></div>
+      </div>
 
       <div class='pm-stage-3${window.__pmSheet?' is-sheet-open':''}'>
         <aside class='pm-rail pm-rail-l' aria-label='Alur SDLC dan daftar tahap'>

@@ -477,18 +477,19 @@ test('v156: lag predecessor menerima d/hari dan w/minggu', () => {
   assert.strictEqual(normPred('2, 3SS+1'), '2, 3SS+1');
 });
 
-test('v189: header Peta Proyek selaras gaya Ringkasan proyek Rencala & istilah aktivitas', () => {
+test('v190: header Peta Proyek selaras gaya & tinggi Ringkasan proyek Rencala tanpa judul ganda', () => {
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   assert.equal(/\btugas\b/i.test(pm), false, 'Peta Proyek tidak boleh memakai kata tugas (gunakan aktivitas)');
-  assert.ok(pm.includes("class='pm-hud-top'") && pm.includes("class='ov-meta pm-hud-meta'"), 'header Peta Proyek harus memakai layout 2 baris gaya Rencala');
-  assert.ok(pm.includes("class='pm-stat-prog'") && pm.includes('aktivitas selesai'), 'kartu Progres Peta harus memuat bar progres dan teks aktivitas selesai');
-  assert.equal(pm.includes('pm-hud-emblem'), false, 'ikon kotak besar pm-hud-emblem harus dihapus agar selaras Ringkasan proyek');
+  assert.equal(pm.includes('pm-hud-emblem'), false, 'ikon kotak besar pm-hud-emblem harus dihapus');
+  assert.equal(pm.includes('<h3>${safeEsc(p.name)}</h3>'), false, 'judul proyek tidak boleh diulang di kartu Peta');
+  assert.ok(pm.includes("class='ov-strip pm-hud'") && pm.includes("class='ov-grid'"), 'header Peta Proyek harus memakai struktur .ov-strip gaya Standar Overview');
+  assert.ok(pm.includes("class='kpis'") && pm.includes('Persentase selesai') && pm.includes('Jatuh tempo 7 hari'), 'baris KPI Peta Proyek harus memakai 4 kartu .kpis yang identik dengan Standar');
+  assert.ok(pm.includes("safeEsc(p.pic||'–')"), 'PIC kosong harus ditampilkan sebagai tanda pisah – seperti Standar Overview');
 
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
-  assert.ok(css.includes('/* v189: Header Peta Proyek selaras gaya Ringkasan proyek Rencala */'), 'blok CSS v189 harus ada di styles.css');
-  assert.ok(css.includes('.dash.pm-wrap>.pm-hud::before{'), 'header Peta Proyek harus memakai garis aksen gradien biru Rencala');
-  assert.ok(css.includes('.dash.pm-wrap .pm-hud-stats>.pm-stat-prog{grid-column:1 / -1}'), 'kartu Progres Peta harus penuh 1 baris di mobile/tablet');
+  assert.ok(css.includes('/* v189: Header Peta Proyek selaras gaya & tinggi Ringkasan proyek Rencala */'), 'blok CSS v189/v190 harus ada di styles.css');
+  assert.ok(css.includes('.dash.pm-wrap>.pm-hud .pm-filter[aria-pressed="true"]'), 'tombol filter bermasalah aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v189-peta-header'), 'CACHE_NAME sw.js harus dinaikkan ke v189');
+  assert.ok(sw.includes('rencala-static-v190-peta-header'), 'CACHE_NAME sw.js harus dinaikkan ke v190');
 });
