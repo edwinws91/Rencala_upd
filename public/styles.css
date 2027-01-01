@@ -8928,10 +8928,10 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-char-img.pm-sit-sp.is-cheer{animation-duration:1.1s}
 @media (prefers-reduced-motion:reduce){.pm-char-img.pm-sit-sp{animation:none}}
 
-/* v186: Peta hanya admin, yang lain dapat info segera hadir */
-.pm-soon-tag{font-style:normal;font-size:10px;font-weight:700;margin-left:5px;padding:1px 6px;border-radius:999px;background:#FEF3C7;color:#92400E}
-.pm-soon{width:min(340px,calc(100vw - 40px));border:0;border-radius:16px;padding:22px;text-align:center;color:#0F2744;background:#fff;box-shadow:0 20px 50px rgba(15,23,42,.25)}
-.pm-soon::backdrop{background:rgba(15,23,42,.45)}
-.pm-soon h3{margin:0 0 8px;font-size:17px}
-.pm-soon p{margin:0 0 18px;font-size:14px;line-height:1.5;color:#475569}
-.pm-soon .btn{width:100%;min-height:44px}
+/* v187: pop-up Peta Proyek memakai modal Rencala */
+.ov .modal.pm-soon{max-width:360px;text-align:center}
+.pm-soon img{display:block;margin:0 auto 10px;width:110px;height:auto}
+.pm-soon h3{margin:0 0 6px;font-size:18px}
+.pm-soon p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ov .modal.pm-soon>.acts{display:flex;justify-content:center;border-top:0;box-shadow:none}
+.pm-soon>.acts .btn{flex:1;min-height:44px}

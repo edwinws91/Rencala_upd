@@ -113,12 +113,15 @@
   function infoSegera(){
     let d=document.getElementById('pmSoon');
     if(!d){
-      d=document.createElement('dialog');d.id='pmSoon';d.className='pm-soon';
-      d.setAttribute('aria-labelledby','pmSoonT');
-      d.innerHTML=`<form method='dialog'><h3 id='pmSoonT'>Peta Proyek segera hadir 🗺️</h3><p>Fitur ini masih dalam pengembangan. Tunggu di rilis selanjutnya, ya.</p><button class='btn'>Oke, mengerti</button></form>`;
+      d=document.createElement('div');d.id='pmSoon';d.className='ov';
+      d.innerHTML=`<div class='modal pm-soon' role='dialog' aria-modal='true' aria-labelledby='pmSoonT'><img src='renca-tunggu.webp' alt='' width='110' style='height:auto'><h3 id='pmSoonT'>Peta Proyek lagi disiapkan</h3><p>Renca masih menata ruangannya. Tunggu di rilis berikutnya, ya.</p><div class='acts'><button type='button' class='btn' data-pm-soon-x>Oke, ditunggu</button></div></div>`;
       document.body.appendChild(d);
+      const tutup=()=>d.classList.remove('on');
+      d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-pm-soon-x]'))tutup()});
+      d.addEventListener('keydown',e=>{if(e.key==='Escape')tutup()});
     }
-    if(!d.open)d.showModal();
+    d.classList.add('on');
+    d.querySelector('button').focus();
   }
   function getMode(){
     if(!bolehPeta())return 'standar';
@@ -137,7 +140,7 @@
       `<button type='button' class='pm-seg-btn${m==='standar'?' is-on':''}' data-ovmode='standar' aria-pressed='${m==='standar'}'>Standar</button>`+
       `<button type='button' class='pm-seg-btn${m==='peta'?' is-on':''}' data-ovmode='peta' aria-pressed='${m==='peta'}'>`+
       `<svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>`+
-      `<span>Peta</span>${bolehPeta()?'':"<em class='pm-soon-tag'>Segera</em>"}</button></div>`;
+      `<span>Peta</span></button></div>`;
   }
 
   function safeEsc(s){
