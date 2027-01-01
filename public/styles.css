@@ -9069,3 +9069,7 @@ header .title-row .more-btn .hcaret{display:none!important}
 @media (max-width:760px){
   .pm-map-wrap,.pm-dio-card,.pm-stage-3>.pm-map-col,.pm-stage-3>div:not(.pm-rail-l):not(.pm-rail-r){min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box}
 }
+
+/* Meja di depan karakter duduk; karakter berdiri tetap di atas meja */
+.pm-map-img.pm-desk-front{position:absolute;inset:0;z-index:6;pointer-events:none}
+.pm-char-pin.is-standing{z-index:7}

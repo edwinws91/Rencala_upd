@@ -101,6 +101,24 @@
     }
   }));
 
+  /* Pose duduk baru (gambar utuh + kursi): [karakter, arah, x%, y%] per kursi */
+  const SEAT_NEW={
+    1:[['m','fl',31.0,41.1]],
+    2:[['f2','fl',55.7,38.7]],
+    3:[['m','br',68.2,45.0],['f2','br',72.8,48.6],['f','br',78.0,41.9],['m2','br',81.2,42.1]],
+    4:[['f','fr',12.9,69.2],['m2','fr',16.4,66.2]]
+  };
+  ROOM_SLOTS.forEach(r=>(SEAT_NEW[r.slot]||[]).forEach(([who,dir,x,y],i)=>{
+    const src=`pm-d-${who}-${dir}.webp`;
+    Object.assign(r.seats[i],{x,y,h:12.8,clipB:0,flip:false,pose:src,cheer:src});
+  }));
+  /* Meja digambar ulang di depan karakter yang duduk di belakangnya */
+  const DESK_FRONT={
+    0:'23.3% 38.5%,24.2% 34.1%,27% 34.1%,28.7% 40.6%,32.4% 44%,32.4% 47.1%,30.5% 49%,23.4% 41.9%',
+    1:'50.5% 38.8%,52.5% 36.7%,57.3% 41.4%,57.3% 44.5%,55.4% 46.6%,50.7% 41.9%',
+    3:'11.4% 71.9%,21.1% 62.9%,22.8% 64.6%,22.8% 68.8%,13.5% 77.9%,11.4% 75.8%'
+  };
+
   // 5 jalur pejalan koridor terikat per ruangan SDLC (0..4) — bebas halangan & tidak lagi menumpuk di tengah!
   const WALK_PATHS=[
     {x1:31.4,y1:58.6,x2:36.8,y2:55.4,x3:36.0,y3:56.0,x4:32.0,y4:59.0}, // Ruang 1 Perencanaan
@@ -659,6 +677,7 @@
             ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.webp' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
+            ${Object.entries(DESK_FRONT).map(([n,shape])=>roomGroups[n].length?`<img class='pm-map-img pm-desk-front' src='peta-hq.webp' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`:'').join('')}
             ${renderRiskBoulder(data.risks)}
             <div class='pm-lounge-tag' style='left:${LOUNGE_POS.x}%;top:${LOUNGE_POS.y}%' aria-label='Piala tahap selesai'>
               <span>🏆</span><b>${doneStages}/${data.stages.length}</b><small>fase ACC</small>

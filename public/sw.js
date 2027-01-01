@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v202-peta-polish';
+const CACHE_NAME = 'rencala-static-v203-peta-duduk';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
@@ -122,6 +122,14 @@ const PRECACHE_URLS = [
   './19-template.js',
   './20-peta-proyek.js',
   './peta-hq.webp',
+  './pm-d-m-fl.webp',
+  './pm-d-f2-fl.webp',
+  './pm-d-m-br.webp',
+  './pm-d-f2-br.webp',
+  './pm-d-f-br.webp',
+  './pm-d-m2-br.webp',
+  './pm-d-f-fr.webp',
+  './pm-d-m2-fr.webp',
   './pm-risk-sign.webp',
   './pm-char-cheer.webp',
   './pm-char-cheer-f.webp',
