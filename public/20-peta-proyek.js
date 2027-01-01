@@ -106,10 +106,26 @@
   let selEmptySdlcByPid={};
   let floorByPid={};
 
+  /* Sementara Peta hanya untuk admin. Hapus pengecekan ini saat dirilis untuk semua. */
+  function bolehPeta(){
+    return typeof AUTH!=='undefined'&&AUTH.admin()&&!AUTH.adminExpired();
+  }
+  function infoSegera(){
+    let d=document.getElementById('pmSoon');
+    if(!d){
+      d=document.createElement('dialog');d.id='pmSoon';d.className='pm-soon';
+      d.setAttribute('aria-labelledby','pmSoonT');
+      d.innerHTML=`<form method='dialog'><h3 id='pmSoonT'>Peta Proyek segera hadir 🗺️</h3><p>Fitur ini masih dalam pengembangan. Tunggu di rilis selanjutnya, ya.</p><button class='btn'>Oke, mengerti</button></form>`;
+      document.body.appendChild(d);
+    }
+    if(!d.open)d.showModal();
+  }
   function getMode(){
+    if(!bolehPeta())return 'standar';
     try{return localStorage.getItem(MODE_KEY)==='peta'?'peta':'standar'}catch(_){return 'standar'}
   }
   function setMode(m){
+    if(m==='peta'&&!bolehPeta()){infoSegera();return}
     const v=m==='peta'?'peta':'standar';
     try{localStorage.setItem(MODE_KEY,v)}catch(_){}
     if(typeof window.render==='function')window.render();
@@ -121,7 +137,7 @@
       `<button type='button' class='pm-seg-btn${m==='standar'?' is-on':''}' data-ovmode='standar' aria-pressed='${m==='standar'}'>Standar</button>`+
       `<button type='button' class='pm-seg-btn${m==='peta'?' is-on':''}' data-ovmode='peta' aria-pressed='${m==='peta'}'>`+
       `<svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>`+
-      `<span>Peta</span></button></div>`;
+      `<span>Peta</span>${bolehPeta()?'':"<em class='pm-soon-tag'>Segera</em>"}</button></div>`;
   }
 
   function safeEsc(s){
