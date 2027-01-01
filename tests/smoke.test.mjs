@@ -528,7 +528,8 @@ test('v193: revisi penuh Peta Proyek (satuan konsisten, tanpa teks terpotong/ove
 
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   assert.ok(css.includes('.pm-bottom-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'), 'baris bawah harus grid 2 kolom seimbang');
-  assert.ok(css.includes('.pm-top-card{position:absolute;transform:translate(-50%,-50%);z-index:6;display:flex;flex-direction:column;gap:2.5px;min-width:148px;max-width:204px'), 'lebar kartu diorama harus diperluas agar teks tidak terpotong');
+  const tcMatch = css.match(/\.pm-top-card\{[^}]*z-index:(\d+)[^}]*min-width:(\d+)px;max-width:(\d+)px/);
+  assert.ok(tcMatch && Number(tcMatch[1]) >= 6 && Number(tcMatch[2]) >= 148 && Number(tcMatch[3]) >= 204, 'lebar kartu diorama harus diperluas agar teks tidak terpotong');
 });
 
 test('v194: karakter baru Renca/Cala (.webp), capping +N, bug UX & mobile backdrop', () => {
@@ -665,9 +666,22 @@ test('v205: fix posisi kartu ruang kosong, badge proporsional, legenda seragam &
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v205-peta-polish2'), 'CACHE_NAME sw.js harus naik ke v205');
+  assert.ok(/rencala-static-v20[5-9]-/.test(sw), 'CACHE_NAME sw.js harus minimal v205');
   assert.ok(pm.includes('const SEAT_NEW=') && pm.includes('const LOCKS='), 'pose duduk baru & gembok v204 harus tetap utuh');
   assert.ok(css.includes('.pm-room-empty:not(.is-sel){transform:translate(-50%,-50%) scale(.9)'), 'kartu ruang kosong unselected harus tetap terpusat');
   assert.ok(css.includes('.pm-q-badge,.pm-qa-badge,.pm-more-n,.pm-boulder-tag{font-size:10px}'), 'ukuran font badge Peta harus proporsional');
   assert.ok(pm.includes("<span><i class='is-done'></i>Selesai</span>"), 'label legenda peta harus seragam dengan rail kiri');
+});
+
+test('v206: fix z-index meja depan, DESK_FRONT[0] bersih, antrean terpisah, micro chip & focus ring', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v206-peta-layers'), 'CACHE_NAME sw.js harus naik ke v206');
+  assert.ok(css.includes('.pm-map-img.pm-desk-front{position:absolute;inset:0;z-index:4;pointer-events:none}'), 'potongan meja depan harus z-index:4 di belakang antrean');
+  assert.ok(css.includes('.pm-char-pin.is-seated{transform:translate(-50%,-62%);transform-origin:50% 62%;z-index:3}'), 'karakter duduk harus z-index:3 di belakang meja');
+  assert.equal(pm.includes('24.2% 34.1%'), false, 'DESK_FRONT[0] tidak boleh memotong dinding biru di belakang tumpukan buku');
+  assert.ok(pm.includes('! ${lateN}'), 'badge terlambat di antrean harus ringkas (! N)');
+  assert.equal(pm.includes('! Terlambat ${lateN}'), false, 'badge teks panjang ! Terlambat N harus diringkas');
+  assert.ok(css.includes('.pm-top-card.is-late.is-sel{border-color:#DC2626'), 'ring fokus kartu terlambat harus selaras merah tanpa double border');
 });

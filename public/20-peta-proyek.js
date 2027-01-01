@@ -29,7 +29,7 @@
         {x:31.1,y:41.2,h:10.6,mode:'sit',clipB:36,flip:false,pose:'sp:m-type',cheer:'sp:m-cheer'},
         {x:23.2,y:46.8,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-cheer-f.webp'}
       ],
-      qline:[{x:33.8,y:57.6},{x:36.4,y:56.0},{x:31.6,y:59.0}],
+      qline:[{x:34.0,y:58.6},{x:37.0,y:56.6},{x:40.0,y:54.6}],
       accent:'#2563EB'
     },
     {
@@ -41,7 +41,7 @@
         {x:56.1,y:40.4,h:10.6,mode:'sit',clipB:38,flip:false,pose:'sp:f2-type',cheer:'sp:f2-cheer'},
         {x:48.8,y:44.4,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'}
       ],
-      qline:[{x:42.2,y:57.6},{x:44.8,y:56.0},{x:47.4,y:54.4}],
+      qline:[{x:45.6,y:59.0},{x:48.6,y:57.0},{x:51.6,y:55.0}],
       accent:'#D97706'
     },
     {
@@ -55,7 +55,7 @@
         {x:74.6,y:42.4,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:f-back',cheer:'sp:f-cheer'},
         {x:80.5,y:42.6,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:m2-back',cheer:'sp:m2-cheer'}
       ],
-      qline:[{x:58.4,y:62.6},{x:62.2,y:64.4},{x:66.0,y:66.2}],
+      qline:[{x:60.0,y:62.0},{x:63.2,y:64.0},{x:66.4,y:66.0}],
       accent:'#16A34A'
     },
     {
@@ -67,7 +67,7 @@
         {x:12.2,y:68.4,h:11.2,mode:'sit',clipB:35,flip:false,inspect:true,pose:'sp:f-read',cheer:'sp:f-cheer'},
         {x:16.5,y:65.8,h:10.6,mode:'sit',clipB:36,flip:true,inspect:true,pose:'sp:m2-read',cheer:'sp:m2-cheer'}
       ],
-      qline:[{x:28.6,y:61.8},{x:31.6,y:60.0}],
+      qline:[{x:29.8,y:67.4},{x:32.2,y:65.2}],
       accent:'#DC2626'
     },
     {
@@ -79,7 +79,7 @@
         {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'},
         {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-cheer-f.webp'}
       ],
-      qline:[{x:34.0,y:68.8},{x:36.6,y:66.8}],
+      qline:[{x:35.4,y:69.6},{x:38.2,y:67.4}],
       accent:'#7C3AED'
     }
   ];
@@ -114,7 +114,7 @@
   }));
   /* Meja digambar ulang di depan karakter yang duduk di belakangnya */
   const DESK_FRONT={
-    0:'23.3% 38.5%,24.2% 34.1%,27% 34.1%,28.7% 40.6%,32.4% 44%,32.4% 47.1%,30.5% 49%,23.4% 41.9%',
+    0:'23.4% 38.6%,24.9% 37.3%,32.3% 44.1%,32.4% 46.8%,30.5% 48.9%,23.4% 42.1%',
     1:'50.5% 38.8%,52.5% 36.7%,57.3% 41.4%,57.3% 44.5%,55.4% 46.6%,50.7% 41.9%',
     3:'11.4% 71.9%,21.1% 62.9%,22.8% 64.6%,22.8% 68.8%,13.5% 77.9%,11.4% 75.8%'
   };
@@ -445,11 +445,11 @@
       const qCount=Math.min(slotDef.qline.length,lateN);
       const poses=['pm-char-delay.webp','pm-char-delay-m.webp','pm-char-delay.webp'];
       const queueHTML=slotDef.qline.slice(0,qCount).map((pt,i)=>{
-        const badge=i===0?`<span class='pm-q-badge is-late'>! Terlambat ${lateN}</span>`:'';
+        const badge=i===0?`<span class='pm-q-badge is-late' aria-hidden='true'>! ${lateN}</span>`:'';
         const qOverdue=(stage.tasks||[]).filter(t=>t.stat!=='done'&&Number.isFinite(pd(t.end))&&pd(t.end)<today).sort((a,b)=>pd(a.end)-pd(b.end));
         const qt=qOverdue[i]||qOverdue[0];
         const qTitle=qt?`${qt.title} (terlambat) — klik untuk buka`:(`Ada ${lateN} aktivitas terlambat — klik untuk lihat yang tertahan`);
-        return `<button type='button' class='pm-q-person is-rush' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.22).toFixed(2)}s' title='${safeEsc(qTitle)}'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
+        return `<button type='button' class='pm-q-person is-rush' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.22).toFixed(2)}s' title='${safeEsc(qTitle)}' aria-label='${safeEsc(qTitle)}'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
       }).join('');
       return insideHTML+queueHTML;
     }
@@ -460,9 +460,11 @@
     const qExtra=rem>qCount?rem-qCount:0;
     const poses=['pm-char-wait-m.webp','pm-char-wait-f.webp','pm-char-work-m.webp'];
     const qTxt=st==='locked'?'Terkunci':'Menunggu';
+    const qChip=st==='locked'?'🔒':(qExtra?`+${qExtra}`:'');
     return slotDef.qline.slice(0,qCount).map((pt,i)=>{
-      const badge=i===0?`<span class='pm-q-badge'>${qTxt}${qExtra?` · +${qExtra}`:''}</span>`:'';
-      return `<button type='button' class='pm-q-person is-wait' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.36).toFixed(2)}s' title='${qTxt} di ${safeEsc(stage.title)} (${rem} aktivitas) — klik untuk detail'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
+      const badge=i===0&&qChip?`<span class='pm-q-badge' aria-hidden='true'>${qChip}</span>`:'';
+      const wTip=`${qTxt} di ${stage.title} (${rem} aktivitas) — klik untuk detail`;
+      return `<button type='button' class='pm-q-person is-wait' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.36).toFixed(2)}s' title='${safeEsc(wTip)}' aria-label='${safeEsc(wTip)}'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
     }).join('');
   }
 

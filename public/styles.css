@@ -8659,11 +8659,13 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-card-stem.is-up{transform:translate(-50%,0)}
 
 /* Clean compact SDLC info card positioned cleanly above (or below for R5) */
-.pm-top-card{position:absolute;transform:translate(-50%,-50%);z-index:6;display:flex;flex-direction:column;gap:2.5px;min-width:148px;max-width:204px;padding:5px 8px 6px;border-radius:10px;background:rgba(255,255,255,.97);border:1.5px solid #D5DFEE;box-shadow:0 4px 12px rgba(15,39,68,.12);cursor:pointer;font:inherit;text-align:left;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+.pm-top-card{position:absolute;transform:translate(-50%,-50%);z-index:7;display:flex;flex-direction:column;gap:2.5px;min-width:154px;max-width:222px;padding:5px 8px 6px;border-radius:10px;background:rgba(255,255,255,.97);border:1.5px solid #D5DFEE;box-shadow:0 4px 12px rgba(15,39,68,.12);cursor:pointer;font:inherit;text-align:left;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
 .pm-top-card:hover{transform:translate(-50%,-56%);border-color:#93C5FD;box-shadow:0 8px 18px rgba(15,39,68,.18)}
 .pm-top-card.is-sel{border-color:#1D4ED8;box-shadow:0 0 0 3px rgba(29,78,216,.20),0 6px 16px rgba(15,39,68,.16)}
 .pm-top-card.is-done{border-color:#86EFAC}
+.pm-top-card.is-done.is-sel{border-color:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.20),0 6px 16px rgba(15,39,68,.16)}
 .pm-top-card.is-late{border-color:#FCA5A5}
+.pm-top-card.is-late.is-sel{border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.20),0 6px 16px rgba(15,39,68,.16)}
 .pm-tc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
 .pm-tc-sdlc{font-size:8px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#64748B;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .pm-here-chip{display:inline-flex;align-items:center;gap:2px;padding:1px 5px;border-radius:999px;background:#0F2744;color:#FFFFFF;font-size:7.5px;font-weight:800;letter-spacing:.01em;line-height:1.25;white-space:nowrap;flex:none}
@@ -8681,7 +8683,7 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-tc-pct{font-size:9px;font-weight:800;color:#334155;font-variant-numeric:tabular-nums;flex:none}
 
 /* Clickable empty SDLC room badge — compact 2-line centered pill */
-.pm-room-empty{position:absolute;transform:translate(-50%,-50%);z-index:6;display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.94);border:1.5px dashed #94A3B8;font:inherit;font-size:10px;font-weight:700;color:#334155;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(15,39,68,.16);transition:transform .14s ease,border-color .14s ease,color .14s ease}
+.pm-room-empty{position:absolute;transform:translate(-50%,-50%);z-index:7;display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.94);border:1.5px dashed #94A3B8;font:inherit;font-size:10px;font-weight:700;color:#334155;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(15,39,68,.16);transition:transform .14s ease,border-color .14s ease,color .14s ease}
 .pm-re-top{display:inline-flex;align-items:center;gap:5px}
 .pm-room-empty b{width:16px;height:16px;border-radius:999px;background:#E2E8F0;color:#334155;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .pm-room-empty small{display:block;font-size:9.2px;font-weight:600;color:#64748B;line-height:1.15}
@@ -8697,9 +8699,9 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-shoe-shadow{position:absolute;left:50%;bottom:0;transform:translate(-50%,35%);width:58%;height:12%;border-radius:50%;background:rgba(30,36,58,.24);z-index:1;pointer-events:none}
 
 /* Individually placed characters inside rooms (seated on chairs OR standing on floor) */
-.pm-char-pin{position:absolute;z-index:5;pointer-events:none}
-.pm-char-pin.is-seated{transform:translate(-50%,-62%);transform-origin:50% 62%}
-.pm-char-pin.is-standing{transform:translate(-50%,-95%);transform-origin:50% 95%}
+.pm-char-pin{position:absolute;z-index:3;pointer-events:none}
+.pm-char-pin.is-seated{transform:translate(-50%,-62%);transform-origin:50% 62%;z-index:3}
+.pm-char-pin.is-standing{transform:translate(-50%,-95%);transform-origin:50% 95%;z-index:5}
 .pm-char-pin.is-sit{animation:pmSitBreath 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
 .pm-char-pin.is-sit-cheer{animation:pmSitCheer 1.35s ease-in-out infinite;animation-delay:var(--d,0s)}
 .pm-char-pin.is-type{animation:pmTypeBob .62s ease-in-out infinite;animation-delay:var(--d,0s)}
@@ -8723,11 +8725,11 @@ header .title-row .more-btn .hcaret{display:none!important}
 
 /* Individual animated QUEUE full-body characters standing on corridor floor */
 .pm-q-person{position:absolute;transform:translate(-50%,-95%);z-index:6;background:none;border:0;padding:0;cursor:pointer;font:inherit;transform-origin:50% 95%}
-.pm-q-person:hover{filter:brightness(1.04);z-index:7}
+.pm-q-person:hover,.pm-q-person:focus-visible{filter:brightness(1.04);z-index:9}
 .pm-q-person:focus-visible{outline:2px solid #1D4ED8;border-radius:8px}
 .pm-q-person.is-wait{animation:pmWaitSway 2.8s ease-in-out infinite;animation-delay:var(--d,0s)}
 .pm-q-person.is-rush{animation:pmRushHop .9s ease-in-out infinite;animation-delay:var(--d,0s)}
-.pm-q-badge{padding:1.5px 5.5px;border-radius:999px;background:rgba(255,255,255,.97);border:1.5px solid #94A3B8;color:#334155;font-size:8px;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,.12)}
+.pm-q-badge{padding:1.5px 6px;border-radius:999px;background:rgba(255,255,255,.97);border:1.5px solid #94A3B8;color:#334155;font-size:10px;line-height:1.2;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,.12)}
 .pm-q-badge.is-late{background:#FEF2F2;border-color:#DC2626;color:#B91C1C;animation:pmPulseRed 1.3s ease-in-out infinite}
 
 /* 360° 3D Clay WALKER — true 5-angle turnaround (Right → Front → Left → Back-Left → Back-Right) with gentle toy trot! */
@@ -9049,8 +9051,8 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-q-badge,.pm-qa-badge,.pm-more-n,.pm-boulder-tag{font-size:10px}
 .pm-tk-k,.pm-tk-k b{font-size:11.5px}
 .pm-room-hit .pm-room-sub,.pm-room-empty small{font-size:11px}
-/* #1 badge antrean naik, tidak menimpa kepala */
-.pm-q-badge{margin-bottom:12px}
+/* #1 badge micro chip rapat & rapi di atas kepala */
+.pm-q-badge{margin-bottom:6px}
 /* #5 kartu ruang kosong lebih kecil saat tidak dipilih (tetap terpusat) */
 .pm-room-empty:not(.is-sel){transform:translate(-50%,-50%) scale(.9);transform-origin:center}
 /* #11 legenda di rail kiri */
@@ -9071,8 +9073,8 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-map-wrap,.pm-dio-card,.pm-stage-3>.pm-map-col,.pm-stage-3>div:not(.pm-rail-l):not(.pm-rail-r){min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box}
 }
 
-/* Meja di depan karakter duduk; karakter berdiri tetap di atas meja */
-.pm-map-img.pm-desk-front{position:absolute;inset:0;z-index:6;pointer-events:none}
-.pm-char-pin.is-standing{z-index:7}
+/* Urutan lapisan isometrik: duduk (3) → meja depan (4) → berdiri (5) → antrean (6) */
+.pm-map-img.pm-desk-front{position:absolute;inset:0;z-index:4;pointer-events:none}
+.pm-char-pin.is-standing{z-index:5}
 
-.pm-lock{position:absolute;z-index:3;height:auto;pointer-events:none}
+.pm-lock{position:absolute;z-index:2;height:auto;pointer-events:none}
