@@ -494,7 +494,7 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v193-peta-polish'), 'CACHE_NAME sw.js harus dinaikkan ke v193');
+  assert.ok(sw.includes('rencala-static-v194-peta-chars'), 'CACHE_NAME sw.js harus dinaikkan ke v194');
 });
 
 test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
@@ -529,4 +529,23 @@ test('v193: revisi penuh Peta Proyek (satuan konsisten, tanpa teks terpotong/ove
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   assert.ok(css.includes('.pm-bottom-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'), 'baris bawah harus grid 2 kolom seimbang');
   assert.ok(css.includes('.pm-top-card{position:absolute;transform:translate(-50%,-50%);z-index:6;display:flex;flex-direction:column;gap:2.5px;min-width:148px;max-width:204px'), 'lebar kartu diorama harus diperluas agar teks tidak terpotong');
+});
+
+test('v194: karakter baru Renca/Cala (.webp), capping +N, bug UX & mobile backdrop', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  ['pm-char-work-m.webp', 'pm-char-work-f.webp', 'pm-char-delay.webp', 'pm-char-delay-m.webp', 'pm-char-cheer.webp'].forEach(f => {
+    assert.ok(pm.includes(f), `20-peta-proyek.js harus memakai sprite baru ${f}`);
+    assert.ok(fs.existsSync(path.join(pub, f)), `aset ${f} harus ada di public/`);
+  });
+  assert.ok(pm.includes('data-pm-unstuck'), 'harus ada tombol Lihat semua saat filter tertahan aktif');
+  assert.ok(pm.includes("class='pm-sheet-backdrop'"), 'bottom sheet mobile harus punya backdrop klik luar');
+  assert.ok(pm.includes("e.key==='Escape'&&window.__pmSheet"), 'Escape harus menutup bottom sheet mobile');
+  assert.ok(pm.includes('pm-ms-dt'), 'milestone harus menampilkan tanggal target');
+  assert.ok(pm.includes('milestone lainnya'), 'overflow milestone harus menampilkan +N lainnya');
+  assert.ok(pm.includes('risiko lainnya'), 'overflow risiko harus menampilkan +N lainnya');
+  assert.ok(pm.includes('if(p.id!==lastPid)'), 'filter peta harus di-reset saat pindah proyek');
+
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.ok(css.includes('aspect-ratio:1376/768'), 'rasio peta di HP harus tepat 1376/768');
+  assert.ok(css.includes('.pm-filter-chip:disabled'), 'tombol filter (0) harus punya gaya disabled');
 });

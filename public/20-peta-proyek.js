@@ -26,7 +26,7 @@
       stem:{x:25.5,y:16.8,h:4.8},
       seats:[
         {x:31.1,y:41.2,h:10.6,mode:'sit',clipB:36,flip:false,pose:'pm-sit-front-m.png',cheer:'pm-sit-cheer-m.png'},
-        {x:23.2,y:46.8,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.png',cheer:'pm-char-work-f.png'}
+        {x:23.2,y:46.8,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-work-f.webp'}
       ],
       qline:[{x:35.2,y:56.8},{x:38.5,y:58.6},{x:41.8,y:60.4}],
       accent:'#2563EB'
@@ -38,7 +38,7 @@
       stem:{x:50.0,y:13.0,h:4.0},
       seats:[
         {x:56.1,y:40.4,h:10.6,mode:'sit',clipB:38,flip:false,pose:'pm-sit-front-f.png',cheer:'pm-sit-front-f.png'},
-        {x:48.8,y:44.4,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.png',cheer:'pm-char-work-m.png'}
+        {x:48.8,y:44.4,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-work-m.webp'}
       ],
       qline:[{x:47.2,y:55.6},{x:50.4,y:54.2},{x:53.6,y:52.8}],
       accent:'#D97706'
@@ -75,8 +75,8 @@
       card:{x:49,y:92},
       stem:{x:49,y:89,h:0,up:true},
       seats:[
-        {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.png',cheer:'pm-char-cheer.png'},
-        {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.png',cheer:'pm-char-work-f.png'}
+        {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'},
+        {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-work-f.webp'}
       ],
       qline:[{x:40.8,y:72.0},{x:43.4,y:69.4}],
       accent:'#7C3AED'
@@ -105,6 +105,7 @@
   let selStageByPid={};
   let selEmptySdlcByPid={};
   let floorByPid={};
+  let lastPid='';
 
   /* Sementara Peta hanya untuk admin. Hapus pengecekan ini saat dirilis untuk semua. */
   function bolehPeta(){
@@ -342,32 +343,33 @@
     if(!stage)return '';
     const st=stage.state;
 
-    // 1. ON PROGRESS → pose duduk sesuai kursi (Ruang 1–4) / mengetik (Ruang 3) / memeriksa QA (Ruang 4)
+    // 1. ON PROGRESS → jumlah orang mengikuti aktivitas (1–kapasitas ruangan) + badge +N bila lebih
     if(st==='prog'){
       const maxCap=slotDef.seats.length;
-      const count=slotDef.slot===3
-        ?Math.min(maxCap,Math.max(2,stage.total||2))
-        :Math.min(maxCap,Math.max(1,stage.total||2));
+      const totalAct=Math.max(1,stage.total||1);
+      const count=Math.min(maxCap,totalAct);
+      const extra=totalAct>count?totalAct-count:0;
       return slotDef.seats.slice(0,count).map((pt,i)=>{
         const isSit=pt.mode==='sit';
         const anim=pt.inspect?'is-inspect':pt.type?'is-type':isSit?'is-sit':'is-work';
         const badge=i===0
           ?(slotDef.slot===4
-            ?`<span class='pm-qa-badge' aria-hidden='true'>Uji</span>`
-            :`<span class='pm-work-dots' aria-hidden='true'><i></i><i></i><i></i></span>`)
+            ?`<span class='pm-qa-badge' aria-hidden='true'>Uji${extra?` · +${extra}`:''}</span>`
+            :`<span class='pm-work-dots' aria-hidden='true'><i></i><i></i><i></i>${extra?`<b class='pm-more-n'>+${extra}</b>`:''}</span>`)
           :'';
         const shadow=isSit?'':`<span class='pm-shoe-shadow'></span>`;
         return `<div class='pm-char-pin ${isSit?'is-seated':'is-standing'} ${anim}' style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.28).toFixed(2)}s' aria-hidden='true'>${badge}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}${shadow}</div>`;
       }).join('');
     }
 
-    // 2. SELESAI (100% ACC) → tetap DUDUK di kursi masing-masing merayakan dengan centang hijau!
+    // 2. SELESAI (100% ACC) → tetap DUDUK/berdiri merayakan dengan centang hijau!
     if(st==='done'){
-      return slotDef.seats.slice(0,2).map((pt,i)=>{
+      const doneCap=Math.min(slotDef.seats.length,Math.max(1,Math.min(2,stage.total||2)));
+      return slotDef.seats.slice(0,doneCap).map((pt,i)=>{
         const isSit=pt.mode==='sit';
         const pop=i===0?`<span class='pm-cheer-pop' aria-hidden='true'>✓</span>`:'';
         const shadow=isSit?'':`<span class='pm-shoe-shadow'></span>`;
-        const cheerSrc=pt.cheer||pt.pose||'pm-char-cheer.png';
+        const cheerSrc=pt.cheer||pt.pose||'pm-char-cheer.webp';
         const showFlip=isSit?pt.flip:false;
         const showClip=isSit?pt.clipB:0;
         const anim=isSit?'is-seated is-sit-cheer':'is-standing is-cheer';
@@ -375,7 +377,7 @@
       }).join('');
     }
 
-    // 3. DELAY / TERLAMBAT → tim yang sudah berjalan tetap DUDUK bekerja di dalam + antrean delay di pintu!
+    // 3. DELAY / TERLAMBAT → tim di dalam bekerja + karakter Renca/Cala khawatir cek jam sesuai jumlah terlambat!
     if(st==='late'){
       const insideSeats=slotDef.seats.filter(pt=>pt.mode==='sit');
       const insideCount=slotDef.slot===3?Math.min(insideSeats.length,(stage.pct>0||stage.done>0)?3:1):Math.min(insideSeats.length,1);
@@ -384,22 +386,25 @@
         const dot=i===0?`<span class='pm-work-dots is-late' aria-hidden='true'><i></i><i></i><i></i></span>`:'';
         return `<div class='pm-char-pin is-seated ${anim}' style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.26).toFixed(2)}s' aria-hidden='true'>${dot}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}</div>`;
       }).join('');
-      const qCount=Math.min(slotDef.qline.length,Math.max(2,stage.late||2));
-      const poses=['pm-char-delay.png','pm-char-wait.png','pm-char-delay.png'];
+      const lateN=Math.max(1,stage.late||1);
+      const qCount=Math.min(slotDef.qline.length,lateN);
+      const poses=['pm-char-delay.webp','pm-char-delay-m.webp','pm-char-delay.webp'];
       const queueHTML=slotDef.qline.slice(0,qCount).map((pt,i)=>{
-        const badge=i===0?`<span class='pm-q-badge is-late'>! Terlambat ${stage.late||qCount}</span>`:'';
-        return `<button type='button' class='pm-q-person is-rush' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.22).toFixed(2)}s' title='Ada antrean terlambat (${stage.late} terlambat) — klik untuk detail'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
+        const badge=i===0?`<span class='pm-q-badge is-late'>! Terlambat ${lateN}</span>`:'';
+        return `<button type='button' class='pm-q-person is-rush' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.22).toFixed(2)}s' title='Ada ${lateN} aktivitas terlambat — klik untuk lihat yang tertahan'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
       }).join('');
       return insideHTML+queueHTML;
     }
 
-    // 4. OPEN / PENDING / LOCKED → antrean full-body sabar menunggu di jalur koridor kosong
-    const qCount=Math.min(slotDef.qline.length,Math.max(2,(stage.total-stage.done)||2));
-    const poses=['pm-char-wait.png','pm-char-work-f.png','pm-char-wait.png'];
+    // 4. OPEN / PENDING / LOCKED → antrean karakter Renca/Cala mengikuti sisa aktivitas (+N bila > kapasitas)
+    const rem=Math.max(1,(stage.total-stage.done)||1);
+    const qCount=Math.min(slotDef.qline.length,rem);
+    const qExtra=rem>qCount?rem-qCount:0;
+    const poses=['pm-char-work-m.webp','pm-char-work-f.webp','pm-char-work-m.webp'];
     const qTxt=st==='locked'?'Terkunci':'Menunggu';
     return slotDef.qline.slice(0,qCount).map((pt,i)=>{
-      const badge=i===0?`<span class='pm-q-badge'>${qTxt}</span>`:'';
-      return `<button type='button' class='pm-q-person is-wait' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.36).toFixed(2)}s' title='${qTxt} di ${safeEsc(stage.title)} — klik untuk detail'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
+      const badge=i===0?`<span class='pm-q-badge'>${qTxt}${qExtra?` · +${qExtra}`:''}</span>`:'';
+      return `<button type='button' class='pm-q-person is-wait' data-pm-stage='${safeEsc(stage.id)}' style='left:${pt.x}%;top:${pt.y}%;height:10.4%;--d:${(i*0.36).toFixed(2)}s' title='${qTxt} di ${safeEsc(stage.title)} (${rem} aktivitas) — klik untuk detail'>${badge}${charImg(poses[i%poses.length])}<span class='pm-shoe-shadow'></span></button>`;
     }).join('');
   }
 
@@ -544,12 +549,15 @@
       }).join('')}</ul></div>`:'';
 
     const checklist=(group&&group.length>1)?`<div class='pm-ins-sec'><h5>Tahap dalam ruang ini (${group.length})</h5><ul class='pm-task-list'>${group.map(x=>`<li><button type='button' class='pm-task-row${x.id===stage.id?' is-sel':''}' data-pm-stage='${safeEsc(x.id)}'><span class='pm-tk-main'><b>${safeEsc(x.title)}</b><span>${STATE_LABEL[x.state]||'Menunggu'}</span></span><span class='pm-tk-meta${x.state==='done'?' is-done':x.state==='late'?' is-late':''}'>${x.pct}%</span></button></li>`).join('')}</ul></div>`:'';
+    const stuckBar=(window.__pmStuck&&stage.kind!=='child')
+      ?`<div class='pm-stuck-bar'><span>Menampilkan aktivitas tertahan saja</span><button type='button' class='pm-lnk' data-pm-unstuck>Lihat semua</button></div>`:'';
     return `<div class='pm-ins-kicker'>${sdlc?`RUANG ${sdlc.num} · ${sdlc.name.toUpperCase()} (${sdlc.en.toUpperCase()})`:`TAHAP ${stage.idx}`} · ${STATE_LABEL[stage.state]||'Menunggu'}</div>
       <h4 class='pm-ins-title'>${safeEsc(stage.title)}</h4>
       ${sdlc?`<p class='pm-ins-sdlc'>${safeEsc(sdlc.desc)}</p>`:''}
       <div class='pm-ins-sub'>${safeEsc(per)} · ${stage.pct}%</div>
       <div class='pm-ins-bar'><i style='width:${stage.pct}%;background:${barCol}'></i></div>
       ${queueNote}
+      ${stuckBar}
       <div class='pm-ins-sec'><h5>${stage.kind==='child'?'Tindakan':window.__pmStuck?'Aktivitas yang tertahan':'Aktivitas di tahap ini'}</h5>${taskRows}</div>
       ${checklist}
       ${riskSec}
@@ -558,6 +566,12 @@
 
   function render(p){
     const view=$('#view');if(!view)return;
+    if(p.id!==lastPid){
+      lastPid=p.id;
+      window.__pmBad=false;
+      window.__pmStuck=false;
+      window.__pmSheet=false;
+    }
     const data=buildStages(p);
     const doneStages=data.stages.filter(s=>s.state==='done').length;
     const waitStages=data.stages.filter(s=>s.state==='open'||s.state==='locked'||s.state==='pend').length;
@@ -641,27 +655,34 @@
         const s=pickPrimaryStage(g);
         const icon=s.state==='done'?'✓':s.state==='late'?'!':s.state==='prog'?'▸':s.state==='pend'?'◷':s.state==='locked'?'🔒':'•';
         const more=g.length>1?` · +${g.length-1} sub`:'';
-        return `<li class='${window.__pmBad&&!g.some(bad)?'is-dim':''}'><button type='button' class='pm-tree-item ${s.state}${g.some(x=>x.id===activeId)&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
+        const isTreeSel=g.some(x=>x.id===activeId)&&!emptySdlcNum;
+        const doneSub=s.kind==='child'?s.sub:(s.total?`${s.done}/${s.total} selesai · `:'');
+        const subMeta=s.kind==='child'?`${s.pct}% · ${doneSub}`:`${s.pct}% · ${doneSub}${STATE_LABEL[s.state]||'Menunggu'}${more}`;
+        return `<li class='${window.__pmBad&&!g.some(bad)?'is-dim':''}'><button type='button' class='pm-tree-item ${s.state}${isTreeSel?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'${isTreeSel?" aria-current='true'":''}>
           <span class='pm-ti-ic' aria-hidden='true'>${icon}</span>
-          <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${s.pct}% · ${STATE_LABEL[s.state]||'Menunggu'}${more}</small></span>
+          <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${safeEsc(subMeta)}</small></span>
         </button></li>`;
       }).join('')}</ul>`;
 
     const msHTML=data.milestones.length
-      ?`<ul class='pm-ms-list'>${data.milestones.slice(0,4).map(ms=>`<li>
+      ?`<ul class='pm-ms-list'>${data.milestones.slice(0,4).map(ms=>{
+          const msLate=!ms.done&&Number.isFinite(ms.end)&&ms.end<today;
+          const msDt=Number.isFinite(ms.end)?fmtShort(ms.end):'';
+          return `<li>
           <button type='button' class='pm-ms-row${ms.done?' is-done':''}' ${ms.pid===p.id?`data-pm-task='${safeEsc(ms.t.id)}'`:`data-pdopen='${safeEsc(ms.pid)}'`}>
             <span class='pm-ms-mark'>${ms.done?'✓':'◆'}</span>
             <span class='pm-ms-nm'>${safeEsc(ms.label)}</span>
-            ${ms.done?`<small class='pm-ms-st'>Selesai</small>`:''}
+            ${ms.done?`<small class='pm-ms-st'>Selesai</small>`:(msDt?`<small class='pm-ms-dt${msLate?' is-late':''}'>${msLate?'! ':''}${safeEsc(msDt)}</small>`:'')}
           </button>
-        </li>`).join('')}</ul>`
+        </li>`;
+        }).join('')}</ul>${data.milestones.length>4?`<p class='pm-ins-more'>+${data.milestones.length-4} milestone lainnya · <button type='button' class='pm-lnk' data-pm-tab='timeline'>Lihat di Timeline</button></p>`:''}`
       :`<p class='pm-ins-more'>Belum ada milestone.</p>`;
 
     const allRiskHTML=data.risks.length
       ?`<ul class='pm-risk-list'>${data.risks.slice(0,3).map(r=>{
         const imp=(typeof RK_I!=='undefined'&&RK_I[r.i])?RK_I[r.i][0]:'Sedang';
         return `<li><button type='button' class='pm-risk-row${r.i==='tinggi'?' is-high':''}' data-pm-risk='${safeEsc(r.id)}'><span>${safeEsc(r.t)}</span><small>${safeEsc(imp)}</small></button></li>`;
-      }).join('')}</ul>`
+      }).join('')}</ul>${data.risks.length>3?`<p class='pm-ins-more'>+${data.risks.length-3} risiko lainnya · <button type='button' class='pm-lnk' data-pm-tab='risk'>Lihat semua</button></p>`:''}`
       :`<p class='pm-ins-more'>Tidak ada risiko terbuka.</p>`;
 
     const dgActs=!LOCKED()?`<button type='button' class='dg-btn' data-dg-quick='${safeEsc(p.id)}' title='Salin ringkasan mingguan siap tempel ke WhatsApp/Email/Teams'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin ringkasan</span></button><button type='button' class='dg-prev-btn' data-dg-prev='${safeEsc(p.id)}' title='Pratinjau &amp; pilih format ringkasan'>Pratinjau</button>`:'';
@@ -681,6 +702,7 @@
     const activeStages=data.stages.filter(s=>s.state==='prog').length;
     const lateStages=data.stages.filter(s=>s.state==='late').length;
     const badCount=data.stages.filter(bad).length;
+    if(!badCount)window.__pmBad=false;
     const tbParts=[
       `${doneStages}/${data.stages.length} fase disetujui`,
       activeStages?`${activeStages} fase aktif`:'',
@@ -716,7 +738,7 @@
       <div class='pm-toolbar' role='toolbar' aria-label='Kontrol tampilan Peta Proyek'>
         <span class='pm-tb-info'>Alur SDLC · ${tbMeta}</span>
         <div class='pm-tb-acts'>
-          <button type='button' class='pm-filter-chip' data-pm-filter aria-pressed='${!!window.__pmBad}'>Hanya bermasalah (${badCount})</button>
+          <button type='button' class='pm-filter-chip' data-pm-filter aria-pressed='${!!window.__pmBad}'${badCount?'':` disabled title='Tidak ada tahap bermasalah'`}>Hanya bermasalah (${badCount})</button>
         </div>
       </div>
 
@@ -732,6 +754,7 @@
           ${dioramaHTML}
         </section>
 
+        <div class='pm-sheet-backdrop' data-pm-sheet-close aria-hidden='true'></div>
         <aside class='pm-rail-r' aria-label='Detail tahap'>
           <div class='pm-rcard pm-sheet-card'><button type='button' class='pm-sheet-close' data-pm-sheet-close aria-label='Tutup detail ruang'>Tutup ✕</button>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
         </aside>
@@ -743,7 +766,7 @@
           ${msHTML}
         </div>
         <div class='pm-rcard pm-risk-card'>
-          <div class='pm-panel-h'><h4>RISIKO &amp; ISU</h4><button type='button' class='pm-lnk' data-pm-tab='risk'>Semua</button></div>
+          <div class='pm-panel-h'><h4>RISIKO &amp; ISU</h4><button type='button' class='pm-lnk' data-pm-tab='risk'>${data.risks.length?'Semua':'+ Tambah'}</button></div>
           ${allRiskHTML}
         </div>
       </div>
@@ -779,7 +802,8 @@
         else{S.view='risk';if(typeof window.render==='function')window.render();}
         return;
       }
-      if(e.target.closest&&e.target.closest('[data-pm-filter]')){window.__pmBad=!window.__pmBad;const p=proj();if(p)render(p);return}
+      if(e.target.closest&&e.target.closest('[data-pm-unstuck]')){window.__pmStuck=false;const p=proj();if(p)render(p);return}
+      if(e.target.closest&&e.target.closest('[data-pm-filter]')){const btn=e.target.closest('[data-pm-filter]');if(btn.disabled)return;window.__pmBad=!window.__pmBad;const p=proj();if(p)render(p);return}
       const sc=e.target.closest&&e.target.closest('[data-pm-sheet-close]');
       if(sc){window.__pmSheet=false;const p=proj();if(p)render(p);return}
       const em=e.target.closest&&e.target.closest('[data-pm-sdlc]');
@@ -795,7 +819,7 @@
       }
       const st=e.target.closest&&e.target.closest('[data-pm-stage]');
       if(st){
-        window.__pmStuck=!!e.target.closest('.pm-q-person');
+        window.__pmStuck=!!e.target.closest('.pm-q-person.is-rush');
         window.__pmSheet=true;
         const p=proj();if(!p)return;
         const id=st.dataset.pmStage;
@@ -818,6 +842,11 @@
     });
 
     document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&window.__pmSheet){
+        window.__pmSheet=false;
+        const p=proj();if(p)render(p);
+        return;
+      }
       if(e.key!=='Enter'&&e.key!==' ')return;
       const rk=e.target.closest&&e.target.closest('[data-pm-risk]');
       if(rk){
