@@ -494,7 +494,7 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v192-peta-balance'), 'CACHE_NAME sw.js harus dinaikkan ke v192');
+  assert.ok(sw.includes('rencala-static-v193-peta-polish'), 'CACHE_NAME sw.js harus dinaikkan ke v193');
 });
 
 test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
@@ -503,11 +503,30 @@ test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek'
   assert.equal(pm.includes('summaryText'), false, 'variabel summaryText untuk .pm-ticker harus dibersihkan');
   const railL = pm.match(/<aside class='pm-rail-l'[\s\S]*?<\/aside>/)?.[0] || '';
   const railR = pm.match(/<aside class='pm-rail-r'[\s\S]*?<\/aside>/)?.[0] || '';
-  assert.ok(railL.includes('pm-sdlc-card') && railL.includes('pm-ms-card'), 'panel kiri harus berisi kartu TAHAP SDLC dan MILESTONE');
-  assert.ok(railR.includes('pm-sheet-card') && railR.includes('pm-risk-card'), 'panel kanan harus berisi kartu Detail tahap dan RISIKO & ISU');
+  assert.ok(railL.includes('pm-sdlc-card'), 'panel kiri harus berisi kartu TAHAP SDLC');
+  assert.ok(railR.includes('pm-sheet-card'), 'panel kanan harus berisi kartu Detail tahap');
 
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   assert.equal(css.includes('.pm-ticker'), false, 'CSS .pm-ticker yang tidak dipakai harus dihapus');
   assert.ok(css.includes('.pm-stage-3{display:grid;grid-template-columns:240px minmax(0,1fr) 240px'), 'kolom kiri dan kanan .pm-stage-3 harus simetris 240px');
-  assert.ok(css.includes('.pm-rail-l .pm-sdlc-card .pm-panel-h'), 'aturan mobile tidak boleh menyembunyikan judul MILESTONE');
+  assert.ok(css.includes('.pm-rail-l .pm-sdlc-card .pm-panel-h'), 'aturan mobile tidak boleh menyembunyikan judul kartu lain');
+});
+
+test('v193: revisi penuh Peta Proyek (satuan konsisten, tanpa teks terpotong/overlap, .pm-bottom-2, aksesibilitas)', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  assert.ok(pm.includes('fase terlambat (${data.lateTasks} aktivitas)'), 'satuan fase vs aktivitas terlambat harus eksplisit');
+  assert.equal(pm.includes('pm-rail-note'), false, 'ringkasan berulang di kaki kartu TAHAP SDLC harus dihapus');
+  assert.ok(pm.includes('Hanya bermasalah (${badCount})'), 'tombol filter harus menampilkan jumlah bermasalah');
+  assert.ok(pm.includes("class='pm-here-chip'"), 'penanda Di sini harus menyatu di kartu ruangan agar tidak memotong konektor');
+  assert.equal(pm.includes("class='pm-here'"), false, 'penanda melayang lama .pm-here harus dihapus');
+  assert.ok(pm.includes("class='pm-bottom-2'"), 'MILESTONE dan RISIKO & ISU harus berada di baris bawah 50/50 .pm-bottom-2');
+  assert.ok(pm.includes("class='pm-ins-act-sec'"), 'tombol Buka di Timeline harus memakai gaya penuh .pm-ins-act-sec');
+  assert.ok(pm.includes("class='pm-tk-late'"), 'aktivitas terlambat harus punya label teks ! Terlambat');
+  assert.ok(pm.includes("class='pm-ms-st'"), 'milestone selesai harus punya penanda Selesai');
+  assert.ok(pm.includes('berstatus selesai · progres rata-rata'), 'fase disetujui <100% harus dijelaskan jelas di inspector');
+  assert.ok(pm.includes('shortTxt(stage.title,26)'), 'judul kartu ruangan tidak boleh dipotong terlalu pendek');
+
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.ok(css.includes('.pm-bottom-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'), 'baris bawah harus grid 2 kolom seimbang');
+  assert.ok(css.includes('.pm-top-card{position:absolute;transform:translate(-50%,-50%);z-index:6;display:flex;flex-direction:column;gap:2.5px;min-width:148px;max-width:204px'), 'lebar kartu diorama harus diperluas agar teks tidak terpotong');
 });
