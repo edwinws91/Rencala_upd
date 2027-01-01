@@ -9029,3 +9029,22 @@ header .title-row .more-btn .hcaret{display:none!important}
   .dash.pm-wrap>.kpis{order:5}
   .pm-filter-chip{min-height:44px;padding:0 14px;font-size:13px}
 }
+
+/* v197: Peta Proyek — konektor SDLC, aktor interaktif, jeda animasi, risiko umum, child project */
+.pm-char-pin.is-btn{pointer-events:auto;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit}
+.pm-char-pin.is-btn:hover{filter:brightness(1.06) drop-shadow(0 3px 6px rgba(29,78,216,.28));z-index:7}
+.pm-char-pin.is-btn:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px;border-radius:8px}
+.pm-flow-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.pm-flow-line{fill:none;stroke-width:.55;stroke-linecap:round;opacity:.75}
+.pm-flow-line.is-done{stroke:#16A34A;marker-end:url(#pmArrDone)}
+.pm-flow-line.is-prog{stroke:#2563EB;stroke-dasharray:1.4 1.1;marker-end:url(#pmArrProg);animation:pmFlowDash 1.4s linear infinite}
+.pm-flow-line.is-late{stroke:#DC2626;stroke-dasharray:1.1 .9;marker-end:url(#pmArrLate);animation:pmFlowDash 1.1s linear infinite}
+.pm-flow-line.is-wait,.pm-flow-line.is-empty{stroke:#94A3B8;stroke-dasharray:.9 1.3;opacity:.45;marker-end:url(#pmArrWait)}
+@keyframes pmFlowDash{from{stroke-dashoffset:5}to{stroke-dashoffset:0}}
+.pm-unlinked-pill{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:10px;font-weight:700;vertical-align:middle;text-transform:none;letter-spacing:0}
+.pm-ins-unlinked{border-top:1px dashed #E2E8F0;padding-top:8px}
+.pm-child-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#334155;margin-bottom:8px;padding:6px 8px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0}
+.pm-ins-subsec{margin:0 0 8px}
+.pm-ins-subsec h6{margin:0 0 4px;font-size:10.5px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.03em}
+.pm-wrap.is-paused .pm-char-pin,.pm-wrap.is-paused .pm-q-person,.pm-wrap.is-paused .pm-work-dots>i,.pm-wrap.is-paused .pm-qa-badge,.pm-wrap.is-paused .pm-cheer-pop,.pm-wrap.is-paused .pm-q-badge.is-late,.pm-wrap.is-paused .pm-walker,.pm-wrap.is-paused .pm-wk-3d,.pm-wrap.is-paused .pm-wk-ang,.pm-wrap.is-paused .pm-wk-shad,.pm-wrap.is-paused .pm-boulder,.pm-wrap.is-paused .pm-wk-ang>.pm-sp,.pm-wrap.is-paused .pm-char-img.pm-sit-sp,.pm-wrap.is-paused .pm-flow-line{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.pm-flow-line{animation:none!important}}

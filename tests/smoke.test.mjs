@@ -494,7 +494,7 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v196-peta-risk'), 'CACHE_NAME sw.js harus dinaikkan ke v196');
+  assert.ok(/rencala-static-v19[67]-/.test(sw), 'CACHE_NAME sw.js harus minimal v196');
 });
 
 test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
@@ -583,4 +583,22 @@ test('v196: papan peringatan risiko 3D clay (pm-risk-sign.webp) menggantikan SVG
   assert.equal(pm.includes('viewBox=\'0 0 64 52\''), false, 'SVG batu risiko lama harus dihapus');
   assert.ok(css.includes('.pm-risk-img'), 'styles.css harus punya gaya .pm-risk-img');
   assert.ok(sw.includes('./pm-risk-sign.webp'), 'sw.js harus precache pm-risk-sign.webp');
+});
+
+test('v197: perbaikan bug pejalan Ruang 3-5, hapus duplikat & PNG lama, konektor SDLC, pause & unlinkedRisks', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.equal(fs.existsSync(path.join(pub, '20-peta-proyek copy.js')), false, 'file duplikat 20-peta-proyek copy.js harus dihapus');
+  const leftPng = fs.readdirSync(pub).filter(f => /^pm-.*\.png$/.test(f));
+  assert.deepEqual(leftPng, [], 'file pm-*.png lama harus sudah dihapus');
+  assert.equal(/\.\/pm-[^']+\.png/.test(sw), false, 'sw.js tidak boleh lagi mem-precache pm-*.png lama');
+  assert.ok(sw.includes('rencala-static-v197-peta-clean'), 'CACHE_NAME sw.js harus naik ke v197');
+  assert.equal(pm.includes('i>=WALK_PATHS.length'), false, 'renderCorridorWalkers harus mengecek seluruh 5 ruang SDLC');
+  assert.equal(pm.includes('floorByPid'), false, 'dead code floorByPid harus dibersihkan');
+  assert.ok(pm.includes('renderFlowConnectors'), 'konektor SDLC harus tersedia');
+  assert.ok(pm.includes('data-pm-pause'), 'tombol jeda animasi harus tersedia');
+  assert.ok(pm.includes('data-pm-add-phase'), 'tombol tambah fase SDLC langsung harus tersedia');
+  assert.ok(pm.includes('pm-ins-unlinked'), 'risiko umum belum terhubung fase harus ditampilkan');
+  assert.ok(css.includes('.pm-wrap.is-paused') && css.includes('.pm-flow-svg'), 'styles.css harus punya gaya pause dan flow SVG');
 });

@@ -5,6 +5,7 @@
   'use strict';
 
   const MODE_KEY='rc_ov_mode';
+  const PAUSE_KEY='rc_ov_peta_pause';
 
   // Definisi urutan ruang SDLC persis standar proyek
   const SDLC_META=[
@@ -25,7 +26,7 @@
       card:{x:25.5,y:12.0},
       stem:{x:25.5,y:16.8,h:4.8},
       seats:[
-        {x:31.1,y:41.2,h:10.6,mode:'sit',clipB:36,flip:false,pose:'pm-sit-front-m.png',cheer:'pm-sit-cheer-m.png'},
+        {x:31.1,y:41.2,h:10.6,mode:'sit',clipB:36,flip:false,pose:'sp:m-type',cheer:'sp:m-cheer'},
         {x:23.2,y:46.8,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-cheer-f.webp'}
       ],
       qline:[{x:35.2,y:56.8},{x:38.5,y:58.6},{x:41.8,y:60.4}],
@@ -37,7 +38,7 @@
       card:{x:50.0,y:8.2},
       stem:{x:50.0,y:13.0,h:4.0},
       seats:[
-        {x:56.1,y:40.4,h:10.6,mode:'sit',clipB:38,flip:false,pose:'pm-sit-front-f.png',cheer:'pm-sit-front-f.png'},
+        {x:56.1,y:40.4,h:10.6,mode:'sit',clipB:38,flip:false,pose:'sp:f2-type',cheer:'sp:f2-cheer'},
         {x:48.8,y:44.4,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'}
       ],
       qline:[{x:47.2,y:55.6},{x:50.4,y:54.2},{x:53.6,y:52.8}],
@@ -49,10 +50,10 @@
       card:{x:75.5,y:10.4},
       stem:{x:75.5,y:15.2,h:4.2},
       seats:[
-        {x:67.7,y:43.8,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'pm-sit-back-m.png',cheer:'pm-sit-back-m.png'},
-        {x:72.1,y:47.0,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'pm-sit-back-f.png',cheer:'pm-sit-back-f.png'},
-        {x:75.2,y:39.2,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'pm-sit-back-f.png',cheer:'pm-sit-back-f.png'},
-        {x:80.5,y:42.6,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'pm-sit-back-m.png',cheer:'pm-sit-back-m.png'}
+        {x:67.7,y:43.8,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:m-back',cheer:'sp:m-cheer'},
+        {x:72.1,y:47.0,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:f2-back',cheer:'sp:f2-cheer'},
+        {x:75.2,y:39.2,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:f-back',cheer:'sp:f-cheer'},
+        {x:80.5,y:42.6,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:m2-back',cheer:'sp:m2-cheer'}
       ],
       qline:[{x:60.0,y:56.8},{x:63.2,y:55.2},{x:66.4,y:53.6}],
       accent:'#16A34A'
@@ -63,8 +64,8 @@
       card:{x:16,y:87},
       stem:{x:16,y:83,h:0},
       seats:[
-        {x:12.2,y:68.4,h:11.2,mode:'sit',clipB:35,flip:false,inspect:true,pose:'pm-test-inspect.png',cheer:'pm-test-inspect.png'},
-        {x:16.5,y:65.8,h:10.6,mode:'sit',clipB:36,flip:true,inspect:true,pose:'pm-sit-front-m.png',cheer:'pm-sit-front-m.png'}
+        {x:12.2,y:68.4,h:11.2,mode:'sit',clipB:35,flip:false,inspect:true,pose:'sp:f-read',cheer:'sp:f-cheer'},
+        {x:16.5,y:65.8,h:10.6,mode:'sit',clipB:36,flip:true,inspect:true,pose:'sp:m2-read',cheer:'sp:m2-cheer'}
       ],
       qline:[{x:27.0,y:67.2},{x:30.0,y:65.2}],
       accent:'#DC2626'
@@ -111,8 +112,10 @@
 
   let selStageByPid={};
   let selEmptySdlcByPid={};
-  let floorByPid={};
   let lastPid='';
+  let needAutoScroll=false;
+  function isPaused(){try{return localStorage.getItem(PAUSE_KEY)==='1'}catch(_){return false}}
+  function togglePause(){const next=!isPaused();try{localStorage.setItem(PAUSE_KEY,next?'1':'0')}catch(_){};const p=proj();if(p)render(p,true);}
 
   /* Sementara Peta hanya untuk admin. Hapus pengecekan ini saat dirilis untuk semua. */
   function bolehPeta(){
@@ -356,8 +359,12 @@
       const totalAct=Math.max(1,stage.total||1);
       const count=Math.min(maxCap,totalAct);
       const extra=totalAct>count?totalAct-count:0;
+      const activeList=(stage.tasks||[]).filter(t=>t.stat!=='done');
       return slotDef.seats.slice(0,count).map((pt,i)=>{
         const isSit=pt.mode==='sit';
+        const actTask=activeList[i]||activeList[0]||(stage.tasks&&stage.tasks[i]);
+        const tip=actTask?safeEsc(actTask.title+' ('+pg(actTask)+'%) — klik untuk buka'):safeEsc(stage.title+' — klik untuk detail');
+        const attr=actTask&&stage.kind!=='child'?`data-pm-task='${safeEsc(actTask.id)}'`:`data-pm-stage='${safeEsc(stage.id)}'`;
         const anim=pt.inspect?'is-inspect':pt.type?'is-type':isSit?'is-sit':'is-work';
         const badge=i===0
           ?(slotDef.slot===4
@@ -365,7 +372,7 @@
             :`<span class='pm-work-dots' aria-hidden='true'><i></i><i></i><i></i>${extra?`<b class='pm-more-n'>+${extra}</b>`:''}</span>`)
           :'';
         const shadow=isSit?'':`<span class='pm-shoe-shadow'></span>`;
-        return `<div class='pm-char-pin ${isSit?'is-seated':'is-standing'} ${anim}' style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.28).toFixed(2)}s' aria-hidden='true'>${badge}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}${shadow}</div>`;
+        return `<button type='button' class='pm-char-pin is-btn ${isSit?'is-seated':'is-standing'} ${anim}' ${attr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.28).toFixed(2)}s' title='${tip}' aria-label='${tip}'>${badge}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}${shadow}</button>`;
       }).join('');
     }
 
@@ -391,7 +398,11 @@
       const insideHTML=insideSeats.slice(0,insideCount).map((pt,i)=>{
         const anim=pt.inspect?'is-inspect':pt.type?'is-type':'is-sit';
         const dot=i===0?`<span class='pm-work-dots is-late' aria-hidden='true'><i></i><i></i><i></i></span>`:'';
-        return `<div class='pm-char-pin is-seated ${anim}' style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.26).toFixed(2)}s' aria-hidden='true'>${dot}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}</div>`;
+        const lateList=(stage.tasks||[]).filter(t=>t.stat!=='done');
+        const lt=lateList[i]||lateList[0];
+        const lTip=lt?safeEsc(lt.title+' ('+pg(lt)+'%) — klik untuk buka'):safeEsc(stage.title+' — klik untuk detail');
+        const lAttr=lt&&stage.kind!=='child'?`data-pm-task='${safeEsc(lt.id)}'`:`data-pm-stage='${safeEsc(stage.id)}'`;
+        return `<button type='button' class='pm-char-pin is-btn is-seated ${anim}' ${lAttr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.26).toFixed(2)}s' title='${lTip}' aria-label='${lTip}'>${dot}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}</button>`;
       }).join('');
       const lateN=Math.max(1,stage.late||1);
       const qCount=Math.min(slotDef.qline.length,lateN);
@@ -473,8 +484,8 @@
 
   function renderCorridorWalkers(slottedStages){
     const walkers=[];
-    slottedStages.forEach((s,i)=>{
-      if(!s||i>=WALK_PATHS.length)return;
+    slottedStages.forEach(s=>{
+      if(!s)return;
       if((s.state==='prog'||s.state==='late')&&walkers.length<2){
         const path=WALK_PATHS[walkers.length%WALK_PATHS.length];
         walkers.push(walkerMarkup(path,(10.4+walkers.length*2.0).toFixed(1),(-walkers.length*4.2).toFixed(1),walkers.length?'f':'m'));
@@ -484,6 +495,22 @@
       walkers.push(walkerMarkup(WALK_PATHS[0],'11.2','0','m'));
     }
     return walkers.join('');
+  }
+
+  /* Konektor alur SDLC 1→2→3→4→5 di lantai koridor (tanpa menutupi kartu ruangan) */
+  function renderFlowConnectors(slottedStages){
+    const segs=[
+      {from:0,d:'M 34.5 49.5 Q 38 47.5 41.5 46'},
+      {from:1,d:'M 58.5 48.5 Q 62.5 49.8 66.5 51'},
+      {from:2,d:'M 65.5 56 Q 48 64.5 30.5 61.5'},
+      {from:3,d:'M 29.5 72.5 Q 33.5 74.5 37.5 74.8'}
+    ];
+    const paths=segs.map(seg=>{
+      const s=slottedStages[seg.from];
+      const st=s?(s.state==='done'?'done':s.state==='late'?'late':s.state==='prog'?'prog':'wait'):'empty';
+      return `<path class='pm-flow-line is-${st}' d='${seg.d}'/>`;
+    }).join('');
+    return `<svg class='pm-flow-svg' viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'><defs><marker id='pmArrDone' viewBox='0 0 8 8' refX='6' refY='4' markerWidth='4.2' markerHeight='4.2' orient='auto'><path d='M0 0L8 4L0 8z' fill='#16A34A'/></marker><marker id='pmArrProg' viewBox='0 0 8 8' refX='6' refY='4' markerWidth='4.2' markerHeight='4.2' orient='auto'><path d='M0 0L8 4L0 8z' fill='#2563EB'/></marker><marker id='pmArrLate' viewBox='0 0 8 8' refX='6' refY='4' markerWidth='4.2' markerHeight='4.2' orient='auto'><path d='M0 0L8 4L0 8z' fill='#DC2626'/></marker><marker id='pmArrWait' viewBox='0 0 8 8' refX='6' refY='4' markerWidth='4.2' markerHeight='4.2' orient='auto'><path d='M0 0L8 4L0 8z' fill='#94A3B8'/></marker></defs>${paths}</svg>`;
   }
 
   /* Papan Peringatan Risiko / CR di samping Ruang 3 (muncul HANYA jika ada risiko terbuka) */
@@ -504,7 +531,7 @@
         <h4 class='pm-ins-title'>Belum ada fase di tahap ini</h4>
         <p class='pm-ins-sdlc'>${safeEsc(meta.desc)}</p>
         <div class='pm-ins-note'>Proyek ini belum memiliki fase khusus untuk tahap <b>${safeEsc(meta.name)}</b>. Kamu bisa menambahkannya di tab Timeline agar ruangan ini langsung terisi.</div>
-        <div class='pm-ins-foot'><button type='button' class='pm-ins-act' data-pm-tab='timeline'>+ Tambah fase di Timeline</button></div>`;
+        <div class='pm-ins-foot'>${LOCKED()?"<button type='button' class='pm-ins-act' data-pm-tab='timeline'>Lihat di Timeline</button>":`<button type='button' class='pm-ins-act' data-pm-add-phase='${safeEsc(meta.name)}'>+ Tambah fase ${safeEsc(meta.name)}</button>`}</div>`;
     }
 
     if(!stage){
@@ -527,8 +554,10 @@
       :`<div class='pm-ins-note'>Masih menunggu giliran di antrean depan ruangan.</div>`;
 
     const held=window.__pmStuck?stage.tasks.filter(t=>t.stat!=='done'&&(stage.state!=='late'||(Number.isFinite(pd(t.end))&&pd(t.end)<today))):stage.tasks;
+    const childMs=stage.kind==='child'?data.milestones.filter(m=>m.pid===stage.childId).slice(0,3):[];
+    const childMsHTML=childMs.length?`<div class='pm-ins-subsec'><h6>Milestone (${childMs.length})</h6><ul class='pm-ms-list'>${childMs.map(ms=>`<li><span class='pm-ms-row${ms.done?' is-done':''}'><span class='pm-ms-mark'>${ms.done?'✓':'◆'}</span><span class='pm-ms-nm'>${safeEsc(ms.label)}</span>${ms.done?`<small class='pm-ms-st'>Selesai</small>`:(Number.isFinite(ms.end)?`<small class='pm-ms-dt'>${safeEsc(fmtShort(ms.end))}</small>`:'')}</span></li>`).join('')}</ul></div>`:'';
     const taskRows=stage.kind==='child'
-      ?`<button type='button' class='pm-ins-act' data-pdopen='${safeEsc(stage.childId)}'>Buka Child Project</button>`
+      ?`<div class='pm-child-meta'><span><b>${stage.done}/${stage.total}</b> aktivitas selesai</span>${stage.late?`<span class='pm-tk-late'>! ${stage.late} terlambat</span>`:''}</div>${childMsHTML}<button type='button' class='pm-ins-act' data-pdopen='${safeEsc(stage.childId)}'>Buka Child Project</button>`
       :(held.length
         ?`<ul class='pm-task-list'>${held.slice(0,5).map(t=>{
           const late=t.stat!=='done'&&Number.isFinite(pd(t.end))&&pd(t.end)<today;
@@ -548,6 +577,11 @@
     const checklist=(group&&group.length>1)?`<div class='pm-ins-sec'><h5>Tahap dalam ruang ini (${group.length})</h5><ul class='pm-task-list'>${group.map(x=>`<li><button type='button' class='pm-task-row${x.id===stage.id?' is-sel':''}' data-pm-stage='${safeEsc(x.id)}'><span class='pm-tk-main'><b>${safeEsc(x.title)}</b><span>${STATE_LABEL[x.state]||'Menunggu'}</span></span><span class='pm-tk-meta${x.state==='done'?' is-done':x.state==='late'?' is-late':''}'>${x.pct}%</span></button></li>`).join('')}</ul></div>`:'';
     const stuckBar=(window.__pmStuck&&stage.kind!=='child')
       ?`<div class='pm-stuck-bar'><span>Menampilkan aktivitas tertahan saja</span><button type='button' class='pm-lnk' data-pm-unstuck>Lihat semua</button></div>`:'';
+    const unlinkedSec=(data.unlinkedRisks&&data.unlinkedRisks.length)
+      ?`<div class='pm-ins-sec pm-ins-unlinked'><h5>Risiko umum / belum terhubung fase (${data.unlinkedRisks.length})</h5><ul class='pm-risk-list'>${data.unlinkedRisks.slice(0,2).map(r=>{
+        const imp=(typeof RK_I!=='undefined'&&RK_I[r.i])?RK_I[r.i][0]:'Sedang';
+        return `<li><button type='button' class='pm-risk-row${r.i==='tinggi'?' is-high':''}' data-pm-risk='${safeEsc(r.id)}'><span>${safeEsc(r.t)}</span><small>${safeEsc(imp)}</small></button></li>`;
+      }).join('')}</ul>${data.unlinkedRisks.length>2?`<p class='pm-ins-more'>+${data.unlinkedRisks.length-2} lainnya · <button type='button' class='pm-lnk' data-pm-tab='risk'>Lihat semua</button></p>`:''}</div>`:'';
     return `<div class='pm-ins-kicker'>${sdlc?`RUANG ${sdlc.num} · ${sdlc.name.toUpperCase()} (${sdlc.en.toUpperCase()})`:`TAHAP ${stage.idx}`} · ${STATE_LABEL[stage.state]||'Menunggu'}</div>
       <h4 class='pm-ins-title'>${safeEsc(stage.title)}</h4>
       ${sdlc?`<p class='pm-ins-sdlc'>${safeEsc(sdlc.desc)}</p>`:''}
@@ -558,16 +592,18 @@
       <div class='pm-ins-sec'><h5>${stage.kind==='child'?'Tindakan':window.__pmStuck?'Aktivitas yang tertahan':'Aktivitas di tahap ini'}</h5>${taskRows}</div>
       ${checklist}
       ${riskSec}
+      ${unlinkedSec}
       ${stage.kind==='child'?'':`<div class='pm-ins-foot'><button type='button' class='pm-ins-act-sec' data-pm-tab='timeline'>Buka di Timeline</button></div>`}`;
   }
 
-  function render(p){
+  function render(p,keepScroll){
     const view=$('#view');if(!view)return;
     if(p.id!==lastPid){
       lastPid=p.id;
       window.__pmBad=false;
       window.__pmStuck=false;
       window.__pmSheet=false;
+      needAutoScroll=true;
     }
     const data=buildStages(p);
     const doneStages=data.stages.filter(s=>s.state==='done').length;
@@ -583,21 +619,9 @@
     }
     const activeStage=emptySdlcNum?null:(data.stages.find(s=>s.id===activeId)||null);
 
-    const curFloor=0;
-    floorByPid[p.id]=0;
     const roomGroups=groupStagesToRooms(data.stages);
     const slottedStages=roomGroups.map(pickPrimaryStage);
     const slotIdxOfStage=activeStage?roomGroups.findIndex(g=>g.some(x=>x.id===activeStage.id)):-1;
-
-    // Peta stage.id → slot SDLC (untuk daftar kiri)
-    const stageSlotMap={};
-    roomGroups.forEach((g,i)=>g.forEach(s=>{stageSlotMap[s.id]=i}));
-
-    const floorTabs=false
-      ?`<div class='pm-floors' role='tablist' aria-label='Lantai tahap proyek'>${Array.from({length:totalFloors},(_,fi)=>{
-        const a=fi*5+1,b=Math.min((fi+1)*5,data.stages.length);
-        return `<button type='button' class='pm-floor-btn${fi===curFloor?' is-on':''}' data-pm-floor='${fi}' role='tab' aria-selected='${fi===curFloor}'>Lantai ${fi+1} (${a}–${b})</button>`;
-      }).join('')}</div>`:'';
 
     const here=data.stages.find(s=>s.state==='prog')||data.stages.find(s=>s.state==='late');
     const bad=s=>s&&(s.state==='late'||s.risks.length);
@@ -606,7 +630,7 @@
       const st=slottedStages[i]||null;
       const inRoom=roomGroups[i].some(x=>x.id===activeId)&&!emptySdlcNum;
       const isHere=!!(here&&roomGroups[i].includes(here));
-      const h=renderRoomOverlay(slotDef,st,inRoom,emptySdlcNum===slotDef.sdlc.num,curFloor,roomGroups[i].length,isHere);
+      const h=renderRoomOverlay(slotDef,st,inRoom,emptySdlcNum===slotDef.sdlc.num,0,roomGroups[i].length,isHere);
       return `<div class='pm-slot${window.__pmBad&&!roomGroups[i].some(bad)?' is-dim':''}'>${h}</div>`;
     }).join('');
 
@@ -618,11 +642,11 @@
     </div>`;
 
     const dioramaHTML=data.stages.length
-      ?`${floorTabs}
-        <div class='pm-dio-scroll'>
+      ?`<div class='pm-dio-scroll'>
           <div class='pm-map-wrap'>
             <img class='pm-map-img' src='peta-hq.jpg' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
             ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.jpg' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
+            ${renderFlowConnectors(slottedStages)}
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
             ${renderRiskBoulder(data.risks)}
@@ -708,7 +732,9 @@
     ].filter(Boolean);
     const tbMeta=tbParts.join(' · ');
 
-    view.innerHTML=`<div class='dash pm-wrap'>
+    const paused=isPaused();
+    const unlinkedBadge=(data.unlinkedRisks&&data.unlinkedRisks.length)?` <span class='pm-unlinked-pill' title='Risiko belum terhubung ke fase'>${data.unlinkedRisks.length} umum</span>`:'';
+    view.innerHTML=`<div class='dash pm-wrap${paused?' is-paused':''}'>
       <section class='ov-strip pm-strip'>
         <div class='ov-strip-h'>
           <div class='ov-head-l'>
@@ -735,6 +761,7 @@
       <div class='pm-toolbar' role='toolbar' aria-label='Kontrol tampilan Peta Proyek'>
         <span class='pm-tb-info'>Alur SDLC · ${tbMeta}</span>
         <div class='pm-tb-acts'>
+          <button type='button' class='pm-filter-chip' data-pm-pause aria-pressed='${paused}' title='Hentikan sementara animasi untuk menghemat baterai'>${paused?'Lanjutkan animasi':'Jeda animasi'}</button>
           <button type='button' class='pm-filter-chip' data-pm-filter aria-pressed='${!!window.__pmBad}'${badCount?'':` disabled title='Tidak ada tahap bermasalah'`}>Hanya bermasalah (${badCount})</button>
         </div>
       </div>
@@ -763,11 +790,22 @@
           ${msHTML}
         </div>
         <div class='pm-rcard pm-risk-card'>
-          <div class='pm-panel-h'><h4>RISIKO &amp; ISU</h4><button type='button' class='pm-lnk' data-pm-tab='risk'>${data.risks.length?'Semua':'+ Tambah'}</button></div>
+          <div class='pm-panel-h'><h4>RISIKO &amp; ISU${unlinkedBadge}</h4><button type='button' class='pm-lnk' data-pm-tab='risk'>${data.risks.length?'Semua':'+ Tambah'}</button></div>
           ${allRiskHTML}
         </div>
       </div>
     </div>`;
+    if(needAutoScroll&&!keepScroll){
+      needAutoScroll=false;
+      const sc=view.querySelector('.pm-dio-scroll');
+      const targetSlot=slotIdxOfStage>=0?slotIdxOfStage:slottedStages.findIndex(s=>s&&(s.state==='late'||s.state==='prog'));
+      if(sc&&sc.scrollWidth>sc.clientWidth+12&&targetSlot>=0&&ROOM_SLOTS[targetSlot]){
+        const def=ROOM_SLOTS[targetSlot];
+        const centerPct=(def.hit.l+def.hit.w/2)/100;
+        const targetX=Math.max(0,Math.round(sc.scrollWidth*centerPct-sc.clientWidth/2));
+        requestAnimationFrame(()=>{try{sc.scrollTo({left:targetX,behavior:'smooth'})}catch(_){sc.scrollLeft=targetX}});
+      }
+    }
   }
 
   function bind(){
@@ -778,18 +816,17 @@
     document.addEventListener('click',e=>{
       const mBtn=e.target.closest&&e.target.closest('[data-ovmode]');
       if(mBtn){setMode(mBtn.dataset.ovmode);return}
-      const fl=e.target.closest&&e.target.closest('[data-pm-floor]');
-      if(fl){
-        const p=proj();if(!p)return;
-        const fi=parseInt(fl.dataset.pmFloor,10);
-        if(Number.isFinite(fi)){
-          floorByPid[p.id]=fi;
-          selEmptySdlcByPid[p.id]=0;
-          const data=buildStages(p);
-          const pick=data.stages[fi*5];
-          if(pick)selStageByPid[p.id]=pick.id;
-          render(p);
-        }
+      if(e.target.closest&&e.target.closest('[data-pm-pause]')){togglePause();return}
+      const ap=e.target.closest&&e.target.closest('[data-pm-add-phase]');
+      if(ap){
+        const phName=ap.dataset.pmAddPhase||'';
+        if(typeof openTask==='function'){
+          openTask();
+          const ft=document.getElementById('fType');
+          const fi=document.getElementById('fTitle');
+          if(ft){ft.value='phase';if(typeof syncMsToggle==='function')syncMsToggle();if(typeof syncFields==='function')syncFields();}
+          if(fi){fi.value=phName;fi.focus();if(fi.select)fi.select();}
+        }else{S.view='timeline';if(typeof window.render==='function')window.render();}
         return;
       }
       const rk=e.target.closest&&e.target.closest('[data-pm-risk]');
@@ -799,10 +836,10 @@
         else{S.view='risk';if(typeof window.render==='function')window.render();}
         return;
       }
-      if(e.target.closest&&e.target.closest('[data-pm-unstuck]')){window.__pmStuck=false;const p=proj();if(p)render(p);return}
-      if(e.target.closest&&e.target.closest('[data-pm-filter]')){const btn=e.target.closest('[data-pm-filter]');if(btn.disabled)return;window.__pmBad=!window.__pmBad;const p=proj();if(p)render(p);return}
+      if(e.target.closest&&e.target.closest('[data-pm-unstuck]')){window.__pmStuck=false;const p=proj();if(p)render(p,true);return}
+      if(e.target.closest&&e.target.closest('[data-pm-filter]')){const btn=e.target.closest('[data-pm-filter]');if(btn.disabled)return;window.__pmBad=!window.__pmBad;const p=proj();if(p)render(p,true);return}
       const sc=e.target.closest&&e.target.closest('[data-pm-sheet-close]');
-      if(sc){window.__pmSheet=false;const p=proj();if(p)render(p);return}
+      if(sc){window.__pmSheet=false;const p=proj();if(p)render(p,true);return}
       const em=e.target.closest&&e.target.closest('[data-pm-sdlc]');
       if(em){
         window.__pmSheet=true;
@@ -822,10 +859,7 @@
         const id=st.dataset.pmStage;
         selEmptySdlcByPid[p.id]=0;
         selStageByPid[p.id]=id;
-        const data=buildStages(p);
-        const pos=data.stages.findIndex(x=>x.id===id);
-        if(pos>=0)floorByPid[p.id]=Math.floor(pos/5);
-        render(p);
+        render(p,true);
         return;
       }
       const tk=e.target.closest&&e.target.closest('[data-pm-task]');
