@@ -650,9 +650,9 @@
         </div>
       </header>
 
-      <div class='pm-stage-3'>
+      <div class='pm-stage-3${window.__pmSheet?' is-sheet-open':''}'>
         <aside class='pm-rail pm-rail-l' aria-label='Alur SDLC dan daftar tahap'>
-          <div class='pm-panel-h'><h4>TAHAP SDLC</h4><span>${data.stages.length}/5</span></div>
+          <div class='pm-panel-h'><h4>TAHAP SDLC</h4><span>${roomGroups.filter(g=>g.length).length}/5</span></div>
           ${treeHTML}
           <div class='pm-rail-note'>${doneStages} ACC · ${data.stages.filter(s=>s.state==='prog').length} aktif · ${waitStages} antre · ${data.stages.filter(s=>s.state==='late').length} delay</div>
         </aside>
@@ -662,7 +662,7 @@
         </section>
 
         <aside class='pm-rail-r' aria-label='Detail tahap, risiko, dan milestone'>
-          <div class='pm-rcard'>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
+          <div class='pm-rcard pm-sheet-card'><button type='button' class='pm-sheet-close' data-pm-sheet-close aria-label='Tutup detail ruang'>Tutup ✕</button>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
           <div class='pm-rcard'>
             <div class='pm-panel-h'><h4>RISIKO &amp; ISU</h4><button type='button' class='pm-lnk' data-pm-tab='risk'>Semua</button></div>
             ${allRiskHTML}
@@ -710,8 +710,11 @@
         else{S.view='risk';if(typeof window.render==='function')window.render();}
         return;
       }
+      const sc=e.target.closest&&e.target.closest('[data-pm-sheet-close]');
+      if(sc){window.__pmSheet=false;const p=proj();if(p)render(p);return}
       const em=e.target.closest&&e.target.closest('[data-pm-sdlc]');
       if(em){
+        window.__pmSheet=true;
         const p=proj();if(!p)return;
         const num=parseInt(em.dataset.pmSdlc,10);
         if(Number.isFinite(num)){
@@ -722,6 +725,7 @@
       }
       const st=e.target.closest&&e.target.closest('[data-pm-stage]');
       if(st){
+        window.__pmSheet=true;
         const p=proj();if(!p)return;
         const id=st.dataset.pmStage;
         selEmptySdlcByPid[p.id]=0;
@@ -753,6 +757,7 @@
       }
       const em=e.target.closest&&e.target.closest('[data-pm-sdlc]');
       if(em){
+        window.__pmSheet=true;
         e.preventDefault();
         const p=proj();if(!p)return;
         selEmptySdlcByPid[p.id]=parseInt(em.dataset.pmSdlc,10)||0;
@@ -761,6 +766,7 @@
       }
       const st=e.target.closest&&e.target.closest('[data-pm-stage]');
       if(!st)return;
+      window.__pmSheet=true;
       e.preventDefault();
       const p=proj();if(!p)return;
       selEmptySdlcByPid[p.id]=0;
