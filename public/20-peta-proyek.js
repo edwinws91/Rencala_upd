@@ -370,7 +370,7 @@
     if(!stage){
       return `<button type='button' class='pm-room-hit is-empty${isEmptySel?' is-sel':''}' data-pm-sdlc='${sdlc.num}' style='left:${slotDef.hit.l}%;top:${slotDef.hit.t}%;width:${slotDef.hit.w}%;height:${slotDef.hit.h}%' aria-label='Ruang ${sdlc.num} ${sdlc.name} (belum ada fase) — klik untuk detail' aria-pressed='${isEmptySel}'></button>
       <button type='button' class='pm-room-empty${isEmptySel?' is-sel':''}' data-pm-sdlc='${sdlc.num}' style='left:${slotDef.card.x}%;top:${slotDef.card.y}%' title='${safeEsc(sdlc.name+': '+sdlc.desc)}'>
-        <b>${sdlc.num}</b><span>${sdlc.name}</span>
+        <b>${sdlc.num}</b><span>${sdlc.name}</span><small>Belum ada fase</small>
       </button>`;
     }
 
@@ -592,7 +592,7 @@
         const more=g.length>1?` · +${g.length-1} sub`:'';
         return `<li><button type='button' class='pm-tree-item ${s.state}${g.some(x=>x.id===activeId)&&!emptySdlcNum?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'>
           <span class='pm-ti-ic' aria-hidden='true'>${icon}</span>
-          <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${meta.name} · ${s.pct}% · ${STATE_LABEL[s.state]||'Antre'}${more}</small></span>
+          <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${s.pct}% · ${STATE_LABEL[s.state]||'Antre'}${more}</small></span>
         </button></li>`;
       }).join('')}</ul>`;
 

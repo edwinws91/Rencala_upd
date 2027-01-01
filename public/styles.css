@@ -8865,3 +8865,19 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-wk-ang.is-fr{opacity:1}
   .pm-top-card,.pm-hit-ring,.pm-hud-bar>i,.pm-tc-bar>i{transition:none}
 }
+
+/* ===== Patch polish Peta Proyek (v2) ===== */
+/* Status offline/sinkron tampil di header, tidak menutupi konten */
+.title-row #cloudBadge{position:static;left:auto;bottom:auto;transform:none;max-width:max-content;margin-left:8px;box-shadow:none;font-size:11px;padding:3px 9px 3px 8px}
+/* Panel kanan peta: kartu terang seperti gaya Rencala, bukan blok navy */
+.pm-stage-3>.pm-rail-r{background:transparent;border:0;box-shadow:none;padding:0;color:inherit}
+.pm-stage-3>.pm-rail-r>.pm-rcard{background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 4px 14px rgba(15,39,68,.05)}
+/* Ruang kosong: jelas terlihat sengaja kosong */
+.pm-room-empty small{display:block;font-size:10px;font-weight:600;color:#64748B;margin-top:2px}
+/* Mobile: peta tidak perlu digeser samping, skalakan mengikuti lebar layar */
+@media (max-width:760px){
+  .pm-map-wrap{min-width:0;aspect-ratio:1376/900}
+  .pm-dio-scroll{overflow:visible}
+  .pm-walker,.pm-lounge-tag,.pm-dio-hint{display:none}
+  .pm-room-empty{display:none}
+}
