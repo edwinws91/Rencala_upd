@@ -8576,3 +8576,18 @@ header .title-row .more-btn .hcaret{display:none!important}
 
 /* v171: tinggi kotak bantuan sama di semua dialog, mengikuti Proyek baru */
 .ov .mk-mhead{height:146px;flex:0 0 auto}
+
+/* Overview: tampilan Peta */
+.peta-tabs{display:flex;gap:6px;justify-content:flex-end}
+.peta-tabs button,.peta-pages button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer}
+.peta-tabs button[aria-pressed=true],.peta-pages button[aria-pressed=true]{background:#2457d6;border-color:#2457d6;color:#fff}
+.peta:empty{display:none}
+.dash.peta-on>*:not(.peta-tabs):not(.peta){display:none!important}
+.peta{display:flex;flex-direction:column;gap:10px}
+.peta-pages{display:flex;gap:6px;flex-wrap:wrap}
+.peta-map{overflow-x:auto;border-radius:16px;flex:none}
+.peta-map svg{display:block;width:100%;min-width:760px;height:auto}
+.peta-map .room{cursor:pointer}
+.peta-map .room:hover .pill,.peta-map .room[aria-pressed=true] .pill{stroke:#2457d6;stroke-width:6}
+.peta li[data-pt]{cursor:pointer}
+.peta-map svg{max-height:calc(100vh - 230px)}
