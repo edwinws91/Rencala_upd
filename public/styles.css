@@ -9039,3 +9039,33 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-walker,.pm-toolbar,.pm-room-nav,.pm-dio-hint,.pm-sheet-close,.pm-sheet-backdrop{display:none!important}
   .pm-char-pin,.pm-q-person,.pm-work-dots>i,.pm-qa-badge,.pm-cheer-pop,.pm-boulder,.pm-wk-ang>.pm-sp,.pm-char-img.pm-sit-sp{animation:none!important}
 }
+
+/* ===== Polish review admin (v3): teks, rail, badge, legenda, tautan Timeline ===== */
+/* #4 rail lebih lebar supaya subjudul tidak terpotong */
+@media (min-width:1101px){.pm-stage-3{grid-template-columns:236px minmax(0,1fr) 246px}}
+.pm-stage-3>.pm-rail-l .pm-ti-txt small{font-size:11.5px;white-space:normal;line-height:1.35}
+/* #8 ukuran teks minimal 11–12px */
+.pm-q-badge,.pm-qa-badge,.pm-more-n,.pm-boulder-tag{font-size:11.5px!important}
+.pm-tk-k,.pm-tk-k b{font-size:11.5px}
+.pm-room-hit .pm-room-sub,.pm-room-empty small{font-size:11px}
+/* #1 badge antrean naik, tidak menimpa kepala */
+.pm-q-badge{margin-bottom:12px}
+/* #5 kartu ruang kosong lebih kecil saat tidak dipilih */
+.pm-room-empty:not(.is-sel){transform:scale(.9);transform-origin:center}
+/* #11 legenda di rail kiri */
+.pm-rail-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid #EEF2F7;font-size:11px;font-weight:600;color:#475569}
+.pm-rail-legend span{display:inline-flex;align-items:center;gap:5px}
+.pm-rail-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pm-rail-legend .is-ok{background:#16A34A}
+.pm-rail-legend .is-act{background:#1D4ED8}
+.pm-rail-legend .is-wait{background:#64748B}
+.pm-rail-legend .is-late{background:#DC2626}
+/* #10 tombol ↗ ke Timeline di checklist */
+.pm-task-list li{display:flex;align-items:stretch;gap:6px}
+.pm-task-list li>.pm-task-row{flex:1;min-width:0}
+.pm-tk-go{flex:0 0 auto;align-self:center;width:28px;height:28px;border-radius:8px;border:1px solid #DBEAFE;background:#EFF6FF;color:#1D4ED8;font-weight:700;cursor:pointer}
+.pm-tk-go:hover{background:#DBEAFE}
+/* Mobile: peta mengikuti lebar layar, tidak terpotong di kanan */
+@media (max-width:760px){
+  .pm-map-wrap,.pm-dio-card,.pm-stage-3>.pm-map-col,.pm-stage-3>div:not(.pm-rail-l):not(.pm-rail-r){min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box}
+}
