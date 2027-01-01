@@ -494,7 +494,7 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v194-peta-chars'), 'CACHE_NAME sw.js harus dinaikkan ke v194');
+  assert.ok(sw.includes('rencala-static-v195-peta-team'), 'CACHE_NAME sw.js harus dinaikkan ke v195');
 });
 
 test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
@@ -548,4 +548,28 @@ test('v194: karakter baru Renca/Cala (.webp), capping +N, bug UX & mobile backdr
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   assert.ok(css.includes('aspect-ratio:1376/768'), 'rasio peta di HP harus tepat 1376/768');
   assert.ok(css.includes('.pm-filter-chip:disabled'), 'tombol filter (0) harus punya gaya disabled');
+});
+
+test('v195: sprite karakter tim pilihan pengguna (berdiri + duduk 4-frame m2/f2)', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  const standFiles = [
+    'pm-char-work-m.webp', 'pm-char-work-f.webp',
+    'pm-char-delay.webp', 'pm-char-delay-m.webp',
+    'pm-char-cheer.webp', 'pm-char-cheer-f.webp',
+    'pm-char-wait-m.webp', 'pm-char-wait-f.webp'
+  ];
+  standFiles.forEach(f => {
+    assert.ok(fs.existsSync(path.join(pub, f)), `aset ${f} harus ada di public/`);
+    assert.ok(pm.includes(f), `20-peta-proyek.js harus memakai ${f}`);
+    assert.ok(sw.includes(f), `sw.js harus precache ${f}`);
+  });
+  ['m2', 'f2'].forEach(who => {
+    ['type', 'back', 'read', 'cheer'].forEach(kind => {
+      const f = `pm-s-${who}-${kind}.webp`;
+      assert.ok(fs.existsSync(path.join(pub, f)), `strip duduk ${f} harus ada di public/`);
+      assert.ok(pm.includes(`'${who}-${kind}':`), `SIT_SIZE harus berisi ${who}-${kind}`);
+      assert.ok(sw.includes(f), `sw.js harus precache ${f}`);
+    });
+  });
 });

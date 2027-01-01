@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v194-peta-chars';
+const CACHE_NAME = 'rencala-static-v195-peta-team';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [
@@ -123,8 +123,11 @@ const PRECACHE_URLS = [
   './20-peta-proyek.js',
   './peta-hq.jpg',
   './pm-char-cheer.webp',
+  './pm-char-cheer-f.webp',
   './pm-char-delay.webp',
   './pm-char-delay-m.webp',
+  './pm-char-wait-f.webp',
+  './pm-char-wait-m.webp',
   './pm-char-work-f.webp',
   './pm-char-work-m.webp',
   './pm-sit-back-f.png',
@@ -141,6 +144,14 @@ const PRECACHE_URLS = [
   './pm-s-f-back.webp',
   './pm-s-f-read.webp',
   './pm-s-f-cheer.webp',
+  './pm-s-m2-type.webp',
+  './pm-s-m2-back.webp',
+  './pm-s-m2-read.webp',
+  './pm-s-m2-cheer.webp',
+  './pm-s-f2-type.webp',
+  './pm-s-f2-back.webp',
+  './pm-s-f2-read.webp',
+  './pm-s-f2-cheer.webp',
   './pm-w-m-fl.webp',
   './pm-w-m-fr.webp',
   './pm-w-m-bl.webp',

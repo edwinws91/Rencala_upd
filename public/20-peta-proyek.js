@@ -26,7 +26,7 @@
       stem:{x:25.5,y:16.8,h:4.8},
       seats:[
         {x:31.1,y:41.2,h:10.6,mode:'sit',clipB:36,flip:false,pose:'pm-sit-front-m.png',cheer:'pm-sit-cheer-m.png'},
-        {x:23.2,y:46.8,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-work-f.webp'}
+        {x:23.2,y:46.8,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-cheer-f.webp'}
       ],
       qline:[{x:35.2,y:56.8},{x:38.5,y:58.6},{x:41.8,y:60.4}],
       accent:'#2563EB'
@@ -38,7 +38,7 @@
       stem:{x:50.0,y:13.0,h:4.0},
       seats:[
         {x:56.1,y:40.4,h:10.6,mode:'sit',clipB:38,flip:false,pose:'pm-sit-front-f.png',cheer:'pm-sit-front-f.png'},
-        {x:48.8,y:44.4,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-work-m.webp'}
+        {x:48.8,y:44.4,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'}
       ],
       qline:[{x:47.2,y:55.6},{x:50.4,y:54.2},{x:53.6,y:52.8}],
       accent:'#D97706'
@@ -76,18 +76,25 @@
       stem:{x:49,y:89,h:0,up:true},
       seats:[
         {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'},
-        {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-work-f.webp'}
+        {x:57.4,y:80.0,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-f.webp',cheer:'pm-char-cheer-f.webp'}
       ],
       qline:[{x:40.8,y:72.0},{x:43.4,y:69.4}],
       accent:'#7C3AED'
     }
   ];
 
-  /* Kursi duduk memakai strip 4 frame pm-s-<m|f>-<pose>.webp */
-  const SIT_SIZE={'m-type':'115/229','m-back':'113/211','m-read':'116/230','m-cheer':'139/230','f-type':'118/228','f-back':'116/209','f-read':'117/227','f-cheer':'133/228'};
+  /* Kursi duduk memakai strip 4 frame pm-s-<m|f|m2|f2>-<pose>.webp */
+  const SIT_SIZE={
+    'm-type':'115/229','m-back':'113/211','m-read':'116/230','m-cheer':'139/230',
+    'f-type':'118/228','f-back':'116/209','f-read':'117/227','f-cheer':'133/228',
+    'm2-type':'114/228','m2-back':'120/210','m2-read':'116/228','m2-cheer':'140/228',
+    'f2-type':'116/228','f2-back':'120/210','f2-read':'116/228','f2-cheer':'134/228'
+  };
+  const SEAT_WHO={1:['m'],2:['f2'],3:['m','f2','f','m2'],4:['f','m2']};
   ROOM_SLOTS.forEach(r=>r.seats.forEach((pt,i)=>{
-    const who=(r.slot+i)%2?'m':'f';
     if(pt.mode==='sit'){
+      const list=SEAT_WHO[r.slot]||['m','f'];
+      const who=list[i%list.length];
       const kind=r.slot===3?'back':(r.slot===1&&i===0)||r.slot===2?'type':'read';
       Object.assign(pt,{pose:`sp:${who}-${kind}`,cheer:`sp:${who}-cheer`});
     }
@@ -377,7 +384,7 @@
       }).join('');
     }
 
-    // 3. DELAY / TERLAMBAT → tim di dalam bekerja + karakter Renca/Cala khawatir cek jam sesuai jumlah terlambat!
+    // 3. DELAY / TERLAMBAT → tim di dalam bekerja + karakter cek jam sesuai jumlah terlambat!
     if(st==='late'){
       const insideSeats=slotDef.seats.filter(pt=>pt.mode==='sit');
       const insideCount=slotDef.slot===3?Math.min(insideSeats.length,(stage.pct>0||stage.done>0)?3:1):Math.min(insideSeats.length,1);
@@ -396,11 +403,11 @@
       return insideHTML+queueHTML;
     }
 
-    // 4. OPEN / PENDING / LOCKED → antrean karakter Renca/Cala mengikuti sisa aktivitas (+N bila > kapasitas)
+    // 4. OPEN / PENDING / LOCKED → antrean karakter mengikuti sisa aktivitas (+N bila > kapasitas)
     const rem=Math.max(1,(stage.total-stage.done)||1);
     const qCount=Math.min(slotDef.qline.length,rem);
     const qExtra=rem>qCount?rem-qCount:0;
-    const poses=['pm-char-work-m.webp','pm-char-work-f.webp','pm-char-work-m.webp'];
+    const poses=['pm-char-wait-m.webp','pm-char-wait-f.webp','pm-char-work-m.webp'];
     const qTxt=st==='locked'?'Terkunci':'Menunggu';
     return slotDef.qline.slice(0,qCount).map((pt,i)=>{
       const badge=i===0?`<span class='pm-q-badge'>${qTxt}${qExtra?` · +${qExtra}`:''}</span>`:'';
