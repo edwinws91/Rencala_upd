@@ -670,8 +670,8 @@
     }).join('');
 
     const legendHTML=`<div class='pm-legend' aria-label='Legenda peta'>
-      <span><i class='is-done'></i>Selesai disetujui</span>
-      <span><i class='is-prog'></i>Aktif (di dalam)</span>
+      <span><i class='is-done'></i>Selesai</span>
+      <span><i class='is-prog'></i>Aktif</span>
       <span><i class='is-wait'></i>Menunggu</span>
       <span><i class='is-late'></i>Terlambat</span>
     </div>`;
