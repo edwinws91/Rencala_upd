@@ -802,6 +802,7 @@ function ovStatusDonutCard(o){
   return `<section class='ov-st-card'><div class='ov-st-head'><h3>${o.title}</h3><span class='ov-st-meta'>${o.meta}</span></div><div class='ov-st-top'><div class='ov-st-donut'><svg viewBox='0 0 108 108' width='118' height='118' role='img' aria-label='${esc(o.title)}'><circle cx='54' cy='54' r='${r}' fill='none' stroke='#E8EEF6' stroke-width='11'/><g transform='rotate(-90 54 54)'>${segs}</g></svg><div class='ov-st-center'><strong>${total}</strong><span>${o.unit}</span></div></div><div class='ov-st-summary'>${sumHTML}</div></div><div class='ov-st-rows'>${rows}</div>${hint}</section>`;
 }
 function parentDash(p){
+  if(window.RencalaPeta&&window.RencalaPeta.getMode()==='peta')return window.RencalaPeta.render(p);
   const had=document.activeElement&&document.activeElement.id==='pdQ',ss=had?document.activeElement.selectionStart:0;
   const st=parentStats(p),kids=st.children;
   const ids=[p.projectId&&'ID: '+p.projectId,p.crId&&'CR: '+p.crId,p.prio&&'Prioritas: '+p.prio,p.pic&&'PIC: '+p.pic,p.key&&'Key: '+p.key].filter(Boolean);
@@ -811,7 +812,8 @@ function parentDash(p){
   const prod=st.prodDate?dShort(st.prodDate):'–';
   const rOpen=[p].concat(kids.filter(x=>!x.s.locked).map(x=>x.p)).reduce((a,x)=>a+rkOpen(x).length,0);
   const extraNotes=[p.desc&&esc(p.desc),p.notes&&`<b>Catatan:</b> ${esc(p.notes)}`].filter(Boolean).join('<br>');
-  const dgActs=!LOCKED()?`<div class='ov-head-acts'><button type='button' class='dg-btn' data-dg-quick='${p.id}' title='Salin ringkasan mingguan siap tempel ke WhatsApp/Email/Teams'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin ringkasan</span></button><button type='button' class='dg-prev-btn' data-dg-prev='${p.id}' title='Pratinjau &amp; pilih format ringkasan'>Pratinjau</button></div>`:'';
+  const pmTog=window.RencalaPeta?window.RencalaPeta.toggleHTML():'';
+  const dgActs=!LOCKED()?`<div class='ov-head-acts'>${pmTog}<button type='button' class='dg-btn' data-dg-quick='${p.id}' title='Salin ringkasan mingguan siap tempel ke WhatsApp/Email/Teams'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin ringkasan</span></button><button type='button' class='dg-prev-btn' data-dg-prev='${p.id}' title='Pratinjau &amp; pilih format ringkasan'>Pratinjau</button></div>`:(pmTog?`<div class='ov-head-acts'>${pmTog}</div>`:'');
   const strip=`<section class='ov-strip'><div class='ov-strip-h'><div class='ov-head-l'><h3>Parent Project Dashboard</h3><div class='ov-meta'>${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${projectStatusBadge(p)}<span class='mut' style='font-size:12px'>Jadwal: ${bnBdg(st)}</span></div></div>${dgActs}</div><div class='ov-grid'><div class='ov-item'><small>Periode proyek (agregasi)</small><b>${per}</b></div><div class='ov-item'><small>Target akhir / Prod. Plan</small><b>${prod}</b></div><div class='ov-item'><small>Status keseluruhan</small><b>${projectStatusBadge(p)}</b></div><div class='ov-item'><small>Risiko &amp; isu gabungan</small><b>${rOpen} terbuka</b></div></div>${extraNotes?`<div class='ov-desc'>${extraNotes}</div>`:''}</section>`;
   if(!kids.length){
     $('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'><h3>Belum ada Child Project di dalam ${esc(p.name)}</h3><p>Tambahkan Child Project agar progress, status, dan Consolidated Gantt terbentuk otomatis.</p><button class='btn' id='pdAddChild' type='button'>+ Tambah Child Project</button></div></div>`;
@@ -890,6 +892,7 @@ function parentDash(p){
 }
 function dash(){
   const p=proj();if(isParent(p))return parentDash(p);
+  if(window.RencalaPeta&&window.RencalaPeta.getMode()==='peta')return window.RencalaPeta.render(p);
   const st=pstats(p),allT=tasks().sort(byOrd),T=allT.filter(t=>t.type!=='phase'),n=T.length,cnt=k=>T.filter(t=>t.stat===k).length;
   const endMsOf=t=>pd(t.end),validEnd=t=>Number.isFinite(endMsOf(t));
   const od=T.filter(t=>t.stat!=='done'&&validEnd(t)&&endMsOf(t)<today).sort((a,b)=>endMsOf(a)-endMsOf(b));
@@ -933,8 +936,9 @@ function dash(){
   const prod=n&&st.prodDate?dShort(st.prodDate):'–';
   const rOpen=rkOpen(p).length;
   const extraNotes=[p.desc&&esc(p.desc),p.notes&&`<b>Catatan:</b> ${esc(p.notes)}`].filter(Boolean).join('<br>');
+  const pmTog=window.RencalaPeta?window.RencalaPeta.toggleHTML():'';
   const dgActs=!LOCKED()?`<button type='button' class='dg-btn' data-dg-quick='${p.id}' title='Salin ringkasan mingguan siap tempel ke WhatsApp/Email/Teams'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='14' height='14' x='8' y='8' rx='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg><span>Salin ringkasan</span></button><button type='button' class='dg-prev-btn' data-dg-prev='${p.id}' title='Pratinjau &amp; pilih format ringkasan'>Pratinjau</button>`:'';
-  const ovActs=dgActs?`<div class='ov-head-acts'>${dgActs}</div>`:'';
+  const ovActs=(pmTog||dgActs)?`<div class='ov-head-acts'>${pmTog}${dgActs}</div>`:'';
   const strip=`<section class='ov-strip'><div class='ov-strip-h'><div class='ov-head-l'><h3>${parRef?'Ringkasan Child Project':'Ringkasan proyek'}</h3><div class='ov-meta'>${parRef?`<span class='ov-tag ov-induk'>Induk: ${esc(parRef.name)}</span>`:''}${ids.map(x=>`<span class='ov-tag'>${esc(x)}</span>`).join('')}${projectStatusBadge(p)}<span class='mut' style='font-size:12px'>Jadwal: ${bnBdg(st)}</span></div></div>${ovActs}</div><div class='ov-grid'><div class='ov-item'><small>Periode proyek</small><b>${per}</b></div><div class='ov-item'><small>Production plan</small><b>${prod}</b></div><div class='ov-item'><small>PIC proyek</small><b>${esc(p.pic||'–')}</b></div><div class='ov-item'><small>Risiko &amp; isu terbuka</small><b>${rOpen} terbuka</b></div></div>${extraNotes?`<div class='ov-desc'>${extraNotes}</div>`:''}</section>`;
   if(!n){$('#view').innerHTML=`<div class='dash'>${strip}<div class='empty'>Belum ada aktivitas. Buka tab <b>Timeline</b> lalu tambahkan aktivitas pertama dari baris paling bawah.</div></div>`;return}
   const blCard=(()=>{
