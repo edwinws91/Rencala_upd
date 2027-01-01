@@ -494,7 +494,7 @@ test('v191: header Peta Proyek 1:1 identik dengan Standar .ov-strip + toolbar fi
   assert.ok(css.includes('.pm-filter-chip[aria-pressed="true"]'), 'filter chip aktif harus memakai aksen biru Rencala');
 
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v195-peta-team'), 'CACHE_NAME sw.js harus dinaikkan ke v195');
+  assert.ok(sw.includes('rencala-static-v196-peta-risk'), 'CACHE_NAME sw.js harus dinaikkan ke v196');
 });
 
 test('v192: hapus bar bawah .pm-ticker & bagi rata kolom kiri-kanan Peta Proyek', () => {
@@ -572,4 +572,15 @@ test('v195: sprite karakter tim pilihan pengguna (berdiri + duduk 4-frame m2/f2)
       assert.ok(sw.includes(f), `sw.js harus precache ${f}`);
     });
   });
+});
+
+test('v196: papan peringatan risiko 3D clay (pm-risk-sign.webp) menggantikan SVG batu', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(fs.existsSync(path.join(pub, 'pm-risk-sign.webp')), 'aset pm-risk-sign.webp harus ada di public/');
+  assert.ok(pm.includes("src='pm-risk-sign.webp'"), 'renderRiskBoulder harus memakai pm-risk-sign.webp');
+  assert.equal(pm.includes('viewBox=\'0 0 64 52\''), false, 'SVG batu risiko lama harus dihapus');
+  assert.ok(css.includes('.pm-risk-img'), 'styles.css harus punya gaya .pm-risk-img');
+  assert.ok(sw.includes('./pm-risk-sign.webp'), 'sw.js harus precache pm-risk-sign.webp');
 });

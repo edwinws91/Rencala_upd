@@ -8766,6 +8766,8 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-boulder:focus-visible{outline:2px solid #DC2626;border-radius:10px}
 .pm-boulder-tag{padding:2px 7px;border-radius:6px;background:#FFFBEB;border:1.5px solid #D97706;color:#92400E;font-size:8.5px;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,.12)}
 .pm-boulder.is-high .pm-boulder-tag{background:#FEF2F2;border-color:#DC2626;color:#B91C1C}
+.pm-risk-img{display:block;width:48px;height:48px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(15,23,42,.22))}
+.pm-boulder.is-high .pm-risk-img{filter:drop-shadow(0 0 6px rgba(220,38,38,.45)) drop-shadow(0 4px 5px rgba(15,23,42,.22))}
 
 /* Coffee & Trophy lounge tag cleanly above lounge */
 .pm-lounge-tag{position:absolute;transform:translate(-50%,-50%);z-index:5;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9px;background:rgba(255,255,255,.96);border:1.5px solid #E2D2BE;box-shadow:0 3px 10px rgba(15,39,68,.12);font-size:10.5px;color:#78350F;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}

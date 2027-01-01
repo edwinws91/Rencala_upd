@@ -486,23 +486,13 @@
     return walkers.join('');
   }
 
-  /* Batu Risiko / CR di samping Ruang 3 (muncul HANYA jika ada risiko terbuka) */
+  /* Papan Peringatan Risiko / CR di samping Ruang 3 (muncul HANYA jika ada risiko terbuka) */
   function renderRiskBoulder(risks){
     if(!risks||!risks.length)return '';
     const r0=risks[0];
     const hi=risks.some(r=>r.i==='tinggi');
-    const fill=hi?'#FCA5A5':'#CBD5E1';
-    const top=hi?'#FEE2E2':'#E2E8F0';
-    const stroke=hi?'#991B1B':'#475569';
     return `<button type='button' class='pm-boulder${hi?' is-high':''}' data-pm-risk='${safeEsc(r0.id)}' style='left:${BOULDER_POS.x}%;top:${BOULDER_POS.y}%' title='${safeEsc(r0.t)} — klik untuk detail risiko'>
-      <svg viewBox='0 0 64 52' width='46' height='38' aria-hidden='true'>
-        <ellipse cx='32' cy='46' rx='22' ry='5.5' fill='rgba(15,23,42,.18)'/>
-        <polygon points='32,3 54,14 58,34 40,45 14,41 8,18' fill='${fill}' stroke='${stroke}' stroke-width='2' stroke-linejoin='round'/>
-        <polygon points='32,3 54,14 34,22 8,18' fill='${top}' opacity='.9'/>
-        <circle cx='25' cy='25' r='2.5' fill='#1E293B'/>
-        <circle cx='40' cy='25' r='2.5' fill='#1E293B'/>
-        <path d='M25 34q7-4 14 0' fill='none' stroke='#1E293B' stroke-width='2' stroke-linecap='round'/>
-      </svg>
+      <img class='pm-risk-img' src='pm-risk-sign.webp' width='48' height='48' alt='' draggable='false' aria-hidden='true'>
       <span class='pm-boulder-tag'>${risks.length} RISIKO</span>
     </button>`;
   }
