@@ -83,6 +83,16 @@
     }
   ];
 
+  /* Kursi duduk memakai strip 4 frame pm-s-<m|f>-<pose>.webp */
+  const SIT_SIZE={'m-type':'115/229','m-back':'113/211','m-read':'116/230','m-cheer':'139/230','f-type':'118/228','f-back':'116/209','f-read':'117/227','f-cheer':'133/228'};
+  ROOM_SLOTS.forEach(r=>r.seats.forEach((pt,i)=>{
+    const who=(r.slot+i)%2?'m':'f';
+    if(pt.mode==='sit'){
+      const kind=r.slot===3?'back':(r.slot===1&&i===0)||r.slot===2?'type':'read';
+      Object.assign(pt,{pose:`sp:${who}-${kind}`,cheer:`sp:${who}-cheer`});
+    }
+  }));
+
   // Jalur oval 3D di koridor putih bebas halangan (gerak searah kompas: Kanan → Depan → Kiri → Belakang!)
   const WALK_PATHS=[
     {x1:40.6,y1:59.6,x2:52.6,y2:56.0,x3:50.4,y3:59.4,x4:41.0,y4:62.6},
@@ -292,6 +302,10 @@
     const o=opts||{};
     const cls='pm-char-img'+(o.flip?' is-flip':'');
     const st=o.clipB?` style='clip-path:inset(0 0 ${o.clipB}% 0)'`:'';
+    if(src.startsWith('sp:')){
+      const k=src.slice(3);
+      return `<i class='${cls} pm-sit-sp is-${k.slice(2)}' style='aspect-ratio:${SIT_SIZE[k]};background-image:url(pm-s-${k}.webp);${o.clipB?`clip-path:inset(0 0 ${o.clipB}% 0)`:''}'></i>`;
+    }
     return `<img class='${cls}' src='${src}' alt='' draggable='false' aria-hidden='true'${st}>`;
   }
 
@@ -549,7 +563,7 @@
       const st=slottedStages[i]||null;
       const inRoom=roomGroups[i].some(x=>x.id===activeId)&&!emptySdlcNum;
       let h=renderRoomOverlay(slotDef,st,inRoom,emptySdlcNum===slotDef.sdlc.num,curFloor,roomGroups[i].length);
-      if(here&&roomGroups[i].includes(here))h+=`<span class='pm-here' style='left:${slotDef.hit.l+slotDef.hit.w/2}%;top:${slotDef.hit.t+slotDef.hit.h*.45}%'>📍 Kamu di sini</span>`;
+      if(here&&roomGroups[i].includes(here))h+=`<span class='pm-here' style='left:${slotDef.hit.l+slotDef.hit.w/2}%;top:${slotDef.hit.t+slotDef.hit.h*.14}%'>📍 Kamu di sini</span>`;
       return `<div class='pm-slot${window.__pmBad&&!roomGroups[i].some(bad)?' is-dim':''}'>${h}</div>`;
     }).join('');
 
