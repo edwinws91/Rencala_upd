@@ -506,7 +506,7 @@
     <button type='button' class='pm-top-card${isSel?' is-sel':''}${isHere?' is-here':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' data-slot='${slotDef.slot}' style='left:${slotDef.card.x}%;top:${slotDef.card.y}%' title='${safeEsc(sdlc.name+' ('+sdlc.en+'): '+sdlc.desc+doneNote)}' tabindex='-1'>
       <span class='pm-tc-top'>
         <span class='pm-tc-sdlc'>${safeEsc(sdlcSub)}</span>
-        ${isHere?`<span class='pm-here-chip'>Di sini</span>`:''}
+        ${isHere?`<span class='pm-here-chip' title='Tahap proyek yang sedang berjalan saat ini'>Tahap aktif</span>`:''}
       </span>
       <span class='pm-tc-head'>
         <b class='pm-tc-num' style='background:${barCol}'>${sdlc.num}</b>
@@ -551,18 +551,31 @@
     return walkers.join('');
   }
 
-  /* Papan Peringatan Risiko / CR di samping Ruang 3 (muncul HANYA jika ada risiko terbuka) */
-  function renderRiskBoulder(risks){
+  /* Papan Peringatan Risiko / CR (proporsional, menunjukkan daftar ruang yang punya risiko terbuka) */
+  function renderRiskBoulder(risks,roomGroups){
     if(!risks||!risks.length)return '';
     const rank=r=>r.i==='tinggi'?0:r.i==='sedang'?1:2;
     const sorted=risks.slice().sort((a,b)=>rank(a)-rank(b));
     const r0=sorted[0];
     const hi=r0.i==='tinggi';
+    const roomNums=[];
+    if(Array.isArray(roomGroups)){
+      roomGroups.forEach((g,idx)=>{
+        if(g.some(st=>st&&Array.isArray(st.risks)&&st.risks.length))roomNums.push(idx+1);
+      });
+    }
+    const whereTxt=roomNums.length===1
+      ?`di Ruang ${roomNums[0]} (${SDLC_META[roomNums[0]-1].name})`
+      :roomNums.length>1
+        ?`di Ruang ${roomNums.join(', ')}`
+        :'umum proyek';
     const actAttr=risks.length>1?`data-pm-tab='risk'`:`data-pm-risk='${safeEsc(r0.id)}'`;
-    const tip=risks.length>1?`${risks.length} risiko terbuka (tertinggi: ${r0.t}) — klik untuk lihat semua`:`${r0.t} — klik untuk detail risiko`;
+    const tip=risks.length>1
+      ?`${risks.length} risiko terbuka ${whereTxt} (tertinggi: ${r0.t}) — klik untuk lihat semua`
+      :`Risiko ${whereTxt}: ${r0.t} — klik untuk detail`;
     return `<button type='button' class='pm-boulder${hi?' is-high':''}' ${actAttr} style='left:${BOULDER_POS.x}%;top:${BOULDER_POS.y}%' title='${safeEsc(tip)}' aria-label='${safeEsc(tip)}'>
-      <img class='pm-risk-img' src='pm-risk-sign.webp' width='48' height='48' alt='' draggable='false' aria-hidden='true'>
-      <span class='pm-boulder-tag'>${risks.length} RISIKO</span>
+      <img class='pm-risk-img' src='pm-risk-sign.webp' width='28' height='28' alt='' draggable='false' aria-hidden='true'>
+      <span class='pm-boulder-tag'>${risks.length} risiko</span>
     </button>`;
   }
 
@@ -694,19 +707,14 @@
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
             ${Object.entries(DESK_FRONT).map(([n,shape])=>roomGroups[n].length?`<img class='pm-map-img pm-desk-front' src='peta-hq.webp' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`:'').join('')}
-            ${renderRiskBoulder(data.risks)}
+            ${renderRiskBoulder(data.risks,roomGroups)}
             <div class='pm-lounge-tag' style='left:${LOUNGE_POS.x}%;top:${LOUNGE_POS.y}%' aria-label='Piala tahap selesai'>
               <span>🏆</span><b>${doneStages}/${data.stages.length}</b><small>fase ACC</small>
             </div>
           </div>
         </div>
         ${legendHTML}
-        <div class='pm-room-nav' aria-label='Navigasi ruangan SDLC'>
-          <button type='button' class='pm-rnav-btn' data-pm-step='-1' aria-label='Ruangan sebelumnya'>‹ Sebelumnya</button>
-          <span class='pm-rnav-pos'>Ruang ${(emptySdlcNum||(slotIdxOfStage>=0?slotIdxOfStage+1:1))}/5</span>
-          <button type='button' class='pm-rnav-btn' data-pm-step='1' aria-label='Ruangan berikutnya'>Berikutnya ›</button>
-        </div>
-        <div class='pm-dio-hint'>Gunakan tombol Sebelumnya dan Berikutnya untuk berpindah ruang.</div>`
+        <div class='pm-dio-hint'>Ketuk ruangan di peta untuk melihat detail.</div>`
       :`<div class='pm-empty'>
           <div class='pm-empty-ic lg' aria-hidden='true'><svg width='34' height='34' viewBox='0 0 24 24' fill='none' stroke='#1D4ED8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg></div>
           <h3>Peta SDLC siap diisi</h3>
@@ -831,7 +839,7 @@
 
         <div class='pm-sheet-backdrop' data-pm-sheet-close aria-hidden='true'></div>
         <aside class='pm-rail-r' aria-label='Detail tahap'>
-          <div class='pm-rcard pm-sheet-card'><button type='button' class='gs-kbd pm-sheet-close' data-pm-sheet-close aria-label='Tutup detail ruang (Esc)' title='Tutup (Esc)'>Esc</button>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
+          <div class='pm-rcard pm-sheet-card'><button type='button' class='gs-esc pm-sheet-close' data-pm-sheet-close aria-label='Tutup detail ruang (Esc)' title='Tutup (Esc)'>Esc</button>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
         </aside>
       </div>
 
@@ -873,23 +881,6 @@
         const data=buildStages(p);
         const lateSt=data.stages.find(s=>s.state==='late');
         if(lateSt){selEmptySdlcByPid[p.id]=0;selStageByPid[p.id]=lateSt.id;window.__pmSheet=true;needAutoScroll=true;render(p);}
-        return;
-      }
-      const stepBtn=e.target.closest&&e.target.closest('[data-pm-step]');
-      if(stepBtn){
-        const p=proj();if(!p)return;
-        const dir=parseInt(stepBtn.dataset.pmStep,10)||1;
-        const data=buildStages(p);
-        const groups=groupStagesToRooms(data.stages);
-        const curEmpty=selEmptySdlcByPid[p.id]||0;
-        let curIdx=curEmpty?curEmpty-1:groups.findIndex(g=>g.some(x=>x.id===selStageByPid[p.id]));
-        if(curIdx<0)curIdx=0;
-        const nextIdx=(curIdx+dir+5)%5;
-        const g=groups[nextIdx]||[];
-        if(g.length){const pick=pickPrimaryStage(g);selEmptySdlcByPid[p.id]=0;selStageByPid[p.id]=pick.id;}
-        else{selEmptySdlcByPid[p.id]=nextIdx+1;}
-        needAutoScroll=true;
-        render(p);
         return;
       }
       const ap=e.target.closest&&e.target.closest('[data-pm-add-phase]');

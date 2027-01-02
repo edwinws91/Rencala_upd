@@ -635,7 +635,7 @@ test('v200: optimasi peta-hq.webp (-89%), fix scroll mobile, navigasi ruang, pri
   assert.ok(fs.existsSync(path.join(pub, 'peta-hq.webp')), 'peta-hq.webp harus tersedia');
   assert.ok(/rencala-static-v20[0-9]-/.test(sw) && sw.includes('./peta-hq.webp'), 'sw.js harus minimal v200 dan precache peta-hq.webp');
   assert.equal(pm.includes('peta-hq.jpg'), false, 'tidak boleh ada sisa referensi peta-hq.jpg');
-  assert.ok(pm.includes('data-pm-step'), 'navigasi ruangan sebelumnya/berikutnya harus tersedia');
+  assert.equal(pm.includes('data-pm-step'), false, 'tombol Sebelumnya/Berikutnya dihapus sesuai permintaan v208');
   assert.ok(pm.includes('data-pm-jump-late'), 'tombol loncat ke fase terlambat harus tersedia');
   assert.ok(css.includes('.pm-room-nav') && css.includes('@media print'), 'CSS v200 harus memuat navigasi ruang & aturan print');
   assert.equal(css.includes('.pm-floor-btn'), false, 'CSS mati .pm-floor-btn harus dibersihkan');
@@ -693,7 +693,7 @@ test('v207: sanitasi nama welcome, mobile estetis tanpa kotak atas, header di at
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v207-peta-mobile-sample'), 'CACHE_NAME sw.js harus naik ke v207');
+  assert.ok(/rencala-static-v20[7-9]-/.test(sw), 'CACHE_NAME sw.js harus minimal v207');
   assert.ok(html.includes('id="rkTitle" maxLength="160" autocomplete="off"'), 'input risiko harus autocomplete=off');
   assert.ok(vf.includes("if(by.length>=2&&by.length<=30)try{localStorage.setItem('rencala.me',by)}"), 'addCM tidak boleh menimpa rencana.me dengan string kosong/panjang');
   assert.ok(wel.includes('function isBogusSavedName(nm)'), 'welcome harus membersihkan rencana.me yang sama dengan judul risiko/aktivitas/proyek');
@@ -702,4 +702,16 @@ test('v207: sanitasi nama welcome, mobile estetis tanpa kotak atas, header di at
   assert.equal(css.includes('padding-top:44px'), false, 'kotak kosong 44px di atas peta mobile harus dihapus');
   assert.ok(css.includes('.dash.pm-wrap>.pm-strip{order:0!important'), 'header Peta proyek harus berada di atas gambar peta di mobile');
   assert.ok(css.includes(".pm-top-card[data-slot='1']"), 'kartu ruang mobile harus dikunci aman di dalam bidang peta');
+});
+
+test('v208: hapus Sebelumnya/Berikutnya, label Tahap aktif, ikon risiko proporsional & tombol Esc seragam', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v208-peta-polish'), 'CACHE_NAME sw.js harus naik ke v208');
+  assert.equal(pm.includes('pm-room-nav'), false, 'bar tombol Sebelumnya/Berikutnya harus dihapus');
+  assert.ok(pm.includes('>Tahap aktif</span>') && !pm.includes('>Di sini</span>'), 'chip Di sini harus diganti Tahap aktif');
+  assert.ok(pm.includes("width='28' height='28'") && css.includes('width:28px;height:28px'), 'ikon risiko harus proporsional 28x28');
+  assert.ok(pm.includes('renderRiskBoulder(data.risks,roomGroups)'), 'tooltip risiko harus menampilkan ruang terkait');
+  assert.ok(pm.includes("class='gs-esc pm-sheet-close'"), 'tombol Esc detail ruang harus memakai gaya .gs-esc seperti Cari cepat');
 });
