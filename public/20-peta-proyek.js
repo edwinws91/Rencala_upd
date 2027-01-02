@@ -873,6 +873,9 @@
     const paused=isPaused();
     const unlinkedBadge=(data.unlinkedRisks&&data.unlinkedRisks.length)?` <span class='pm-unlinked-pill' title='Risiko belum terhubung ke fase'>${data.unlinkedRisks.length} umum</span>`:'';
     const petaLama=[...view.querySelectorAll('img.pm-map-img')];
+    /* Render ulang di tempat: pertahankan banner Cala dan posisi gulir supaya peta tidak melompat */
+    const diPeta=view.querySelector('.pm-wrap'),banner=diPeta&&diPeta.querySelector(':scope > .mk-buddy');
+    const gulirView=view.scrollTop,gulirHal=window.scrollY;
     view.innerHTML=`<div class='dash pm-wrap${paused?' is-paused':''}'>
       <section class='ov-strip pm-strip'>
         <div class='ov-strip-h'>
@@ -944,6 +947,12 @@
     });
     acakKarakter(view);
     urutkanKedalaman(view);
+    if(diPeta){
+      const kpi=view.querySelector('.pm-wrap > .kpis');
+      if(banner&&kpi)kpi.before(banner);
+      view.scrollTop=gulirView;
+      if(window.scrollY!==gulirHal)window.scrollTo(0,gulirHal);
+    }
     if(needAutoScroll&&!keepScroll){
       needAutoScroll=false;
       const sc=view.querySelector('.pm-dio-scroll');
