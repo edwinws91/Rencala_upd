@@ -825,7 +825,7 @@
 
         <div class='pm-sheet-backdrop' data-pm-sheet-close aria-hidden='true'></div>
         <aside class='pm-rail-r' aria-label='Detail tahap'>
-          <div class='pm-rcard pm-sheet-card'><button type='button' class='pm-sheet-close' data-pm-sheet-close aria-label='Tutup detail ruang'>Tutup ✕</button>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
+          <div class='pm-rcard pm-sheet-card'><button type='button' class='btn ghost pm-sheet-close' data-pm-sheet-close aria-label='Tutup detail ruang'>Tutup</button>${renderInspector(p,data,activeStage,emptySdlcNum,slotIdxOfStage,roomGroups[slotIdxOfStage]||[])}</div>
         </aside>
       </div>
 
