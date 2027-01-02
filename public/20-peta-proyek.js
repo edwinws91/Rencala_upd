@@ -108,14 +108,14 @@
     Object.assign(r.seats[i],{x,y,h:12.8,clipB:0,flip:false,pose:src,cheer:src,ar:`${{fl:172,fr:171,br:183}[dir]}/300`});
   }));
   /* Kursi yang punya 4 frame gerak (pm-f-<karakter>-<gerak>-<arah>.webp) */
-  [{room:1,i:0,f:'m-mix-fl',x:31.0,y:41.1,h:12.8,w:170},
-   {room:3,i:3,f:'m2-keys-br',x:81.2,y:42.1,h:12.8,w:170},
-   {room:4,i:1,f:'m2-write-fr',x:16.4,y:66.2,h:12.8,w:165},
-   {room:2,i:0,f:'f2-tab-fl',x:55.7,y:38.7,h:12.8,w:174},
-   {room:3,i:0,f:'m-type-br',x:68.4,y:45.0,h:12.8,w:189},
-   {room:3,i:1,f:'f2-tab-br',x:72.8,y:48.6,h:12.9,w:175},
-   {room:3,i:2,f:'f-write-br',x:78.0,y:41.8,h:13.0,w:169},
-   {room:4,i:0,f:'f-write-fr',x:12.9,y:69.2,h:12.8,w:169}].forEach(a=>{
+  [{room:1,i:0,f:'m-mix-fl',x:31.0,y:41.4,h:11.8,w:170},
+   {room:3,i:3,f:'m2-keys-br',x:81.2,y:42.4,h:11.8,w:170},
+   {room:4,i:1,f:'m2-write-fr',x:16.4,y:66.5,h:11.8,w:165},
+   {room:2,i:0,f:'f2-tab-fl',x:55.7,y:39.0,h:11.8,w:174},
+   {room:3,i:0,f:'m-type-br',x:68.3,y:45.3,h:11.8,w:189},
+   {room:3,i:1,f:'f2-tab-br',x:72.8,y:48.9,h:11.9,w:175},
+   {room:3,i:2,f:'f-write-br',x:78.0,y:42.1,h:12.0,w:169},
+   {room:4,i:0,f:'f-write-fr',x:12.9,y:69.5,h:11.8,w:169}].forEach(a=>{
     const r=ROOM_SLOTS.find(r=>r.slot===a.room),src='fr:'+a.f;
     Object.assign(r.seats[a.i],{x:a.x,y:a.y,h:a.h,pose:src,cheer:src,ar:a.w+'/300'});
   });
@@ -136,6 +136,32 @@
     {room:3,left:24.35,top:72.45,topBuka:72.04,width:2.32},
     {room:4,left:42.59,top:77.03,topBuka:76.59,width:2.45}
   ];
+
+  /* Antrean: maks 2 orang per ruang, diberi jarak supaya tidak menumpuk */
+  const QLINE={1:[[36,55],[40.5,52]],2:[[47,58],[51.5,55]],3:[[62,62],[66.8,65]],4:[[32,64.5],[36.5,61.5]],5:[[33,72],[37.4,69]]};
+  ROOM_SLOTS.forEach(r=>{r.qline=QLINE[r.slot].map(([x,y])=>({x,y}))});
+
+  /* Karakter berdiri diacak sekali per reload; yang berdekatan tidak boleh kembar */
+  const ACAK=['m','f','m2','f2'].map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+  function acakKarakter(root){
+    const xy=el=>[parseFloat(el.style.left)*13.76,parseFloat(el.style.top)*7.68];
+    const pakai=[],berdiri=[];
+    root.querySelectorAll('.pm-char-pin,.pm-q-person').forEach(el=>{
+      const art=el.querySelector('.pm-fr');
+      const m=art&&art.className.match(/fr-(m2|m|f2|f)-(stand)?/);
+      if(!m)return;
+      if(m[2])berdiri.push([el,art,m[1]]);else pakai.push([m[1],...xy(el)]);
+    });
+    berdiri.forEach(([el,art,lama])=>{
+      const [x,y]=xy(el);
+      const jarak=k=>Math.min(9999,...pakai.filter(a=>a[0]===k).map(a=>Math.hypot(a[1]-x,a[2]-y)));
+      const total=k=>pakai.filter(a=>a[0]===k).length;
+      const k=ACAK.slice().sort((a,b)=>Math.min(jarak(b),170)-Math.min(jarak(a),170)||total(a)-total(b))[0];
+      art.classList.replace(`fr-${lama}-stand`,`fr-${k}-stand`);
+      art.style.backgroundImage=`url(pm-f-${k}-stand.webp)`;
+      pakai.push([k,x,y]);
+    });
+  }
 
   // 5 jalur pejalan koridor terikat per ruangan SDLC (0..4) — bebas halangan & tidak lagi menumpuk di tengah!
   const WALK_PATHS=[
@@ -883,6 +909,7 @@
         </div>
       </div>
     </div>`;
+    acakKarakter(view);
     if(needAutoScroll&&!keepScroll){
       needAutoScroll=false;
       const sc=view.querySelector('.pm-dio-scroll');

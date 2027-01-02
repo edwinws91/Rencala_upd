@@ -9031,3 +9031,6 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-char-pin:has(>.fr-m2-write-fr),.pm-q-person:has(>.fr-m2-write-fr){aspect-ratio:165/300}
 @media (prefers-reduced-motion:reduce){.pm-char-img.pm-fr{animation:none}}
 .pm-wrap.is-paused .pm-fr{animation-play-state:paused}
+
+/* Orang berdiri disamakan skalanya dengan yang duduk (ukuran kepala sebanding) */
+.pm-char-pin.is-standing,.pm-q-person{height:13.4%!important}
