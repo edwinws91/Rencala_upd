@@ -553,7 +553,10 @@
     const isProg=stage.state==='prog';
     const isLock=stage.state==='locked';
     const barCol=isDone?'#16A34A':isLate?'#DC2626':isPend?'#D97706':isProg?'#2563EB':'#94A3B8';
-    const stTag=isDone?(pct<100&&stage.total>0?`${stage.done}/${stage.total} selesai`:'Disetujui ✓'):isLate?`${stage.late} terlambat`:isPend?'Menunggu':isProg?'Aktif':isLock?'Terkunci':'Menunggu';
+    const dueDays=(stage.e0&&!isNaN(stage.e0)&&Number.isFinite(stage.e0))?Math.round((new Date(stage.e0).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5):null;
+    const dueOk=dueDays!==null&&Math.abs(dueDays)<=730;   // tanggal di luar rentang wajar: jangan tampilkan hitungan
+    const dueTxt=(!isDone&&dueOk)?(dueDays<0?`Terlambat ${-dueDays} hari`:dueDays===0?'Jatuh tempo hari ini':`${dueDays} hari lagi`):null;
+    const stTag=dueTxt||(isDone?(pct<100&&stage.total>0?`${stage.done}/${stage.total} selesai`:'Disetujui ✓'):isLate?`${stage.late} terlambat`:isPend?'Menunggu':isProg?'Aktif':isLock?'Terkunci':'Menunggu');
     const grpSummary=groupCount>1&&grpTot?` (${grpDone}/${grpTot})`:'';
     const sdlcSub=(floorIdx===0?sdlc.name:`Tahap ${stage.idx}`)+(groupCount>1?` · +${groupCount-1} sub${grpSummary}`:'');
     const doneNote=isDone&&pct<100&&stage.total>0?` (${stage.done}/${stage.total} aktivitas selesai)`:'';
@@ -993,6 +996,18 @@
       if(e.target.closest&&e.target.closest('[data-pm-filter]')){const btn=e.target.closest('[data-pm-filter]');if(btn.disabled)return;window.__pmBad=!window.__pmBad;const p=proj();if(p)render(p,true);return}
       const sc=e.target.closest&&e.target.closest('[data-pm-sheet-close]');
       if(sc){window.__pmSheet=false;const p=proj();if(p)render(p,true);return}
+      const eAdd=e.target.closest&&e.target.closest('.pm-room-empty');
+      if(eAdd&&!LOCKED()){
+        e.preventDefault();
+        const meta=SDLC_META.find(m=>String(m.num)===eAdd.dataset.pmSdlc);
+        if(typeof openTask==='function'){
+          openTask();
+          const ft=document.getElementById('fType'),fi=document.getElementById('fTitle');
+          if(ft){ft.value='phase';if(typeof syncMsToggle==='function')syncMsToggle();if(typeof syncFields==='function')syncFields();}
+          if(fi){fi.value=meta?meta.name:'';fi.focus();if(fi.select)fi.select();}
+        }
+        return;
+      }
       const em=e.target.closest&&e.target.closest('[data-pm-sdlc]');
       if(em){
         window.__pmSheet=true;
