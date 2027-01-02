@@ -721,7 +721,7 @@ test('v209: ukuran kartu SDLC seragam, indikator risiko per ruangan & label fase
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
   assert.ok(/rencala-static-v2(09|[1-9]\d)-/.test(sw), 'CACHE_NAME sw.js harus minimal v209');
-  assert.ok(pm.includes('umum proyek') && pm.includes('umum`:`${risks.length} risiko`'), 'papan koridor harus membedakan risiko umum vs risiko ruangan');
+  assert.ok(pm.includes('umum proyek') && pm.includes('RISK_POS') && pm.includes('riskRooms'), 'risiko ruangan dan risiko umum harus punya papan terpisah');
   assert.ok(pm.includes('<small>fase disetujui</small>') && !pm.includes('<small>fase ACC</small>'), 'badge piala ruang kopi harus memakai fase disetujui');
   assert.equal(fs.existsSync(path.join(pub, 'styles copy.css')), false, 'file duplikat styles copy.css harus dihapus');
 });
