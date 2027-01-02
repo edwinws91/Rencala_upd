@@ -1,5 +1,5 @@
 /* Rencala Service Worker — offline-ready app shell & asset caching */
-const CACHE_NAME = 'rencala-static-v208-peta-polish';
+const CACHE_NAME = 'rencala-static-v209-peta-sdlc-risk';
 const CDN_CACHE_NAME = 'rencala-cdn-v1';
 
 const PRECACHE_URLS = [

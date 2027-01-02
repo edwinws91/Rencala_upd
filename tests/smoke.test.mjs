@@ -708,10 +708,23 @@ test('v208: hapus Sebelumnya/Berikutnya, label Tahap aktif, ikon risiko proporsi
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v208-peta-polish'), 'CACHE_NAME sw.js harus naik ke v208');
+  assert.ok(/rencala-static-v20[89]-/.test(sw), 'CACHE_NAME sw.js harus minimal v208');
   assert.equal(pm.includes('pm-room-nav'), false, 'bar tombol Sebelumnya/Berikutnya harus dihapus');
   assert.ok(pm.includes('>Tahap aktif</span>') && !pm.includes('>Di sini</span>'), 'chip Di sini harus diganti Tahap aktif');
   assert.ok(pm.includes("width='28' height='28'") && css.includes('width:28px;height:28px'), 'ikon risiko harus proporsional 28x28');
   assert.ok(pm.includes('renderRiskBoulder(data.risks,roomGroups)'), 'tooltip risiko harus menampilkan ruang terkait');
   assert.ok(pm.includes("class='gs-esc pm-sheet-close'"), 'tombol Esc detail ruang harus memakai gaya .gs-esc seperti Cari cepat');
+});
+
+test('v209: ukuran kartu SDLC seragam tanpa terpotong, pin risiko per ruangan & label fase disetujui', () => {
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v209-peta-sdlc-risk'), 'CACHE_NAME sw.js harus naik ke v209');
+  assert.ok(css.includes('width:22.4%;min-width:148px;max-width:206px;min-height:60px'), 'lebar & tinggi kartu SDLC harus seragam di semua ruangan');
+  assert.ok(css.includes('-webkit-line-clamp:2'), 'judul kartu SDLC harus wrap 2 baris agar tidak terpotong');
+  assert.ok(pm.includes("class='pm-room-risk-pin") && css.includes('.pm-room-risk-pin{'), 'tiap ruangan berisiko harus punya pin risiko ⚠ N tersendiri');
+  assert.ok(pm.includes('umum proyek') && pm.includes('umum`:`${risks.length} risiko`'), 'papan koridor harus membedakan risiko umum vs risiko ruangan');
+  assert.ok(pm.includes('<small>fase disetujui</small>') && !pm.includes('<small>fase ACC</small>'), 'badge piala ruang kopi harus memakai fase disetujui');
+  assert.equal(fs.existsSync(path.join(pub, 'styles copy.css')), false, 'file duplikat styles copy.css harus dihapus');
 });
