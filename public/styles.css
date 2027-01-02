@@ -8884,7 +8884,7 @@ header .title-row .more-btn .hcaret{display:none!important}
   aside.pm-stage-3-sheet,.pm-stage-3>aside.pm-rail-r{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100vw!important;max-width:100vw!important;height:auto!important;max-height:68vh!important;margin:0!important;padding:0!important;z-index:80!important;background:transparent!important;border:0!important;box-shadow:none!important;visibility:visible!important;transform:translateY(104%)!important;transition:transform .28s cubic-bezier(.2,.8,.2,1)!important;overflow:visible!important;display:block!important}
   .pm-stage-3.is-sheet-open>aside.pm-rail-r{transform:translateY(0)!important}
   .pm-stage-3>aside.pm-rail-r>.pm-sheet-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;max-height:68vh!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;border-radius:18px 18px 0 0!important;box-shadow:0 -10px 30px rgba(15,39,68,.18)!important;padding:40px 16px calc(16px + env(safe-area-inset-bottom,0px))!important;position:relative!important;background:#fff!important}
-  .pm-sheet-close{display:inline-flex!important;position:absolute;top:10px;right:12px;align-items:center;cursor:pointer}
+  .pm-sheet-close{display:inline-flex!important;position:absolute;top:10px;right:12px;margin:0;align-items:center;cursor:pointer}
 }
 
 /* v183: Peta Proyek — label, filter, penanda, urutan HP */
@@ -9099,4 +9099,18 @@ header .title-row .more-btn .hcaret{display:none!important}
   .dash.pm-wrap>.pm-toolbar{order:0!important}
   /* kartu info ruang lebih kecil di peta mobile */
   .pm-top-card{zoom:.78}
+}
+
+/* ===== Review v7: mobile (HP) ===== */
+@media (max-width:760px){
+  /* kartu ruang di atas peta tidak terpotong */
+  .pm-map-wrap{overflow:visible!important}
+  .pm-dio-card{padding-top:44px}
+  /* kartu Risiko & isu lebih proporsional */
+  .pm-risk-list li{font-size:12px}
+  .pm-risk-row{padding:6px 8px;font-size:12px}
+  .pm-risk-row span{font-size:12px}
+  /* tombol header (Salin ringkasan, Pratinjau) turun baris, tidak terpotong */
+  .ov-head-acts{flex-wrap:wrap;width:100%;justify-content:flex-start;gap:6px}
+  .ov-head-acts>*{flex:0 0 auto;white-space:nowrap}
 }
