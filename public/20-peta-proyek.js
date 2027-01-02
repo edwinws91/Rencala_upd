@@ -700,6 +700,9 @@
         return `<li><button type='button' class='pm-risk-row${r.i==='tinggi'?' is-high':''}' data-pm-risk='${safeEsc(r.id)}'><span>${safeEsc(r.t)}</span><small>${safeEsc(imp)}</small></button></li>`;
       }).join('')}</ul></div>`:'';
 
+    const tkRow=(stage&&stage.kind==='phase'&&stage.id.startsWith('ph:'))?S.tasks.find(t=>t.id===stage.id.slice(3)):null;
+    const logList=(tkRow&&Array.isArray(tkRow.log))?tkRow.log.slice(-4).reverse():[];
+    const logSec=logList.length?`<div class='pm-ins-sec'><h5>Riwayat tahap</h5><ul class='pm-log-list'>${logList.map(l=>`<li><span class='pm-log-t'>${safeEsc(new Date(l.at).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${safeEsc(l.who||'—')}</span><span class='pm-log-m'>${safeEsc(l.msg)}</span></li>`).join('')}</ul></div>`:'';
     const checklist=(group&&group.length>1)?`<div class='pm-ins-sec'><h5>Tahap dalam ruang ini (${group.length})</h5><ul class='pm-task-list'>${group.map(x=>`<li><button type='button' class='pm-task-row${x.id===stage.id?' is-sel':''}' data-pm-stage='${safeEsc(x.id)}'><span class='pm-tk-main'><b>${safeEsc(x.title)}</b><span>${STATE_LABEL[x.state]||'Menunggu'}</span></span><span class='pm-tk-meta${x.state==='done'?' is-done':x.state==='late'?' is-late':''}'>${x.pct}%</span></button><button type='button' class='pm-tk-go' data-pm-tab='timeline' title='Buka di Timeline' aria-label='Buka ${safeEsc(x.title)} di Timeline'>↗</button></li>`).join('')}</ul></div>`:'';
     const stuckBar=(window.__pmStuck&&stage.kind!=='child')
       ?`<div class='pm-stuck-bar'><span>Menampilkan aktivitas tertahan saja</span><button type='button' class='pm-lnk' data-pm-unstuck>Lihat semua</button></div>`:'';
@@ -717,6 +720,7 @@
       ${stuckBar}
       <div class='pm-ins-sec'><h5>${stage.kind==='child'?'Tindakan':window.__pmStuck?'Aktivitas yang tertahan':'Aktivitas di tahap ini'}</h5>${taskRows}</div>
       ${checklist}
+      ${logSec}
       ${riskSec}
       ${unlinkedSec}
       ${stage.kind==='child'?'':`<div class='pm-ins-foot'><button type='button' class='pm-ins-act-sec' data-pm-tab='timeline'>Buka di Timeline</button></div>`}`;

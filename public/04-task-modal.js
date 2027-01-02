@@ -59,7 +59,21 @@ function openTask(id,status){
   $("#delTask").style.display=t?"":"none";$('#dupTask').style.display=$('#shiftFrom').style.display=t?'':'none';
   $("#ovTask").classList.add("on");if(!t||innerWidth>760)$("#fTitle").focus();
 }
-$("#saveTask").onclick=()=>{
+/* Log perubahan per aktivitas: siapa, mengubah apa, kapan (maks. 30 entri terakhir) */
+function logChange(t,before){
+  let who='—';try{who=localStorage.getItem('rencala.me')||'—'}catch(_){}
+  const L=t.log=Array.isArray(t.log)?t.log:[];
+  const at=Date.now(), f=v=>(v===undefined||v===null||v==='')?'—':String(v);
+  if(!before){L.push({at,who,msg:'Dibuat'})}
+  else{
+    if(before.stat!==t.stat)L.push({at,who,msg:`Status ${f(before.stat)} → ${f(t.stat)}`});
+    if((before.prog||0)!==(t.prog||0))L.push({at,who,msg:`Progres ${before.prog||0}% → ${t.prog||0}%`});
+    if(before.start!==t.start||before.end!==t.end)L.push({at,who,msg:`Jadwal ${f(before.start)}–${f(before.end)} → ${f(t.start)}–${f(t.end)}`});
+    if((before.who||'')!==(t.who||''))L.push({at,who,msg:`PIC ${f(before.who)} → ${f(t.who)}`});
+  }
+  if(L.length>30)L.splice(0,L.length-30);
+}
+$("#saveTask").onclick=async()=>{
   if($('#ckNew')&&$('#ckNew').value.trim())addCK();if($('#cmNew')&&$('#cmNew').value.trim())addCM();
   const type=$('#fType').value, title=$("#fTitle").value.trim(), s0=pDMY($("#fStart").value), e0=type==='milestone'?s0:pDMY($("#fEnd").value), s=s0==null?'':fd(s0), e=e0==null?'':fd(e0);
   if(!title){if(typeof window.setTaskTab==='function')window.setTaskTab('detail');$("#tErr").textContent="Isi judul aktivitas dulu.";return $("#fTitle").focus()}
@@ -71,9 +85,19 @@ $("#saveTask").onclick=()=>{
   v.status=v.prog>=100?'done':v.prog>0?'doing':'todo';
   v.dur=type==='milestone'?0:Math.max(1,workdays(pd(s),pd(e)));
   const manual=editing?(v.stat!==editing.stat):(v.stat!=='open'),progChg=editing?(v.prog!==pg(editing)):false;
+  const before=editing?{stat:editing.stat,prog:editing.prog,start:editing.start,end:editing.end,who:editing.who}:null;
+  /* Konfirmasi: tahap ditandai selesai padahal masih ada sub-aktivitas terbuka */
+  if(type==='phase'&&editing&&v.stat==='done'&&editing.stat!=='done'){
+    const openKids=S.tasks.filter(t=>t.pid===editing.pid&&t.parent===editing.id&&t.stat!=='done'&&t.status!=='done').length;
+    if(openKids){
+      const ok=await rcConfirm('Tandai tahap selesai?',`Masih ada ${openKids} sub-aktivitas yang belum selesai. Tetap tandai tahap ini selesai?`,'Ya, tandai selesai',false);
+      if(!ok)return;
+    }
+  }
   let tk;
   if(editing){Object.assign(editing,v);tk=editing}
   else{const p=proj();p.n=(p.n||0)+1;tk=Object.assign({id:uid(),pid:p.id,num:p.n,ord:maxOrd()+1},v);S.tasks.push(tk)}
+  logChange(tk,before);
   if(type!=='phase'){
     if(manual){tk.sm=true;delete tk.sa}                       // status dipilih sendiri: dihormati
     else if(progChg){delete tk.sm;applyAuto(tk,true)}         // persentase diubah: status mengikuti persentase
