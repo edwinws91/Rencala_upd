@@ -9034,3 +9034,7 @@ header .title-row .more-btn .hcaret{display:none!important}
 
 /* Orang berdiri disamakan skalanya dengan yang duduk (ukuran kepala sebanding) */
 .pm-char-pin.is-standing,.pm-q-person{height:13.4%!important}
+
+/* Orang berjalan setinggi yang berdiri; gerak cukup dari frame kaki, tanpa mantul */
+.pm-walker{height:13.4%!important}
+.pm-wk-3d,.pm-wk-shad{animation:none!important}
