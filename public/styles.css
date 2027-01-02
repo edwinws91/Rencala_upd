@@ -9019,8 +9019,8 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-char-pin:has(>.fr-f-stand),.pm-q-person:has(>.fr-f-stand){aspect-ratio:126/300}
 .fr-f2-stand{aspect-ratio:116/300;animation-name:pmFrStand;animation-duration:10s}
 .pm-char-pin:has(>.fr-f2-stand),.pm-q-person:has(>.fr-f2-stand){aspect-ratio:116/300}
-.fr-m2-stand{aspect-ratio:131/300;animation-name:pmFrCalm;animation-duration:12s}
-.pm-char-pin:has(>.fr-m2-stand),.pm-q-person:has(>.fr-m2-stand){aspect-ratio:131/300}
+.fr-m2-stand{aspect-ratio:99/300;animation-name:pmFrCalm;animation-duration:12s}
+.pm-char-pin:has(>.fr-m2-stand),.pm-q-person:has(>.fr-m2-stand){aspect-ratio:99/300}
 .fr-m-stand{aspect-ratio:135/300;animation-name:pmFrStand;animation-duration:10s}
 .pm-char-pin:has(>.fr-m-stand),.pm-q-person:has(>.fr-m-stand){aspect-ratio:135/300}
 .fr-m-mix-fl{aspect-ratio:170/300;animation-name:pmFrMix;animation-duration:11s}
@@ -9038,3 +9038,5 @@ header .title-row .more-btn .hcaret{display:none!important}
 /* Orang berjalan setinggi yang berdiri; gerak cukup dari frame kaki, tanpa mantul */
 .pm-walker{height:13.4%!important}
 .pm-wk-3d,.pm-wk-shad{animation:none!important}
+
+.pm-walker{height:12.8%!important}

@@ -163,6 +163,24 @@
     });
   }
 
+  /* Urutan lapisan mengikuti posisi kaki: yang lebih bawah tampil di depan, termasuk yang sedang berjalan */
+  let timerDalam=0;
+  function urutkanKedalaman(root){
+    clearInterval(timerDalam);
+    const orang=[...root.querySelectorAll('.pm-char-pin.is-standing,.pm-q-person,.pm-walker')];
+    if(!orang.length)return;
+    const wrap=orang[0].parentElement;
+    [...wrap.children].forEach(el=>{ /* label & kartu tetap di atas semua orang */
+      if(el.matches('.pm-char-pin,.pm-q-person,.pm-walker,img,.pm-room-hit'))return;
+      const z=parseInt(getComputedStyle(el).zIndex,10);
+      if(z>=5&&z<200)el.style.zIndex=z+200;
+    });
+    const atur=()=>orang.forEach(el=>{el.style.zIndex=10+Math.round(el.offsetTop/(wrap.clientHeight||1)*100)});
+    atur();
+    if(orang.some(el=>el.classList.contains('pm-walker')))
+      timerDalam=setInterval(()=>{if(wrap.isConnected)atur();else clearInterval(timerDalam)},150);
+  }
+
   // 5 jalur pejalan koridor terikat per ruangan SDLC (0..4) — bebas halangan & tidak lagi menumpuk di tengah!
   const WALK_PATHS=[
     {x1:31.4,y1:58.6,x2:36.8,y2:55.4,x3:36.0,y3:56.0,x4:32.0,y4:59.0}, // Ruang 1 Perencanaan
@@ -501,7 +519,7 @@
 
     // 4. OPEN / PENDING / LOCKED → antrean karakter mengikuti sisa aktivitas (+N bila > kapasitas)
     const rem=Math.max(1,(stage.total-stage.done)||1);
-    const qCount=Math.min(slotDef.qline.length,rem);
+    const qCount=Math.min(1,rem); // antrean menunggu: 1 orang, sisanya di badge +N
     const qExtra=rem>qCount?rem-qCount:0;
     const poses=['pm-char-wait-m.webp','pm-char-wait-f.webp','pm-char-work-m.webp'];
     const qTxt=st==='locked'?'Terkunci':'Menunggu';
@@ -910,6 +928,7 @@
       </div>
     </div>`;
     acakKarakter(view);
+    urutkanKedalaman(view);
     if(needAutoScroll&&!keepScroll){
       needAutoScroll=false;
       const sc=view.querySelector('.pm-dio-scroll');
