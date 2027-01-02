@@ -8992,3 +8992,6 @@ header .title-row .more-btn .hcaret{display:none!important}
 @media (min-width:1101px){
   html body .tl:not(.tl-parent) .tl-in.l3 .tl-left{grid-template-columns:54px minmax(0,1fr) 56px 84px 84px 46px 44px 96px}
 }
+
+/* Karakter diam di tempatnya: tanpa naik-turun/goyang. Lebar kursi dikunci lewat aspect-ratio. */
+.pm-char-pin,.pm-q-person{animation:none!important}

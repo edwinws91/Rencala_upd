@@ -105,7 +105,7 @@
   };
   ROOM_SLOTS.forEach(r=>(SEAT_NEW[r.slot]||[]).forEach(([who,dir,x,y],i)=>{
     const src=`pm-d-${who}-${dir}.webp`;
-    Object.assign(r.seats[i],{x,y,h:12.8,clipB:0,flip:false,pose:src,cheer:src});
+    Object.assign(r.seats[i],{x,y,h:12.8,clipB:0,flip:false,pose:src,cheer:src,ar:`${{fl:172,fr:171,br:183}[dir]}/300`});
   }));
   /* Meja digambar ulang di depan karakter yang duduk di belakangnya */
   const DESK_FRONT={
@@ -399,7 +399,7 @@
             :`<span class='pm-work-dots' aria-hidden='true'><i></i><i></i><i></i>${extra?`<b class='pm-more-n'>+${extra}</b>`:''}</span>`)
           :'';
         const shadow=isSit?'':`<span class='pm-shoe-shadow'></span>`;
-        return `<button type='button' class='pm-char-pin is-btn ${isSit?'is-seated':'is-standing'} ${anim}' ${attr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.28).toFixed(2)}s' title='${tip}' aria-label='${tip}'>${badge}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}${shadow}</button>`;
+        return `<button type='button' class='pm-char-pin is-btn ${isSit?'is-seated':'is-standing'} ${anim}' ${attr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;${pt.ar?`aspect-ratio:${pt.ar};`:''}--d:${(i*0.28).toFixed(2)}s' title='${tip}' aria-label='${tip}'>${badge}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}${shadow}</button>`;
       }).join('');
     }
 
@@ -418,7 +418,7 @@
         const dt=doneTasks[i]||doneTasks[0];
         const dTip=dt?safeEsc(dt.title+' (Selesai) — klik untuk buka'):safeEsc(stage.title+' (Selesai) — klik untuk detail');
         const dAttr=dt&&stage.kind!=='child'?`data-pm-task='${safeEsc(dt.id)}'`:`data-pm-stage='${safeEsc(stage.id)}'`;
-        return `<button type='button' class='pm-char-pin is-btn ${anim}' ${dAttr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.24).toFixed(2)}s' title='${dTip}' aria-label='${dTip}'>${pop}${charImg(cheerSrc,{flip:showFlip,clipB:showClip})}${shadow}</button>`;
+        return `<button type='button' class='pm-char-pin is-btn ${anim}' ${dAttr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;${pt.ar?`aspect-ratio:${pt.ar};`:''}--d:${(i*0.24).toFixed(2)}s' title='${dTip}' aria-label='${dTip}'>${pop}${charImg(cheerSrc,{flip:showFlip,clipB:showClip})}${shadow}</button>`;
       }).join('');
     }
 
@@ -439,7 +439,7 @@
         const lt=lateList[i]||lateList[0];
         const lTip=lt?safeEsc(lt.title+' ('+pg(lt)+'%) — klik untuk buka'):safeEsc(stage.title+' — klik untuk detail');
         const lAttr=lt&&stage.kind!=='child'?`data-pm-task='${safeEsc(lt.id)}'`:`data-pm-stage='${safeEsc(stage.id)}'`;
-        return `<button type='button' class='pm-char-pin is-btn is-seated ${anim}' ${lAttr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;--d:${(i*0.26).toFixed(2)}s' title='${lTip}' aria-label='${lTip}'>${dot}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}</button>`;
+        return `<button type='button' class='pm-char-pin is-btn is-seated ${anim}' ${lAttr} style='left:${pt.x}%;top:${pt.y}%;height:${pt.h}%;${pt.ar?`aspect-ratio:${pt.ar};`:''}--d:${(i*0.26).toFixed(2)}s' title='${lTip}' aria-label='${lTip}'>${dot}${charImg(pt.pose,{flip:pt.flip,clipB:pt.clipB})}</button>`;
       }).join('');
       const lateN=Math.max(1,stage.late||1);
       const qCount=Math.min(slotDef.qline.length,lateN);
