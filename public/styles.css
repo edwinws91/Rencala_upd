@@ -9157,3 +9157,17 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-map-wrap{overflow:hidden!important}
   .pm-dio-card{padding-top:8px}
 }
+
+/* v211: judul 2 baris, tombol Ringkasan di HP, lebar nama aktivitas, batas Kanban, label "Segera" */
+.pm-soon-tag{margin-left:6px;padding:1px 6px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:10px;font-style:normal;font-weight:700}
+.board .col h3 .kbn-wip.over-wip{width:auto;max-width:100%;white-space:nowrap;padding-left:8px;padding-right:8px}
+@media (max-width:760px){
+  html body header .title-row #ptitle#ptitle{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal!important;overflow:hidden;text-overflow:ellipsis;font-size:16px!important;line-height:1.2!important;max-height:2.45em;overflow-wrap:anywhere;min-width:0;flex:1 1 0;transform:none!important}
+  html body #view .ov-head-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  html body #view .ov-head-acts>.pm-seg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;width:100%}
+  html body #view .ov-head-acts>.pm-seg .pm-seg-btn{justify-content:center;min-height:40px}
+  html body #view .ov-head-acts>.dg-btn,html body #view .ov-head-acts>.dg-prev-btn{width:100%;min-height:44px;justify-content:center;margin:0}
+}
+@media (min-width:1101px){
+  html body .tl:not(.tl-parent) .tl-in.l3 .tl-left{grid-template-columns:54px minmax(0,1fr) 56px 84px 84px 46px 44px 96px}
+}

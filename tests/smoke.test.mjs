@@ -730,7 +730,7 @@ test('v210: kartu SDLC kecil proporsional dengan ellipsis (...) & risiko menyatu
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v210-peta-compact'), 'CACHE_NAME sw.js harus naik ke v210');
+  assert.ok(Number(sw.match(/rencala-static-v(\d+)/)[1]) >= 210, 'CACHE_NAME sw.js minimal v210');
   assert.ok(css.includes('width:19.8%;min-width:128px;max-width:158px'), 'kartu SDLC harus kecil, seragam & proporsional');
   assert.ok(css.includes('.pm-tc-title{flex:1;min-width:0;font-size:9px;line-height:1.2;font-weight:800;color:#0F2744;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'), 'judul kartu harus satu baris dengan ellipsis (...)');
   assert.equal(pm.includes('pm-room-risk-pin'), false, 'pin risiko melayang yang menutupi ruang harus dihapus');

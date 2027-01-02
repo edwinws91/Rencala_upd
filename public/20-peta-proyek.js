@@ -183,7 +183,7 @@
       `<button type='button' class='pm-seg-btn${m==='standar'?' is-on':''}' data-ovmode='standar' aria-pressed='${m==='standar'}'>Standar</button>`+
       `<button type='button' class='pm-seg-btn${m==='peta'?' is-on':''}' data-ovmode='peta' aria-pressed='${m==='peta'}'>`+
       `<svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>`+
-      `<span>Peta</span></button></div>`;
+      `<span>Peta</span>${bolehPeta()?'':`<em class='pm-soon-tag'>Segera</em>`}</button></div>`;
   }
 
   function safeEsc(s){

@@ -2,7 +2,7 @@
 let ROWS=[];
 const byOrd=(x,y)=>(x.ord!=null?x.ord:x.num)-(y.ord!=null?y.ord:y.num);
 const maxOrd=()=>tasks().reduce((m,t)=>Math.max(m,t.ord!=null?t.ord:t.num),0);
-const defLW=()=>{const b=(S.zoom||'day')==='day'?680:550;return innerWidth<=1100?Math.min(b,Math.max(300,Math.round(innerWidth*.4))):b};
+const defLW=()=>{const b=(S.zoom||'day')==='day'?720:600;return innerWidth<=1100?Math.min(b,Math.max(300,Math.round(innerWidth*.4))):b};
 function ROWH(){return innerWidth<=760||(innerHeight<=520&&innerWidth<=1000&&innerWidth>innerHeight)?54:32}
 const isMobLS=()=>innerHeight<=520&&innerWidth<=1000&&innerWidth>innerHeight;
 const curLW=()=>{

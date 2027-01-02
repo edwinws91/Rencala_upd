@@ -20,7 +20,7 @@
     view.querySelectorAll('.board .col').forEach(col=>{
       const s=col.dataset.s,c=col.querySelector('h3 .cnt'),n=tasks().filter(t=>t.stat===s&&t.type!=='phase'&&t.type!=='milestone').length;
       if(!c)return;
-      const b=h('button','cnt kbn-wip'+(W[s]&&n>W[s]?' over-wip':''),W[s]?`${n} / ${W[s]}`:String(n));
+      const b=h('button','cnt kbn-wip'+(W[s]&&n>W[s]?' over-wip':''),!W[s]?String(n):n>W[s]?`Melebihi batas: ${n} dari ${W[s]}`:`${n} / ${W[s]}`);
       b.type='button';b.dataset.wip=s;b.title='Atur batas WIP';c.replaceWith(b);
     });
     view.querySelectorAll('.board .card').forEach(card=>{
