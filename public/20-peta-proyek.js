@@ -23,7 +23,7 @@
     {
       slot:1,sdlc:SDLC_META[0],
       hit:{l:15.5,t:21.5,w:20.2,h:30.5},
-      card:{x:25.5,y:11.6},
+      card:{x:25.5,y:12.4},
       stem:{x:25.5,y:16.8,h:4.8},
       seats:[
         {x:31.1,y:41.2,h:10.6,mode:'sit',clipB:36,flip:false,pose:'sp:m-type',cheer:'sp:m-cheer'},
@@ -36,7 +36,7 @@
       slot:2,sdlc:SDLC_META[1],
       hit:{l:38.0,t:16.8,w:23.5,h:34.0},
       card:{x:50.0,y:9.2},
-      stem:{x:50.0,y:14.2,h:3.2},
+      stem:{x:50.0,y:13.6,h:3.8},
       seats:[
         {x:56.1,y:40.4,h:10.6,mode:'sit',clipB:38,flip:false,pose:'sp:f2-type',cheer:'sp:f2-cheer'},
         {x:48.8,y:44.4,h:10.6,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'}
@@ -47,8 +47,8 @@
     {
       slot:3,sdlc:SDLC_META[2],
       hit:{l:63.5,t:19.2,w:23.2,h:34.0},
-      card:{x:75.5,y:10.6},
-      stem:{x:75.5,y:15.8,h:3.6},
+      card:{x:75.5,y:11.0},
+      stem:{x:75.5,y:15.4,h:4.0},
       seats:[
         {x:67.7,y:43.8,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:m-back',cheer:'sp:m-cheer'},
         {x:72.1,y:47.0,h:10.4,mode:'sit',clipB:0,flip:false,type:true,pose:'sp:f2-back',cheer:'sp:f2-cheer'},
@@ -61,7 +61,7 @@
     {
       slot:4,sdlc:SDLC_META[3],
       hit:{l:5.8,t:48.8,w:25.2,h:34.5},
-      card:{x:16,y:88.2},
+      card:{x:16,y:88.0},
       stem:{x:16,y:84,h:0},
       seats:[
         {x:12.2,y:68.4,h:11.2,mode:'sit',clipB:35,flip:false,inspect:true,pose:'sp:f-read',cheer:'sp:f-cheer'},
@@ -73,7 +73,7 @@
     {
       slot:5,sdlc:SDLC_META[4],
       hit:{l:35.0,t:55.2,w:26.2,h:35.0},
-      card:{x:49,y:90.6},
+      card:{x:49,y:91.0},
       stem:{x:49,y:89,h:0,up:true},
       seats:[
         {x:48.6,y:84.8,h:10.8,mode:'stand',clipB:0,flip:false,pose:'pm-char-work-m.webp',cheer:'pm-char-cheer.webp'},
@@ -507,13 +507,9 @@
       seenR.add(r.id);return true;
     });
     const roomRiskHi=roomRisks.some(r=>r.i==='tinggi');
-    const roomRiskAct=roomRisks.length===1?`data-pm-risk='${safeEsc(roomRisks[0].id)}'`:`data-pm-tab='risk'`;
-    const roomRiskTip=roomRisks.length===1
-      ?`Risiko di Ruang ${sdlc.num} (${sdlc.name}): ${roomRisks[0].t} — klik untuk detail`
-      :`${roomRisks.length} risiko di Ruang ${sdlc.num} (${sdlc.name}) — klik untuk lihat semua`;
     const riskNote=roomRisks.length?` · ${roomRisks.length} risiko`:'';
-    const roomRiskPin=roomRisks.length
-      ?`<button type='button' class='pm-room-risk-pin${roomRiskHi?' is-high':''}' ${roomRiskAct} style='left:${(slotDef.hit.l+slotDef.hit.w-2.4).toFixed(1)}%;top:${(slotDef.hit.t+4.2).toFixed(1)}%' title='${safeEsc(roomRiskTip)}' aria-label='${safeEsc(roomRiskTip)}'><span aria-hidden='true'>⚠</span><b>${roomRisks.length}</b></button>`
+    const roomRiskChip=roomRisks.length
+      ?`<span class='pm-tc-risk${roomRiskHi?' is-high':''}' title='${safeEsc(`${roomRisks.length} risiko terbuka di Ruang ${sdlc.num} (${sdlc.name})`)}' aria-hidden='true'>⚠${roomRisks.length}</span>`
       :'';
 
     return `<button type='button' class='pm-room-hit${isSel?' is-sel':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' style='left:${slotDef.hit.l}%;top:${slotDef.hit.t}%;width:${slotDef.hit.w}%;height:${slotDef.hit.h}%' title='${safeEsc(stage.title)} · ${pct}% · ${STATE_LABEL[stage.state]||'Menunggu'}${stage.total?' · '+stage.done+'/'+stage.total+' aktivitas selesai':''}${riskNote}${stage.who?' · PIC '+safeEsc(stage.who):''}' aria-label='Ruang ${sdlc.num} ${sdlc.name}: ${safeEsc(stage.title)}, ${pct}% (${stTag}${doneNote}${riskNote})' aria-pressed='${isSel}'></button>
@@ -521,7 +517,7 @@
     <button type='button' class='pm-top-card${isSel?' is-sel':''}${isHere?' is-here':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' data-slot='${slotDef.slot}' style='left:${slotDef.card.x}%;top:${slotDef.card.y}%' title='${safeEsc(sdlc.name+' ('+sdlc.en+'): '+sdlc.desc+doneNote+riskNote)}' tabindex='-1'>
       <span class='pm-tc-top'>
         <span class='pm-tc-sdlc'>${safeEsc(sdlcSub)}</span>
-        ${isHere?`<span class='pm-here-chip' title='Tahap proyek yang sedang berjalan saat ini'>Tahap aktif</span>`:''}
+        <span class='pm-tc-chips'>${roomRiskChip}${isHere?`<span class='pm-here-chip' title='Tahap proyek yang sedang berjalan saat ini'>Tahap aktif</span>`:`<em class='pm-tc-st is-${stage.state}'>${stTag}</em>`}</span>
       </span>
       <span class='pm-tc-head'>
         <b class='pm-tc-num' style='background:${barCol}'>${sdlc.num}</b>
@@ -529,11 +525,9 @@
       </span>
       <span class='pm-tc-prog'>
         <span class='pm-tc-bar'><i style='width:${pct}%;background:${barCol}'></i></span>
-        <em class='pm-tc-st is-${stage.state}'>${stTag}</em>
         <strong class='pm-tc-pct'>${isLock?'🔒':pct+'%'}</strong>
       </span>
     </button>
-    ${roomRiskPin}
     ${renderActorsForRoom(slotDef,stage)}`;
   }
 
@@ -761,7 +755,9 @@
         const more=g.length>1?` · +${g.length-1} sub`:'';
         const isTreeSel=g.some(x=>x.id===activeId)&&!emptySdlcNum;
         const doneSub=s.kind==='child'?s.sub:(s.total?`${s.done}/${s.total} selesai · `:'');
-        const subMeta=s.kind==='child'?`${s.pct}% · ${doneSub}`:`${s.pct}% · ${doneSub}${STATE_LABEL[s.state]||'Menunggu'}${more}`;
+        const gRiskN=new Set(g.flatMap(x=>(x&&Array.isArray(x.risks)?x.risks.map(r=>r.id):[]))).size;
+        const gRiskTxt=gRiskN?` · ⚠ ${gRiskN} risiko`:'';
+        const subMeta=(s.kind==='child'?`${s.pct}% · ${doneSub}`:`${s.pct}% · ${doneSub}${STATE_LABEL[s.state]||'Menunggu'}${more}`)+gRiskTxt;
         return `<li class='${window.__pmBad&&!g.some(bad)?'is-dim':''}'><button type='button' class='pm-tree-item ${s.state}${isTreeSel?' is-sel':''}' data-pm-stage='${safeEsc(s.id)}'${isTreeSel?" aria-current='true'":''}>
           <span class='pm-ti-ic' aria-hidden='true'>${icon}</span>
           <span class='pm-ti-txt'><strong>${meta.num}. ${safeEsc(s.title)}</strong><small>${safeEsc(subMeta)}</small></span>
