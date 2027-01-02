@@ -700,7 +700,7 @@
           <span class='pm-rnav-pos'>Ruang ${(emptySdlcNum||(slotIdxOfStage>=0?slotIdxOfStage+1:1))}/5</span>
           <button type='button' class='pm-rnav-btn' data-pm-step='1' aria-label='Ruangan berikutnya'>Berikutnya ›</button>
         </div>
-        <div class='pm-dio-hint'>Geser peta ke samping atau gunakan tombol di atas untuk berpindah ruang.</div>`
+        <div class='pm-dio-hint'>Gunakan tombol Sebelumnya dan Berikutnya untuk berpindah ruang.</div>`
       :`<div class='pm-empty'>
           <div class='pm-empty-ic lg' aria-hidden='true'><svg width='34' height='34' viewBox='0 0 24 24' fill='none' stroke='#1D4ED8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg></div>
           <h3>Peta SDLC siap diisi</h3>

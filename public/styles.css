@@ -9078,3 +9078,16 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-char-pin.is-standing{z-index:5}
 
 .pm-lock{position:absolute;z-index:2;height:auto;pointer-events:none}
+
+/* ===== Review mobile admin (v4) ===== */
+@media (max-width:760px){
+  /* daftar tahap: satu kolom, tidak bersebelahan dan terpotong */
+  .pm-rail-l .pm-tree{display:flex!important;flex-direction:column!important;gap:6px!important}
+  .pm-rail-l .pm-tree>li{width:100%}
+  /* legenda hanya di rail (di peta sudah ganda) */
+  .pm-legend{display:none!important}
+}
+@media (max-width:760px){
+  /* peta mobile: hanya kartu ruang yang dipilih, supaya kartu tidak saling menutupi */
+  .pm-top-card:not(.is-sel),.pm-card-stem{display:none!important}
+}
