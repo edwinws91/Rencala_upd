@@ -368,7 +368,7 @@ function drawCK(){const b=$('#ckBox');if(!b)return;const w0=$('#ckW')?$('#ckW').
   if(cmBadge)cmBadge.textContent=String(allCm.length);
   $('#ckNew').value=k0;$('#ckW').value=w0;$('#ckU').value=u0;$('#cmNew').value=m0}
 function addCK(){const v=$('#ckNew').value.trim();if(!v)return;let u=$('#ckU').value.trim();if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^https?:\/\//i.test(u))u='';if(u&&!/^https?:\/\//i.test(u))u='https://'+u;if(u&&!/^https?:\/\/[^\s]+$/i.test(u))u='';const w=$('#ckW').value.trim(),it={id:uid(),t:v,d:false,w,u};if(CKEDIT!=null&&CKL[CKEDIT]){it.id=CKL[CKEDIT].id;it.d=CKL[CKEDIT].d;CKL[CKEDIT]=it}else CKL.push(it);CKEDIT=null;$('#ckNew').value=$('#ckW').value=$('#ckU').value='';drawCK();$('#ckNew').focus()}
-function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(!v)return;try{localStorage.setItem('rencala.me',by)}catch(e){}
+function addCM(){const v=$('#cmNew').value.trim(),by=$('#cmBy').value.trim();if(!v)return;if(by.length>=2&&by.length<=30)try{localStorage.setItem('rencala.me',by)}catch(e){}
   const p=typeof proj==='function'?proj():null,tid=typeof editing!=='undefined'&&editing&&editing.id?String(editing.id):'';
   $('#cmNew').value='';
   if(p&&tid&&typeof window.__rcAddTaskComment==='function'&&window.__rcCanUseCloudCmt&&window.__rcCanUseCloudCmt()){

@@ -9101,16 +9101,48 @@ header .title-row .more-btn .hcaret{display:none!important}
   .pm-top-card{zoom:.78}
 }
 
-/* ===== Review v7: mobile (HP) ===== */
+/* ===== Review v7/v207: mobile (HP) ===== */
 @media (max-width:760px){
-  /* kartu ruang di atas peta tidak terpotong */
-  .pm-map-wrap{overflow:visible!important}
-  .pm-dio-card{padding-top:44px}
+  /* urutan mobile sama dengan web: Peta proyek -> toolbar -> peta & daftar SDLC -> milestone/risiko -> KPI */
+  .dash.pm-wrap>.pm-strip{order:0!important;padding:12px!important;border-radius:14px}
+  .dash.pm-wrap>.pm-toolbar{order:1!important;padding:8px 10px;border-radius:12px;background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 2px 8px rgba(15,39,68,.04);gap:7px}
+  .dash.pm-wrap>.pm-stage-3{order:2!important}
+  .dash.pm-wrap>.pm-bottom-2{order:3!important}
+  .dash.pm-wrap>.kpis{order:4!important}
+  .dash.pm-wrap>.pm-strip .ov-strip-h{gap:8px}
+  .dash.pm-wrap>.pm-strip .ov-meta{gap:5px}
+  .dash.pm-wrap>.pm-strip .ov-tag{font-size:10.5px;padding:2px 7px}
+  .dash.pm-wrap>.pm-strip .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+  .dash.pm-wrap>.pm-strip .ov-item{padding:7px 9px;border-radius:10px}
+  .dash.pm-wrap>.pm-strip .ov-item small{font-size:10.5px}
+  .dash.pm-wrap>.pm-strip .ov-item b{font-size:13px}
+  .pm-tb-info{font-size:11.5px;line-height:1.4}
+  .pm-tb-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  .pm-filter-chip{min-height:36px;padding:0 10px;font-size:12px;justify-content:center}
+  /* hapus kotak kosong di atas peta; kartu diorama rapi tanpa celah atas */
+  .pm-dio-card{padding-top:0!important;background:#EBEEF9;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(15,39,68,.08)}
+  .pm-map-wrap{overflow:hidden!important}
+  /* kartu info ruang diperkecil & dikunci aman di dalam bidang peta agar tidak pernah terpotong */
+  .pm-top-card{zoom:1!important;min-width:118px!important;max-width:154px!important;padding:3px 6px 4px!important;border-radius:8px!important;gap:1.5px!important;box-shadow:0 3px 10px rgba(15,39,68,.14)!important}
+  .pm-top-card[data-slot='1'],.pm-top-card[data-slot='2'],.pm-top-card[data-slot='3']{top:2.8%!important;transform:translate(-50%,0)!important}
+  .pm-top-card[data-slot='4'],.pm-top-card[data-slot='5']{top:auto!important;bottom:2.8%!important;transform:translate(-50%,0)!important}
+  .pm-top-card:hover{transform:translate(-50%,0)!important}
+  .pm-top-card .pm-tc-sdlc{font-size:6.8px}
+  .pm-top-card .pm-here-chip{font-size:6.5px;padding:0 4px}
+  .pm-top-card .pm-tc-num{width:12px;height:12px;font-size:7.5px;border-radius:4px}
+  .pm-top-card .pm-tc-title{font-size:8.4px}
+  .pm-top-card .pm-tc-st{font-size:6.8px;padding:1px 3.5px}
+  .pm-top-card .pm-tc-bar{height:3.5px}
+  .pm-top-card .pm-tc-pct{font-size:7.5px}
+  .pm-room-nav{background:#FFFFFF;border-top:1px solid #E2E8F0;padding:7px 10px}
+  .pm-dio-hint{background:#FFFFFF;font-size:11px;padding:2px 10px 8px}
   /* kartu Risiko & isu lebih proporsional */
   .pm-risk-list li{font-size:12px}
   .pm-risk-row{padding:6px 8px;font-size:12px}
   .pm-risk-row span{font-size:12px}
-  /* tombol header (Salin ringkasan, Pratinjau) turun baris, tidak terpotong */
+  /* tombol header (Standar/Peta, Salin ringkasan, Pratinjau) rapi turun baris tanpa terpotong */
   .ov-head-acts{flex-wrap:wrap;width:100%;justify-content:flex-start;gap:6px}
   .ov-head-acts>*{flex:0 0 auto;white-space:nowrap}
+  .ov-head-acts .dg-btn,.ov-head-acts .dg-prev-btn{min-height:34px;padding:0 10px;font-size:12px}
+  .ov-head-acts .pm-seg-btn{min-height:30px;padding:0 10px;font-size:12px}
 }

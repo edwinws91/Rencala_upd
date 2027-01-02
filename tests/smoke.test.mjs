@@ -677,11 +677,29 @@ test('v206: fix z-index meja depan, DESK_FRONT[0] bersih, antrean terpisah, micr
   const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('rencala-static-v206-peta-layers'), 'CACHE_NAME sw.js harus naik ke v206');
+  assert.ok(/rencala-static-v20[6-9]-/.test(sw), 'CACHE_NAME sw.js harus minimal v206');
   assert.ok(css.includes('.pm-map-img.pm-desk-front{position:absolute;inset:0;z-index:4;pointer-events:none}'), 'potongan meja depan harus z-index:4 di belakang antrean');
   assert.ok(css.includes('.pm-char-pin.is-seated{transform:translate(-50%,-62%);transform-origin:50% 62%;z-index:3}'), 'karakter duduk harus z-index:3 di belakang meja');
   assert.equal(pm.includes('24.2% 34.1%'), false, 'DESK_FRONT[0] tidak boleh memotong dinding biru di belakang tumpukan buku');
   assert.ok(pm.includes('! ${lateN}'), 'badge terlambat di antrean harus ringkas (! N)');
   assert.equal(pm.includes('! Terlambat ${lateN}'), false, 'badge teks panjang ! Terlambat N harus diringkas');
   assert.ok(css.includes('.pm-top-card.is-late.is-sel{border-color:#DC2626'), 'ring fokus kartu terlambat harus selaras merah tanpa double border');
+});
+
+test('v207: sanitasi nama welcome, mobile estetis tanpa kotak atas, header di atas peta & akses Sample Timeline', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const wel = fs.readFileSync(path.join(pub, '09-admin-welcome.js'), 'utf8');
+  const vf = fs.readFileSync(path.join(pub, '05-views-features.js'), 'utf8');
+  const pm = fs.readFileSync(path.join(pub, '20-peta-proyek.js'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('rencala-static-v207-peta-mobile-sample'), 'CACHE_NAME sw.js harus naik ke v207');
+  assert.ok(html.includes('id="rkTitle" maxLength="160" autocomplete="off"'), 'input risiko harus autocomplete=off');
+  assert.ok(vf.includes("if(by.length>=2&&by.length<=30)try{localStorage.setItem('rencala.me',by)}"), 'addCM tidak boleh menimpa rencana.me dengan string kosong/panjang');
+  assert.ok(wel.includes('function isBogusSavedName(nm)'), 'welcome harus membersihkan rencana.me yang sama dengan judul risiko/aktivitas/proyek');
+  assert.ok(pm.includes('function isSampleProj(p)') && pm.includes('if(isSampleProj(cur))return true;'), 'Peta harus terbuka untuk Sample Timeline');
+  assert.ok(pm.includes("data-slot='${slotDef.slot}'"), 'kartu ruangan harus memiliki data-slot untuk posisi aman di mobile');
+  assert.equal(css.includes('padding-top:44px'), false, 'kotak kosong 44px di atas peta mobile harus dihapus');
+  assert.ok(css.includes('.dash.pm-wrap>.pm-strip{order:0!important'), 'header Peta proyek harus berada di atas gambar peta di mobile');
+  assert.ok(css.includes(".pm-top-card[data-slot='1']"), 'kartu ruang mobile harus dikunci aman di dalam bidang peta');
 });

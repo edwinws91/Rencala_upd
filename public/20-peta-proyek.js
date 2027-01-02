@@ -144,15 +144,20 @@
   function isPaused(){try{return localStorage.getItem(PAUSE_KEY)==='1'}catch(_){return false}}
   function togglePause(){const next=!isPaused();try{localStorage.setItem(PAUSE_KEY,next?'1':'0')}catch(_){};const p=proj();if(p)render(p,true);}
 
-  /* Sementara Peta hanya untuk admin. Hapus pengecekan ini saat dirilis untuk semua. */
-  function bolehPeta(){
+  /* Peta terbuka untuk proyek contoh (Sample Timeline) & admin. Proyek lain menunggu rilis berikutnya. */
+  function isSampleProj(p){
+    return !!(p&&typeof isSmp==='function'&&isSmp(p));
+  }
+  function bolehPeta(p){
+    const cur=p||(typeof proj==='function'?proj():null);
+    if(isSampleProj(cur))return true;
     return typeof AUTH!=='undefined'&&AUTH.admin()&&!AUTH.adminExpired();
   }
   function infoSegera(){
     let d=document.getElementById('pmSoon');
     if(!d){
       d=document.createElement('div');d.id='pmSoon';d.className='ov';
-      d.innerHTML=`<div class='modal pm-soon' role='dialog' aria-modal='true' aria-labelledby='pmSoonT'><img src='renca-tunggu.webp' alt='' width='110' style='height:auto'><h3 id='pmSoonT'>Peta Proyek lagi disiapkan</h3><p>Renca masih menata ruangannya. Tunggu di rilis berikutnya, ya.</p><div class='acts'><button type='button' class='btn' data-pm-soon-x>Oke, ditunggu</button></div></div>`;
+      d.innerHTML=`<div class='modal pm-soon' role='dialog' aria-modal='true' aria-labelledby='pmSoonT'><img src='renca-tunggu.webp' alt='' width='110' style='height:auto'><h3 id='pmSoonT'>Peta Proyek lagi disiapkan</h3><p>Saat ini Peta Proyek baru bisa dicoba di proyek contoh (Sample Timeline). Untuk proyek lainnya masih dalam pengembangan di rilis berikutnya, ya.</p><div class='acts'><button type='button' class='btn' data-pm-soon-x>Oke, ditunggu</button></div></div>`;
       document.body.appendChild(d);
       const tutup=()=>d.classList.remove('on');
       d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-pm-soon-x]'))tutup()});
@@ -498,7 +503,7 @@
 
     return `<button type='button' class='pm-room-hit${isSel?' is-sel':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' style='left:${slotDef.hit.l}%;top:${slotDef.hit.t}%;width:${slotDef.hit.w}%;height:${slotDef.hit.h}%' title='${safeEsc(stage.title)} · ${pct}% · ${STATE_LABEL[stage.state]||'Menunggu'}${stage.total?' · '+stage.done+'/'+stage.total+' aktivitas selesai':''}${stage.who?' · PIC '+safeEsc(stage.who):''}' aria-label='Ruang ${sdlc.num} ${sdlc.name}: ${safeEsc(stage.title)}, ${pct}% (${stTag}${doneNote})' aria-pressed='${isSel}'></button>
     <span class='pm-card-stem${stemCls}' style='left:${slotDef.stem.x}%;top:${slotDef.stem.y}%;height:${slotDef.stem.h}%;background:${barCol}' aria-hidden='true'></span>
-    <button type='button' class='pm-top-card${isSel?' is-sel':''}${isHere?' is-here':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' style='left:${slotDef.card.x}%;top:${slotDef.card.y}%' title='${safeEsc(sdlc.name+' ('+sdlc.en+'): '+sdlc.desc+doneNote)}' tabindex='-1'>
+    <button type='button' class='pm-top-card${isSel?' is-sel':''}${isHere?' is-here':''} is-${stage.state}' data-pm-stage='${safeEsc(stage.id)}' data-slot='${slotDef.slot}' style='left:${slotDef.card.x}%;top:${slotDef.card.y}%' title='${safeEsc(sdlc.name+' ('+sdlc.en+'): '+sdlc.desc+doneNote)}' tabindex='-1'>
       <span class='pm-tc-top'>
         <span class='pm-tc-sdlc'>${safeEsc(sdlcSub)}</span>
         ${isHere?`<span class='pm-here-chip'>Di sini</span>`:''}

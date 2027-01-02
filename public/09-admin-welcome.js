@@ -651,11 +651,38 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     if(acts)acts.hidden=true;
   }
 
+  function isBogusSavedName(nm){
+    const s=String(nm||'').trim().toLowerCase();
+    if(!s||s.length>30||/[\r\n\t]/.test(s))return true;
+    try{
+      if(typeof S!=='undefined'&&S){
+        const projs=Array.isArray(S.projects)?S.projects:[];
+        for(let i=0;i<projs.length;i++){
+          const p=projs[i];
+          if(p&&String(p.name||'').trim().toLowerCase()===s)return true;
+          const rs=Array.isArray(p&&p.risks)?p.risks:[];
+          for(let j=0;j<rs.length;j++){
+            if(rs[j]&&String(rs[j].t||'').trim().toLowerCase()===s)return true;
+          }
+        }
+        const ts=Array.isArray(S.tasks)?S.tasks:[];
+        for(let i=0;i<ts.length;i++){
+          if(ts[i]&&String(ts[i].title||'').trim().toLowerCase()===s)return true;
+        }
+      }
+    }catch(_){}
+    return false;
+  }
+
   function openWelcome(manual,instant){
     buildShell();
     window.__rcWelPending=true;
     let saved='';
     try{saved=(localStorage.getItem(NAME_KEY)||'').trim()}catch(_){saved=''}
+    if(saved&&isBogusSavedName(saved)){
+      try{localStorage.removeItem(NAME_KEY)}catch(_){}
+      saved='';
+    }
     const inp=el.querySelector('#rcWelName');
     if(inp)inp.value=manual?saved:'';
     if(manual&&saved){
