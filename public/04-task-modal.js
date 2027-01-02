@@ -59,6 +59,7 @@ function openTask(id,status){
   $("#delTask").style.display=t?"":"none";$('#dupTask').style.display=$('#shiftFrom').style.display=t?'':'none';
   $("#ovTask").classList.add("on");if(!t||innerWidth>760)$("#fTitle").focus();
 }
+let confirmOpen=false;
 /* Log perubahan per aktivitas: siapa, mengubah apa, kapan (maks. 30 entri terakhir) */
 function logChange(t,before){
   let who='—';try{who=localStorage.getItem('rencala.me')||'—'}catch(_){}
@@ -69,6 +70,7 @@ function logChange(t,before){
     if(before.stat!==t.stat)L.push({at,who,msg:`Status ${f(before.stat)} → ${f(t.stat)}`});
     if((before.prog||0)!==(t.prog||0))L.push({at,who,msg:`Progres ${before.prog||0}% → ${t.prog||0}%`});
     if(before.start!==t.start||before.end!==t.end)L.push({at,who,msg:`Jadwal ${f(before.start)}–${f(before.end)} → ${f(t.start)}–${f(t.end)}`});
+    if(before.title!==undefined&&before.title!==t.title)L.push({at,who,msg:`Judul “${f(before.title)}” → “${f(t.title)}”`});
     if((before.who||'')!==(t.who||''))L.push({at,who,msg:`PIC ${f(before.who)} → ${f(t.who)}`});
   }
   if(L.length>30)L.splice(0,L.length-30);
@@ -85,12 +87,15 @@ $("#saveTask").onclick=async()=>{
   v.status=v.prog>=100?'done':v.prog>0?'doing':'todo';
   v.dur=type==='milestone'?0:Math.max(1,workdays(pd(s),pd(e)));
   const manual=editing?(v.stat!==editing.stat):(v.stat!=='open'),progChg=editing?(v.prog!==pg(editing)):false;
-  const before=editing?{stat:editing.stat,prog:editing.prog,start:editing.start,end:editing.end,who:editing.who}:null;
+  const before=editing?{title:editing.title,stat:editing.stat,prog:editing.prog,start:editing.start,end:editing.end,who:editing.who}:null;
   /* Konfirmasi: tahap ditandai selesai padahal masih ada sub-aktivitas terbuka */
   if(type==='phase'&&editing&&v.stat==='done'&&editing.stat!=='done'){
     const openKids=S.tasks.filter(t=>t.pid===editing.pid&&t.parent===editing.id&&t.stat!=='done'&&t.status!=='done').length;
     if(openKids){
-      const ok=await rcConfirm('Tandai tahap selesai?',`Masih ada ${openKids} sub-aktivitas yang belum selesai. Tetap tandai tahap ini selesai?`,'Ya, tandai selesai',false);
+      if(confirmOpen)return;       // cegah dialog ganda saat tombol diklik berulang
+      confirmOpen=true;
+      let ok=false;
+      try{ok=await rcConfirm('Tandai tahap selesai?',`Masih ada ${openKids} sub-aktivitas yang belum selesai. Tetap tandai tahap ini selesai?`,'Ya, tandai selesai',false)}finally{confirmOpen=false}
       if(!ok)return;
     }
   }
