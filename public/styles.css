@@ -8772,7 +8772,7 @@ header .title-row .more-btn .hcaret{display:none!important}
 .pm-ins-sec h5{margin:0 0 5px;font-size:11px;font-weight:700;color:#334155}
 .pm-ins-more{margin:4px 0 0;font-size:11.5px;color:#64748B}
 .pm-ins-foot{margin-top:10px;display:flex;flex-direction:column;gap:6px}
-.pm-ins-act{width:100%;min-height:38px;border:0;border-radius:9px;background:#1D4ED8;color:#FFFFFF;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.pm-ins-act{width:100%;min-height:38px;border:0;border-radius:8px;background:var(--accent,#1D4ED8);color:#FFFFFF;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .pm-ins-act:hover{background:#1E40AF}
 .pm-ins-act-sec{width:100%;min-height:38px;border:1px solid #BFDBFE;border-radius:9px;background:#EFF6FF;color:#1D4ED8;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background-color .13s ease,border-color .13s ease}
 .pm-ins-act-sec:hover{background:#DBEAFE;border-color:#93C5FD}
@@ -9096,7 +9096,7 @@ header .title-row .more-btn .hcaret{display:none!important}
 @media (max-width:760px){
   /* tombol aksi di atas, baru ringkasan "Alur SDLC" */
   .pm-toolbar{flex-direction:column;align-items:stretch;gap:8px}
-  .pm-tb-acts{order:-1}
+  .dash.pm-wrap>.pm-toolbar{order:0!important}
   /* kartu info ruang lebih kecil di peta mobile */
   .pm-top-card{zoom:.78}
 }

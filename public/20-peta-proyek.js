@@ -650,7 +650,8 @@
     let emptySdlcNum=selEmptySdlcByPid[p.id]||0;
     let activeId=selStageByPid[p.id];
     if(!emptySdlcNum&&!data.stages.some(s=>s.id===activeId)){
-      const pick=data.stages.find(s=>s.state==='late')||data.stages.find(s=>s.state==='prog')||data.stages.find(s=>s.state==='pend')||data.stages.find(s=>s.state==='open')||data.stages[0];
+      const isMobRoom=window.matchMedia&&window.matchMedia('(max-width:760px)').matches;
+      const pick=(isMobRoom?(data.stages.find(s=>s.state==='prog')||data.stages.find(s=>s.state==='late')):data.stages.find(s=>s.state==='late')||data.stages.find(s=>s.state==='prog'))||data.stages.find(s=>s.state==='pend')||data.stages.find(s=>s.state==='open')||data.stages[0];
       activeId=pick?pick.id:'';
       selStageByPid[p.id]=activeId;
     }
@@ -924,9 +925,11 @@
       if(st){
         const fromTree=!!e.target.closest('.pm-tree-item');
         window.__pmStuck=!!e.target.closest('.pm-q-person.is-rush');
-        window.__pmSheet=true;
         const p=proj();if(!p)return;
         const id=st.dataset.pmStage;
+        const isMobTap=window.matchMedia&&window.matchMedia('(max-width:760px)').matches;
+        const wasSel=selStageByPid[p.id]===id&&!selEmptySdlcByPid[p.id];
+        window.__pmSheet=fromTree||!isMobTap||wasSel;
         selEmptySdlcByPid[p.id]=0;
         selStageByPid[p.id]=id;
         if(fromTree)needAutoScroll=true;
