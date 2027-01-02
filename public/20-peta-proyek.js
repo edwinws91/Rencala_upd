@@ -107,6 +107,23 @@
     const src=`pm-d-${who}-${dir}.webp`;
     Object.assign(r.seats[i],{x,y,h:12.8,clipB:0,flip:false,pose:src,cheer:src,ar:`${{fl:172,fr:171,br:183}[dir]}/300`});
   }));
+  /* Kursi yang punya 4 frame gerak (pm-f-<karakter>-<gerak>-<arah>.webp) */
+  [{room:1,i:0,f:'m-mix-fl',x:31.0,y:41.1,h:12.8,w:170},
+   {room:3,i:3,f:'m2-keys-br',x:81.2,y:42.1,h:12.8,w:170},
+   {room:4,i:1,f:'m2-write-fr',x:16.4,y:66.2,h:12.8,w:165},
+   {room:2,i:0,f:'f2-tab-fl',x:55.7,y:38.7,h:12.8,w:174},
+   {room:3,i:0,f:'m-type-br',x:68.4,y:45.0,h:12.8,w:189},
+   {room:3,i:1,f:'f2-tab-br',x:72.8,y:48.6,h:12.9,w:175},
+   {room:3,i:2,f:'f-write-br',x:78.0,y:41.8,h:13.0,w:169},
+   {room:4,i:0,f:'f-write-fr',x:12.9,y:69.2,h:12.8,w:169}].forEach(a=>{
+    const r=ROOM_SLOTS.find(r=>r.slot===a.room),src='fr:'+a.f;
+    Object.assign(r.seats[a.i],{x:a.x,y:a.y,h:a.h,pose:src,cheer:src,ar:a.w+'/300'});
+  });
+  /* Pose berdiri lama → strip 4 frame */
+  const STAND_FR={'pm-char-work-f.webp':'f2-stand','pm-char-cheer-f.webp':'f-stand','pm-char-wait-f.webp':'f-stand',
+    'pm-char-work-m.webp':'m-stand','pm-char-wait-m.webp':'m-stand','pm-char-cheer.webp':'m2-stand',
+    'pm-char-delay.webp':'m2-stand','pm-char-delay-m.webp':'m-stand'};
+
   /* Meja digambar ulang di depan karakter yang duduk di belakangnya */
   const DESK_FRONT={
     0:'23.4% 38.6%,24.9% 37.3%,32.3% 44.1%,32.4% 46.8%,30.5% 48.9%,23.4% 42.1%',
@@ -368,6 +385,8 @@
     const o=opts||{};
     const cls='pm-char-img'+(o.flip?' is-flip':'');
     const st=o.clipB?` style='clip-path:inset(0 0 ${o.clipB}% 0)'`:'';
+    const fr=src.startsWith('fr:')?src.slice(3):STAND_FR[src];
+    if(fr)return `<i class='${cls} pm-fr fr-${fr}' style='background-image:url(pm-f-${fr}.webp)'></i>`;
     if(src.startsWith('sp:')){
       const k=src.slice(3);
       return `<i class='${cls} pm-sit-sp is-${k.slice(2)}' style='aspect-ratio:${SIT_SIZE[k]};background-image:url(pm-s-${k}.webp);${o.clipB?`clip-path:inset(0 0 ${o.clipB}% 0)`:''}'></i>`;
