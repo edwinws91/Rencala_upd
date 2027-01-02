@@ -9152,3 +9152,8 @@ header .title-row .more-btn .hcaret{display:none!important}
   .ov-head-acts .dg-btn,.ov-head-acts .dg-prev-btn{min-height:34px;padding:0 10px;font-size:12px}
   .ov-head-acts .pm-seg-btn{min-height:30px;padding:0 10px;font-size:12px}
 }
+/* ===== Review v8: kartu peta mobile tidak terpotong ===== */
+@media (max-width:760px){
+  .pm-map-wrap{overflow:hidden!important}
+  .pm-dio-card{padding-top:8px}
+}

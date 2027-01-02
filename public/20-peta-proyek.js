@@ -1022,5 +1022,31 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
   else bind();
 
+  /* Mobile: kartu ruang digeser otomatis agar tidak keluar dari tepi peta */
+  function clampPmCards(){
+    if(!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches))return;
+    const mapEl=document.querySelector('.pm-map-wrap');
+    if(!mapEl)return;
+    const mr=mapEl.getBoundingClientRect();
+    document.querySelectorAll('.pm-top-card').forEach(c=>{
+      c.style.translate='';
+      const r=c.getBoundingClientRect();
+      let dx=0,dy=0;
+      if(r.left<mr.left+6)dx=mr.left+6-r.left;
+      else if(r.right>mr.right-6)dx=mr.right-6-r.right;
+      if(r.top<mr.top+4)dy=mr.top+4-r.top;
+      if(dx||dy)c.style.translate=dx+'px '+dy+'px';
+    });
+  }
+  let clampT=null;
+  const clampObs=new MutationObserver(()=>{clearTimeout(clampT);clampT=setTimeout(clampPmCards,30)});
+  function bindClamp(){
+    const v=document.getElementById('view');
+    if(v)clampObs.observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    window.addEventListener('resize',()=>{clearTimeout(clampT);clampT=setTimeout(clampPmCards,60)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindClamp);
+  else bindClamp();
+
   window.RencalaPeta={getMode,setMode,toggleHTML,render};
 })();
