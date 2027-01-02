@@ -433,6 +433,8 @@
   window.addEventListener('rencala:sync-queue', updateOnlineState);
 
   /* ---------- 4. Notifikasi versi baru dari Service Worker ---------- */
+  var mintaMuatUlang = false;
+
   function showUpdateBanner(worker) {
     waitingWorker = worker;
     if (updateBar) {
@@ -449,6 +451,7 @@
       '<button type="button" class="rc-pwa-update-x" aria-label="Tutup">×</button>';
     updateBar.querySelector('.rc-pwa-update-btn').addEventListener('click', function () {
       if (waitingWorker) {
+        mintaMuatUlang = true;
         waitingWorker.postMessage({ type: 'SKIP_WAITING' });
       }
     });
@@ -489,8 +492,9 @@
       });
 
     var refreshing = false;
+    // Muat ulang hanya bila pengguna menekan tombol di banner pembaruan.
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (refreshing) return;
+      if (refreshing || !mintaMuatUlang) return;
       refreshing = true;
       window.location.reload();
     });

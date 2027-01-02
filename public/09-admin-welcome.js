@@ -477,6 +477,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    ====================================================================== */
 (function initRencalaWelcome(){
   const WEL_KEY='rencala.welcomed.v1';
+  /* Sudah masuk di sesi tab ini: muat ulang tidak kembali ke layar depan */
+  const SESI_KEY='rencala.welcome.sesi';
+  const tandaiMasuk=()=>{try{sessionStorage.setItem(SESI_KEY,'1')}catch(_){}};
+  const sudahMasuk=()=>{try{return sessionStorage.getItem(SESI_KEY)==='1'&&!!(localStorage.getItem('rencala.me')||'').trim()}catch(_){return false}};
   const NAME_KEY='rencala.me';
   const el=document.getElementById('rcWelcome');
   if(!el)return;
@@ -717,6 +721,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
       return false;
     }
     try{localStorage.setItem(WEL_KEY,'1')}catch(_){}
+    tandaiMasuk();
     let prev='';try{prev=(localStorage.getItem(NAME_KEY)||'').trim()}catch(_){}
     if(nm!==prev){
       try{localStorage.setItem(NAME_KEY,nm)}catch(_){}
@@ -791,6 +796,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
       let saved='';try{saved=(localStorage.getItem(NAME_KEY)||'').trim()}catch(_){}
       if(saved){
         e.preventDefault();
+        tandaiMasuk();
         window.__rcWelPending=false;
         document.body.classList.remove('entry-hold');
         el.classList.remove('on','is-instant');
@@ -816,7 +822,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   window.rcOpenWelcome=()=>openWelcome(true);
 
   const hasShareHash=/^#(share|approve)=[A-Za-z0-9_-]{16,128}(?:&d=(approved|rejected))?$/.test(String(location.hash||''));
-  if(!hasShareHash&&!window.__rcShareOpening){
+  if(!hasShareHash&&!window.__rcShareOpening&&!sudahMasuk()){
     openWelcome(true,true);
   }else{
     document.body.classList.remove('entry-hold');
