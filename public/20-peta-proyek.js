@@ -771,13 +771,13 @@
     const dioramaHTML=data.stages.length
       ?`<div class='pm-dio-scroll'>
           <div class='pm-map-wrap'>
-            <img class='pm-map-img' src='peta-hq.webp' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
-            ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.webp' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
+            <img class='pm-map-img' src='peta-hq.webp' srcset='peta-2x.webp 2752w, peta-hq.webp 4128w' sizes='(max-width:760px) 660px, 100vw' alt='Peta diorama kantor 3D clay SDLC proyek ${safeEsc(p.name)}' draggable='false'>
+            ${ROOM_SHAPE.map((shape,n)=>roomGroups[n].length?'':`<img class='pm-map-img pm-room-off' src='peta-hq.webp' srcset='peta-2x.webp 2752w, peta-hq.webp 4128w' sizes='(max-width:760px) 660px, 100vw' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`).join('')}
             ${LOCKS.map(L=>{const buka=roomGroups[L.room].some(x=>x.state!=='open'&&x.state!=='locked');
               return `<img class='pm-lock' src='pm-lock-${buka?'buka':'tutup'}-${L.room+1}.webp' alt='${buka?'Gembok terbuka':'Gembok terkunci'}, ruang ${L.room+1}' draggable='false' style='left:${L.left}%;top:${buka?L.topBuka:L.top}%;width:${L.width}%'>`}).join('')}
             ${renderCorridorWalkers(slottedStages)}
             ${roomOverlays}
-            ${Object.entries(DESK_FRONT).map(([n,shape])=>roomGroups[n].length?`<img class='pm-map-img pm-desk-front' src='peta-hq.webp' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`:'').join('')}
+            ${Object.entries(DESK_FRONT).map(([n,shape])=>roomGroups[n].length?`<img class='pm-map-img pm-desk-front' src='peta-hq.webp' srcset='peta-2x.webp 2752w, peta-hq.webp 4128w' sizes='(max-width:760px) 660px, 100vw' alt='' aria-hidden='true' draggable='false' style='clip-path:polygon(${shape})'>`:'').join('')}
             ${renderRiskBoulder(data.risks,roomGroups)}
             <div class='pm-lounge-tag' style='left:${LOUNGE_POS.x}%;top:${LOUNGE_POS.y}%' aria-label='Piala fase disetujui'>
               <span>🏆</span><b>${doneStages}/${data.stages.length}</b><small>fase disetujui</small>
@@ -865,6 +865,7 @@
 
     const paused=isPaused();
     const unlinkedBadge=(data.unlinkedRisks&&data.unlinkedRisks.length)?` <span class='pm-unlinked-pill' title='Risiko belum terhubung ke fase'>${data.unlinkedRisks.length} umum</span>`:'';
+    const petaLama=[...view.querySelectorAll('img.pm-map-img')];
     view.innerHTML=`<div class='dash pm-wrap${paused?' is-paused':''}'>
       <section class='ov-strip pm-strip'>
         <div class='ov-strip-h'>
@@ -927,6 +928,13 @@
         </div>
       </div>
     </div>`;
+    /* Pakai lagi gambar peta yang sudah ter-decode, supaya background tidak berkedip saat render ulang */
+    view.querySelectorAll('img.pm-map-img').forEach(baru=>{
+      const lama=petaLama.shift();
+      if(!lama)return;
+      lama.className=baru.className;lama.style.cssText=baru.style.cssText;
+      baru.replaceWith(lama);
+    });
     acakKarakter(view);
     urutkanKedalaman(view);
     if(needAutoScroll&&!keepScroll){
